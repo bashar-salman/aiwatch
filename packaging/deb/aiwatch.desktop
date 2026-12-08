@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=AIWatch
+GenericName=AI change intelligence & hardware fit
+Comment=Track AI model changes and check what fits your hardware
+Exec=aiwatch
+Icon=aiwatch
+Terminal=false
+Categories=Development;Utility;Education;
+Keywords=AI;LLM;models;hardware;benchmark;Arabic;
+StartupNotify=true
+StartupWMClass=AIWatch

@@ -1,0 +1,361 @@
+# AIWatch
+
+**Know what changed. Know what fits.**
+
+AIWatch is a bilingual (English / Arabic, full RTL) change-intelligence and local-AI hardware-fit application. It tracks AI models, prices, benchmarks, projects and tools — and turns them into a defensible answer for your exact machine, quantization and workload.
+
+- **Web app** — static Vite build, works offline after first load.
+- **Linux** — Debian/Ubuntu `.deb` package with an application-menu entry.
+- **Android** — WebView `.apk` for Android 7.0+.
+- **Docs** — English and Arabic PDF user guides included.
+- **Privacy** — no account, no telemetry; hardware profiles stay in local storage.
+
+Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bashar.a.salman@outlook.com)
+
+---
+
+## Contents
+
+- [Features](#features)
+- [Screens](#screens)
+- [Quick start](#quick-start)
+- [Build](#build)
+- [Packaging](#packaging)
+- [User guides](#user-guides)
+- [How the fit engine works](#how-the-fit-engine-works)
+- [Data and sources](#data-and-sources)
+- [Project structure](#project-structure)
+- [Privacy](#privacy)
+- [Contributing](#contributing)
+- [License](#license)
+- [العربية](#العربية)
+
+## Features
+
+### Change intelligence
+- Curated registry of open-weight and hosted models with version, context, license, price and benchmark seed data.
+- Model detail pages with KV-cache formula, quantized artifacts, quality deltas, primary sources and copy-ready commands.
+- Watchlist with a chronological change feed (releases, price moves, benchmark updates, deprecations, projects).
+- Curated **Sources** map covering model hubs, code, benchmarks, news, hardware and security — plus custom sources stored locally.
+- Live panels: latest AI stories from the Hacker News Algolia API and trending text-generation models from the Hugging Face API. No API key.
+
+### Hardware fit (manual input)
+- Enter CPU, cores, RAM, GPU(s), VRAM, memory bandwidth, unified memory, OS and free storage by hand. Nothing is scanned.
+- Choose workload: chat, coding, RAG, agents, reasoning, multilingual or vision; set target context, concurrency, quality/speed balance, commercial-use needs, language support, download cap and runtime.
+- Ranked recommendations with a full memory breakdown (weights + KV cache + workspace + runtime overhead + fragmentation), usable-memory limits, tokens/sec range, TTFT, quality delta and confidence label.
+- Clear verdicts: **Comfortable**, **Tight**, **Offload**, **No fit** — with explicit reasons for every excluded model.
+- Save profiles locally, copy a share link, export JSON, or print the report.
+- Hardware catalog with 44 reference devices and ready-made presets.
+
+### Bilingual and accessible
+- Complete English and Arabic dictionaries, switchable at runtime.
+- Proper RTL layout using CSS logical properties.
+- Bundled Latin and Arabic font subsets (Inter, Cairo, Noto Naskh Arabic — OFL).
+- Light, dark and system themes; keyboard search (`Ctrl/Cmd + K`); skip link; reduced-motion support; print stylesheet.
+
+## Screens
+
+The application has ten routes:
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Home: hero, launchpad, change feed, live signals, featured models |
+| `/models` | Filterable model registry |
+| `/models/:slug` | Model detail and artifacts |
+| `/fit` | Manual hardware-fit workflow and report |
+| `/hardware` | Device catalog and presets |
+| `/compare` | Side-by-side comparison of 2–4 models |
+| `/watchlist` | Followed models and change timeline |
+| `/sources` | Curated sources, live panels, custom sources |
+| `/about` | Founder, methodology, data notice, PDF guides |
+| `/settings` | Language, theme, export/import/reset |
+
+## Quick start
+
+Requirements: Node.js 18+ (tested with 20.19) and npm.
+
+```bash
+npm install
+npm run dev          # http://127.0.0.1:5173
+```
+
+Production build:
+
+```bash
+npm run build        # tsc -b && vite build → dist/
+npm run preview      # serve dist/ locally
+```
+
+The Vite `base` is `./`, so the same `dist/` works at a domain root, in a subdirectory, in the `.deb` package and inside the Android WebView.
+
+## Build
+
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Type-check and build the web app into `dist/` |
+| `npm run docs` | Regenerate the English/Arabic PDF guides |
+| `npm run package:deb` | Build `release/aiwatch_1.0.0_amd64.deb` |
+| `npm run package:apk` | Build `release/AIWatch-1.0.0.apk` (requires Android SDK) |
+
+### PDF prerequisites
+
+`npm run docs` prefers **WeasyPrint** (`pip install weasyprint`); it falls back to LibreOffice. If WeasyPrint is installed in a virtualenv, point the script at it:
+
+```bash
+WEASYPRINT_PYTHON=.venv/bin/python npm run docs
+```
+
+For correct Arabic shaping, install the bundled OFL fonts (or any Arabic font):
+
+```bash
+mkdir -p ~/.local/share/fonts
+cp public/fonts/*.woff2 ~/.local/share/fonts/   # optional; TTF also works
+fc-cache -f
+```
+
+The generated PDFs are committed in `docs/` and copied to `public/docs/`, so a normal web build does not need a PDF toolchain.
+
+### Android prerequisites
+
+The APK build uses the standard SDK command-line tools without Gradle:
+
+- JDK 17+ (`javac`, `keytool`)
+- Android SDK with `platforms;android-34`, `build-tools;34.0.0` and `platform-tools`
+- `ANDROID_HOME` or `ANDROID_SDK_ROOT` pointing at the SDK, or an SDK in `./android-sdk`
+
+See [`packaging/android/README.md`](packaging/android/README.md) for details.
+
+## Packaging
+
+### Debian / Ubuntu
+
+```bash
+npm run package:deb
+sudo apt install ./release/aiwatch_1.0.0_amd64.deb
+aiwatch
+```
+
+The package installs the static app under `/usr/lib/aiwatch`, a small Python server, a launcher at `/usr/bin/aiwatch`, a desktop entry and icons. The launcher serves the app on `127.0.0.1:4173` and opens the default browser.
+
+### Android
+
+```bash
+npm run package:apk
+adb install -r release/AIWatch-1.0.0.apk
+```
+
+The app loads the same `dist/` build from `file:///android_asset/www/`. External links open in the system browser.
+
+## User guides
+
+- [English guide (PDF)](docs/AIWatch-User-Guide-EN.pdf)
+- [Arabic guide (PDF)](docs/AIWatch-User-Guide-AR.pdf)
+- HTML sources: [`docs/user-guide-en.html`](docs/user-guide-en.html), [`docs/user-guide-ar.html`](docs/user-guide-ar.html)
+
+## How the fit engine works
+
+The engine is deterministic and explainable. It lives in [`src/lib/fit.ts`](src/lib/fit.ts).
+
+```text
+total_memory = weights
+             + KV cache
+             + workspace
+             + runtime overhead
+             + fragmentation
+
+usable_vram = total_vram × usable_ratio
+usable_ram  = total_ram  × usable_ratio
+
+decode_tokens_per_sec ≈ effective_bandwidth / bytes_read_per_token
+```
+
+1. **Filter** candidates by license, runtime/platform, modality, target context, download cap and memory.
+2. **Score memory** with artifact bits-per-weight, KV heads/layers/head dimension (or MLA), context length and concurrency.
+3. **Estimate speed** from memory bandwidth (GPU, unified or CPU-only), runtime efficiency and an offload penalty.
+4. **Adjust quality** for the task benchmark and the quantization delta.
+5. **Rank** with a utility function that blends task quality and throughput according to your quality/speed preference, then diversify by model family.
+6. **Explain** the result: memory bars, headroom, confidence, exclusions and primary sources.
+
+Confidence labels:
+
+- **A** — measured on the same hardware class and runtime.
+- **B** — calibrated from similar hardware.
+- **C** — modelled from memory and bandwidth only.
+
+This repository ships **seed data** for models, devices and benchmark indices. It is curated for demonstration and is not a live measurement feed. Verify important values against the primary sources linked on each page before buying or deploying.
+
+## Data and sources
+
+- Model registry: 26 seed models — 22 open-weight and 4 proprietary/hosted.
+- Hardware: 44 devices (NVIDIA, AMD, Apple, Intel, CPU-only) and 8 presets.
+- Sources: 37 curated entries across hubs, code, benchmarks, news, hardware and security.
+- Events: 12 sample change events.
+- Custom sources, saved fit profiles, watchlist and read state are stored in `localStorage` under `aiwatch.v1.`.
+
+Live requests are limited to:
+
+- `https://hn.algolia.com/api/v1/...` (Hacker News search)
+- `https://huggingface.co/api/models?...` (public model list)
+
+Both are public, keyless and CORS-friendly. No request contains personal data.
+
+## Project structure
+
+```text
+aiwatch/
+├── src/
+│   ├── components/      UI shell, icons, search, shared components
+│   ├── data/            models, hardware, sources, events, types
+│   ├── i18n/            English and Arabic dictionaries
+│   ├── lib/             fit engine, router, storage, theme, live data
+│   ├── pages/           ten routes
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── styles.css       design system, RTL, responsive, print
+├── public/              icons, manifest, service worker, fonts, PDFs
+├── docs/                HTML sources + generated PDF guides
+├── scripts/             docs build
+├── packaging/deb/       .deb builder, launcher, server, desktop entry
+├── packaging/android/   WebView project + APK builder
+└── release/             generated packages (git-ignored)
+```
+
+## Privacy
+
+AIWatch has no backend and no analytics. Hardware profiles, watchlists, custom sources and preferences are stored only in your browser/WebView local storage. **Settings → Local data** exports JSON, imports a previous export, or clears everything. Clearing site data deletes AIWatch profiles, so export first if you want a backup.
+
+## Contributing
+
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md). For corrections to model specs, device bandwidth or benchmark values, include a primary source link.
+
+Security reports: email [bashar.a.salman@outlook.com](mailto:bashar.a.salman@outlook.com) instead of opening a public issue.
+
+## License
+
+MIT © 2026 Bashar Salman. See [LICENSE](LICENSE).
+
+Bundled fonts are licensed under the SIL Open Font License 1.1. Model names and trademarks belong to their respective owners and are used nominatively.
+
+---
+
+<div dir="rtl" lang="ar">
+
+# AIWatch — العربية
+
+**اعرف ما تغيّر. واعرف ما يناسب جهازك.**
+
+AIWatch تطبيق ثنائي اللغة (عربي/إنجليزي، بدعم كامل للاتجاه من اليمين إلى اليسار) لذكاء التغيير في منظومة الذكاء الاصطناعي، ولملاءمة النماذج المحلية مع عتادك الفعلي. يتتبّع النماذج والأسعار والمعايير والمشاريع والأدوات، ثم يحوّلها إلى إجابة واضحة عن جهازك وتكميمك ونوع عملك.
+
+- **نسخة ويب** ثابتة تعمل دون اتصال بعد التحميل الأول.
+- **لينكس**: حزمة `.deb` لدبيان/أوبونتو مع مدخل في قائمة التطبيقات.
+- **أندرويد**: حزمة `.apk` تعمل على أندرويد 7.0 وما بعده.
+- **دليلان** بصيغة PDF بالعربية والإنجليزية.
+- **خصوصية**: بلا حساب وبلا تتبّع؛ تبقى ملفات العتاد في التخزين المحلي.
+
+المؤسس والمطوّر الرئيسي: **بشار سلمان** · [bashar.a.salman@outlook.com](mailto:bashar.a.salman@outlook.com)
+
+## المزايا
+
+### ذكاء التغيير
+- سجل منتقى للنماذج المفتوحة والمستضافة مع الإصدار والسياق والرخصة والسعر وبيانات المعايير التجريبية.
+- صفحات تفاصيل تعرض صيغة ذاكرة KV ونسخ التكميم وفارق الجودة والمصادر الأصلية وأوامر تشغيل جاهزة.
+- قائمة متابعة وسجل زمني للتغييرات: إصدارات وأسعار ومعايير وإيقاف ومشاريع.
+- خريطة **مصادر** منتقاة: مراكز النماذج والكود والمعايير والأخبار والعتاد والأمان، مع إمكانية إضافة مصادرك.
+- لوحات مباشرة: أحدث أخبار الذكاء الاصطناعي من Hacker News، والنماذج الرائجة من Hugging Face، دون مفتاح API.
+
+### ملاءمة العتاد (إدخال يدوي)
+- أدخل المعالج والأنوية والذاكرة وكرت/كروت الرسوميات وVRAM وعرض النطاق والذاكرة الموحدة ونظام التشغيل والمساحة الحرة يدوياً. لا يفحص التطبيق جهازك.
+- اختر المهمة: محادثة أو برمجة أو RAG أو وكلاء أو استدلال أو متعدد اللغات أو رؤية؛ واضبط السياق والتزامن والتوازن بين الجودة والسرعة والاستخدام التجاري واللغات وحدّ التنزيل وبيئة التشغيل.
+- توصيات مرتّبة مع تفصيل كامل للذاكرة (الأوزان + KV + مساحة العمل + هامش التشغيل + التجزئة)، وحدود الذاكرة القابلة للاستخدام، ونطاق الرموز/ثانية، وزمن أول رمز، وفارق الجودة، ومستوى الثقة.
+- أحكام واضحة: **مريح**، **ضيق**، **تفريغ**، **لا يتسع** — مع سبب صريح لكل نموذج مستبعد.
+- حفظ الملفات محلياً، ونسخ رابط مشاركة، وتصدير JSON، وطباعة التقرير.
+- كتالوج عتاد يضم 44 جهازاً مرجعياً و8 إعدادات جاهزة.
+
+### ثنائي اللغة
+- قواميس إنجليزية وعربية كاملة قابلة للتبديل أثناء التشغيل.
+- تخطيط RTL صحيح عبر خصائص CSS المنطقية.
+- خطوط لاتينية وعربية مضمّنة (Inter وCairo وNoto Naskh Arabic — رخصة OFL).
+- مظاهر فاتح وداكن والنظام، وبحث بلوحة المفاتيح (`Ctrl/Cmd + K`)، ودعم تقليل الحركة، وتنسيقات طباعة.
+
+## التشغيل السريع
+
+```bash
+npm install
+npm run dev          # http://127.0.0.1:5173
+```
+
+بناء الإنتاج:
+
+```bash
+npm run build        # tsc -b && vite build ثم dist/
+npm run preview
+```
+
+## البناء والتغليف
+
+| الأمر | الوظيفة |
+| --- | --- |
+| `npm run build` | فحص الأنواع وبناء نسخة الويب في `dist/` |
+| `npm run docs` | إعادة توليد دليلي PDF بالعربية والإنجليزية |
+| `npm run package:deb` | بناء `release/aiwatch_1.0.0_amd64.deb` |
+| `npm run package:apk` | بناء `release/AIWatch-1.0.0.apk` (يتطلب Android SDK) |
+
+> لتوليد الـ PDF عبر WeasyPrint المثبّت في بيئة افتراضية:
+> `WEASYPRINT_PYTHON=.venv/bin/python npm run docs`
+
+### لينكس
+
+```bash
+npm run package:deb
+sudo apt install ./release/aiwatch_1.0.0_amd64.deb
+aiwatch
+```
+
+تثبّت الحزمة التطبيق في `/usr/lib/aiwatch`، وخادماً صغيراً بـ Python، ومشغّلاً في `/usr/bin/aiwatch`، ومدخلاً في قائمة التطبيقات. يشغّل المشغّل التطبيق على `127.0.0.1:4173` ويفتح المتصفح الافتراضي.
+
+### أندرويد
+
+```bash
+npm run package:apk
+adb install -r release/AIWatch-1.0.0.apk
+```
+
+يحمّل التطبيق البناء نفسه من `file:///android_asset/www/`، وتُفتح الروابط الخارجية في متصفح النظام.
+
+## كيف يعمل محرك الملاءمة
+
+المحرك حتمي وقابل للشرح، ويقع في `src/lib/fit.ts`.
+
+```text
+total_memory = weights
+             + KV cache
+             + workspace
+             + runtime overhead
+             + fragmentation
+
+usable_vram = total_vram × usable_ratio
+usable_ram  = total_ram  × usable_ratio
+
+decode_tokens_per_sec ≈ effective_bandwidth / bytes_read_per_token
+```
+
+1. **التصفية** حسب الرخصة وبيئة التشغيل ونوع الوسائط والسياق وحدّ التنزيل والذاكرة.
+2. **حساب الذاكرة** من بتات الوزن وعدد رؤوس/طبقات KV وبُعد الرأس والسياق والتزامن (أو صيغة MLA).
+3. **تقدير السرعة** من عرض نطاق الذاكرة (كرت أو موحدة أو معالج)، وكفاءة بيئة التشغيل، وخصم التفريغ.
+4. **تعديل الجودة** وفق معيار المهمة وفارق التكميم.
+5. **الترتيب** بدالة منفعة تمزج جودة المهمة والإنتاجية حسب تفضيلك، ثم تنويع العائلات.
+6. **الشرح**: أشرطة الذاكرة والهامش والثقة والمستبعدات والمصادر.
+
+مستويات الثقة: **A** مقيسة على العتاد نفسه، **B** معايَرة من عتاد مشابه، **C** منمذجة من الذاكرة وعرض النطاق فقط.
+
+> **تنبيه:** البيانات المرفقة تجريبية للعرض وليست قياسات حية. تحقّق من القيم المهمة عبر المصادر الأصلية قبل الشراء أو النشر.
+
+## الخصوصية
+
+لا خادم ولا تحليلات. تُخزَّن ملفات العتاد وقائمة المتابعة والمصادر المخصصة والتفضيلات في التخزين المحلي فقط، تحت البادئة `aiwatch.v1.`. تتيح **الإعدادات ← البيانات المحلية** تصدير JSON أو استيراد نسخة سابقة أو مسح كل شيء.
+
+## الرخصة
+
+MIT © 2026 بشار سلمان. راجع [LICENSE](LICENSE). الخطوط المضمّنة برخصة SIL Open Font License 1.1. أسماء النماذج وعلاماتها التجارية ملك لأصحابها وتُستخدم وصفياً.
+
+</div>

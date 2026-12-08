@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<title>AIWatch — User Guide (English)</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm 18mm; @bottom-center { content: counter(page); color: #8a94a6; font-size: 8pt; } }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", "Segoe UI", sans-serif; font-size: 10.5pt; line-height: 1.55; color: #1b2434; margin: 0; }
+  h1, h2, h3 { font-family: "Inter", "Segoe UI", sans-serif; color: #101828; }
+  h1 { font-size: 30pt; line-height: 1.1; margin: 0 0 10pt; letter-spacing: -1pt; }
+  h2 { font-size: 17pt; margin: 22pt 0 7pt; padding-bottom: 4pt; border-bottom: 1.5pt solid #6c5ce7; page-break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 14pt 0 5pt; page-break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 9pt; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+  a { color: #4f46e5; text-decoration: none; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; background: #eef1f8; padding: 1pt 4pt; border-radius: 3pt; }
+  pre { background: #101828; color: #e8eef9; padding: 9pt 11pt; border-radius: 6pt; font-size: 8.5pt; line-height: 1.5; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+  table { width: 100%; border-collapse: collapse; margin: 7pt 0 12pt; font-size: 9.5pt; }
+  th, td { border: 0.75pt solid #cfd6e4; padding: 5pt 7pt; text-align: left; vertical-align: top; }
+  th { background: #eef1f8; font-weight: 700; }
+  .cover { page-break-after: always; padding-top: 45mm; }
+  .cover .mark { width: 46pt; height: 46pt; border-radius: 12pt; background: #6c5ce7; color: #fff; display: inline-block; text-align: center; line-height: 46pt; font-size: 22pt; font-weight: 800; margin-bottom: 18pt; }
+  .cover .kicker { color: #6c5ce7; font-weight: 700; letter-spacing: 2pt; text-transform: uppercase; font-size: 9pt; }
+  .cover .sub { font-size: 13pt; color: #475467; max-width: 130mm; margin-top: 8pt; }
+  .cover .meta { margin-top: 38mm; color: #667085; font-size: 10pt; }
+  .cover .meta strong { color: #101828; }
+  .callout { border-left: 3.5pt solid #6c5ce7; background: #f4f2ff; padding: 8pt 11pt; margin: 9pt 0; border-radius: 0 5pt 5pt 0; page-break-inside: avoid; }
+  .warn { border-left-color: #d97706; background: #fff7e8; }
+  .ok { border-left-color: #059669; background: #ecfdf5; }
+  .muted { color: #667085; font-size: 9pt; }
+  .toc { page-break-after: always; }
+  .toc-list { list-style: none; padding: 0; margin: 0; }
+  .toc li { margin-bottom: 5pt; font-size: 11pt; }
+  .toc .num { display: inline-block; width: 22pt; color: #6c5ce7; font-weight: 700; }
+  .kv td:first-child { width: 34%; font-weight: 700; background: #f8fafc; }
+  .footer-note { margin-top: 18pt; padding-top: 8pt; border-top: 0.75pt solid #cfd6e4; color: #667085; font-size: 8.5pt; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="mark">A</div>
+  <div class="kicker">AIWatch · User Guide</div>
+  <h1>Know what changed.<br/>Know what fits.</h1>
+  <p class="sub">A bilingual guide to AIWatch: tracking AI models, prices and projects, and finding which local models actually run well on your exact hardware.</p>
+  <div class="meta">
+    <p><strong>Version 1.0.0</strong> · English edition</p>
+    <p>Founder &amp; Lead Developer: <strong>Bashar Salman</strong><br/>
+    Contact: <a href="mailto:bashar.a.salman@outlook.com">bashar.a.salman@outlook.com</a></p>
+    <p>Released under the MIT License.</p>
+  </div>
+</section>
+
+<section class="toc">
+  <h2 style="margin-top:0">Contents</h2>
+  <ul class="toc-list">
+    <li><span class="num">1</span> What AIWatch does</li>
+    <li><span class="num">2</span> Installing and launching</li>
+    <li><span class="num">3</span> Language, layout and themes</li>
+    <li><span class="num">4</span> The model registry</li>
+    <li><span class="num">5</span> Hardware Fit: the core workflow</li>
+    <li><span class="num">6</span> Reading a recommendation</li>
+    <li><span class="num">7</span> Hardware catalog and presets</li>
+    <li><span class="num">8</span> Comparing models</li>
+    <li><span class="num">9</span> Watchlist and change feed</li>
+    <li><span class="num">10</span> Sources and live signals</li>
+    <li><span class="num">11</span> Privacy, data and settings</li>
+    <li><span class="num">12</span> Methodology and confidence</li>
+    <li><span class="num">13</span> Troubleshooting</li>
+    <li><span class="num">14</span> Credits and contact</li>
+  </ul>
+</section>
+
+<h2>1. What AIWatch does</h2>
+<p>AIWatch answers two questions that usually live in separate tools:</p>
+<ol>
+  <li><strong>What changed?</strong> Model releases, price moves, benchmark updates, deprecations and new projects, collected from a curated set of sources.</li>
+  <li><strong>What fits my machine?</strong> Given your CPU, RAM, GPU and workload, which open models can you run, at which quantization, how fast, and with what quality trade-off?</li>
+</ol>
+<p>The application is a static, offline-first web app. The same build powers the browser version, the Linux <code>.deb</code> package and the Android <code>.apk</code>. No account is required.</p>
+<div class="callout warn">
+  <strong>Seed data notice.</strong> The build ships a curated demonstration registry. Model specifications, device bandwidth numbers and benchmark indices are approximations collected for illustration. Verify important values against the primary sources linked on each model page before making a purchase or deployment decision.
+</div>
+
+<h2>2. Installing and launching</h2>
+
+<h3>2.1 Web</h3>
+<p>Open the hosted URL, or serve the <code>dist/</code> folder with any static server:</p>
+<pre>npm install
+npm run build
+npx vite preview --host 127.0.0.1</pre>
+
+<h3>2.2 Linux (.deb, Debian/Ubuntu)</h3>
+<pre>sudo apt install ./aiwatch_1.0.0_amd64.deb</pre>
+<p>Then launch <strong>AIWatch</strong> from your application menu, or run:</p>
+<pre>aiwatch</pre>
+<p>The launcher starts a small local web server on <code>127.0.0.1:4173</code> and opens your default browser. To stop it, close the terminal window that the launcher opened, or run <code>pkill -f aiwatch-server</code>.</p>
+
+<h3>2.3 Android (.apk)</h3>
+<ol>
+  <li>Copy <code>AIWatch-1.0.0.apk</code> to the device, or install over USB with <code>adb install AIWatch-1.0.0.apk</code>.</li>
+  <li>When prompted, allow installation from your file manager or browser.</li>
+  <li>Open <strong>AIWatch</strong>. The app works offline; live panels need a connection.</li>
+</ol>
+<div class="callout">
+  The Android build targets Android 7.0 (API 24) and above and uses a WebView. If your device blocks sideloading, enable “Install unknown apps” for the app you use to open the APK.
+</div>
+
+<h3>2.4 Building from source</h3>
+<pre>npm install
+npm run build        # production web build in dist/
+npm run docs         # regenerate these PDFs
+npm run package:deb  # build the Linux package
+npm run package:apk  # build the Android package (requires Android SDK)</pre>
+
+<h2>3. Language, layout and themes</h2>
+<p>AIWatch is fully bilingual. Use the <strong>globe button</strong> in the header to switch between English and Arabic at any time. The choice is remembered on the device.</p>
+<ul>
+  <li>Arabic switches the entire document to <strong>right-to-left</strong> layout, including navigation, forms, tables and the printed report.</li>
+  <li>Numbers, model names and code stay readable inside the RTL flow.</li>
+  <li>The theme button cycles between light and dark; <strong>Settings → Theme</strong> also offers “System”.</li>
+  <li>Keyboard: <code>Ctrl</code> + <code>K</code> opens global search. <code>Esc</code> closes dialogs.</li>
+</ul>
+<div class="callout ok">
+  The interface bundles Latin and Arabic font subsets, so both languages render correctly even on a fresh Linux install with no Arabic system fonts.
+</div>
+
+<h2>4. The model registry</h2>
+<p>The <strong>Models</strong> page lists open-weight and hosted models. Each card shows parameter count, context window, license, openness and a seed quality index.</p>
+<h3>Filtering and sorting</h3>
+<ul>
+  <li>Search by name, vendor, family, license or tag.</li>
+  <li>Filter by vendor, openness (open weights vs API), task coverage and commercial-use permission.</li>
+  <li>Sort by quality, newest release, size or context length.</li>
+</ul>
+<h3>Model detail</h3>
+<p>Open a model to see specifications, KV-cache formula, benchmark breakdown, quantized artifacts with size and quality delta, API pricing, primary sources and a ready-to-copy run command. Use <strong>Watch</strong> to add it to your watchlist, <strong>Compare</strong> to add it to a comparison, or <strong>Check fit</strong> to jump into Hardware Fit with the model preselected.</p>
+
+<h2>5. Hardware Fit: the core workflow</h2>
+<p>Hardware Fit is a manual form. AIWatch never scans your machine; you enter the values, and they stay in your browser.</p>
+
+<h3>Step 1 — Machine</h3>
+<table class="kv">
+  <tr><td>Device type</td><td>Desktop, laptop, server, single-board computer or phone. This adjusts assumptions such as thermal headroom and unified memory.</td></tr>
+  <tr><td>CPU and cores</td><td>Free text plus a core count. Used for CPU-only inference and for offload estimates.</td></tr>
+  <tr><td>System RAM</td><td>Total physical memory in GB. AIWatch applies a usable ratio and reserves room for the OS.</td></tr>
+  <tr><td>GPU</td><td>Choose a catalog GPU or enter a custom name, VRAM and memory bandwidth. Add multiple GPUs if you have them.</td></tr>
+  <tr><td>Unified memory</td><td>Enable for Apple Silicon, APUs and SoCs where CPU and GPU share one pool. The wired-memory limit is applied.</td></tr>
+  <tr><td>OS and free storage</td><td>Filters runtimes by platform and checks download feasibility.</td></tr>
+</table>
+<p>You can start from a <strong>preset</strong> (for example “RTX 3060 12 GB desktop” or “Apple M2 16 GB”) and then edit every value.</p>
+
+<h3>Step 2 — Workload</h3>
+<ul>
+  <li><strong>Primary task:</strong> chat, coding, RAG, agents, reasoning, multilingual or vision. The task selects the benchmark score and the quality penalty model.</li>
+  <li><strong>Target context:</strong> how many tokens of context you need. Longer context grows the KV cache and lowers speed.</li>
+  <li><strong>Concurrent users:</strong> multiplies the KV cache for server-style use.</li>
+  <li><strong>Quality ↔ speed:</strong> shifts the ranking between task quality and throughput.</li>
+  <li><strong>Commercial use:</strong> filters out licenses that forbid it.</li>
+  <li><strong>Languages:</strong> English and Arabic support influence the language-fit score.</li>
+  <li><strong>Max download:</strong> excludes artifacts larger than your limit.</li>
+  <li><strong>Runtime:</strong> auto, or a specific engine such as llama.cpp, Ollama, LM Studio, MLX or vLLM.</li>
+</ul>
+
+<h3>Step 3 — Preferences and run</h3>
+<p>Open <strong>Advanced</strong> for exact GPU entry, quantization preference and runtime details. Press <strong>Find models for this machine</strong>. Results appear below the form and can be recalculated at any time.</p>
+
+<h3>Saving and sharing</h3>
+<ul>
+  <li><strong>Save profile</strong> stores the hardware and workload locally, so you can reload it later.</li>
+  <li><strong>Copy share link</strong> encodes the configuration in the URL. Opening it on another device restores the same inputs.</li>
+  <li><strong>Export JSON</strong> downloads the full report, including recommendations and exclusions.</li>
+  <li><strong>Print report</strong> produces a clean printable layout.</li>
+</ul>
+
+<h2>6. Reading a recommendation</h2>
+<p>Each recommendation explains itself. The main blocks are:</p>
+<table>
+  <tr><th>Block</th><th>What it means</th></tr>
+  <tr><td>Verdict</td><td><strong>Comfortable</strong> (fits with headroom), <strong>Tight</strong> (fits with little headroom), <strong>Offload</strong> (part runs from system RAM, slower) or <strong>No fit</strong>.</td></tr>
+  <tr><td>Memory breakdown</td><td>Weights + KV cache + workspace + runtime overhead + fragmentation, compared with usable memory. The white mark on the bar is the usable limit.</td></tr>
+  <tr><td>Performance</td><td>A tokens/sec range and time to first token. Decode is modelled as bandwidth-bound.</td></tr>
+  <tr><td>Quality</td><td>Task-specific score after the quantization quality delta is applied.</td></tr>
+  <tr><td>Confidence</td><td><strong>A</strong> measured on the same hardware, <strong>B</strong> calibrated from similar hardware, <strong>C</strong> modelled from memory and bandwidth. This build mainly produces B and C labels.</td></tr>
+  <tr><td>Run command</td><td>A copy-ready command for the chosen runtime and quantization.</td></tr>
+  <tr><td>Why this?</td><td>Plain-language reasons, plus links to primary sources.</td></tr>
+</table>
+<div class="callout">
+  <strong>Estimates are ranges, not guarantees.</strong> Drivers, thermals, runtime versions and prompt shape change real throughput. A “tight” result may still work; a “comfortable” result may be slower on a hot laptop.
+</div>
+<p><strong>Excluded candidates</strong> are listed with a reason: memory, license, runtime, download limit, modality or context. Open the panel to see why a model you expected is missing.</p>
+
+<h2>7. Hardware catalog and presets</h2>
+<p>The <strong>Hardware</strong> page lists reference GPUs, unified-memory devices and CPU-only configurations with VRAM, memory bandwidth and FP16 compute. Bandwidth is the key number for decode speed.</p>
+<ul>
+  <li>Use <strong>Check models for this device</strong> to open Hardware Fit with that device preloaded.</li>
+  <li>Presets combine a device with a plausible CPU, RAM and OS. They are starting points, not claims about a specific SKU.</li>
+  <li>If your exact GPU is missing, choose “Custom GPU” in the fit form and enter VRAM and bandwidth manually.</li>
+</ul>
+
+<h2>8. Comparing models</h2>
+<p>The <strong>Compare</strong> page puts two to four models side by side across parameters, context, license, quality indices, price and local fit. The best value in each row is highlighted; missing data is shown explicitly and never imputed. Export the table as CSV or copy a share link.</p>
+
+<h2>9. Watchlist and change feed</h2>
+<p>Press <strong>Watch</strong> on a model to follow it. The watchlist shows followed models and a chronological feed of changes: releases, price moves, benchmark updates, deprecations and project news.</p>
+<ul>
+  <li>Filter by event type and switch between “my watchlist” and “all changes”.</li>
+  <li>Mark events as read; unread counts appear on the header star.</li>
+  <li>The feed in this build is seed data. Live email and webhook alerts belong to the hosted service.</li>
+</ul>
+
+<h2>10. Sources and live signals</h2>
+<p>The <strong>Sources</strong> page is a curated map of where AI information actually appears: model hubs, code repositories, benchmarks, news and research, hardware references and security databases.</p>
+<ul>
+  <li>Filter by category or search across names and descriptions.</li>
+  <li>Add your own source with a name, URL, category and description. Custom sources stay in local storage.</li>
+  <li>The live panel pulls recent AI stories from the public Hacker News Algolia API, and trending text-generation models from the Hugging Face public API. Both require no key.</li>
+  <li>When offline, the curated links still work once you have a connection; the live panel shows a clear error.</li>
+</ul>
+<p class="muted">Only open links you trust. AIWatch does not host third-party content and does not proxy it.</p>
+
+<h2>11. Privacy, data and settings</h2>
+<p>Everything you enter is stored in your browser's local storage under the prefix <code>aiwatch.v1.</code>. Nothing is uploaded. The only outbound requests are the optional live panels on the Sources page.</p>
+<table class="kv">
+  <tr><td>Saved profiles</td><td>Hardware and workload combinations you name yourself.</td></tr>
+  <tr><td>Watchlist and read state</td><td>Model slugs and event IDs.</td></tr>
+  <tr><td>Custom sources</td><td>Name, URL, category and description.</td></tr>
+  <tr><td>Preferences</td><td>Language, theme and last fit inputs.</td></tr>
+</table>
+<p><strong>Settings</strong> lets you export all local data as JSON, import a previous export, or reset everything. Export before resetting if you want to keep your profiles.</p>
+<div class="callout warn">
+  Clearing browser site data also deletes AIWatch profiles. Use the JSON export as a backup.
+</div>
+
+<h2>12. Methodology and confidence</h2>
+<h3>Memory model</h3>
+<pre>total = weights
+      + KV cache
+      + workspace
+      + runtime overhead
+      + fragmentation
+
+usable = total_device_memory × usable_ratio</pre>
+<p>Weights are derived from parameter count and bits-per-weight for the chosen artifact. KV cache uses the model's layer count, KV heads and head dimension, multiplied by context length and concurrency; MLA models use their compressed KV representation. Workspace covers activations and graph buffers. Overhead and fragmentation are proportional reserves.</p>
+<h3>Speed model</h3>
+<pre>decode_tokens_per_sec ≈ effective_bandwidth / bytes_read_per_token</pre>
+<p>Effective bandwidth is the device bandwidth times a runtime efficiency factor. Bytes per token include active weights plus KV reads. Time to first token adds prompt processing at a compute-bound rate. CPU-only mode applies a lower efficiency.</p>
+<h3>Ranking</h3>
+<p>Candidates are filtered by memory, license, runtime, modality, context and download limit. Survivors receive a utility score that blends task quality and throughput according to your quality/speed preference, with a penalty for offload and a bonus for headroom. The list is diversified so at most two variants of the same family appear.</p>
+<h3>Confidence labels</h3>
+<ul>
+  <li><strong>A — Measured:</strong> a benchmark exists on the same hardware class and runtime.</li>
+  <li><strong>B — Calibrated:</strong> interpolated from measurements on similar hardware.</li>
+  <li><strong>C — Estimated:</strong> modelled from memory and bandwidth only.</li>
+</ul>
+<p>Always validate a shortlist with a real test: load the model, run your own prompt at your target context, and watch memory and tokens/sec.</p>
+
+<h2>13. Troubleshooting</h2>
+<table>
+  <tr><th>Symptom</th><th>What to do</th></tr>
+  <tr><td>Live news panel fails</td><td>Check the connection or a blocking extension. Curated links still work. Press refresh.</td></tr>
+  <tr><td>Results disappeared after reload</td><td>Results are recalculated, not stored. Saved profiles persist; load one to restore inputs.</td></tr>
+  <tr><td>Arabic text looks wrong</td><td>Update the app; bundled fonts are used. In a very old browser, install an Arabic system font.</td></tr>
+  <tr><td>Nothing fits</td><td>Lower the context, choose a smaller quantization (Q4_K_M or Q3_K_M), reduce the download limit, or allow offload. Check the excluded panel for the exact reason.</td></tr>
+  <tr><td>.deb does not open a browser</td><td>Run <code>aiwatch</code> in a terminal and open the printed URL manually.</td></tr>
+  <tr><td>Android blocks install</td><td>Allow “Install unknown apps” for the file manager, then retry.</td></tr>
+</table>
+
+<h2>14. Credits and contact</h2>
+<p><strong>AIWatch</strong> was founded and is led by <strong>Bashar Salman</strong>.</p>
+<ul>
+  <li>Email: <a href="mailto:bashar.a.salman@outlook.com">bashar.a.salman@outlook.com</a></li>
+  <li>Source code and issue tracker: <a href="https://github.com/bashar-salman/aiwatch">github.com/bashar-salman/aiwatch</a></li>
+  <li>License: MIT. Model names and trademarks belong to their respective owners and are used nominatively.</li>
+</ul>
+<p>Built with React, TypeScript and Vite. Packaging scripts for <code>.deb</code> and <code>.apk</code> are included in the repository. Thanks to the open-source AI community whose tools and documentation make local inference possible.</p>
+
+<p class="footer-note">AIWatch 1.0.0 · User Guide · English · © 2026 Bashar Salman · MIT License. Estimates are not guarantees.</p>
+
+</body>
+</html>

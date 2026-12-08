@@ -1,0 +1,10 @@
+aiwatch (1.0.0) unstable; urgency=medium
+
+  * Initial release.
+  * Bilingual English/Arabic interface with full RTL support.
+  * Manual hardware-fit engine with memory, speed, quality and confidence.
+  * Model registry, hardware catalog, comparison, watchlist and sources.
+  * English and Arabic PDF user guides.
+  * Linux desktop launcher and Android WebView build scripts.
+
+ -- Bashar Salman <bashar.a.salman@outlook.com>  Mon, 07 Dec 2026 12:00:00 +0000

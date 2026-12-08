@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+release/
+*.tsbuildinfo
+*.local
+.DS_Store
+android-sdk/
+android-build/
+packaging/android/.tooling/
+*.keystore
+*.jks
+!packaging/android/aiwatch-debug.keystore
+.idea/
+.vscode/
+*.log
