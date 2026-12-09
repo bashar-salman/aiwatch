@@ -2,6 +2,18 @@ import type { Locale } from "../i18n";
 
 const localeTag = (locale: Locale) => (locale === "ar" ? "ar-EG" : "en-US");
 
+/**
+ * Parse an ISO date. Date-only values are treated as local calendar dates, so
+ * "2025-05-06" never renders as the previous day in western time zones.
+ */
+export function parseDate(iso: string): Date {
+  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (dateOnly) {
+    return new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]));
+  }
+  return new Date(iso);
+}
+
 export function fmtNum(n: number, locale: Locale, digits = 0): string {
   if (!Number.isFinite(n)) return "—";
   return new Intl.NumberFormat(localeTag(locale), {
@@ -24,14 +36,14 @@ export function fmtDate(iso: string, locale: Locale): string {
       year: "numeric",
       month: "short",
       day: "numeric",
-    }).format(new Date(iso));
+    }).format(parseDate(iso));
   } catch {
     return iso;
   }
 }
 
 export function fmtRelative(iso: string, locale: Locale): string {
-  const then = new Date(iso).getTime();
+  const then = parseDate(iso).getTime();
   const now = Date.now();
   const days = Math.round((now - then) / 86_400_000);
   if (days <= 0) return locale === "ar" ? "اليوم" : "today";

@@ -18,6 +18,17 @@ export type ModelType = "language" | "multimodal" | "embedding";
 export type Openness = "open_weights" | "proprietary";
 export type ArtifactFormat = "gguf" | "safetensors" | "mlx" | "awq" | "gptq" | "fp8";
 
+export type ModelCategory =
+  | "general"
+  | "coding"
+  | "cybersecurity"
+  | "reasoning"
+  | "agents"
+  | "rag"
+  | "multilingual"
+  | "vision"
+  | "math";
+
 export interface Artifact {
   quant: string;
   bpw: number;
@@ -106,6 +117,33 @@ export type SourceCategory =
   | "news"
   | "hardware"
   | "security";
+
+export type SecurityKind = "tool" | "platform" | "model" | "framework" | "benchmark";
+
+export type SecurityFocus =
+  | "red-teaming"
+  | "guardrails"
+  | "model-scanning"
+  | "supply-chain"
+  | "governance"
+  | "benchmarks"
+  | "security-models";
+
+export interface SecurityEntry {
+  id: string;
+  name: string;
+  vendor: string;
+  kind: SecurityKind;
+  focus: SecurityFocus[];
+  url: string;
+  description: LocalizedText;
+  license: string;
+  openSource: boolean;
+  /** Month of the latest tracked release or material update, YYYY-MM. */
+  updated: string;
+  tags: string[];
+  highlight?: boolean;
+}
 
 export interface Source {
   id: string;

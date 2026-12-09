@@ -167,7 +167,7 @@ export function Settings() {
         <div className="summary-grid">
           <div>
             <span>{t("settings.version")}</span>
-            <strong>1.0.0</strong>
+            <strong>1.1.0</strong>
           </div>
           <div>
             <span>{t("common.language")}</span>

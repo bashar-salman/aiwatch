@@ -1,4 +1,4 @@
-import type { Model } from "./types";
+import type { Model, ModelCategory } from "./types";
 
 /*
  * Seed registry. Benchmark values are illustrative "AIWatch seed index"
@@ -945,8 +945,133 @@ export const models: Model[] = [
     price: { input: 3, output: 15 },
     sources: [{ name: "xAI", url: "https://x.ai/api" }],
   },
+  {
+    id: "mdl_foundation_sec_8b",
+    slug: "cisco-foundation-sec-8b",
+    name: "Foundation-Sec-8B",
+    vendor: "Cisco Foundation AI",
+    family: "Foundation-Sec",
+    type: "language",
+    openness: "open_weights",
+    license: "Cisco Foundation AI",
+    commercialUse: false,
+    releaseDate: "2025-05-06",
+    status: "ga",
+    paramsTotalB: 8.03,
+    paramsActiveB: 8.03,
+    architecture: "dense",
+    layers: 32,
+    kvHeads: 8,
+    headDim: 128,
+    kvFormula: "gqa",
+    contextWindow: 131072,
+    maxOutput: 8192,
+    description: {
+      en: "A cybersecurity-domain model tuned for threat intelligence, incident response, vulnerability analysis and defensive security workflows. Treat its output as an analyst aid, not an autonomous decision.",
+      ar: "نموذج متخصص في الأمن السيبراني، مضبوط لاستخبارات التهديدات والاستجابة للحوادث وتحليل الثغرات وسير العمل الدفاعي. تعامل مع مخرجاته كمساعدة للمحلل لا كقرار آلي.",
+    },
+    tags: ["security", "cyber", "red-team", "general"],
+    benchmarks: { coding: 74, reasoning: 71, knowledge: 73, chat: 72, agents: 62 },
+    benchmarkSource: "AIWatch seed index (demo)",
+    hfRepo: "cisco-ai/foundation-sec-8b-instruct",
+    sources: [
+      { name: "Hugging Face", url: "https://huggingface.co/cisco-ai/foundation-sec-8b-instruct" },
+      { name: "Cisco Foundation AI", url: "https://huggingface.co/cisco-ai" },
+    ],
+  },
+  {
+    id: "mdl_whiterabbitneo_25_7b",
+    slug: "whiterabbitneo-2-5-7b",
+    name: "WhiteRabbitNeo-2.5-7B",
+    vendor: "WhiteRabbitNeo",
+    family: "WhiteRabbitNeo 2.5",
+    type: "language",
+    openness: "open_weights",
+    license: "WhiteRabbitNeo (custom)",
+    commercialUse: false,
+    releaseDate: "2025-03-10",
+    status: "ga",
+    paramsTotalB: 7.62,
+    paramsActiveB: 7.62,
+    architecture: "dense",
+    layers: 32,
+    kvHeads: 8,
+    headDim: 128,
+    kvFormula: "gqa",
+    contextWindow: 32768,
+    maxOutput: 8192,
+    description: {
+      en: "An offensive and defensive security assistant for authorised red-team work, CTFs and vulnerability research. Use only within a lawful scope of engagement.",
+      ar: "مساعد أمني هجومي ودفاعي لأعمال الفريق الأحمر المصرّح بها ومسابقات CTF وبحوث الثغرات. استخدمه فقط ضمن نطاق تفويض قانوني.",
+    },
+    tags: ["security", "cyber", "red-team", "coding"],
+    benchmarks: { coding: 71, reasoning: 68, knowledge: 70, chat: 69, agents: 60 },
+    benchmarkSource: "AIWatch seed index (demo)",
+    hfRepo: "WhiteRabbitNeo/WhiteRabbitNeo-2.5-7B",
+    ollamaTag: "whiterabbitneo:7b",
+    sources: [
+      { name: "Hugging Face", url: "https://huggingface.co/WhiteRabbitNeo/WhiteRabbitNeo-2.5-7B" },
+      { name: "WhiteRabbitNeo", url: "https://www.whiterabbitneo.com/" },
+    ],
+  },
 ];
 
 export const modelBySlug = (slug: string) => models.find((m) => m.slug === slug);
 
 export const vendors = Array.from(new Set(models.map((m) => m.vendor))).sort();
+
+const CATEGORY_TAGS: Record<ModelCategory, string[]> = {
+  general: ["general"],
+  coding: ["coding"],
+  cybersecurity: ["security", "cyber"],
+  reasoning: ["reasoning"],
+  agents: ["agents"],
+  rag: ["rag"],
+  multilingual: ["multilingual", "arabic", "bilingual"],
+  vision: ["vision"],
+  math: ["math"],
+};
+
+/**
+ * Classify a model into the common discovery categories used by the registry.
+ * Tags are the primary signal. Capability benchmarks act as a fallback so a
+ * strong model is not missing from a category just because its tags are sparse.
+ */
+export function modelCategories(model: Model): ModelCategory[] {
+  const categories = new Set<ModelCategory>(
+    (Object.keys(CATEGORY_TAGS) as ModelCategory[]).filter((category) =>
+      model.tags.some((tag) => CATEGORY_TAGS[category].includes(tag)),
+    ),
+  );
+
+  const score = (key: "coding" | "reasoning" | "agents" | "multilingual") =>
+    typeof model.benchmarks[key] === "number" ? (model.benchmarks[key] as number) : 0;
+
+  if (score("coding") >= 78) categories.add("coding");
+  if (score("reasoning") >= 83) categories.add("reasoning");
+  if (score("agents") >= 78) categories.add("agents");
+  if (score("multilingual") >= 78) categories.add("multilingual");
+  if (model.type === "multimodal") categories.add("vision");
+  if (categories.size === 0) categories.add("general");
+
+  return Array.from(categories);
+}
+
+export const modelCategoryOrder: ModelCategory[] = [
+  "general",
+  "coding",
+  "cybersecurity",
+  "reasoning",
+  "agents",
+  "rag",
+  "multilingual",
+  "vision",
+  "math",
+];
+
+export const categoryCounts = models.reduce<Record<string, number>>((counts, model) => {
+  modelCategories(model).forEach((category) => {
+    counts[category] = (counts[category] ?? 0) + 1;
+  });
+  return counts;
+}, {});

@@ -32,12 +32,19 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 
 ## Features
 
-### Change intelligence
-- Curated registry of open-weight and hosted models with version, context, license, price and benchmark seed data.
+### Change intelligence and model discovery
+- Curated registry of 28 seed models (24 open-weight, 4 proprietary/hosted) with version, context, license, price and benchmark data.
+- Tabbed discovery views: **Registry**, **Local releases**, **Quantized** and **AI security**, sharing one dataset.
+- Category filter for General, Coding, Cybersecurity, Reasoning, Agents, RAG, Multilingual, Vision and Math, with live counts.
+- Local releases view with Q4_K_M sizes, other quantization sizes, runtime tags, artifact counts and real Ollama / Hugging Face quick-start commands.
+- Quantized view comparing GGUF, MLX, AWQ, GPTQ and FP8 artifacts by size and quality delta.
+- AI security directory with 27 curated tools, platforms, frameworks, benchmarks and domain models, filterable by type and focus, plus a security-focused live news panel.
 - Model detail pages with KV-cache formula, quantized artifacts, quality deltas, primary sources and copy-ready commands.
 - Watchlist with a chronological change feed (releases, price moves, benchmark updates, deprecations, projects).
 - Curated **Sources** map covering model hubs, code, benchmarks, news, hardware and security — plus custom sources stored locally.
 - Live panels: latest AI stories from the Hacker News Algolia API and trending text-generation models from the Hugging Face API. No API key.
+- Global **Sync** action that refreshes a live snapshot from Hugging Face, Hacker News and GitHub releases (llama.cpp, vLLM, Ollama, Transformers, Garak, promptfoo), with per-source status.
+- **Alerts** tab that diffs each sync against the previous snapshot and flags new models, stories and tool releases, with unread counts, filters and read state.
 
 ### Hardware fit (manual input)
 - Enter CPU, cores, RAM, GPU(s), VRAM, memory bandwidth, unified memory, OS and free storage by hand. Nothing is scanned.
@@ -55,18 +62,22 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 
 ## Screens
 
-The application has ten routes:
+The application has fourteen routes:
 
 | Route | Purpose |
 | --- | --- |
 | `/` | Home: hero, launchpad, change feed, live signals, featured models |
-| `/models` | Filterable model registry |
+| `/models` | Filterable model registry with category filter |
+| `/models/local` | Open-weight releases that run locally, with sizes and commands |
+| `/models/quantized` | Quantized artifacts by format, size and quality delta |
+| `/models/cyber` | AI security tools, platforms, frameworks, benchmarks and models |
 | `/models/:slug` | Model detail and artifacts |
 | `/fit` | Manual hardware-fit workflow and report |
 | `/hardware` | Device catalog and presets |
 | `/compare` | Side-by-side comparison of 2–4 models |
 | `/watchlist` | Followed models and change timeline |
-| `/sources` | Curated sources, live panels, custom sources |
+| `/sources` | Curated sources, live panels, sync snapshot, custom sources |
+| `/alerts` | New models, stories and tool releases since the last sync |
 | `/about` | Founder, methodology, data notice, PDF guides |
 | `/settings` | Language, theme, export/import/reset |
 
@@ -94,8 +105,8 @@ The Vite `base` is `./`, so the same `dist/` works at a domain root, in a subdir
 | --- | --- |
 | `npm run build` | Type-check and build the web app into `dist/` |
 | `npm run docs` | Regenerate the English/Arabic PDF guides |
-| `npm run package:deb` | Build `release/aiwatch_1.0.0_amd64.deb` |
-| `npm run package:apk` | Build `release/AIWatch-1.0.0.apk` (requires Android SDK) |
+| `npm run package:deb` | Build `release/aiwatch_1.1.0_amd64.deb` |
+| `npm run package:apk` | Build `release/AIWatch-1.1.0.apk` (requires Android SDK) |
 
 ### PDF prerequisites
 
@@ -131,7 +142,7 @@ See [`packaging/android/README.md`](packaging/android/README.md) for details.
 
 ```bash
 npm run package:deb
-sudo apt install ./release/aiwatch_1.0.0_amd64.deb
+sudo apt install ./release/aiwatch_1.1.0_amd64.deb
 aiwatch
 ```
 
@@ -141,7 +152,7 @@ The package installs the static app under `/usr/lib/aiwatch`, a small Python ser
 
 ```bash
 npm run package:apk
-adb install -r release/AIWatch-1.0.0.apk
+adb install -r release/AIWatch-1.1.0.apk
 ```
 
 The app loads the same `dist/` build from `file:///android_asset/www/`. External links open in the system browser.
@@ -186,18 +197,20 @@ This repository ships **seed data** for models, devices and benchmark indices. I
 
 ## Data and sources
 
-- Model registry: 26 seed models — 22 open-weight and 4 proprietary/hosted.
+- Model registry: 28 seed models — 24 open-weight and 4 proprietary/hosted.
+- AI security directory: 27 curated entries (tools, platforms, frameworks, benchmarks, security models).
 - Hardware: 44 devices (NVIDIA, AMD, Apple, Intel, CPU-only) and 8 presets.
 - Sources: 37 curated entries across hubs, code, benchmarks, news, hardware and security.
 - Events: 12 sample change events.
-- Custom sources, saved fit profiles, watchlist and read state are stored in `localStorage` under `aiwatch.v1.`.
+- Custom sources, saved fit profiles, watchlist, sync snapshot, alerts and read state are stored in `localStorage` under `aiwatch.v1.`.
 
 Live requests are limited to:
 
 - `https://hn.algolia.com/api/v1/...` (Hacker News search)
 - `https://huggingface.co/api/models?...` (public model list)
+- `https://api.github.com/repos/.../releases?...` (public release feeds)
 
-Both are public, keyless and CORS-friendly. No request contains personal data.
+All are public, keyless and CORS-friendly. GitHub applies anonymous rate limits. No request contains personal data.
 
 ## Project structure
 
@@ -205,10 +218,10 @@ Both are public, keyless and CORS-friendly. No request contains personal data.
 aiwatch/
 ├── src/
 │   ├── components/      UI shell, icons, search, shared components
-│   ├── data/            models, hardware, sources, events, types
+│   ├── data/            models, security, hardware, sources, events, types
 │   ├── i18n/            English and Arabic dictionaries
-│   ├── lib/             fit engine, router, storage, theme, live data
-│   ├── pages/           ten routes
+│   ├── lib/             fit engine, router, storage, theme, live data, sync
+│   ├── pages/           fourteen routes
 │   ├── App.tsx
 │   ├── main.tsx
 │   └── styles.css       design system, RTL, responsive, print
@@ -256,12 +269,19 @@ AIWatch تطبيق ثنائي اللغة (عربي/إنجليزي، بدعم ك�
 
 ## المزايا
 
-### ذكاء التغيير
-- سجل منتقى للنماذج المفتوحة والمستضافة مع الإصدار والسياق والرخصة والسعر وبيانات المعايير التجريبية.
+### ذكاء التغيير واستكشاف النماذج
+- سجل منتقى يضم 28 نموذجاً تجريبياً (24 مفتوح الأوزان و4 مستضاف/خاص) مع الإصدار والسياق والرخصة والسعر وبيانات المعايير.
+- تبويبات عرض تشترك في البيانات: **السجل**، **الإصدارات المحلية**، **المكمّمة** و**الأمن السيبراني**.
+- تصفية حسب الفئة: عام، البرمجة، الأمن السيبراني، الاستدلال، الوكلاء، RAG، متعدد اللغات، الرؤية والرياضيات، مع عدّاد مباشر لكل فئة.
+- عرض الإصدارات المحلية بأحجام Q4_K_M وبقية أحجام التكميم ووسوم بيئات التشغيل وأوامر Ollama وHugging Face الفعلية.
+- عرض النماذج المكمّمة لمقارنة صيغ GGUF وMLX وAWQ وGPTQ وFP8 بالحجم وفارق الجودة.
+- دليل أمن سيبراني يضم 27 أداة ومنصة وإطاراً ومعياراً ونموذجاً، مع تصفية حسب النوع والمجال ولوحة أخبار أمنية مباشرة.
 - صفحات تفاصيل تعرض صيغة ذاكرة KV ونسخ التكميم وفارق الجودة والمصادر الأصلية وأوامر تشغيل جاهزة.
 - قائمة متابعة وسجل زمني للتغييرات: إصدارات وأسعار ومعايير وإيقاف ومشاريع.
 - خريطة **مصادر** منتقاة: مراكز النماذج والكود والمعايير والأخبار والعتاد والأمان، مع إمكانية إضافة مصادرك.
 - لوحات مباشرة: أحدث أخبار الذكاء الاصطناعي من Hacker News، والنماذج الرائجة من Hugging Face، دون مفتاح API.
+- زر **مزامنة** عام يحدّث لقطة مباشرة من Hugging Face وHacker News وإصدارات GitHub (llama.cpp وvLLM وOllama وTransformers وGarak وpromptfoo)، مع حالة لكل مصدر.
+- تبويب **التنبيهات** يقارن كل مزامنة باللقطة السابقة ويرصد النماذج والأخبار وإصدارات الأدوات الجديدة، مع عدّاد غير المقروء والتصفية وحالة القراءة.
 
 ### ملاءمة العتاد (إدخال يدوي)
 - أدخل المعالج والأنوية والذاكرة وكرت/كروت الرسوميات وVRAM وعرض النطاق والذاكرة الموحدة ونظام التشغيل والمساحة الحرة يدوياً. لا يفحص التطبيق جهازك.
@@ -297,8 +317,8 @@ npm run preview
 | --- | --- |
 | `npm run build` | فحص الأنواع وبناء نسخة الويب في `dist/` |
 | `npm run docs` | إعادة توليد دليلي PDF بالعربية والإنجليزية |
-| `npm run package:deb` | بناء `release/aiwatch_1.0.0_amd64.deb` |
-| `npm run package:apk` | بناء `release/AIWatch-1.0.0.apk` (يتطلب Android SDK) |
+| `npm run package:deb` | بناء `release/aiwatch_1.1.0_amd64.deb` |
+| `npm run package:apk` | بناء `release/AIWatch-1.1.0.apk` (يتطلب Android SDK) |
 
 > لتوليد الـ PDF عبر WeasyPrint المثبّت في بيئة افتراضية:
 > `WEASYPRINT_PYTHON=.venv/bin/python npm run docs`
@@ -307,7 +327,7 @@ npm run preview
 
 ```bash
 npm run package:deb
-sudo apt install ./release/aiwatch_1.0.0_amd64.deb
+sudo apt install ./release/aiwatch_1.1.0_amd64.deb
 aiwatch
 ```
 
@@ -317,7 +337,7 @@ aiwatch
 
 ```bash
 npm run package:apk
-adb install -r release/AIWatch-1.0.0.apk
+adb install -r release/AIWatch-1.1.0.apk
 ```
 
 يحمّل التطبيق البناء نفسه من `file:///android_asset/www/`، وتُفتح الروابط الخارجية في متصفح النظام.

@@ -6,6 +6,7 @@ import { useLiveNews, useTrendingModels } from "../lib/live";
 import { useStoredState } from "../lib/storage";
 import { fmtCompact, fmtRelative } from "../lib/format";
 import { Icon } from "../components/Icon";
+import { SnapshotPanel } from "../components/SnapshotPanel";
 import { Badge, PageHeader, SectionHeading } from "../components/ui";
 
 const CUSTOM_KEY = "customSources";
@@ -90,6 +91,8 @@ export function Sources() {
         subtitle={t("sources.subtitle")}
         actions={<Badge tone="blue">{t("sources.count", { n: all.length })}</Badge>}
       />
+
+      <SnapshotPanel />
 
       <section className="section sources-live">
         <div className="home-split">

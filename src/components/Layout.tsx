@@ -3,6 +3,7 @@ import { useI18n } from "../i18n";
 import { Link, useRoute, navigate } from "../lib/router";
 import { useStoredState } from "../lib/storage";
 import { useTheme } from "../lib/theme";
+import { useSync } from "../lib/sync";
 import { Icon, type IconName } from "./Icon";
 import { SearchModal } from "./SearchModal";
 
@@ -19,6 +20,7 @@ const NAV: NavItem[] = [
   { to: "/hardware", key: "nav.hardware", icon: "cpu" },
   { to: "/compare", key: "nav.compare", icon: "compare" },
   { to: "/sources", key: "nav.sources", icon: "globe" },
+  { to: "/alerts", key: "nav.alerts", icon: "bell" },
 ];
 
 export function Header() {
@@ -28,6 +30,7 @@ export function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [watchlist] = useStoredState<string[]>("watchlist", []);
+  const { unreadCount, syncing, sync } = useSync();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -87,6 +90,28 @@ export function Header() {
               <Icon name="search" size={19} />
               <kbd className="search-kbd">{t("search.shortcut")}</kbd>
             </button>
+
+            <button
+              className="icon-btn sync-btn"
+              onClick={() => void sync()}
+              disabled={syncing}
+              aria-label={t("sync.now")}
+              title={syncing ? t("sync.syncing") : t("sync.now")}
+            >
+              <Icon name="refresh" size={18} className={syncing ? "spin" : undefined} />
+            </button>
+
+            <Link
+              to="/alerts"
+              className={`icon-btn alert-btn${isActive("/alerts") ? " active" : ""}`}
+              aria-label={t("nav.alerts")}
+              title={t("nav.alerts")}
+            >
+              <Icon name="bell" size={19} />
+              {unreadCount > 0 && (
+                <span className="alert-count">{unreadCount > 99 ? "99+" : unreadCount}</span>
+              )}
+            </Link>
 
             <Link
               to="/watchlist"
@@ -149,6 +174,9 @@ export function Header() {
                 >
                   <Icon name={item.icon} size={18} />
                   {t(item.key)}
+                  {item.to === "/alerts" && unreadCount > 0 && (
+                    <span className="drawer-count">{unreadCount > 99 ? "99+" : unreadCount}</span>
+                  )}
                 </Link>
               ))}
               <Link to="/watchlist" className="drawer-link" onClick={() => setMenuOpen(false)}>
@@ -165,6 +193,14 @@ export function Header() {
               </Link>
             </nav>
             <div className="drawer-foot">
+              <button
+                className="btn btn-primary btn-block"
+                onClick={() => void sync()}
+                disabled={syncing}
+              >
+                <Icon name="refresh" size={16} className={syncing ? "spin" : undefined} />
+                {syncing ? t("sync.syncing") : t("sync.now")}
+              </button>
               <button className="btn btn-ghost btn-block" onClick={toggleLocale}>
                 <Icon name="globe" size={16} />
                 {locale === "en" ? "العربية" : "English"}
@@ -215,10 +251,14 @@ export function Footer() {
         <div className="footer-col">
           <h3>{t("footer.product")}</h3>
           <Link to="/models">{t("nav.models")}</Link>
+          <Link to="/models/local">{t("modelsTab.local")}</Link>
+          <Link to="/models/quantized">{t("modelsTab.quantized")}</Link>
+          <Link to="/models/cyber">{t("modelsTab.cyber")}</Link>
           <Link to="/fit">{t("nav.fit")}</Link>
           <Link to="/hardware">{t("nav.hardware")}</Link>
           <Link to="/compare">{t("nav.compare")}</Link>
           <Link to="/watchlist">{t("nav.watchlist")}</Link>
+          <Link to="/alerts">{t("nav.alerts")}</Link>
         </div>
 
         <div className="footer-col">
@@ -253,7 +293,7 @@ export function Footer() {
         </span>
         <span>{t("footer.rights")}</span>
         <button className="footer-lang" onClick={() => navigate("/settings")}>
-          {locale === "ar" ? "العربية" : "English"} · v1.0.0
+          {locale === "ar" ? "العربية" : "English"} · v1.1.0
         </button>
       </div>
     </footer>

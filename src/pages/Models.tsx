@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
-import { models, vendors } from "../data/models";
+import { categoryCounts, modelCategories, modelCategoryOrder, models, vendors } from "../data/models";
 import { useI18n } from "../i18n";
 import { Icon } from "../components/Icon";
+import { ModelsTabs } from "../components/ModelsTabs";
 import { ModelCard, PageHeader } from "../components/ui";
-import type { Task } from "../data/types";
+import type { ModelCategory, Task } from "../data/types";
 
 type SortKey = "quality" | "newest" | "params" | "context";
 
@@ -12,6 +13,7 @@ export function Models() {
   const [query, setQuery] = useState("");
   const [vendor, setVendor] = useState("all");
   const [openness, setOpenness] = useState("all");
+  const [category, setCategory] = useState<"all" | ModelCategory>("all");
   const [task, setTask] = useState<"all" | Task>("all");
   const [commercial, setCommercial] = useState("all");
   const [sort, setSort] = useState<SortKey>("quality");
@@ -26,6 +28,7 @@ export function Models() {
       if (vendor !== "all" && m.vendor !== vendor) return false;
       if (openness === "open" && m.openness !== "open_weights") return false;
       if (openness === "api" && m.openness !== "proprietary") return false;
+      if (category !== "all" && !modelCategories(m).includes(category)) return false;
       if (commercial === "yes" && !m.commercialUse) return false;
       if (commercial === "no" && m.commercialUse) return false;
       if (task !== "all" && typeof m.benchmarks[task] !== "number") return false;
@@ -45,12 +48,13 @@ export function Models() {
         );
       return score(b) - score(a);
     });
-  }, [query, vendor, openness, task, commercial, sort]);
+  }, [query, vendor, openness, category, task, commercial, sort]);
 
   const reset = () => {
     setQuery("");
     setVendor("all");
     setOpenness("all");
+    setCategory("all");
     setTask("all");
     setCommercial("all");
     setSort("quality");
@@ -64,6 +68,8 @@ export function Models() {
         subtitle={t("models.subtitle")}
         actions={<span className="sample-pill">{t("common.sampleData")}</span>}
       />
+
+      <ModelsTabs active="registry" />
 
       <div className="filter-panel card">
         <div className="search-field">
@@ -100,6 +106,18 @@ export function Models() {
               <option value="all">{t("common.all")}</option>
               <option value="open">{t("models.openWeights")}</option>
               <option value="api">{t("models.proprietary")}</option>
+            </select>
+          </label>
+
+          <label>
+            <span>{t("models.category")}</span>
+            <select value={category} onChange={(e) => setCategory(e.target.value as "all" | ModelCategory)}>
+              <option value="all">{t("models.categoryAll")}</option>
+              {modelCategoryOrder.map((item) => (
+                <option key={item} value={item}>
+                  {t(`category.${item}`)} ({categoryCounts[item] ?? 0})
+                </option>
+              ))}
             </select>
           </label>
 

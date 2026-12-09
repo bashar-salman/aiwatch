@@ -46,7 +46,7 @@
   <h1>Know what changed.<br/>Know what fits.</h1>
   <p class="sub">A bilingual guide to AIWatch: tracking AI models, prices and projects, and finding which local models actually run well on your exact hardware.</p>
   <div class="meta">
-    <p><strong>Version 1.0.0</strong> · English edition</p>
+    <p><strong>Version 1.1.0</strong> · English edition</p>
     <p>Founder &amp; Lead Developer: <strong>Bashar Salman</strong><br/>
     Contact: <a href="mailto:bashar.a.salman@outlook.com">bashar.a.salman@outlook.com</a></p>
     <p>Released under the MIT License.</p>
@@ -59,17 +59,18 @@
     <li><span class="num">1</span> What AIWatch does</li>
     <li><span class="num">2</span> Installing and launching</li>
     <li><span class="num">3</span> Language, layout and themes</li>
-    <li><span class="num">4</span> The model registry</li>
+    <li><span class="num">4</span> The model registry and discovery views</li>
     <li><span class="num">5</span> Hardware Fit: the core workflow</li>
     <li><span class="num">6</span> Reading a recommendation</li>
     <li><span class="num">7</span> Hardware catalog and presets</li>
     <li><span class="num">8</span> Comparing models</li>
     <li><span class="num">9</span> Watchlist and change feed</li>
     <li><span class="num">10</span> Sources and live signals</li>
-    <li><span class="num">11</span> Privacy, data and settings</li>
-    <li><span class="num">12</span> Methodology and confidence</li>
-    <li><span class="num">13</span> Troubleshooting</li>
-    <li><span class="num">14</span> Credits and contact</li>
+    <li><span class="num">11</span> Sync, live snapshots and alerts</li>
+    <li><span class="num">12</span> Privacy, data and settings</li>
+    <li><span class="num">13</span> Methodology and confidence</li>
+    <li><span class="num">14</span> Troubleshooting</li>
+    <li><span class="num">15</span> Credits and contact</li>
   </ul>
 </section>
 
@@ -93,14 +94,14 @@ npm run build
 npx vite preview --host 127.0.0.1</pre>
 
 <h3>2.2 Linux (.deb, Debian/Ubuntu)</h3>
-<pre>sudo apt install ./aiwatch_1.0.0_amd64.deb</pre>
+<pre>sudo apt install ./aiwatch_1.1.0_amd64.deb</pre>
 <p>Then launch <strong>AIWatch</strong> from your application menu, or run:</p>
 <pre>aiwatch</pre>
 <p>The launcher starts a small local web server on <code>127.0.0.1:4173</code> and opens your default browser. To stop it, close the terminal window that the launcher opened, or run <code>pkill -f aiwatch-server</code>.</p>
 
 <h3>2.3 Android (.apk)</h3>
 <ol>
-  <li>Copy <code>AIWatch-1.0.0.apk</code> to the device, or install over USB with <code>adb install AIWatch-1.0.0.apk</code>.</li>
+  <li>Copy <code>AIWatch-1.1.0.apk</code> to the device, or install over USB with <code>adb install AIWatch-1.1.0.apk</code>.</li>
   <li>When prompted, allow installation from your file manager or browser.</li>
   <li>Open <strong>AIWatch</strong>. The app works offline; live panels need a connection.</li>
 </ol>
@@ -127,16 +128,50 @@ npm run package:apk  # build the Android package (requires Android SDK)</pre>
   The interface bundles Latin and Arabic font subsets, so both languages render correctly even on a fresh Linux install with no Arabic system fonts.
 </div>
 
-<h2>4. The model registry</h2>
-<p>The <strong>Models</strong> page lists open-weight and hosted models. Each card shows parameter count, context window, license, openness and a seed quality index.</p>
-<h3>Filtering and sorting</h3>
+<h2>4. The model registry and discovery views</h2>
+<p>The <strong>Models</strong> area is organised as four tabs that share one dataset: <strong>Registry</strong>, <strong>Local releases</strong>, <strong>Quantized</strong> and <strong>AI security</strong>. The tab strip appears at the top of every model view and shows the number of entries in each view. The registry contains 28 seed models: 24 open-weight and 4 proprietary/hosted.</p>
+
+<h3>4.1 Registry and categories</h3>
+<p>The <strong>Registry</strong> tab lists open-weight and hosted models. Each card shows parameter count, context window, license, openness and a seed quality index.</p>
 <ul>
   <li>Search by name, vendor, family, license or tag.</li>
-  <li>Filter by vendor, openness (open weights vs API), task coverage and commercial-use permission.</li>
+  <li>Filter by vendor, openness (open weights vs API), category, task coverage and commercial-use permission.</li>
+  <li>The <strong>Category</strong> filter groups models as General, Coding, Cybersecurity, Reasoning, Agents, RAG, Multilingual, Vision and Math. The count beside each option shows how many models match. A model can belong to more than one category; categories are derived from its tags and capability scores, so a strong coder appears under Coding even if the tag is missing.</li>
   <li>Sort by quality, newest release, size or context length.</li>
 </ul>
-<h3>Model detail</h3>
-<p>Open a model to see specifications, KV-cache formula, benchmark breakdown, quantized artifacts with size and quality delta, API pricing, primary sources and a ready-to-copy run command. Use <strong>Watch</strong> to add it to your watchlist, <strong>Compare</strong> to add it to a comparison, or <strong>Check fit</strong> to jump into Hardware Fit with the model preselected.</p>
+
+<h3>4.2 Local releases</h3>
+<p>The <strong>Local releases</strong> tab answers a narrower question: which open-weight models can I download and run on my own machine? Models are listed newest first.</p>
+<ul>
+  <li>Filter by size class (up to 8B, 9–20B, 21–40B, 40B+) and commercial-use permission; sort by newest, smallest download or largest model.</li>
+  <li>Every card shows the parameter count, context window, license, Q4_K_M download size, other quantization sizes, runtime tags and artifact count.</li>
+  <li>A quick-start command is shown only when a real Ollama tag or Hugging Face repository exists, for example <code>ollama run whiterabbitneo:7b</code> or <code>huggingface-cli download cisco-ai/foundation-sec-8b-instruct</code>.</li>
+  <li>Download sizes are modelled from parameter count and bits per weight. Actual files vary by runtime, tokenizer and quantization recipe, so treat the numbers as planning estimates.</li>
+</ul>
+
+<h3>4.3 Quantized models</h3>
+<p>The <strong>Quantized</strong> tab focuses on artifacts rather than base models. It lists every open-weight model that has quantized files and compares them by size and quality loss.</p>
+<ul>
+  <li>Filter by artifact format (GGUF, MLX, AWQ, GPTQ, FP8) or by maximum Q4 size; sort by newest release, smallest Q4 or best quality.</li>
+  <li>Each card shows the recommended Q4_K_M size, the total number of quantizations, the license, context window and a size table for Q8_0, Q5_K_M, Q4_K_M, Q3_K_M and MLX 4-bit where available.</li>
+  <li>Quality delta is the modelled loss against the original weights. Lower is better; Q4_K_M is marked as the usual balance between size and quality.</li>
+</ul>
+
+<h3>4.4 AI security</h3>
+<p>The <strong>AI security</strong> tab is a curated directory of the latest tools, platforms, frameworks, benchmarks and domain models for securing AI systems. It currently contains 27 seed entries.</p>
+<ul>
+  <li>Filter by type (tool, platform, framework, benchmark, model) or by focus area: red teaming, guardrails, model scanning, AI supply chain, governance, benchmarks and security models.</li>
+  <li>Search names, vendors, descriptions and tags. Entries are sorted by the month of their last tracked release or material update.</li>
+  <li>Open-source and commercial entries are labelled separately, and each card links to the primary source.</li>
+  <li>A live panel shows recent Hacker News stories about LLM security, prompt injection, AI red teaming and model supply chains. The panel needs a connection; the curated directory does not.</li>
+  <li>Two open-weight security models are included in the registry: <strong>Foundation-Sec-8B</strong> for defensive threat intelligence and incident response, and <strong>WhiteRabbitNeo-2.5-7B</strong> for authorised red-team work, CTFs and vulnerability research. Use them only within a lawful scope of engagement.</li>
+</ul>
+<div class="callout warn">
+  <strong>Security directory disclaimer.</strong> The AI security directory is curated seed data for discovery. Capabilities, pricing, licences and current versions change quickly. Verify every entry with the vendor or project before adopting a tool, and never use offensive security models against systems you do not own or have written permission to test.
+</div>
+
+<h3>4.5 Model detail</h3>
+<p>Open a model from any tab to see specifications, KV-cache formula, benchmark breakdown, quantized artifacts with size and quality delta, API pricing, primary sources and a ready-to-copy run command. Use <strong>Watch</strong> to add it to your watchlist, <strong>Compare</strong> to add it to a comparison, or <strong>Check fit</strong> to jump into Hardware Fit with the model preselected.</p>
 
 <h2>5. Hardware Fit: the core workflow</h2>
 <p>Hardware Fit is a manual form. AIWatch never scans your machine; you enter the values, and they stay in your browser.</p>
@@ -208,7 +243,7 @@ npm run package:apk  # build the Android package (requires Android SDK)</pre>
 <ul>
   <li>Filter by event type and switch between “my watchlist” and “all changes”.</li>
   <li>Mark events as read; unread counts appear on the header star.</li>
-  <li>The feed in this build is seed data. Live email and webhook alerts belong to the hosted service.</li>
+  <li>This feed is seed data. For live model, story and release alerts, use the sync and alerts workflow described in section 11.</li>
 </ul>
 
 <h2>10. Sources and live signals</h2>
@@ -216,17 +251,30 @@ npm run package:apk  # build the Android package (requires Android SDK)</pre>
 <ul>
   <li>Filter by category or search across names and descriptions.</li>
   <li>Add your own source with a name, URL, category and description. Custom sources stay in local storage.</li>
-  <li>The live panel pulls recent AI stories from the public Hacker News Algolia API, and trending text-generation models from the Hugging Face public API. Both require no key.</li>
+  <li>The live panel pulls recent AI stories from the public Hacker News Algolia API, and trending text-generation models from the Hugging Face public API. Both require no key. The AI security tab has its own security-focused Hacker News panel.</li>
   <li>When offline, the curated links still work once you have a connection; the live panel shows a clear error.</li>
 </ul>
 <p class="muted">Only open links you trust. AIWatch does not host third-party content and does not proxy it.</p>
 
-<h2>11. Privacy, data and settings</h2>
-<p>Everything you enter is stored in your browser's local storage under the prefix <code>aiwatch.v1.</code>. Nothing is uploaded. The only outbound requests are the optional live panels on the Sources page.</p>
+<h2>11. Sync, live snapshots and alerts</h2>
+<p>The header sync button — and the buttons on Sources, Alerts and the mobile menu — refreshes a <strong>live snapshot</strong> from public source APIs: trending text-generation models from Hugging Face, recent AI stories from Hacker News, and the latest releases of llama.cpp, vLLM, Ollama, Transformers, Garak and promptfoo on GitHub. No key or account is required.</p>
+<ul>
+  <li>The snapshot stores only the fetched metadata — model IDs, story titles and links, release tags — in this browser under <code>aiwatch.v1.liveSnapshot</code>.</li>
+  <li>On first run AIWatch syncs automatically when there is no snapshot or it is older than six hours. You can sync at any time.</li>
+  <li>If one source fails, the rest still load and the panel marks the failed source. If every source fails, the previous snapshot is kept unchanged.</li>
+</ul>
+<p>The <strong>Alerts</strong> tab compares each sync with the previous snapshot and lists new models, stories and tool releases. A bell in the header shows the unread count. Use the filter chips for models, news or tool releases, switch on <em>Unread only</em>, or mark everything read. The first sync seeds alerts from the items it finds; later syncs only add what is genuinely new.</p>
+<div class="callout">
+  Snapshots and alerts are a convenience cache, not an archive. Treat every link as third-party content and verify release notes and licence terms yourself.
+</div>
+
+<h2>12. Privacy, data and settings</h2>
+<p>Everything you enter is stored in your browser's local storage under the prefix <code>aiwatch.v1.</code>. Nothing is uploaded. The only outbound requests are the optional live panels and the sync/alert snapshot described above.</p>
 <table class="kv">
   <tr><td>Saved profiles</td><td>Hardware and workload combinations you name yourself.</td></tr>
   <tr><td>Watchlist and read state</td><td>Model slugs and event IDs.</td></tr>
   <tr><td>Custom sources</td><td>Name, URL, category and description.</td></tr>
+  <tr><td>Snapshot and alerts</td><td>Public model, story and release metadata, plus your read state.</td></tr>
   <tr><td>Preferences</td><td>Language, theme and last fit inputs.</td></tr>
 </table>
 <p><strong>Settings</strong> lets you export all local data as JSON, import a previous export, or reset everything. Export before resetting if you want to keep your profiles.</p>
@@ -234,7 +282,7 @@ npm run package:apk  # build the Android package (requires Android SDK)</pre>
   Clearing browser site data also deletes AIWatch profiles. Use the JSON export as a backup.
 </div>
 
-<h2>12. Methodology and confidence</h2>
+<h2>13. Methodology and confidence</h2>
 <h3>Memory model</h3>
 <pre>total = weights
       + KV cache
@@ -257,7 +305,7 @@ usable = total_device_memory × usable_ratio</pre>
 </ul>
 <p>Always validate a shortlist with a real test: load the model, run your own prompt at your target context, and watch memory and tokens/sec.</p>
 
-<h2>13. Troubleshooting</h2>
+<h2>14. Troubleshooting</h2>
 <table>
   <tr><th>Symptom</th><th>What to do</th></tr>
   <tr><td>Live news panel fails</td><td>Check the connection or a blocking extension. Curated links still work. Press refresh.</td></tr>
@@ -268,7 +316,7 @@ usable = total_device_memory × usable_ratio</pre>
   <tr><td>Android blocks install</td><td>Allow “Install unknown apps” for the file manager, then retry.</td></tr>
 </table>
 
-<h2>14. Credits and contact</h2>
+<h2>15. Credits and contact</h2>
 <p><strong>AIWatch</strong> was founded and is led by <strong>Bashar Salman</strong>.</p>
 <ul>
   <li>Email: <a href="mailto:bashar.a.salman@outlook.com">bashar.a.salman@outlook.com</a></li>
@@ -277,7 +325,7 @@ usable = total_device_memory × usable_ratio</pre>
 </ul>
 <p>Built with React, TypeScript and Vite. Packaging scripts for <code>.deb</code> and <code>.apk</code> are included in the repository. Thanks to the open-source AI community whose tools and documentation make local inference possible.</p>
 
-<p class="footer-note">AIWatch 1.0.0 · User Guide · English · © 2026 Bashar Salman · MIT License. Estimates are not guarantees.</p>
+<p class="footer-note">AIWatch 1.1.0 · User Guide · English · © 2026 Bashar Salman · MIT License. Estimates are not guarantees.</p>
 
 </body>
 </html>

@@ -1,0 +1,185 @@
+import { useMemo, useState } from "react";
+import { useI18n } from "../i18n";
+import { fmtRelative } from "../lib/format";
+import { useSync, type AlertKind } from "../lib/sync";
+import { Icon } from "../components/Icon";
+import { SnapshotPanel } from "../components/SnapshotPanel";
+import { Badge, PageHeader } from "../components/ui";
+
+type Filter = "all" | AlertKind;
+const DAY = 86_400_000;
+
+const KIND_ICON = {
+  model: "models",
+  news: "sparkles",
+  release: "github",
+} as const;
+
+export function Alerts() {
+  const { t, locale } = useI18n();
+  const { alerts, unreadCount, syncing, sync, markRead, markAllRead } = useSync();
+  const [filter, setFilter] = useState<Filter>("all");
+  const [unreadOnly, setUnreadOnly] = useState(false);
+
+  const counts = useMemo(
+    () => ({
+      all: alerts.length,
+      model: alerts.filter((alert) => alert.kind === "model").length,
+      news: alerts.filter((alert) => alert.kind === "news").length,
+      release: alerts.filter((alert) => alert.kind === "release").length,
+    }),
+    [alerts],
+  );
+
+  const visible = useMemo(
+    () =>
+      alerts.filter((alert) => {
+        if (filter !== "all" && alert.kind !== filter) return false;
+        if (unreadOnly && alert.read) return false;
+        return true;
+      }),
+    [alerts, filter, unreadOnly],
+  );
+
+  const kindLabel = (kind: AlertKind, createdAt: string) => {
+    if (kind === "model") {
+      const age = Date.now() - Date.parse(createdAt);
+      return Number.isFinite(age) && age > 30 * DAY ? t("alerts.kindRising") : t("alerts.kindModel");
+    }
+    if (kind === "news") return t("alerts.kindNews");
+    return t("alerts.kindRelease");
+  };
+
+  const chips: { id: Filter; label: string; count: number }[] = [
+    { id: "all", label: t("alerts.all"), count: counts.all },
+    { id: "model", label: t("alerts.models"), count: counts.model },
+    { id: "news", label: t("alerts.news"), count: counts.news },
+    { id: "release", label: t("alerts.releases"), count: counts.release },
+  ];
+
+  return (
+    <div className="page">
+      <PageHeader
+        eyebrow={t("nav.alerts")}
+        title={t("alerts.title")}
+        subtitle={t("alerts.subtitle")}
+        actions={
+          <Badge tone={unreadCount > 0 ? "amber" : "default"} icon="bell">
+            {t("alerts.unread", { n: unreadCount })}
+          </Badge>
+        }
+      />
+
+      <SnapshotPanel />
+
+      <section className="section">
+        <div className="alert-toolbar card">
+          <div className="chip-row" role="group" aria-label={t("alerts.filters")}>
+            {chips.map((chip) => (
+              <button
+                key={chip.id}
+                className={`chip${filter === chip.id ? " active" : ""}`}
+                onClick={() => setFilter(chip.id)}
+                aria-pressed={filter === chip.id}
+              >
+                {chip.label}
+                <span className="chip-count">{chip.count}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="alert-toolbar-actions">
+            <label className="toggle-row">
+              <input
+                type="checkbox"
+                checked={unreadOnly}
+                onChange={(event) => setUnreadOnly(event.target.checked)}
+              />
+              <span>{t("alerts.unreadOnly")}</span>
+            </label>
+            <button className="btn btn-small btn-ghost" onClick={markAllRead} disabled={unreadCount === 0}>
+              <Icon name="checkCircle" size={15} />
+              {t("alerts.markAllRead")}
+            </button>
+            <button
+              className="btn btn-small btn-primary"
+              onClick={() => void sync()}
+              disabled={syncing}
+            >
+              <Icon name="refresh" size={15} className={syncing ? "spin" : undefined} />
+              {syncing ? t("sync.syncing") : t("sync.now")}
+            </button>
+          </div>
+        </div>
+
+        <div className="results-bar">
+          <span>{t("alerts.newCount", { n: visible.length })}</span>
+          <span className="muted">{t("alerts.syncHint")}</span>
+        </div>
+
+        {visible.length === 0 ? (
+          <div className="empty-state card">
+            <Icon name="bell" size={30} />
+            <h3>{t("common.noResults")}</h3>
+            <p>{alerts.length === 0 ? t("alerts.empty") : t("alerts.emptyFiltered")}</p>
+            <button className="btn btn-primary" onClick={() => void sync()} disabled={syncing}>
+              <Icon name="refresh" size={15} />
+              {syncing ? t("sync.syncing") : t("sync.now")}
+            </button>
+          </div>
+        ) : (
+          <div className="alert-list">
+            {visible.map((alert) => (
+              <article className={`alert-card card${alert.read ? " read" : ""}`} key={alert.id}>
+                <span className={`alert-icon ${alert.kind}`}>
+                  <Icon name={KIND_ICON[alert.kind]} size={18} />
+                </span>
+
+                <div className="alert-body">
+                  <div className="alert-head">
+                    <span className={`alert-kind ${alert.kind}`}>{kindLabel(alert.kind, alert.createdAt)}</span>
+                    <span className="alert-time">{fmtRelative(alert.createdAt, locale)}</span>
+                  </div>
+                  <a
+                    className="alert-title"
+                    href={alert.url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    <span>{alert.title}</span>
+                    <Icon name="external" size={13} />
+                  </a>
+                  {alert.summary && <p className="alert-summary">{alert.summary}</p>}
+                  <div className="alert-meta">
+                    <span>{t("alerts.from", { source: alert.source })}</span>
+                    {alert.meta && <span>{alert.meta}</span>}
+                  </div>
+                </div>
+
+                {alert.read ? (
+                  <span className="alert-read" title={t("alerts.markRead")}>
+                    <Icon name="checkCircle" size={16} />
+                  </span>
+                ) : (
+                  <button
+                    className="icon-btn small alert-mark"
+                    onClick={() => markRead(alert.id)}
+                    aria-label={t("alerts.markRead")}
+                    title={t("alerts.markRead")}
+                  >
+                    <Icon name="check" size={15} />
+                  </button>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <p className="disclaimer-line">
+        <Icon name="info" size={14} />
+        {t("alerts.snapshotHint")}
+      </p>
+    </div>
+  );
+}

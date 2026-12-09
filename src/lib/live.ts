@@ -31,7 +31,7 @@ async function cachedFetch<T>(key: string, url: string, signal: AbortSignal): Pr
   return data;
 }
 
-export function useLiveNews() {
+export function useLiveNews(query = "AI OR LLM OR machine learning") {
   const [data, setData] = useState<NewsHit[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -41,9 +41,10 @@ export function useLiveNews() {
     (signal: AbortSignal) => {
       setLoading(true);
       setError(false);
+      const encoded = encodeURIComponent(query);
       cachedFetch<{ hits: NewsHit[] }>(
-        "hn-ai",
-        "https://hn.algolia.com/api/v1/search_by_date?query=AI%20OR%20LLM%20OR%20machine%20learning&tags=story&hitsPerPage=24",
+        `hn-${encoded}`,
+        `https://hn.algolia.com/api/v1/search_by_date?query=${encoded}&tags=story&hitsPerPage=24`,
         signal,
       )
         .then((res) => {
@@ -60,7 +61,7 @@ export function useLiveNews() {
           setLoading(false);
         });
     },
-    [],
+    [query],
   );
 
   useEffect(() => {

@@ -37,6 +37,11 @@ export function ModelDetail({ slug }: { slug: string }) {
   }
 
   const watching = watchlist.includes(model.slug);
+  const runCommand = model.ollamaTag
+    ? `ollama run ${model.ollamaTag}`
+    : model.hfRepo
+      ? `huggingface-cli download ${model.hfRepo}`
+      : null;
   const benchmarkEntries = Object.entries(model.benchmarks) as Array<[string, number]>;
   const benchmarkLabel = (key: string) => {
     switch (key) {
@@ -261,11 +266,11 @@ export function ModelDetail({ slug }: { slug: string }) {
         </div>
 
         <aside className="detail-side">
-          {model.openness === "open_weights" && (
+          {model.openness === "open_weights" && runCommand && (
             <section className="side-card card">
               <h3>{t("models.detailCommand")}</h3>
-              <pre className="command-block">{`ollama run ${model.ollamaTag ?? model.slug}`}</pre>
-              <CopyButton text={`ollama run ${model.ollamaTag ?? model.slug}`} label={t("fit.copyCommand")} />
+              <pre className="command-block">{runCommand}</pre>
+              <CopyButton text={runCommand} label={t("fit.copyCommand")} />
               <p className="note-line">{t("fit.commandHint")}</p>
             </section>
           )}

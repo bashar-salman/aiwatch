@@ -14,6 +14,9 @@ const quickActions: { to: string; title: Parameters<ReturnType<typeof useI18n>["
   { to: "/fit", title: "home.quickFitTitle", desc: "home.quickFitDesc", icon: "zap", tone: "violet" },
   { to: "/compare", title: "home.quickCompareTitle", desc: "home.quickCompareDesc", icon: "compare", tone: "blue" },
   { to: "/watchlist", title: "home.quickWatchTitle", desc: "home.quickWatchDesc", icon: "star", tone: "amber" },
+  { to: "/models/local", title: "home.quickLocalTitle", desc: "home.quickLocalDesc", icon: "download", tone: "green" },
+  { to: "/models/quantized", title: "home.quickQuantTitle", desc: "home.quickQuantDesc", icon: "layers", tone: "blue" },
+  { to: "/models/cyber", title: "home.quickCyberTitle", desc: "home.quickCyberDesc", icon: "shield", tone: "amber" },
 ];
 
 export function Home() {
