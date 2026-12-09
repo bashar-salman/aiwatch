@@ -30,7 +30,12 @@ export function ModelsTabs({ active }: { active: "registry" | "local" | "quantiz
           (active === "registry" && tab.to === "/models") ||
           (active !== "registry" && tab.to === `/models/${active}`);
         return (
-          <Link key={tab.to} to={tab.to} className={`models-tab${isActive ? " active" : ""}`} aria-current={isActive ? "page" : undefined}>
+          <Link
+            key={tab.to}
+            to={tab.to}
+            className={`models-tab${isActive ? " active" : ""}`}
+            aria-current={isActive ? "page" : undefined}
+          >
             <Icon name={tab.icon} size={15} />
             <span>{t(tab.key)}</span>
             <span className="models-tab-count">{tab.count}</span>

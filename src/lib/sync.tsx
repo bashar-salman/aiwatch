@@ -1,4 +1,13 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { readJSON, useStoredState } from "./storage";
 
 /*
@@ -142,7 +151,11 @@ interface GhRelease {
   prerelease?: boolean;
 }
 
-async function fetchJson<T>(url: string, signal: AbortSignal, headers?: Record<string, string>): Promise<T> {
+async function fetchJson<T>(
+  url: string,
+  signal: AbortSignal,
+  headers?: Record<string, string>,
+): Promise<T> {
   const res = await fetch(url, {
     signal,
     headers: { Accept: "application/json", ...headers },
@@ -206,9 +219,7 @@ async function fetchModels(signal: AbortSignal): Promise<SnapshotModel[]> {
     });
   }
 
-  return models
-    .sort((a, b) => parseTime(b.createdAt) - parseTime(a.createdAt))
-    .slice(0, 16);
+  return models.sort((a, b) => parseTime(b.createdAt) - parseTime(a.createdAt)).slice(0, 16);
 }
 
 async function fetchStories(signal: AbortSignal): Promise<SnapshotStory[]> {
@@ -281,7 +292,8 @@ function buildAlerts(next: LiveSnapshot, previous: LiveSnapshot | null): SyncAle
     news: new Set(previous?.stories.map((story) => story.id) ?? []),
     release: new Set(previous?.releases.map((release) => release.id) ?? []),
   };
-  const previousOk = (id: string) => previous?.sources.find((source) => source.id === id)?.ok === true;
+  const previousOk = (id: string) =>
+    previous?.sources.find((source) => source.id === id)?.ok === true;
   // First sync: alert on everything we found. Later syncs: only unseen items,
   // and never flood the list from a source that failed during the last sync.
   const shouldAlert = (sourceId: string, alreadySeen: boolean) => {
@@ -401,8 +413,18 @@ export function SyncProvider({ children }: { children: ReactNode }) {
 
     const releases = releaseResults.flatMap((group) => group.releases);
     const sources: SnapshotSourceStatus[] = [
-      { id: "huggingface", label: "Hugging Face", ok: modelResult.ok, count: modelResult.value.length },
-      { id: "hacker-news", label: "Hacker News", ok: storyResult.ok, count: storyResult.value.length },
+      {
+        id: "huggingface",
+        label: "Hugging Face",
+        ok: modelResult.ok,
+        count: modelResult.value.length,
+      },
+      {
+        id: "hacker-news",
+        label: "Hacker News",
+        ok: storyResult.ok,
+        count: storyResult.value.length,
+      },
       ...releaseResults.map((group) => ({
         id: `github:${group.entry.repo}`,
         label: `GitHub · ${group.entry.label}`,
@@ -453,7 +475,9 @@ export function SyncProvider({ children }: { children: ReactNode }) {
 
   const markRead = useCallback(
     (id: string) => {
-      setAlerts((current) => current.map((alert) => (alert.id === id ? { ...alert, read: true } : alert)));
+      setAlerts((current) =>
+        current.map((alert) => (alert.id === id ? { ...alert, read: true } : alert)),
+      );
     },
     [setAlerts],
   );
@@ -481,7 +505,18 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       markAllRead,
       clearAlerts,
     }),
-    [snapshot, alerts, unreadCount, syncing, error, partial, sync, markRead, markAllRead, clearAlerts],
+    [
+      snapshot,
+      alerts,
+      unreadCount,
+      syncing,
+      error,
+      partial,
+      sync,
+      markRead,
+      markAllRead,
+      clearAlerts,
+    ],
   );
 
   return <SyncContext.Provider value={value}>{children}</SyncContext.Provider>;

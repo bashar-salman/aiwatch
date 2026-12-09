@@ -1,5 +1,11 @@
 # AIWatch
 
+[![CI](https://github.com/bashar-salman/aiwatch/actions/workflows/ci.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/bashar-salman/aiwatch/actions/workflows/codeql.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.1.0-informational.svg)](CHANGELOG.md)
+[![Platforms](https://img.shields.io/badge/platforms-web%20%C2%B7%20linux%20%C2%B7%20android-2ea44f.svg)](#packaging)
+
 **Know what changed. Know what fits.**
 
 AIWatch is a bilingual (English / Arabic, full RTL) change-intelligence and local-AI hardware-fit application. It tracks AI models, prices, benchmarks, projects and tools — and turns them into a defensible answer for your exact machine, quantization and workload.
@@ -18,6 +24,8 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 
 - [Features](#features)
 - [Screens](#screens)
+- [Roadmap](#roadmap)
+- [Quality and testing](#quality-and-testing)
 - [Quick start](#quick-start)
 - [Build](#build)
 - [Packaging](#packaging)
@@ -81,9 +89,36 @@ The application has fourteen routes:
 | `/about` | Founder, methodology, data notice, PDF guides |
 | `/settings` | Language, theme, export/import/reset |
 
+## Roadmap
+
+AIWatch is free and non-commercial: no accounts, no advertising, no telemetry. The full plan is in [docs/ROADMAP.md](docs/ROADMAP.md).
+
+- **Phase 0 — foundation:** community files, templates, linting, formatting and Node pinning.
+- **Phase 1 — quality:** unit, component, end-to-end and accessibility tests; CI; error boundary; route splitting; bundle budget.
+- **Phase 2 — trusted data:** scheduled static data workflows, schemas, provenance and shared alerts.
+- **Phase 3 — Windows:** Tauri 2 desktop shell with MSI and NSIS installers.
+- **Phase 4 — product:** verified fit results, security intelligence, search and Arabic-first polish.
+- **Phase 5 — launch:** GitHub Pages, releases, discussions and public roadmap.
+- **Phase 6 — integrations:** MCP server, CLI and feeds.
+
+## Quality and testing
+
+```bash
+npm run lint          # ESLint
+npm run format:check  # Prettier
+npm run typecheck     # TypeScript
+npm test              # Vitest unit and component tests
+npm run test:coverage # coverage for core logic (70%+ thresholds)
+npm run e2e           # Playwright smoke and axe checks
+npm run check:bundle  # first-paint bundle budget
+npm run verify        # all of the above except e2e
+```
+
+CI runs the same commands on every push and pull request, then builds the Debian package and Android APK. CodeQL and Dependabot run on GitHub.
+
 ## Quick start
 
-Requirements: Node.js 18+ (tested with 20.19) and npm.
+Requirements: Node.js 20.19+ and npm 9+.
 
 ```bash
 npm install

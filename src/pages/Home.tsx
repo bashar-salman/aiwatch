@@ -10,13 +10,55 @@ import { useLiveNews } from "../lib/live";
 import { Icon, type IconName } from "../components/Icon";
 import { Badge, EventItem, MemoryBar, ModelCard, SectionHeading } from "../components/ui";
 
-const quickActions: { to: string; title: Parameters<ReturnType<typeof useI18n>["t"]>[0]; desc: Parameters<ReturnType<typeof useI18n>["t"]>[0]; icon: IconName; tone: string }[] = [
-  { to: "/fit", title: "home.quickFitTitle", desc: "home.quickFitDesc", icon: "zap", tone: "violet" },
-  { to: "/compare", title: "home.quickCompareTitle", desc: "home.quickCompareDesc", icon: "compare", tone: "blue" },
-  { to: "/watchlist", title: "home.quickWatchTitle", desc: "home.quickWatchDesc", icon: "star", tone: "amber" },
-  { to: "/models/local", title: "home.quickLocalTitle", desc: "home.quickLocalDesc", icon: "download", tone: "green" },
-  { to: "/models/quantized", title: "home.quickQuantTitle", desc: "home.quickQuantDesc", icon: "layers", tone: "blue" },
-  { to: "/models/cyber", title: "home.quickCyberTitle", desc: "home.quickCyberDesc", icon: "shield", tone: "amber" },
+const quickActions: {
+  to: string;
+  title: Parameters<ReturnType<typeof useI18n>["t"]>[0];
+  desc: Parameters<ReturnType<typeof useI18n>["t"]>[0];
+  icon: IconName;
+  tone: string;
+}[] = [
+  {
+    to: "/fit",
+    title: "home.quickFitTitle",
+    desc: "home.quickFitDesc",
+    icon: "zap",
+    tone: "violet",
+  },
+  {
+    to: "/compare",
+    title: "home.quickCompareTitle",
+    desc: "home.quickCompareDesc",
+    icon: "compare",
+    tone: "blue",
+  },
+  {
+    to: "/watchlist",
+    title: "home.quickWatchTitle",
+    desc: "home.quickWatchDesc",
+    icon: "star",
+    tone: "amber",
+  },
+  {
+    to: "/models/local",
+    title: "home.quickLocalTitle",
+    desc: "home.quickLocalDesc",
+    icon: "download",
+    tone: "green",
+  },
+  {
+    to: "/models/quantized",
+    title: "home.quickQuantTitle",
+    desc: "home.quickQuantDesc",
+    icon: "layers",
+    tone: "blue",
+  },
+  {
+    to: "/models/cyber",
+    title: "home.quickCyberTitle",
+    desc: "home.quickCyberDesc",
+    icon: "shield",
+    tone: "amber",
+  },
 ];
 
 export function Home() {
@@ -90,12 +132,32 @@ export function Home() {
                 <span>{t("unit.tokPerSec")}</span>
               </div>
             </div>
-            <MemoryBar weights={8.9} kv={3.2} workspace={0.8} overhead={0.5} fragmentation={1.1} usable={15.5} total={14.5} />
+            <MemoryBar
+              weights={8.9}
+              kv={3.2}
+              workspace={0.8}
+              overhead={0.5}
+              fragmentation={1.1}
+              usable={15.5}
+              total={14.5}
+            />
             <div className="hero-card-legend">
-              <span><i className="dot seg-weights" />{t("fit.weights")} 8.9</span>
-              <span><i className="dot seg-kv" />{t("fit.kvCache")} 3.2</span>
-              <span><i className="dot seg-workspace" />{t("fit.workspace")} 0.8</span>
-              <span><i className="dot seg-overhead" />{t("fit.overhead")} 0.5</span>
+              <span>
+                <i className="dot seg-weights" />
+                {t("fit.weights")} 8.9
+              </span>
+              <span>
+                <i className="dot seg-kv" />
+                {t("fit.kvCache")} 3.2
+              </span>
+              <span>
+                <i className="dot seg-workspace" />
+                {t("fit.workspace")} 0.8
+              </span>
+              <span>
+                <i className="dot seg-overhead" />
+                {t("fit.overhead")} 0.5
+              </span>
             </div>
             <div className="hero-card-foot">
               <span>{t("fit.usable")} 15.5 GB</span>
@@ -160,8 +222,17 @@ export function Home() {
             </div>
             <p className="live-desc">{t("home.liveDesc")}</p>
             <div className="live-list">
-              {news.loading && <div className="skeleton-list"><span /><span /><span /><span /></div>}
-              {!news.loading && news.error && <div className="live-error">{t("sources.errorLive")}</div>}
+              {news.loading && (
+                <div className="skeleton-list">
+                  <span />
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              )}
+              {!news.loading && news.error && (
+                <div className="live-error">{t("sources.errorLive")}</div>
+              )}
               {!news.loading &&
                 !news.error &&
                 news.data?.slice(0, 6).map((hit) => (
@@ -208,13 +279,30 @@ export function Home() {
         <SectionHeading eyebrow={t("fit.methodology")} title={t("home.howTitle")} />
         <div className="steps-grid">
           {[
-            { n: "01", title: t("home.howStep1Title"), desc: t("home.howStep1Desc"), icon: "cpu" as IconName },
-            { n: "02", title: t("home.howStep2Title"), desc: t("home.howStep2Desc"), icon: "sliders" as IconName },
-            { n: "03", title: t("home.howStep3Title"), desc: t("home.howStep3Desc"), icon: "chart" as IconName },
+            {
+              n: "01",
+              title: t("home.howStep1Title"),
+              desc: t("home.howStep1Desc"),
+              icon: "cpu" as IconName,
+            },
+            {
+              n: "02",
+              title: t("home.howStep2Title"),
+              desc: t("home.howStep2Desc"),
+              icon: "sliders" as IconName,
+            },
+            {
+              n: "03",
+              title: t("home.howStep3Title"),
+              desc: t("home.howStep3Desc"),
+              icon: "chart" as IconName,
+            },
           ].map((step) => (
             <div key={step.n} className="step-card card">
               <span className="step-number">{step.n}</span>
-              <span className="step-icon"><Icon name={step.icon} size={20} /></span>
+              <span className="step-icon">
+                <Icon name={step.icon} size={20} />
+              </span>
               <h3>{step.title}</h3>
               <p>{step.desc}</p>
             </div>
@@ -236,7 +324,13 @@ export function Home() {
         />
         <div className="source-preview">
           {sources.slice(0, 10).map((source) => (
-            <a key={source.id} href={source.url} target="_blank" rel="noreferrer noopener" className="source-chip">
+            <a
+              key={source.id}
+              href={source.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="source-chip"
+            >
               <Icon name={source.repo ? "github" : "globe"} size={15} />
               <span>{source.name}</span>
               <Icon name="arrowUpRight" size={12} />

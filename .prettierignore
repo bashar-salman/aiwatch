@@ -1,0 +1,13 @@
+dist
+release
+android-build
+node_modules
+coverage
+playwright-report
+test-results
+docs
+public/docs
+packaging
+package-lock.json
+*.md
+CITATION.cff

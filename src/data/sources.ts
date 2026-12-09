@@ -12,7 +12,10 @@ export const sources: Source[] = [
     url: "https://huggingface.co/models",
     category: "hubs",
     builtin: true,
-    description: { en: "The canonical open-model hub: weights, cards, datasets and Spaces.", ar: "المركز الأساسي للنماذج المفتوحة: الأوزان والبطاقات ومجموعات البيانات وSpaces." },
+    description: {
+      en: "The canonical open-model hub: weights, cards, datasets and Spaces.",
+      ar: "المركز الأساسي للنماذج المفتوحة: الأوزان والبطاقات ومجموعات البيانات وSpaces.",
+    },
   },
   {
     id: "hf_papers",
@@ -20,7 +23,10 @@ export const sources: Source[] = [
     url: "https://huggingface.co/papers",
     category: "news",
     builtin: true,
-    description: { en: "Daily ranked AI papers with community discussion.", ar: "أوراق بحثية يومية مرتّبة مع نقاش المجتمع." },
+    description: {
+      en: "Daily ranked AI papers with community discussion.",
+      ar: "أوراق بحثية يومية مرتّبة مع نقاش المجتمع.",
+    },
   },
   {
     id: "ollama_library",
@@ -28,7 +34,10 @@ export const sources: Source[] = [
     url: "https://ollama.com/library",
     category: "hubs",
     builtin: true,
-    description: { en: "Ready-to-run GGUF tags with sizes and quantizations.", ar: "وسوم GGUF جاهزة للتشغيل مع الأحجام والتكميمات." },
+    description: {
+      en: "Ready-to-run GGUF tags with sizes and quantizations.",
+      ar: "وسوم GGUF جاهزة للتشغيل مع الأحجام والتكميمات.",
+    },
   },
   {
     id: "lmstudio",
@@ -36,7 +45,10 @@ export const sources: Source[] = [
     url: "https://lmstudio.ai/models",
     category: "hubs",
     builtin: true,
-    description: { en: "Curated GGUF and MLX models for desktop runtimes.", ar: "نماذج GGUF وMLX منتقاة لبيئات التشغيل المكتبية." },
+    description: {
+      en: "Curated GGUF and MLX models for desktop runtimes.",
+      ar: "نماذج GGUF وMLX منتقاة لبيئات التشغيل المكتبية.",
+    },
   },
   {
     id: "openrouter",
@@ -44,7 +56,10 @@ export const sources: Source[] = [
     url: "https://openrouter.ai/models",
     category: "hubs",
     builtin: true,
-    description: { en: "Cross-provider model catalogue with live pricing and context.", ar: "كتالوج نماذج عبر مزودين متعددين مع أسعار وسياق مباشر." },
+    description: {
+      en: "Cross-provider model catalogue with live pricing and context.",
+      ar: "كتالوج نماذج عبر مزودين متعددين مع أسعار وسياق مباشر.",
+    },
   },
   {
     id: "modelscope",
@@ -52,7 +67,10 @@ export const sources: Source[] = [
     url: "https://modelscope.cn/models",
     category: "hubs",
     builtin: true,
-    description: { en: "Alibaba's model hub, strong for Qwen and Chinese ecosystem releases.", ar: "مركز نماذج علي بابا، قوي لإصدارات Qwen والنظام الصيني." },
+    description: {
+      en: "Alibaba's model hub, strong for Qwen and Chinese ecosystem releases.",
+      ar: "مركز نماذج علي بابا، قوي لإصدارات Qwen والنظام الصيني.",
+    },
   },
   // Code / OSS
   {
@@ -62,7 +80,10 @@ export const sources: Source[] = [
     category: "code",
     builtin: true,
     repo: true,
-    description: { en: "Daily rising repositories across all languages.", ar: "مستودعات صاعدة يومياً بجميع اللغات." },
+    description: {
+      en: "Daily rising repositories across all languages.",
+      ar: "مستودعات صاعدة يومياً بجميع اللغات.",
+    },
   },
   {
     id: "github_ai",
@@ -71,7 +92,10 @@ export const sources: Source[] = [
     category: "code",
     builtin: true,
     repo: true,
-    description: { en: "Repositories tagged artificial-intelligence, sorted by activity.", ar: "مستودعات موسومة بالذكاء الاصطناعي، مرتبة حسب النشاط." },
+    description: {
+      en: "Repositories tagged artificial-intelligence, sorted by activity.",
+      ar: "مستودعات موسومة بالذكاء الاصطناعي، مرتبة حسب النشاط.",
+    },
   },
   {
     id: "llamacpp",
@@ -80,7 +104,10 @@ export const sources: Source[] = [
     category: "code",
     builtin: true,
     repo: true,
-    description: { en: "The reference GGUF inference engine and quantization tooling.", ar: "محرك الاستدلال GGUF المرجعي وأدوات التكميم." },
+    description: {
+      en: "The reference GGUF inference engine and quantization tooling.",
+      ar: "محرك الاستدلال GGUF المرجعي وأدوات التكميم.",
+    },
   },
   {
     id: "vllm",
@@ -89,7 +116,10 @@ export const sources: Source[] = [
     category: "code",
     builtin: true,
     repo: true,
-    description: { en: "High-throughput serving engine for GPUs.", ar: "محرك خدمة عالي الإنتاجية لوحدات الرسوميات." },
+    description: {
+      en: "High-throughput serving engine for GPUs.",
+      ar: "محرك خدمة عالي الإنتاجية لوحدات الرسوميات.",
+    },
   },
   {
     id: "mlx",
@@ -98,7 +128,10 @@ export const sources: Source[] = [
     category: "code",
     builtin: true,
     repo: true,
-    description: { en: "Apple's array framework for local inference on Apple Silicon.", ar: "إطار Apple للاستدلال المحلي على شرائح Apple Silicon." },
+    description: {
+      en: "Apple's array framework for local inference on Apple Silicon.",
+      ar: "إطار Apple للاستدلال المحلي على شرائح Apple Silicon.",
+    },
   },
   {
     id: "sglang",
@@ -107,7 +140,10 @@ export const sources: Source[] = [
     category: "code",
     builtin: true,
     repo: true,
-    description: { en: "Fast structured generation and serving runtime.", ar: "توليد منظم وسريع وبيئة خدمة." },
+    description: {
+      en: "Fast structured generation and serving runtime.",
+      ar: "توليد منظم وسريع وبيئة خدمة.",
+    },
   },
   {
     id: "awesome_llm",
@@ -116,7 +152,10 @@ export const sources: Source[] = [
     category: "code",
     builtin: true,
     repo: true,
-    description: { en: "A maintained index of large language models and related work.", ar: "فهرس مُحدَّث للنماذج اللغوية الكبيرة والأعمال ذات الصلة." },
+    description: {
+      en: "A maintained index of large language models and related work.",
+      ar: "فهرس مُحدَّث للنماذج اللغوية الكبيرة والأعمال ذات الصلة.",
+    },
   },
   {
     id: "awesome_local",
@@ -125,7 +164,10 @@ export const sources: Source[] = [
     category: "code",
     builtin: true,
     repo: true,
-    description: { en: "Local-first AI tools, runtimes and hardware guides.", ar: "أدوات وبيئات تشغيل وأدلة عتاد للذكاء الاصطناعي المحلي." },
+    description: {
+      en: "Local-first AI tools, runtimes and hardware guides.",
+      ar: "أدوات وبيئات تشغيل وأدلة عتاد للذكاء الاصطناعي المحلي.",
+    },
   },
   // Benchmarks
   {
@@ -134,7 +176,10 @@ export const sources: Source[] = [
     url: "https://artificialanalysis.ai/",
     category: "benchmarks",
     builtin: true,
-    description: { en: "Independent quality, speed and price comparisons for hosted models.", ar: "مقارنات مستقلة للجودة والسرعة والسعر للنماذج المستضافة." },
+    description: {
+      en: "Independent quality, speed and price comparisons for hosted models.",
+      ar: "مقارنات مستقلة للجودة والسرعة والسعر للنماذج المستضافة.",
+    },
   },
   {
     id: "lmarena",
@@ -142,7 +187,10 @@ export const sources: Source[] = [
     url: "https://lmarena.ai/",
     category: "benchmarks",
     builtin: true,
-    description: { en: "Human-preference leaderboard built from blind pairwise votes.", ar: "لوحة تفضيل بشري مبنية على تصويتات عمياء ثنائية." },
+    description: {
+      en: "Human-preference leaderboard built from blind pairwise votes.",
+      ar: "لوحة تفضيل بشري مبنية على تصويتات عمياء ثنائية.",
+    },
   },
   {
     id: "open_llm",
@@ -150,7 +198,10 @@ export const sources: Source[] = [
     url: "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard",
     category: "benchmarks",
     builtin: true,
-    description: { en: "Standardized open-model evaluation on Hugging Face.", ar: "تقييم موحّد للنماذج المفتوحة على Hugging Face." },
+    description: {
+      en: "Standardized open-model evaluation on Hugging Face.",
+      ar: "تقييم موحّد للنماذج المفتوحة على Hugging Face.",
+    },
   },
   {
     id: "swebench",
@@ -158,7 +209,10 @@ export const sources: Source[] = [
     url: "https://www.swebench.com/",
     category: "benchmarks",
     builtin: true,
-    description: { en: "Real GitHub issue resolution benchmark for coding agents.", ar: "معيار لحل مشكلات GitHub الحقيقية لوكلاء البرمجة." },
+    description: {
+      en: "Real GitHub issue resolution benchmark for coding agents.",
+      ar: "معيار لحل مشكلات GitHub الحقيقية لوكلاء البرمجة.",
+    },
   },
   {
     id: "livecodebench",
@@ -166,7 +220,10 @@ export const sources: Source[] = [
     url: "https://livecodebench.github.io/",
     category: "benchmarks",
     builtin: true,
-    description: { en: "Contamination-aware coding benchmark updated over time.", ar: "معيار برمجة يراعي التلوث ويُحدَّث بمرور الوقت." },
+    description: {
+      en: "Contamination-aware coding benchmark updated over time.",
+      ar: "معيار برمجة يراعي التلوث ويُحدَّث بمرور الوقت.",
+    },
   },
   {
     id: "aider",
@@ -174,7 +231,10 @@ export const sources: Source[] = [
     url: "https://aider.chat/docs/leaderboards/",
     category: "benchmarks",
     builtin: true,
-    description: { en: "Practical multi-language code-editing leaderboard.", ar: "لوحة عملية لتحرير الكود متعدد اللغات." },
+    description: {
+      en: "Practical multi-language code-editing leaderboard.",
+      ar: "لوحة عملية لتحرير الكود متعدد اللغات.",
+    },
   },
   {
     id: "paperswithcode",
@@ -182,7 +242,10 @@ export const sources: Source[] = [
     url: "https://paperswithcode.com/",
     category: "benchmarks",
     builtin: true,
-    description: { en: "Paper-linked benchmarks, datasets and leaderboards.", ar: "معايير ومجموعات بيانات ولوحات مرتبطة بالأوراق البحثية." },
+    description: {
+      en: "Paper-linked benchmarks, datasets and leaderboards.",
+      ar: "معايير ومجموعات بيانات ولوحات مرتبطة بالأوراق البحثية.",
+    },
   },
   // News / research
   {
@@ -191,7 +254,10 @@ export const sources: Source[] = [
     url: "https://arxiv.org/list/cs.AI/recent",
     category: "news",
     builtin: true,
-    description: { en: "Preprint firehose for AI and machine learning.", ar: "تدفق المسودات البحثية في الذكاء الاصطناعي وتعلم الآلة." },
+    description: {
+      en: "Preprint firehose for AI and machine learning.",
+      ar: "تدفق المسودات البحثية في الذكاء الاصطناعي وتعلم الآلة.",
+    },
   },
   {
     id: "hn",
@@ -199,7 +265,10 @@ export const sources: Source[] = [
     url: "https://news.ycombinator.com/",
     category: "news",
     builtin: true,
-    description: { en: "Technical news and early signal from practitioners.", ar: "أخبار تقنية وإشارات مبكرة من الممارسين." },
+    description: {
+      en: "Technical news and early signal from practitioners.",
+      ar: "أخبار تقنية وإشارات مبكرة من الممارسين.",
+    },
   },
   {
     id: "the_batch",
@@ -207,7 +276,10 @@ export const sources: Source[] = [
     url: "https://www.deeplearning.ai/the-batch/",
     category: "news",
     builtin: true,
-    description: { en: "Weekly AI news and analysis from DeepLearning.AI.", ar: "أخبار وتحليلات أسبوعية من DeepLearning.AI." },
+    description: {
+      en: "Weekly AI news and analysis from DeepLearning.AI.",
+      ar: "أخبار وتحليلات أسبوعية من DeepLearning.AI.",
+    },
   },
   {
     id: "import_ai",
@@ -215,7 +287,10 @@ export const sources: Source[] = [
     url: "https://importai.substack.com/",
     category: "news",
     builtin: true,
-    description: { en: "Jack Clark's long-running AI policy and research newsletter.", ar: "نشرة Jack Clark الطويلة حول سياسات وأبحاث الذكاء الاصطناعي." },
+    description: {
+      en: "Jack Clark's long-running AI policy and research newsletter.",
+      ar: "نشرة Jack Clark الطويلة حول سياسات وأبحاث الذكاء الاصطناعي.",
+    },
   },
   {
     id: "latent_space",
@@ -223,7 +298,10 @@ export const sources: Source[] = [
     url: "https://www.latent.space/",
     category: "news",
     builtin: true,
-    description: { en: "Engineering-focused interviews and deep dives on AI products.", ar: "مقابلات وتحليلات هندسية معمّقة لمنتجات الذكاء الاصطناعي." },
+    description: {
+      en: "Engineering-focused interviews and deep dives on AI products.",
+      ar: "مقابلات وتحليلات هندسية معمّقة لمنتجات الذكاء الاصطناعي.",
+    },
   },
   {
     id: "simonw",
@@ -231,7 +309,10 @@ export const sources: Source[] = [
     url: "https://simonwillison.net/",
     category: "news",
     builtin: true,
-    description: { en: "Hands-on notes on local models, tooling and LLM practice.", ar: "ملاحظات تطبيقية عن النماذج المحلية والأدوات وممارسات LLM." },
+    description: {
+      en: "Hands-on notes on local models, tooling and LLM practice.",
+      ar: "ملاحظات تطبيقية عن النماذج المحلية والأدوات وممارسات LLM.",
+    },
   },
   {
     id: "reddit_localllama",
@@ -239,7 +320,10 @@ export const sources: Source[] = [
     url: "https://www.reddit.com/r/LocalLLaMA/",
     category: "news",
     builtin: true,
-    description: { en: "The largest local-inference community; real hardware reports.", ar: "أكبر مجتمع للاستدلال المحلي؛ تقارير عتاد واقعية." },
+    description: {
+      en: "The largest local-inference community; real hardware reports.",
+      ar: "أكبر مجتمع للاستدلال المحلي؛ تقارير عتاد واقعية.",
+    },
   },
   {
     id: "reddit_ml",
@@ -247,7 +331,10 @@ export const sources: Source[] = [
     url: "https://www.reddit.com/r/MachineLearning/",
     category: "news",
     builtin: true,
-    description: { en: "Research discussion and release announcements.", ar: "نقاشات بحثية وإعلانات إصدارات." },
+    description: {
+      en: "Research discussion and release announcements.",
+      ar: "نقاشات بحثية وإعلانات إصدارات.",
+    },
   },
   // Hardware
   {
@@ -256,7 +343,10 @@ export const sources: Source[] = [
     url: "https://www.techpowerup.com/gpu-specs/",
     category: "hardware",
     builtin: true,
-    description: { en: "Detailed GPU specifications: memory, bandwidth, TDP.", ar: "مواصفات مفصلة لوحدات الرسوميات: الذاكرة وعرض النطاق والطاقة." },
+    description: {
+      en: "Detailed GPU specifications: memory, bandwidth, TDP.",
+      ar: "مواصفات مفصلة لوحدات الرسوميات: الذاكرة وعرض النطاق والطاقة.",
+    },
   },
   {
     id: "nvidia",
@@ -264,7 +354,10 @@ export const sources: Source[] = [
     url: "https://www.nvidia.com/",
     category: "hardware",
     builtin: true,
-    description: { en: "Official GPU specifications and CUDA documentation.", ar: "المواصفات الرسمية لوحدات الرسوميات ووثائق CUDA." },
+    description: {
+      en: "Official GPU specifications and CUDA documentation.",
+      ar: "المواصفات الرسمية لوحدات الرسوميات ووثائق CUDA.",
+    },
   },
   {
     id: "amd",
@@ -272,7 +365,10 @@ export const sources: Source[] = [
     url: "https://www.amd.com/en/products/graphics",
     category: "hardware",
     builtin: true,
-    description: { en: "Radeon and Instinct specifications, ROCm support.", ar: "مواصفات Radeon وInstinct ودعم ROCm." },
+    description: {
+      en: "Radeon and Instinct specifications, ROCm support.",
+      ar: "مواصفات Radeon وInstinct ودعم ROCm.",
+    },
   },
   {
     id: "apple_silicon",
@@ -280,7 +376,10 @@ export const sources: Source[] = [
     url: "https://www.apple.com/mac/",
     category: "hardware",
     builtin: true,
-    description: { en: "Unified-memory configurations and official memory bandwidth.", ar: "تكوينات الذاكرة الموحدة وعرض النطاق الرسمي." },
+    description: {
+      en: "Unified-memory configurations and official memory bandwidth.",
+      ar: "تكوينات الذاكرة الموحدة وعرض النطاق الرسمي.",
+    },
   },
   {
     id: "notebookcheck",
@@ -288,7 +387,10 @@ export const sources: Source[] = [
     url: "https://www.notebookcheck.net/",
     category: "hardware",
     builtin: true,
-    description: { en: "Laptop thermals, sustained clocks and real-world performance.", ar: "حرارة الحواسيب المحمولة والترددات المستدامة والأداء الواقعي." },
+    description: {
+      en: "Laptop thermals, sustained clocks and real-world performance.",
+      ar: "حرارة الحواسيب المحمولة والترددات المستدامة والأداء الواقعي.",
+    },
   },
   // Security
   {
@@ -297,7 +399,10 @@ export const sources: Source[] = [
     url: "https://nvd.nist.gov/",
     category: "security",
     builtin: true,
-    description: { en: "National vulnerability database used for security tracking.", ar: "قاعدة البيانات الوطنية للثغرات المستخدمة لتتبع الأمان." },
+    description: {
+      en: "National vulnerability database used for security tracking.",
+      ar: "قاعدة البيانات الوطنية للثغرات المستخدمة لتتبع الأمان.",
+    },
   },
   {
     id: "mitre_atlas",
@@ -305,7 +410,10 @@ export const sources: Source[] = [
     url: "https://atlas.mitre.org/",
     category: "security",
     builtin: true,
-    description: { en: "Adversarial threat landscape for AI systems.", ar: "مشهد التهديدات العدائية لأنظمة الذكاء الاصطناعي." },
+    description: {
+      en: "Adversarial threat landscape for AI systems.",
+      ar: "مشهد التهديدات العدائية لأنظمة الذكاء الاصطناعي.",
+    },
   },
   {
     id: "owasp_llm",
@@ -313,7 +421,10 @@ export const sources: Source[] = [
     url: "https://genai.owasp.org/llm-top-10/",
     category: "security",
     builtin: true,
-    description: { en: "The reference list of LLM application risks.", ar: "القائمة المرجعية لمخاطر تطبيقات LLM." },
+    description: {
+      en: "The reference list of LLM application risks.",
+      ar: "القائمة المرجعية لمخاطر تطبيقات LLM.",
+    },
   },
 ];
 

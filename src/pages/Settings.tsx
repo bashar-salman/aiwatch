@@ -52,13 +52,21 @@ export function Settings() {
 
   const onExport = () => {
     const snapshot = collectLocalData();
-    download(`aiwatch-data-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(snapshot, null, 2));
+    download(
+      `aiwatch-data-${new Date().toISOString().slice(0, 10)}.json`,
+      JSON.stringify(snapshot, null, 2),
+    );
   };
 
   const onImport = async (file: File) => {
     try {
       const parsed = JSON.parse(await file.text()) as Snapshot;
-      if (!parsed || parsed.app !== "AIWatch" || typeof parsed.data !== "object" || parsed.data === null) {
+      if (
+        !parsed ||
+        parsed.app !== "AIWatch" ||
+        typeof parsed.data !== "object" ||
+        parsed.data === null
+      ) {
         throw new Error("invalid");
       }
       Object.entries(parsed.data).forEach(([key, value]) => {
@@ -86,7 +94,11 @@ export function Settings() {
 
   return (
     <div className="page settings-page">
-      <PageHeader eyebrow={t("nav.settings")} title={t("settings.title")} subtitle={t("settings.subtitle")} />
+      <PageHeader
+        eyebrow={t("nav.settings")}
+        title={t("settings.title")}
+        subtitle={t("settings.subtitle")}
+      />
 
       {message && (
         <div className="toast-inline">
@@ -97,10 +109,18 @@ export function Settings() {
       <section className="section card settings-card">
         <SectionHeading title={t("settings.language")} subtitle={t("settings.rtlNote")} />
         <div className="segmented language-segmented">
-          <button className={locale === "en" ? "active" : ""} onClick={() => setLocale("en")} lang="en">
+          <button
+            className={locale === "en" ? "active" : ""}
+            onClick={() => setLocale("en")}
+            lang="en"
+          >
             <Icon name="globe" size={16} /> {t("settings.english")}
           </button>
-          <button className={locale === "ar" ? "active" : ""} onClick={() => setLocale("ar")} lang="ar">
+          <button
+            className={locale === "ar" ? "active" : ""}
+            onClick={() => setLocale("ar")}
+            lang="ar"
+          >
             <Icon name="globe" size={16} /> {t("settings.arabic")}
           </button>
         </div>

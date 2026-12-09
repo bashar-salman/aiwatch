@@ -5,7 +5,10 @@ export type Theme = "dark" | "light" | "system";
 
 export function resolveTheme(theme: Theme): "dark" | "light" {
   if (theme === "system") {
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: light)").matches) {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-color-scheme: light)").matches
+    ) {
       return "light";
     }
     return "dark";

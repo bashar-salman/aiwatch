@@ -8,7 +8,16 @@ import { useStoredState } from "../lib/storage";
 import { Icon } from "../components/Icon";
 import { Badge, EventItem, PageHeader } from "../components/ui";
 
-const TYPES: Array<{ id: ChangeType | "all"; key: "watchlist.allTypes" | "watchlist.release" | "watchlist.price" | "watchlist.benchmark" | "watchlist.deprecation" | "watchlist.project" }> = [
+const TYPES: Array<{
+  id: ChangeType | "all";
+  key:
+    | "watchlist.allTypes"
+    | "watchlist.release"
+    | "watchlist.price"
+    | "watchlist.benchmark"
+    | "watchlist.deprecation"
+    | "watchlist.project";
+}> = [
   { id: "all", key: "watchlist.allTypes" },
   { id: "release", key: "watchlist.release" },
   { id: "price", key: "watchlist.price" },
@@ -32,7 +41,9 @@ export function Watchlist() {
   const events = useMemo(() => {
     return changeEvents
       .filter((event) => (type === "all" ? true : event.type === type))
-      .filter((event) => (scope === "all" ? true : !!event.entitySlug && watchlist.includes(event.entitySlug)))
+      .filter((event) =>
+        scope === "all" ? true : !!event.entitySlug && watchlist.includes(event.entitySlug),
+      )
       .sort((a, b) => b.date.localeCompare(a.date));
   }, [type, scope, watchlist]);
 
@@ -58,7 +69,10 @@ export function Watchlist() {
               </button>
             )}
             {watchlist.length > 0 && (
-              <button className="btn btn-small btn-ghost danger-text" onClick={() => setWatchlist([])}>
+              <button
+                className="btn btn-small btn-ghost danger-text"
+                onClick={() => setWatchlist([])}
+              >
                 <Icon name="trash" size={14} /> {t("watchlist.clear")}
               </button>
             )}
@@ -114,7 +128,10 @@ export function Watchlist() {
           <section className="watch-feed card">
             <div className="feed-toolbar">
               <div className="segmented">
-                <button className={scope === "mine" ? "active" : ""} onClick={() => setScope("mine")}>
+                <button
+                  className={scope === "mine" ? "active" : ""}
+                  onClick={() => setScope("mine")}
+                >
                   {t("watchlist.watched")}
                 </button>
                 <button className={scope === "all" ? "active" : ""} onClick={() => setScope("all")}>
@@ -143,7 +160,9 @@ export function Watchlist() {
               {events.map((event) => (
                 <EventItem key={event.id} event={event} unread={!read.includes(event.id)} />
               ))}
-              {events.length === 0 && <p className="muted empty-feed">{t("watchlist.noMatches")}</p>}
+              {events.length === 0 && (
+                <p className="muted empty-feed">{t("watchlist.noMatches")}</p>
+              )}
             </div>
           </section>
         </div>
@@ -163,7 +182,9 @@ export function Watchlist() {
               className={`chip${watchlist.includes(model.slug) ? " active" : ""}`}
               onClick={() =>
                 setWatchlist((prev) =>
-                  prev.includes(model.slug) ? prev.filter((s) => s !== model.slug) : [...prev, model.slug],
+                  prev.includes(model.slug)
+                    ? prev.filter((s) => s !== model.slug)
+                    : [...prev, model.slug],
                 )
               }
             >

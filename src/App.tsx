@@ -1,20 +1,41 @@
+import { lazy, Suspense } from "react";
 import { Layout } from "./components/Layout";
+import { useI18n } from "./i18n";
 import { useRoute } from "./lib/router";
-import { Home } from "./pages/Home";
-import { Models } from "./pages/Models";
-import { LocalModels } from "./pages/LocalModels";
-import { QuantizedModels } from "./pages/QuantizedModels";
-import { Cyber } from "./pages/Cyber";
-import { ModelDetail } from "./pages/ModelDetail";
-import { Fit } from "./pages/Fit";
-import { Hardware } from "./pages/Hardware";
-import { Compare } from "./pages/Compare";
-import { Watchlist } from "./pages/Watchlist";
-import { Sources } from "./pages/Sources";
-import { Alerts } from "./pages/Alerts";
-import { About } from "./pages/About";
-import { Settings } from "./pages/Settings";
-import { NotFound } from "./pages/NotFound";
+
+const Home = lazy(() => import("./pages/Home").then((module) => ({ default: module.Home })));
+const Models = lazy(() => import("./pages/Models").then((module) => ({ default: module.Models })));
+const LocalModels = lazy(() =>
+  import("./pages/LocalModels").then((module) => ({ default: module.LocalModels })),
+);
+const QuantizedModels = lazy(() =>
+  import("./pages/QuantizedModels").then((module) => ({ default: module.QuantizedModels })),
+);
+const Cyber = lazy(() => import("./pages/Cyber").then((module) => ({ default: module.Cyber })));
+const ModelDetail = lazy(() =>
+  import("./pages/ModelDetail").then((module) => ({ default: module.ModelDetail })),
+);
+const Fit = lazy(() => import("./pages/Fit").then((module) => ({ default: module.Fit })));
+const Hardware = lazy(() =>
+  import("./pages/Hardware").then((module) => ({ default: module.Hardware })),
+);
+const Compare = lazy(() =>
+  import("./pages/Compare").then((module) => ({ default: module.Compare })),
+);
+const Watchlist = lazy(() =>
+  import("./pages/Watchlist").then((module) => ({ default: module.Watchlist })),
+);
+const Sources = lazy(() =>
+  import("./pages/Sources").then((module) => ({ default: module.Sources })),
+);
+const Alerts = lazy(() => import("./pages/Alerts").then((module) => ({ default: module.Alerts })));
+const About = lazy(() => import("./pages/About").then((module) => ({ default: module.About })));
+const Settings = lazy(() =>
+  import("./pages/Settings").then((module) => ({ default: module.Settings })),
+);
+const NotFound = lazy(() =>
+  import("./pages/NotFound").then((module) => ({ default: module.NotFound })),
+);
 
 function renderRoute(path: string) {
   if (path === "/" || path === "") return <Home />;
@@ -22,7 +43,9 @@ function renderRoute(path: string) {
   if (path === "/models/local") return <LocalModels />;
   if (path === "/models/quantized") return <QuantizedModels />;
   if (path === "/models/cyber") return <Cyber />;
-  if (path.startsWith("/models/")) return <ModelDetail slug={decodeURIComponent(path.slice("/models/".length))} />;
+  if (path.startsWith("/models/")) {
+    return <ModelDetail slug={decodeURIComponent(path.slice("/models/".length))} />;
+  }
   if (path === "/fit") return <Fit />;
   if (path === "/hardware") return <Hardware />;
   if (path === "/compare") return <Compare />;
@@ -34,7 +57,20 @@ function renderRoute(path: string) {
   return <NotFound />;
 }
 
+function RouteFallback() {
+  const { t } = useI18n();
+  return (
+    <div className="route-loading" role="status" aria-live="polite">
+      {t("common.loading")}
+    </div>
+  );
+}
+
 export function App() {
   const route = useRoute();
-  return <Layout>{renderRoute(route.path)}</Layout>;
+  return (
+    <Layout>
+      <Suspense fallback={<RouteFallback />}>{renderRoute(route.path)}</Suspense>
+    </Layout>
+  );
 }

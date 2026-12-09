@@ -121,7 +121,10 @@ export function Hardware() {
                 <td>
                   <div className="device-name">
                     <span>
-                      <Icon name={device.unified ? "memory" : device.kind === "cpu" ? "cpu" : "zap"} size={15} />
+                      <Icon
+                        name={device.unified ? "memory" : device.kind === "cpu" ? "cpu" : "zap"}
+                        size={15}
+                      />
                     </span>
                     <div>
                       <strong>{device.name}</strong>

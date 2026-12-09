@@ -1,5 +1,11 @@
 import { useMemo, useState } from "react";
-import { categoryCounts, modelCategories, modelCategoryOrder, models, vendors } from "../data/models";
+import {
+  categoryCounts,
+  modelCategories,
+  modelCategoryOrder,
+  models,
+  vendors,
+} from "../data/models";
 import { useI18n } from "../i18n";
 import { Icon } from "../components/Icon";
 import { ModelsTabs } from "../components/ModelsTabs";
@@ -9,7 +15,7 @@ import type { ModelCategory, Task } from "../data/types";
 type SortKey = "quality" | "newest" | "params" | "context";
 
 export function Models() {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const [query, setQuery] = useState("");
   const [vendor, setVendor] = useState("all");
   const [openness, setOpenness] = useState("all");
@@ -22,7 +28,9 @@ export function Models() {
     const q = query.trim().toLowerCase();
     const list = models.filter((m) => {
       if (q) {
-        const haystack = [m.name, m.vendor, m.family, m.slug, m.license, ...m.tags].join(" ").toLowerCase();
+        const haystack = [m.name, m.vendor, m.family, m.slug, m.license, ...m.tags]
+          .join(" ")
+          .toLowerCase();
         if (!haystack.includes(q)) return false;
       }
       if (vendor !== "all" && m.vendor !== vendor) return false;
@@ -81,7 +89,11 @@ export function Models() {
             aria-label={t("common.search")}
           />
           {query && (
-            <button className="icon-btn small" onClick={() => setQuery("")} aria-label={t("common.reset")}>
+            <button
+              className="icon-btn small"
+              onClick={() => setQuery("")}
+              aria-label={t("common.reset")}
+            >
               <Icon name="close" size={15} />
             </button>
           )}
@@ -111,7 +123,10 @@ export function Models() {
 
           <label>
             <span>{t("models.category")}</span>
-            <select value={category} onChange={(e) => setCategory(e.target.value as "all" | ModelCategory)}>
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value as "all" | ModelCategory)}
+            >
               <option value="all">{t("models.categoryAll")}</option>
               {modelCategoryOrder.map((item) => (
                 <option key={item} value={item}>

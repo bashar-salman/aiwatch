@@ -50,14 +50,17 @@ export function Cyber() {
       .sort((a, b) => b.updated.localeCompare(a.updated));
   }, [query, kind, focus]);
 
-  const kindLabel = (id: SecurityKind) => securityKinds.find((item) => item.id === id)?.label[locale] ?? id;
-  const focusLabel = (id: SecurityFocus) => securityFocusAreas.find((item) => item.id === id)?.label[locale] ?? id;
+  const kindLabel = (id: SecurityKind) =>
+    securityKinds.find((item) => item.id === id)?.label[locale] ?? id;
+  const focusLabel = (id: SecurityFocus) =>
+    securityFocusAreas.find((item) => item.id === id)?.label[locale] ?? id;
 
   const updatedLabel = (value: string) => {
     const [year, month] = value.split("-").map(Number);
-    return new Intl.DateTimeFormat(locale === "ar" ? "ar" : "en", { month: "short", year: "numeric" }).format(
-      new Date(year, month - 1, 1),
-    );
+    return new Intl.DateTimeFormat(locale === "ar" ? "ar" : "en", {
+      month: "short",
+      year: "numeric",
+    }).format(new Date(year, month - 1, 1));
   };
 
   const reset = () => {
@@ -178,14 +181,21 @@ export function Cyber() {
               aria-label={t("common.search")}
             />
             {query && (
-              <button className="icon-btn small" onClick={() => setQuery("")} aria-label={t("common.reset")}>
+              <button
+                className="icon-btn small"
+                onClick={() => setQuery("")}
+                aria-label={t("common.reset")}
+              >
                 <Icon name="close" size={15} />
               </button>
             )}
           </div>
 
           <div className="chip-row">
-            <button className={`chip${kind === "all" ? " active" : ""}`} onClick={() => setKind("all")}>
+            <button
+              className={`chip${kind === "all" ? " active" : ""}`}
+              onClick={() => setKind("all")}
+            >
               {t("common.all")}
               <span className="chip-count">{securityEntries.length}</span>
             </button>
@@ -204,7 +214,10 @@ export function Cyber() {
           <div className="filter-grid compact-filter-grid cyber-focus-row">
             <label>
               <span>{t("cyber.focus")}</span>
-              <select value={focus} onChange={(e) => setFocus(e.target.value as SecurityFocus | "all")}>
+              <select
+                value={focus}
+                onChange={(e) => setFocus(e.target.value as SecurityFocus | "all")}
+              >
                 <option value="all">{t("cyber.allFocus")}</option>
                 {securityFocusAreas.map((item) => (
                   <option key={item.id} value={item.id}>
@@ -282,7 +295,12 @@ export function Cyber() {
                   <span className="security-meta">
                     {entry.license} · {t("cyber.updated", { date: updatedLabel(entry.updated) })}
                   </span>
-                  <a href={entry.url} target="_blank" rel="noreferrer noopener" className="text-link">
+                  <a
+                    href={entry.url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="text-link"
+                  >
                     {t("cyber.visit")} <Icon name="external" size={12} />
                   </a>
                 </div>

@@ -11,9 +11,9 @@
   font-weight: 400 700;
   font-display: swap;
   src: url("./fonts/inter-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -80,9 +80,11 @@
   --radius-lg: 20px;
   --radius-pill: 999px;
 
-  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Cairo",
-    "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --font-sans:
+    "Inter", "Segoe UI", system-ui, -apple-system, "Cairo", "Noto Naskh Arabic", "Noto Sans Arabic",
+    Tahoma, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   --header-h: 68px;
   --page-max: 1240px;
@@ -153,8 +155,7 @@ body {
   min-height: 100vh;
   background:
     radial-gradient(1200px 700px at 82% -8%, rgba(125, 108, 255, 0.16), transparent 60%),
-    radial-gradient(900px 600px at 6% 4%, rgba(34, 211, 238, 0.1), transparent 55%),
-    var(--bg);
+    radial-gradient(900px 600px at 6% 4%, rgba(34, 211, 238, 0.1), transparent 55%), var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 15px;
@@ -166,8 +167,7 @@ body {
 :root[data-theme="light"] body {
   background:
     radial-gradient(1100px 650px at 86% -10%, rgba(100, 85, 232, 0.12), transparent 60%),
-    radial-gradient(800px 520px at 4% 2%, rgba(8, 145, 178, 0.08), transparent 55%),
-    var(--bg);
+    radial-gradient(800px 520px at 4% 2%, rgba(8, 145, 178, 0.08), transparent 55%), var(--bg);
 }
 
 h1,
@@ -519,7 +519,9 @@ kbd {
   color: var(--muted);
   font-size: 0.88rem;
   font-weight: 550;
-  transition: color 0.16s ease, background 0.16s ease;
+  transition:
+    color 0.16s ease,
+    background 0.16s ease;
 }
 
 .nav-link:hover {
@@ -558,7 +560,10 @@ kbd {
   border-radius: 10px;
   background: transparent;
   color: var(--muted);
-  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+  transition:
+    color 0.16s ease,
+    background 0.16s ease,
+    border-color 0.16s ease;
 }
 
 .icon-btn:hover {
@@ -630,7 +635,9 @@ kbd {
   color: var(--muted);
   font-size: 0.8rem;
   font-weight: 600;
-  transition: color 0.16s ease, background 0.16s ease;
+  transition:
+    color 0.16s ease,
+    background 0.16s ease;
 }
 
 .lang-btn:hover {
@@ -760,8 +767,12 @@ kbd {
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
-  transition: transform 0.13s ease, background 0.16s ease, border-color 0.16s ease,
-    box-shadow 0.16s ease, color 0.16s ease;
+  transition:
+    transform 0.13s ease,
+    background 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    color 0.16s ease;
 }
 
 .btn:active {
@@ -955,7 +966,10 @@ kbd {
   flex-direction: column;
   gap: 12px;
   padding: 18px;
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease,
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
     background 0.16s ease;
 }
 
@@ -1138,7 +1152,9 @@ kbd {
   font-size: 0.81rem;
   font-weight: 550;
   white-space: nowrap;
-  transition: color 0.16s ease, background 0.16s ease;
+  transition:
+    color 0.16s ease,
+    background 0.16s ease;
 }
 
 .models-tab:hover {
@@ -1215,7 +1231,10 @@ kbd {
   flex-direction: column;
   gap: 11px;
   padding: 18px;
-  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    transform 0.16s ease;
 }
 
 .local-card:hover,
@@ -1769,7 +1788,9 @@ kbd {
   align-items: flex-start;
   gap: 13px;
   padding: 15px 17px;
-  transition: border-color 0.16s ease, background 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease;
 }
 
 .alert-card:hover {
@@ -2172,7 +2193,10 @@ kbd {
   gap: 10px;
   padding: 18px;
   overflow: hidden;
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .quick-card:hover {
@@ -2446,7 +2470,9 @@ kbd {
   border: 1px solid var(--border);
   background: var(--bg-soft);
   color: var(--muted);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .search-field:focus-within {
@@ -2508,7 +2534,9 @@ kbd {
   color: var(--text);
   outline: 0;
   font-size: 0.85rem;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .filter-grid select:focus,
@@ -3372,7 +3400,9 @@ input[type="range"] {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .rec-card:hover {
@@ -4123,7 +4153,10 @@ input[type="range"] {
   flex-direction: column;
   gap: 9px;
   padding: 16px;
-  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    transform 0.16s ease;
 }
 
 .source-card:hover {
@@ -5070,4 +5103,61 @@ input[type="range"] {
     text-decoration: none;
     color: inherit;
   }
+}
+
+/* --------------------------------------------------------------------------
+   Error boundary and route loading
+   -------------------------------------------------------------------------- */
+
+.error-boundary {
+  display: grid;
+  place-items: center;
+  min-height: 70vh;
+  padding: 24px;
+}
+
+.error-boundary-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 520px;
+  padding: 28px;
+}
+
+.error-boundary-card h1 {
+  font-size: 1.35rem;
+}
+
+.error-boundary-card p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.error-boundary-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(248, 113, 113, 0.12);
+  color: var(--red);
+}
+
+.route-loading {
+  display: grid;
+  place-items: center;
+  min-height: 50vh;
+  color: var(--muted);
+  gap: 10px;
+}
+
+.route-loading::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--border);
+  border-block-start-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
 }

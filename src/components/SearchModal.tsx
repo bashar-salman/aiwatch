@@ -47,9 +47,7 @@ export function SearchModal({ open, onClose }: Props) {
           [m.name, m.vendor, m.family, m.slug, ...m.tags].join(" ").toLowerCase().includes(q),
         )
         .slice(0, 6),
-      devices: devices
-        .filter((d) => `${d.vendor} ${d.name}`.toLowerCase().includes(q))
-        .slice(0, 4),
+      devices: devices.filter((d) => `${d.vendor} ${d.name}`.toLowerCase().includes(q)).slice(0, 4),
       sources: sources
         .filter((s) => `${s.name} ${s.description[locale]} ${s.category}`.toLowerCase().includes(q))
         .slice(0, 4),

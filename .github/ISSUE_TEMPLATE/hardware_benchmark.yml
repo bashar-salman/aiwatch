@@ -1,0 +1,71 @@
+name: Hardware benchmark
+description: Share a real tokens/sec result so fit estimates can be verified.
+title: "[Benchmark]: "
+labels: ["benchmark", "data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Real measurements make AIWatch more useful. Please share enough detail
+        that another person could reproduce the result.
+  - type: input
+    id: model
+    attributes:
+      label: Model and quantization
+      placeholder: "Qwen4-35B-A3B Q4_K_M"
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime and version
+      placeholder: "Ollama 0.6.2 / llama.cpp b4567 / vLLM 0.8.0"
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware
+      placeholder: |
+        CPU:
+        RAM:
+        GPU and VRAM:
+        Storage:
+        OS:
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Context length and batch
+      placeholder: "8192 tokens, batch 1"
+    validations:
+      required: true
+  - type: input
+    id: speed
+    attributes:
+      label: Measured tokens/sec
+      placeholder: "42.5"
+    validations:
+      required: true
+  - type: input
+    id: ttft
+    attributes:
+      label: Time to first token (ms)
+      placeholder: "350"
+  - type: textarea
+    id: method
+    attributes:
+      label: Method
+      description: Prompt, warm-up, repetitions, power mode and anything unusual.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: The result is from my own hardware, not a copied review.
+          required: true
+        - label: I included enough detail to reproduce the measurement.
+          required: true

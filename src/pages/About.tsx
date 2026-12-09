@@ -23,7 +23,11 @@ export function About() {
 
   return (
     <div className="page about-page">
-      <PageHeader eyebrow={t("nav.about")} title={t("about.title")} subtitle={t("app.description")} />
+      <PageHeader
+        eyebrow={t("nav.about")}
+        title={t("about.title")}
+        subtitle={t("app.description")}
+      />
 
       <section className="about-hero card">
         <div className="about-hero-main">
@@ -37,7 +41,12 @@ export function About() {
                 <Icon name="mail" size={15} />
                 {FOUNDER_EMAIL}
               </a>
-              <a className="btn btn-ghost btn-small" href={REPO} target="_blank" rel="noreferrer noopener">
+              <a
+                className="btn btn-ghost btn-small"
+                href={REPO}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
                 <Icon name="github" size={15} />
                 {t("about.sourceCode")}
               </a>
@@ -112,7 +121,12 @@ export function About() {
       <section className="section card about-guides">
         <SectionHeading title={t("about.guideTitle")} subtitle={t("about.guideDesc")} />
         <div className="guide-grid">
-          <a className="guide-card" href={`${docsBase}AIWatch-User-Guide-EN.pdf`} target="_blank" rel="noreferrer noopener">
+          <a
+            className="guide-card"
+            href={`${docsBase}AIWatch-User-Guide-EN.pdf`}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
             <Icon name="book" size={22} />
             <span>
               <strong>{t("about.guideEn")}</strong>
@@ -120,7 +134,12 @@ export function About() {
             </span>
             <Icon name="download" size={17} />
           </a>
-          <a className="guide-card" href={`${docsBase}AIWatch-User-Guide-AR.pdf`} target="_blank" rel="noreferrer noopener">
+          <a
+            className="guide-card"
+            href={`${docsBase}AIWatch-User-Guide-AR.pdf`}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
             <Icon name="book" size={22} />
             <span>
               <strong>{t("about.guideAr")}</strong>
@@ -139,7 +158,12 @@ export function About() {
             <a className="btn btn-primary btn-small" href={`mailto:${FOUNDER_EMAIL}`}>
               <Icon name="mail" size={15} /> {FOUNDER_EMAIL}
             </a>
-            <a className="btn btn-ghost btn-small" href={`${REPO}/issues`} target="_blank" rel="noreferrer noopener">
+            <a
+              className="btn btn-ghost btn-small"
+              href={`${REPO}/issues`}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
               <Icon name="alert" size={15} /> {t("about.reportIssue")}
             </a>
             <Link className="btn btn-ghost btn-small" to="/sources">

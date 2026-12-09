@@ -21,7 +21,6 @@ import { Icon, type IconName } from "../components/Icon";
 import {
   Badge,
   ConfidenceBadge,
-  CopyButton,
   MemoryBar,
   PageHeader,
   ScoreBar,
@@ -36,7 +35,11 @@ interface SavedProfile {
   at: string;
 }
 
-const TASK_OPTIONS: { id: Task; labelKey: Parameters<ReturnType<typeof useI18n>["t"]>[0]; icon: IconName }[] = [
+const TASK_OPTIONS: {
+  id: Task;
+  labelKey: Parameters<ReturnType<typeof useI18n>["t"]>[0];
+  icon: IconName;
+}[] = [
   { id: "chat", labelKey: "fit.taskChat", icon: "models" },
   { id: "coding", labelKey: "fit.taskCoding", icon: "layers" },
   { id: "rag", labelKey: "fit.taskRag", icon: "database" },
@@ -80,7 +83,11 @@ export function Fit() {
       p.contextTokens >= 512 &&
       p.maxDownloadGb >= 1 &&
       i.gpus.every((g) => g.count >= 1 && g.vramGb >= 0) &&
-      (i.gpus.length === 0 || i.gpus.every((g) => g.vramGb > 0 || g.id === "cpu_ddr4" || g.id === "cpu_ddr5" || g.id === "cpu_ddr5_quad"));
+      (i.gpus.length === 0 ||
+        i.gpus.every(
+          (g) =>
+            g.vramGb > 0 || g.id === "cpu_ddr4" || g.id === "cpu_ddr5" || g.id === "cpu_ddr5_quad",
+        ));
     if (!valid) {
       setError(t("fit.validation"));
       return false;
@@ -166,7 +173,8 @@ export function Fit() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [route.query.toString()]);
 
-  const taskLabel = (task: Task) => t(TASK_OPTIONS.find((o) => o.id === task)?.labelKey ?? "fit.taskChat");
+  const taskLabel = (task: Task) =>
+    t(TASK_OPTIONS.find((o) => o.id === task)?.labelKey ?? "fit.taskChat");
   const osLabel = (os: HardwareInput["os"]) =>
     os === "linux"
       ? t("fit.linux")
@@ -227,11 +235,21 @@ export function Fit() {
 
   const chooseGpuDevice = (index: number, deviceId: string) => {
     if (deviceId === "custom") {
-      updateGpu(index, { id: "custom", name: t("fit.customGpu"), vramGb: 16, bandwidthGbs: 600, unified: false });
+      updateGpu(index, {
+        id: "custom",
+        name: t("fit.customGpu"),
+        vramGb: 16,
+        bandwidthGbs: 600,
+        unified: false,
+      });
       return;
     }
     if (deviceId === "none") {
-      setInput((prev) => ({ ...prev, gpus: prev.gpus.filter((_, i) => i !== index), unifiedMemory: false }));
+      setInput((prev) => ({
+        ...prev,
+        gpus: prev.gpus.filter((_, i) => i !== index),
+        unifiedMemory: false,
+      }));
       return;
     }
     const device = deviceById(deviceId);
@@ -368,7 +386,12 @@ export function Fit() {
                 <span>{t("fit.deviceType")}</span>
                 <select
                   value={input.deviceType}
-                  onChange={(e) => setInput({ ...input, deviceType: e.target.value as HardwareInput["deviceType"] })}
+                  onChange={(e) =>
+                    setInput({
+                      ...input,
+                      deviceType: e.target.value as HardwareInput["deviceType"],
+                    })
+                  }
                 >
                   <option value="desktop">{t("fit.desktop")}</option>
                   <option value="laptop">{t("fit.laptop")}</option>
@@ -381,7 +404,9 @@ export function Fit() {
                 <span>{t("fit.os")}</span>
                 <select
                   value={input.os}
-                  onChange={(e) => setInput({ ...input, os: e.target.value as HardwareInput["os"] })}
+                  onChange={(e) =>
+                    setInput({ ...input, os: e.target.value as HardwareInput["os"] })
+                  }
                 >
                   <option value="linux">{t("fit.linux")}</option>
                   <option value="windows">{t("fit.windows")}</option>
@@ -476,7 +501,12 @@ export function Fit() {
                   </label>
                   <button
                     className="icon-btn danger"
-                    onClick={() => setInput((prev) => ({ ...prev, gpus: prev.gpus.filter((_, i) => i !== index) }))}
+                    onClick={() =>
+                      setInput((prev) => ({
+                        ...prev,
+                        gpus: prev.gpus.filter((_, i) => i !== index),
+                      }))
+                    }
                     aria-label={t("fit.removeGpu")}
                     title={t("fit.removeGpu")}
                   >
@@ -499,7 +529,10 @@ export function Fit() {
             <div className="field-grid three">
               <label className="field">
                 <span>{t("fit.cpuModel")}</span>
-                <input value={input.cpu} onChange={(e) => setInput({ ...input, cpu: e.target.value })} />
+                <input
+                  value={input.cpu}
+                  onChange={(e) => setInput({ ...input, cpu: e.target.value })}
+                />
               </label>
               <label className="field">
                 <span>{t("fit.cores")}</span>
@@ -581,7 +614,9 @@ export function Fit() {
                 min={0}
                 max={100}
                 value={Math.round(prefs.qualityVsSpeed * 100)}
-                onChange={(e) => setPrefs({ ...prefs, qualityVsSpeed: Number(e.target.value) / 100 })}
+                onChange={(e) =>
+                  setPrefs({ ...prefs, qualityVsSpeed: Number(e.target.value) / 100 })
+                }
               />
               <div className="range-labels">
                 <span>{t("fit.speedFirst")}</span>
@@ -708,7 +743,12 @@ export function Fit() {
               <Icon name="zap" size={18} />
               {t("fit.calculate")}
             </button>
-            {dirty && result && <p className="inline-note warn"><Icon name="refresh" size={14} />{t("fit.stale")}</p>}
+            {dirty && result && (
+              <p className="inline-note warn">
+                <Icon name="refresh" size={14} />
+                {t("fit.stale")}
+              </p>
+            )}
           </section>
         </div>
 
@@ -788,7 +828,9 @@ export function Fit() {
                 <Badge tone="blue">{taskLabel(result.preferences.task)}</Badge>
                 <Badge tone="violet">{fmtNum(result.preferences.contextTokens, locale)} ctx</Badge>
                 <Badge tone="default">{result.methodologyVersion}</Badge>
-                <span className="muted">{t("fit.generated", { date: fmtDate(result.generatedAt, locale) })}</span>
+                <span className="muted">
+                  {t("fit.generated", { date: fmtDate(result.generatedAt, locale) })}
+                </span>
               </div>
             </div>
             <div className="results-actions">
@@ -813,7 +855,10 @@ export function Fit() {
               <Icon name="alert" size={32} />
               <h3>{t("fit.noResults")}</h3>
               <p>{t("fit.noResultsHint")}</p>
-              <button className="btn btn-primary" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+              <button
+                className="btn btn-primary"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              >
                 {t("fit.adjustHardware")}
               </button>
             </div>
@@ -823,7 +868,8 @@ export function Fit() {
                 <div>
                   <div className="eyebrow">{t("fit.bestPick")}</div>
                   <h2>
-                    {result.recommendations[0].model.name} · {result.recommendations[0].artifact.quant}
+                    {result.recommendations[0].model.name} ·{" "}
+                    {result.recommendations[0].artifact.quant}
                   </h2>
                 </div>
                 <VerdictBadge verdict={result.recommendations[0].verdict} />
@@ -892,7 +938,9 @@ export function Fit() {
                   <span>
                     <Icon name="minus" size={15} />
                     {t("fit.excludedTitle")}
-                    <Badge tone="default">{t("fit.excludedCount", { n: result.excluded.length })}</Badge>
+                    <Badge tone="default">
+                      {t("fit.excludedCount", { n: result.excluded.length })}
+                    </Badge>
                   </span>
                   <span className="text-link">
                     {showExcluded ? t("fit.hideExcluded") : t("fit.showExcluded")}
@@ -974,7 +1022,8 @@ function RecommendationCard({
               <VerdictBadge verdict={rec.verdict} />
             </div>
             <span className="rec-sub">
-              {rec.artifact.quant} · {rec.artifact.format} · {rec.runtime.name} · {rec.model.license}
+              {rec.artifact.quant} · {rec.artifact.format} · {rec.runtime.name} ·{" "}
+              {rec.model.license}
             </span>
           </div>
         </div>
@@ -1012,18 +1061,38 @@ function RecommendationCard({
             total={memory.totalGb}
           />
           <div className="memory-legend">
-            <span><i className="dot seg-weights" />{t("fit.weights")} <strong>{memory.weightsGb}</strong></span>
-            <span><i className="dot seg-kv" />{t("fit.kvCache")} <strong>{memory.kvGb}</strong></span>
-            <span><i className="dot seg-workspace" />{t("fit.workspace")} <strong>{memory.workspaceGb}</strong></span>
-            <span><i className="dot seg-overhead" />{t("fit.overhead")} <strong>{memory.overheadGb}</strong></span>
-            <span><i className="dot seg-frag" />{t("fit.fragmentation")} <strong>{memory.fragmentationGb}</strong></span>
+            <span>
+              <i className="dot seg-weights" />
+              {t("fit.weights")} <strong>{memory.weightsGb}</strong>
+            </span>
+            <span>
+              <i className="dot seg-kv" />
+              {t("fit.kvCache")} <strong>{memory.kvGb}</strong>
+            </span>
+            <span>
+              <i className="dot seg-workspace" />
+              {t("fit.workspace")} <strong>{memory.workspaceGb}</strong>
+            </span>
+            <span>
+              <i className="dot seg-overhead" />
+              {t("fit.overhead")} <strong>{memory.overheadGb}</strong>
+            </span>
+            <span>
+              <i className="dot seg-frag" />
+              {t("fit.fragmentation")} <strong>{memory.fragmentationGb}</strong>
+            </span>
           </div>
           <div className="memory-total">
-            <span>{t("fit.total")} <strong>{memory.totalGb} GB</strong></span>
             <span>
-              {t("fit.usable")} <strong>{(memory.usableVramGb || memory.usableRamGb).toFixed(1)} GB</strong>
+              {t("fit.total")} <strong>{memory.totalGb} GB</strong>
             </span>
-            <span>{t("fit.download")} <strong>{rec.artifact.sizeGb.toFixed(1)} GB</strong></span>
+            <span>
+              {t("fit.usable")}{" "}
+              <strong>{(memory.usableVramGb || memory.usableRamGb).toFixed(1)} GB</strong>
+            </span>
+            <span>
+              {t("fit.download")} <strong>{rec.artifact.sizeGb.toFixed(1)} GB</strong>
+            </span>
           </div>
         </div>
 
@@ -1098,7 +1167,9 @@ function RecommendationCard({
                 <Icon name="external" size={12} /> {s.name}
               </a>
             ))}
-            {rec.model.benchmarkSource && <span className="muted">{rec.model.benchmarkSource}</span>}
+            {rec.model.benchmarkSource && (
+              <span className="muted">{rec.model.benchmarkSource}</span>
+            )}
           </div>
         </div>
       </details>

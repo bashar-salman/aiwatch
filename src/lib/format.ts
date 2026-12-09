@@ -43,8 +43,12 @@ export function fmtDate(iso: string, locale: Locale): string {
 }
 
 export function fmtRelative(iso: string, locale: Locale): string {
-  const then = parseDate(iso).getTime();
-  const now = Date.now();
+  const thenDate = parseDate(iso);
+  const nowDate = new Date();
+  // Compare calendar days, not elapsed hours, so a date-only value does not
+  // flip to "yesterday" after noon.
+  const then = new Date(thenDate.getFullYear(), thenDate.getMonth(), thenDate.getDate()).getTime();
+  const now = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate()).getTime();
   const days = Math.round((now - then) / 86_400_000);
   if (days <= 0) return locale === "ar" ? "اليوم" : "today";
   if (days === 1) return locale === "ar" ? "أمس" : "yesterday";

@@ -37,6 +37,8 @@ export const en = {
   "common.loading": "Loading…",
   "common.error": "Something went wrong",
   "common.retry": "Retry",
+  "error.body": "An unexpected error stopped this page. Your saved data is safe on this device.",
+  "error.reload": "Reload AIWatch",
   "common.back": "Back",
   "common.next": "Next",
   "common.previous": "Previous",
@@ -80,7 +82,8 @@ export const en = {
 
   // Home
   "home.heroTitle": "Know what changed. Know what fits your machine.",
-  "home.heroSubtitle": "AIWatch tracks AI models, prices and projects — and turns them into a defensible answer for your exact hardware, quantization and task.",
+  "home.heroSubtitle":
+    "AIWatch tracks AI models, prices and projects — and turns them into a defensible answer for your exact hardware, quantization and task.",
   "home.ctaFit": "Find what fits your PC",
   "home.ctaModels": "Browse models",
   "home.ctaSources": "Explore sources",
@@ -90,37 +93,49 @@ export const en = {
   "home.statEvents": "Tracked changes",
   "home.quickTitle": "Start with a decision",
   "home.quickFitTitle": "Hardware Fit",
-  "home.quickFitDesc": "Enter your CPU, RAM and GPU manually and get ranked local models with memory, speed and quality estimates.",
+  "home.quickFitDesc":
+    "Enter your CPU, RAM and GPU manually and get ranked local models with memory, speed and quality estimates.",
   "home.quickCompareTitle": "Compare models",
-  "home.quickCompareDesc": "Put 2–4 models side by side across quality, context, license and price.",
+  "home.quickCompareDesc":
+    "Put 2–4 models side by side across quality, context, license and price.",
   "home.quickWatchTitle": "Watch changes",
-  "home.quickWatchDesc": "Follow models and see releases, price moves and deprecations in one timeline.",
+  "home.quickWatchDesc":
+    "Follow models and see releases, price moves and deprecations in one timeline.",
   "home.quickLocalTitle": "Local releases",
-  "home.quickLocalDesc": "Browse open-weight releases you can download and run, with Q4 sizes and runtime commands.",
+  "home.quickLocalDesc":
+    "Browse open-weight releases you can download and run, with Q4 sizes and runtime commands.",
   "home.quickQuantTitle": "Quantized models",
   "home.quickQuantDesc": "Compare GGUF, MLX, AWQ, GPTQ and FP8 artifacts by size and quality loss.",
   "home.quickCyberTitle": "AI security",
-  "home.quickCyberDesc": "Track the latest security tools, platforms, benchmarks and domain models for AI systems.",
+  "home.quickCyberDesc":
+    "Track the latest security tools, platforms, benchmarks and domain models for AI systems.",
   "home.changesTitle": "What changed",
-  "home.changesSubtitle": "A sample of the change feed. Production AIWatch fills this from sourced ingestion.",
+  "home.changesSubtitle":
+    "A sample of the change feed. Production AIWatch fills this from sourced ingestion.",
   "home.featuredTitle": "Featured for local hardware",
-  "home.featuredSubtitle": "Models that cover the most common VRAM brackets — from 8 GB laptops to 48 GB workstations.",
+  "home.featuredSubtitle":
+    "Models that cover the most common VRAM brackets — from 8 GB laptops to 48 GB workstations.",
   "home.howTitle": "How AIWatch decides",
   "home.howStep1Title": "1 · Describe your machine",
-  "home.howStep1Desc": "CPU, RAM, GPU or unified memory, OS, runtime and storage. Everything is entered manually and stays on your device.",
+  "home.howStep1Desc":
+    "CPU, RAM, GPU or unified memory, OS, runtime and storage. Everything is entered manually and stays on your device.",
   "home.howStep2Title": "2 · Set the job",
-  "home.howStep2Desc": "Coding, chat, RAG, agents, reasoning, multilingual or vision — plus target context and commercial-use needs.",
+  "home.howStep2Desc":
+    "Coding, chat, RAG, agents, reasoning, multilingual or vision — plus target context and commercial-use needs.",
   "home.howStep3Title": "3 · Get an explained ranking",
-  "home.howStep3Desc": "Memory breakdown, tokens/sec range, TTFT, quality delta, license check and a copy-ready command. Every estimate is labelled.",
+  "home.howStep3Desc":
+    "Memory breakdown, tokens/sec range, TTFT, quality delta, license check and a copy-ready command. Every estimate is labelled.",
   "home.liveTitle": "Live AI signals",
   "home.liveDesc": "Fresh stories from Hacker News. Open a link to read the original source.",
   "home.sourcesTitle": "Curated sources",
   "home.sourcesDesc": "Hubs, repositories, benchmarks and publications worth checking every week.",
-  "home.disclaimer": "Local fit estimates are ranges, not guarantees. Drivers, thermals and runtimes change real performance.",
+  "home.disclaimer":
+    "Local fit estimates are ranges, not guarantees. Drivers, thermals and runtimes change real performance.",
 
   // Models
   "models.title": "Model registry",
-  "models.subtitle": "Open-weight and hosted models with versions, context, licenses and seed benchmark indices.",
+  "models.subtitle":
+    "Open-weight and hosted models with versions, context, licenses and seed benchmark indices.",
   "models.searchPlaceholder": "Search by name, vendor, family or tag…",
   "models.filters": "Filters",
   "models.vendor": "Vendor",
@@ -165,7 +180,8 @@ export const en = {
   "models.detailOutput": "Output",
   "models.detailPerMillion": "per 1M tokens",
   "models.detailTags": "Tags",
-  "models.detailBenchmarkNote": "Seed index values for demonstration. Verify against primary benchmark sources before relying on them.",
+  "models.detailBenchmarkNote":
+    "Seed index values for demonstration. Verify against primary benchmark sources before relying on them.",
   "models.detailSize": "Size",
   "models.detailQuant": "Quantization",
   "models.detailFormat": "Format",
@@ -185,7 +201,8 @@ export const en = {
   "models.detailBack": "Back to models",
   "models.detailSpecs": "Specifications",
   "models.detailFormula": "KV formula",
-  "models.detailContextNote": "Maximum context, not effective context. Long-context quality can degrade.",
+  "models.detailContextNote":
+    "Maximum context, not effective context. Long-context quality can degrade.",
 
   // Model discovery tabs and categories
   "models.tabs": "Model views",
@@ -207,7 +224,8 @@ export const en = {
 
   // Local releases
   "local.title": "Local model releases",
-  "local.subtitle": "Open-weight models you can download and run on your own machine, newest first. Sizes are estimated for Q4_K_M unless noted.",
+  "local.subtitle":
+    "Open-weight models you can download and run on your own machine, newest first. Sizes are estimated for Q4_K_M unless noted.",
   "local.count": "{n} local models",
   "local.newest": "Newest release",
   "local.q4": "Smallest Q4_K_M",
@@ -228,12 +246,14 @@ export const en = {
   "local.command": "Quick start",
   "local.released": "Released {date}",
   "local.viewModel": "Model details",
-  "local.note": "Download sizes are modelled from parameter count and bits per weight; actual files vary by runtime and quantization recipe.",
+  "local.note":
+    "Download sizes are modelled from parameter count and bits per weight; actual files vary by runtime and quantization recipe.",
   "local.empty": "No local models match these filters.",
 
   // Quantized models
   "quant.title": "Latest quantized models",
-  "quant.subtitle": "Open-weight models with quantized artifacts for GGUF, MLX, AWQ, GPTQ and FP8, newest first.",
+  "quant.subtitle":
+    "Open-weight models with quantized artifacts for GGUF, MLX, AWQ, GPTQ and FP8, newest first.",
   "quant.count": "{n} quantized models",
   "quant.format": "Format",
   "quant.formatAll": "All formats",
@@ -244,7 +264,8 @@ export const en = {
   "quant.best": "Recommended",
   "quant.released": "Released {date}",
   "quant.quantCount": "{n} quantizations",
-  "quant.note": "Sizes and quality deltas are modelled estimates. Open a model for the full artifact table and primary sources.",
+  "quant.note":
+    "Sizes and quality deltas are modelled estimates. Open a model for the full artifact table and primary sources.",
   "quant.empty": "No quantized models match these filters.",
   "quant.sort": "Sort",
   "quant.sortNewest": "Newest release",
@@ -255,12 +276,15 @@ export const en = {
 
   // AI security
   "cyber.title": "AI security",
-  "cyber.subtitle": "A curated directory of the latest tools, platforms, frameworks, benchmarks and domain models for securing AI systems.",
+  "cyber.subtitle":
+    "A curated directory of the latest tools, platforms, frameworks, benchmarks and domain models for securing AI systems.",
   "cyber.count": "{n} entries",
   "cyber.tools": "Tools & platforms",
-  "cyber.toolsSubtitle": "Defensive and offensive tooling for testing, guarding and governing AI systems.",
+  "cyber.toolsSubtitle":
+    "Defensive and offensive tooling for testing, guarding and governing AI systems.",
   "cyber.models": "Security models",
-  "cyber.modelsSubtitle": "Open-weight models tuned for defensive security and authorised red-team work.",
+  "cyber.modelsSubtitle":
+    "Open-weight models tuned for defensive security and authorised red-team work.",
   "cyber.kind": "Type",
   "cyber.focus": "Focus",
   "cyber.allKinds": "All types",
@@ -270,17 +294,20 @@ export const en = {
   "cyber.commercial": "Commercial",
   "cyber.updated": "Updated {date}",
   "cyber.visit": "Open source",
-  "cyber.note": "Curated seed directory. Verify current capabilities, pricing and licensing with the vendor before adopting a tool.",
+  "cyber.note":
+    "Curated seed directory. Verify current capabilities, pricing and licensing with the vendor before adopting a tool.",
   "cyber.empty": "No entries match these filters.",
   "cyber.live": "Latest AI-security stories",
-  "cyber.liveDesc": "Fresh Hacker News stories about AI security, prompt injection, red teaming and model supply chains.",
+  "cyber.liveDesc":
+    "Fresh Hacker News stories about AI security, prompt injection, red teaming and model supply chains.",
   "cyber.securityModelsCta": "Browse security models",
   "cyber.filterAll": "All",
 
   // Sync and live snapshot
   "sync.snapshot": "Live snapshot",
   "sync.title": "Fresh from your sources",
-  "sync.subtitle": "Fetch the latest models, stories and tool releases from the public source APIs.",
+  "sync.subtitle":
+    "Fetch the latest models, stories and tool releases from the public source APIs.",
   "sync.now": "Sync now",
   "sync.syncing": "Syncing…",
   "sync.never": "No snapshot yet. Run the first sync.",
@@ -319,11 +346,13 @@ export const en = {
   "alerts.syncHint": "Alerts compare each sync with the previous snapshot stored on this device.",
   "alerts.filters": "Alert filters",
   "alerts.open": "Open",
-  "alerts.snapshotHint": "A snapshot is a local cache of the public source feeds. It never uploads your data.",
+  "alerts.snapshotHint":
+    "A snapshot is a local cache of the public source feeds. It never uploads your data.",
 
   // Fit
   "fit.title": "Hardware Fit",
-  "fit.subtitle": "Describe your machine manually. AIWatch estimates memory, speed and quality for open models — and explains every recommendation.",
+  "fit.subtitle":
+    "Describe your machine manually. AIWatch estimates memory, speed and quality for open models — and explains every recommendation.",
   "fit.step1": "Machine",
   "fit.step2": "Workload",
   "fit.step3": "Preferences",
@@ -414,7 +443,8 @@ export const en = {
   "fit.excluded": "Excluded candidates",
   "fit.excludedTitle": "Why other models were excluded",
   "fit.noResults": "Nothing fits this configuration",
-  "fit.noResultsHint": "Try a smaller quantization, a shorter context, or enable offload to system RAM.",
+  "fit.noResultsHint":
+    "Try a smaller quantization, a shorter context, or enable offload to system RAM.",
   "fit.adjustHardware": "Adjust hardware",
   "fit.saveProfile": "Save profile",
   "fit.profileName": "Profile name",
@@ -439,24 +469,30 @@ export const en = {
   "fit.quant": "Quantization",
   "fit.runtimeLabel": "Runtime",
   "fit.moreVram": "More VRAM would unlock larger models or longer context.",
-  "fit.smallerQuant": "A smaller quantization (Q4_K_M or Q3_K_M) reduces memory with a small quality cost.",
+  "fit.smallerQuant":
+    "A smaller quantization (Q4_K_M or Q3_K_M) reduces memory with a small quality cost.",
   "fit.shorterContext": "A shorter context frees KV-cache memory.",
   "fit.commandHint": "Swap the quantization tag if your runtime names files differently.",
   "fit.advanced": "Advanced",
   "fit.exactGpu": "Exact GPU",
   "fit.presetHint": "Presets fill the form; you can edit every value afterwards.",
   "fit.gpuHelp": "Choose a catalog GPU or enter custom VRAM and bandwidth.",
-  "fit.unifiedHelp": "Apple Silicon and APUs share memory between CPU and GPU. Usable memory is limited by the wired-memory limit.",
+  "fit.unifiedHelp":
+    "Apple Silicon and APUs share memory between CPU and GPU. Usable memory is limited by the wired-memory limit.",
   "fit.ramHelp": "Leave room for the OS: AIWatch uses a usable ratio, not 100% of RAM.",
   "fit.contextHelp": "Longer context grows the KV cache and lowers speed.",
   "fit.taskHelp": "The task selects which benchmark and quality delta are used for ranking.",
   "fit.qualityHelp": "Shifts weight between task quality and throughput in the utility score.",
   "fit.commercialHelp": "Filters out licenses that forbid commercial use.",
   "fit.languageSupport": "Language fit",
-  "fit.estimateNote": "All figures are estimates from the memory and bandwidth models in the methodology.",
-  "fit.recommendationReason": "{model} scores {score}/100 for {task} on this machine, with {fit} fit and about {speed} tokens/sec.",
-  "fit.offloadNote": "Part of the model will run from system RAM. Expect a significant speed penalty.",
-  "fit.originalNote": "An original-precision artifact fits, but a quantized build leaves more headroom.",
+  "fit.estimateNote":
+    "All figures are estimates from the memory and bandwidth models in the methodology.",
+  "fit.recommendationReason":
+    "{model} scores {score}/100 for {task} on this machine, with {fit} fit and about {speed} tokens/sec.",
+  "fit.offloadNote":
+    "Part of the model will run from system RAM. Expect a significant speed penalty.",
+  "fit.originalNote":
+    "An original-precision artifact fits, but a quantized build leaves more headroom.",
   "fit.cpuNote": "CPU-only inference is bandwidth-bound; small models and short context work best.",
   "fit.noGpuNote": "No GPU selected — using CPU-only mode.",
   "fit.excludedReasonMemory": "Needs about {need} GB; this machine provides about {have} GB.",
@@ -474,7 +510,8 @@ export const en = {
   "fit.savedAt": "Saved {date}",
   "fit.load": "Load",
   "fit.noSaved": "No saved profiles yet.",
-  "fit.validation": "Check the highlighted values: RAM must be at least 2 GB, context at least 512 tokens, and GPU count at least 1.",
+  "fit.validation":
+    "Check the highlighted values: RAM must be at least 2 GB, context at least 512 tokens, and GPU count at least 1.",
   "fit.shareCopied": "Share link copied.",
   "fit.shareFailed": "Could not copy the link.",
   "fit.customGpu": "Custom GPU",
@@ -504,7 +541,8 @@ export const en = {
 
   // Hardware
   "hardware.title": "Hardware catalog",
-  "hardware.subtitle": "Reference devices used by the fit engine. Pick one to start a fit or inspect its specs.",
+  "hardware.subtitle":
+    "Reference devices used by the fit engine. Pick one to start a fit or inspect its specs.",
   "hardware.catalog": "Devices",
   "hardware.gpus": "GPUs",
   "hardware.unified": "Unified memory",
@@ -522,8 +560,10 @@ export const en = {
   "hardware.server": "Workstation & server",
   "hardware.deviceCount": "{n} devices",
   "hardware.choose": "Check models for this device",
-  "hardware.bandwidthNote": "Decode speed is bounded by memory bandwidth. Higher is better for large models.",
-  "hardware.unifiedNote": "Unified memory is shared with the OS; the fit engine applies a usable ratio.",
+  "hardware.bandwidthNote":
+    "Decode speed is bounded by memory bandwidth. Higher is better for large models.",
+  "hardware.unifiedNote":
+    "Unified memory is shared with the OS; the fit engine applies a usable ratio.",
 
   // Compare
   "compare.title": "Compare models",
@@ -555,13 +595,16 @@ export const en = {
   "compare.best": "Best",
   "compare.notComparable": "Different modalities",
   "compare.apiOnly": "API only",
-  "compare.note": "Highlighted cells are the best value in each row. Missing data is shown explicitly, never imputed.",
+  "compare.note":
+    "Highlighted cells are the best value in each row. Missing data is shown explicitly, never imputed.",
 
   // Watchlist
   "watchlist.title": "Watchlist",
-  "watchlist.subtitle": "Entities you follow and the changes that matter. Stored locally in this browser.",
+  "watchlist.subtitle":
+    "Entities you follow and the changes that matter. Stored locally in this browser.",
   "watchlist.empty": "Your watchlist is empty",
-  "watchlist.emptyHint": "Open a model and press Watch to start tracking releases, prices and deprecations.",
+  "watchlist.emptyHint":
+    "Open a model and press Watch to start tracking releases, prices and deprecations.",
   "watchlist.addFromModels": "Browse models",
   "watchlist.events": "Recent changes",
   "watchlist.clear": "Clear watchlist",
@@ -577,18 +620,21 @@ export const en = {
   "watchlist.deprecation": "Deprecation",
   "watchlist.project": "Project",
   "watchlist.allTypes": "All types",
-  "watchlist.sampleNote": "The feed shown here is seed data. Live alerts require the hosted AIWatch service.",
+  "watchlist.sampleNote":
+    "The feed shown here is seed data. Live alerts require the hosted AIWatch service.",
   "watchlist.matches": "{n} matching changes",
   "watchlist.noMatches": "No changes match these filters.",
   "watchlist.followed": "{n} followed",
   "watchlist.manage": "Manage",
   "watchlist.openModel": "Open model",
   "watchlist.markAll": "Mark all as read",
-  "watchlist.alertNote": "Email and webhook alerts are part of the hosted product; this offline build stores your watchlist locally.",
+  "watchlist.alertNote":
+    "Email and webhook alerts are part of the hosted product; this offline build stores your watchlist locally.",
 
   // Sources
   "sources.title": "Signal sources",
-  "sources.subtitle": "A curated map of where AI releases, prices, benchmarks, code and hardware data actually appear.",
+  "sources.subtitle":
+    "A curated map of where AI releases, prices, benchmarks, code and hardware data actually appear.",
   "sources.categories": "Categories",
   "sources.addSource": "Add your own source",
   "sources.name": "Name",
@@ -606,7 +652,8 @@ export const en = {
   "sources.liveNews": "Live AI news",
   "sources.liveDesc": "Fetched from the public Hacker News API when you are online.",
   "sources.refresh": "Refresh",
-  "sources.errorLive": "Could not reach the live feed. Check your connection; the curated links below still work.",
+  "sources.errorLive":
+    "Could not reach the live feed. Check your connection; the curated links below still work.",
   "sources.securityNote": "Only open links you trust. AIWatch does not host third-party content.",
   "sources.formName": "Source name",
   "sources.formUrl": "https://example.com/feed",
@@ -626,30 +673,38 @@ export const en = {
   "about.builtWith": "Built with",
   "about.version": "Version",
   "about.methodologyTitle": "Methodology, in one page",
-  "about.methodologyBody": "Fit recommendations combine a transparent memory model (weights + KV cache + workspace + runtime overhead + fragmentation), a bandwidth-bound decode estimate, a task-specific quality score, and a license check. Every number is labelled Measured, Calibrated or Estimated. The engine never outputs a single \"best model\" without a task and hardware context, and it always explains exclusions.",
+  "about.methodologyBody":
+    'Fit recommendations combine a transparent memory model (weights + KV cache + workspace + runtime overhead + fragmentation), a bandwidth-bound decode estimate, a task-specific quality score, and a license check. Every number is labelled Measured, Calibrated or Estimated. The engine never outputs a single "best model" without a task and hardware context, and it always explains exclusions.',
   "about.dataTitle": "About the data",
-  "about.dataBody": "This repository ships a seed registry for demonstration: model specifications, device specs and benchmark indices. They are curated approximations, not live measurements. Before using AIWatch for a real purchase or deployment, verify values against primary sources linked on each page. The Sources section lists the places to check.",
+  "about.dataBody":
+    "This repository ships a seed registry for demonstration: model specifications, device specs and benchmark indices. They are curated approximations, not live measurements. Before using AIWatch for a real purchase or deployment, verify values against primary sources linked on each page. The Sources section lists the places to check.",
   "about.privacyTitle": "Privacy",
-  "about.privacyBody": "This offline build stores hardware profiles, watchlists and language preference in your browser's local storage. Nothing is uploaded. The only network request is the optional live Hacker News panel on the Sources page.",
+  "about.privacyBody":
+    "This offline build stores hardware profiles, watchlists and language preference in your browser's local storage. Nothing is uploaded. The only network request is the optional live Hacker News panel on the Sources page.",
   "about.licenseTitle": "License",
-  "about.licenseBody": "AIWatch is released under the MIT License. You may use, modify and distribute it with attribution. Model names and trademarks belong to their respective owners and are used nominatively.",
+  "about.licenseBody":
+    "AIWatch is released under the MIT License. You may use, modify and distribute it with attribution. Model names and trademarks belong to their respective owners and are used nominatively.",
   "about.disclaimerTitle": "Disclaimer",
-  "about.disclaimerBody": "Estimates are not guarantees. Real performance varies with drivers, thermals, runtime versions and workload. Benchmark indices are seed values, not vendor claims. AIWatch is independent and accepts no payment for ranking.",
+  "about.disclaimerBody":
+    "Estimates are not guarantees. Real performance varies with drivers, thermals, runtime versions and workload. Benchmark indices are seed values, not vendor claims. AIWatch is independent and accepts no payment for ranking.",
   "about.guideTitle": "User guide",
   "about.guideDesc": "Download the full guide in English or Arabic (PDF).",
   "about.guideEn": "English guide (PDF)",
   "about.guideAr": "Arabic guide (PDF)",
   "about.sourceCode": "Source code",
   "about.reportIssue": "Report an issue",
-  "about.credits": "Built with React, TypeScript and Vite. Packaging scripts for .deb and .apk are included in the repository.",
-  "about.thanks": "Thanks to the open-source AI community whose tools and documentation make local inference possible.",
+  "about.credits":
+    "Built with React, TypeScript and Vite. Packaging scripts for .deb and .apk are included in the repository.",
+  "about.thanks":
+    "Thanks to the open-source AI community whose tools and documentation make local inference possible.",
   "about.contactNote": "For partnerships, corrections or press, email the founder directly.",
   "about.statsTitle": "Project at a glance",
   "about.guideNote": "The PDFs are included in the docs folder and in the installed app.",
 
   // Settings
   "settings.title": "Settings",
-  "settings.subtitle": "Language, appearance and local data. Everything here is stored on this device.",
+  "settings.subtitle":
+    "Language, appearance and local data. Everything here is stored on this device.",
   "settings.appearance": "Appearance",
   "settings.language": "Language",
   "settings.arabic": "العربية",

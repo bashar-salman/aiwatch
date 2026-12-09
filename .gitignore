@@ -2,9 +2,17 @@ node_modules/
 dist/
 build/
 release/
+coverage/
+playwright-report/
+test-results/
 *.tsbuildinfo
 *.local
 .DS_Store
+
+# TypeScript should never emit next to sources; keep accidental output out.
+src/**/*.js
+src/**/*.jsx
+src/**/*.js.map
 android-sdk/
 android-build/
 packaging/android/.tooling/

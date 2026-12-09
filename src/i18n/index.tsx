@@ -24,7 +24,8 @@ function readInitialLocale(): Locale {
   } catch {
     /* ignore */
   }
-  if (typeof navigator !== "undefined" && navigator.language?.toLowerCase().startsWith("ar")) return "ar";
+  if (typeof navigator !== "undefined" && navigator.language?.toLowerCase().startsWith("ar"))
+    return "ar";
   return "en";
 }
 

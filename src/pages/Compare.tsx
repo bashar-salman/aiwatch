@@ -151,8 +151,13 @@ export function Compare() {
 
   const exportCsv = () => {
     const header = ["metric", ...chosen.map((m) => m.name)];
-    const lines = [header, ...rows.map((row) => [row.label, ...chosen.map((m) => row.format(row.value(m) ?? 0, m))])];
-    const csv = lines.map((line) => line.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(",")).join("\n");
+    const lines = [
+      header,
+      ...rows.map((row) => [row.label, ...chosen.map((m) => row.format(row.value(m) ?? 0, m))]),
+    ];
+    const csv = lines
+      .map((line) => line.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(","))
+      .join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -170,10 +175,18 @@ export function Compare() {
         subtitle={t("compare.subtitle")}
         actions={
           <div className="header-btn-row">
-            <button className="btn btn-small btn-ghost" onClick={exportCsv} disabled={chosen.length === 0}>
+            <button
+              className="btn btn-small btn-ghost"
+              onClick={exportCsv}
+              disabled={chosen.length === 0}
+            >
               <Icon name="download" size={14} /> {t("compare.exportCsv")}
             </button>
-            <button className="btn btn-small btn-ghost" onClick={share} disabled={chosen.length === 0}>
+            <button
+              className="btn btn-small btn-ghost"
+              onClick={share}
+              disabled={chosen.length === 0}
+            >
               <Icon name="share" size={14} /> {t("compare.share")}
             </button>
           </div>
@@ -255,7 +268,8 @@ export function Compare() {
                     <th scope="row">{row.label}</th>
                     {chosen.map((m, i) => {
                       const value = values[i];
-                      const isBest = bestValue !== null && value === bestValue && numeric.length > 1;
+                      const isBest =
+                        bestValue !== null && value === bestValue && numeric.length > 1;
                       return (
                         <td key={m.id} className={isBest ? "best-cell" : ""}>
                           {value === null ? (

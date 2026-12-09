@@ -24,7 +24,12 @@ export function Sources() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Source["category"] | "all">("all");
   const [custom, setCustom] = useStoredState<Source[]>(CUSTOM_KEY, []);
-  const [form, setForm] = useState({ name: "", url: "", description: "", category: "hubs" as Source["category"] });
+  const [form, setForm] = useState({
+    name: "",
+    url: "",
+    description: "",
+    category: "hubs" as Source["category"],
+  });
   const [formError, setFormError] = useState<string | null>(null);
   const [added, setAdded] = useState(false);
 
@@ -38,7 +43,9 @@ export function Sources() {
     return all.filter((source) => {
       if (category !== "all" && source.category !== category) return false;
       if (!q) return true;
-      return `${source.name} ${source.url} ${source.description.en} ${source.description.ar}`.toLowerCase().includes(q);
+      return `${source.name} ${source.url} ${source.description.en} ${source.description.ar}`
+        .toLowerCase()
+        .includes(q);
     });
   }, [all, category, query]);
 
@@ -102,7 +109,12 @@ export function Sources() {
                 <span className={`live-dot${news.error ? " error" : ""}`} />
                 <h3>{t("sources.liveNews")}</h3>
               </div>
-              <button className="icon-btn small" onClick={news.refresh} aria-label={t("sources.refresh")} title={t("sources.refresh")}>
+              <button
+                className="icon-btn small"
+                onClick={news.refresh}
+                aria-label={t("sources.refresh")}
+                title={t("sources.refresh")}
+              >
                 <Icon name="refresh" size={15} />
               </button>
             </div>
@@ -149,7 +161,9 @@ export function Sources() {
             <div className="live-head">
               <div className="live-title">
                 <span className={`live-dot${trending.error ? " error" : ""}`} />
-                <h3>{locale === "ar" ? "نماذج Hugging Face الرائجة" : "Trending on Hugging Face"}</h3>
+                <h3>
+                  {locale === "ar" ? "نماذج Hugging Face الرائجة" : "Trending on Hugging Face"}
+                </h3>
               </div>
               <button
                 className="icon-btn small"
@@ -201,7 +215,9 @@ export function Sources() {
               </ul>
             )}
             <p className="note-line muted">
-              {locale === "ar" ? "واجهة Hugging Face العامة · دون مفتاح API" : "Hugging Face public API · no API key"}
+              {locale === "ar"
+                ? "واجهة Hugging Face العامة · دون مفتاح API"
+                : "Hugging Face public API · no API key"}
             </p>
           </div>
         </div>
@@ -224,13 +240,20 @@ export function Sources() {
               aria-label={t("common.search")}
             />
             {query && (
-              <button className="icon-btn small" onClick={() => setQuery("")} aria-label={t("common.reset")}>
+              <button
+                className="icon-btn small"
+                onClick={() => setQuery("")}
+                aria-label={t("common.reset")}
+              >
                 <Icon name="close" size={15} />
               </button>
             )}
           </div>
           <div className="chip-row">
-            <button className={`chip${category === "all" ? " active" : ""}`} onClick={() => setCategory("all")}>
+            <button
+              className={`chip${category === "all" ? " active" : ""}`}
+              onClick={() => setCategory("all")}
+            >
               {t("common.all")}
               <span className="chip-count">{all.length}</span>
             </button>
@@ -259,7 +282,12 @@ export function Sources() {
               <article className="source-card card" key={source.id}>
                 <div className="source-card-head">
                   <span className="source-icon">
-                    <Icon name={source.repo ? "github" : source.category === "security" ? "shield" : "globe"} size={18} />
+                    <Icon
+                      name={
+                        source.repo ? "github" : source.category === "security" ? "shield" : "globe"
+                      }
+                      size={18}
+                    />
                   </span>
                   <div className="source-card-title">
                     <h3>{source.name}</h3>
@@ -280,8 +308,15 @@ export function Sources() {
                 </div>
                 <p>{source.description[locale]}</p>
                 <div className="source-card-foot">
-                  <span className="badge badge-default">{sourceCategories.find((c) => c.id === source.category)?.label[locale]}</span>
-                  <a className="text-link" href={source.url} target="_blank" rel="noreferrer noopener">
+                  <span className="badge badge-default">
+                    {sourceCategories.find((c) => c.id === source.category)?.label[locale]}
+                  </span>
+                  <a
+                    className="text-link"
+                    href={source.url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
                     {t("sources.visit")} <Icon name="external" size={12} />
                   </a>
                 </div>
@@ -318,7 +353,9 @@ export function Sources() {
                 <span>{t("sources.category")}</span>
                 <select
                   value={form.category}
-                  onChange={(e) => setForm({ ...form, category: e.target.value as Source["category"] })}
+                  onChange={(e) =>
+                    setForm({ ...form, category: e.target.value as Source["category"] })
+                  }
                 >
                   {sourceCategories.map((cat) => (
                     <option key={cat.id} value={cat.id}>
@@ -373,7 +410,12 @@ export function Sources() {
               <ul className="source-list">
                 {custom.map((source) => (
                   <li key={source.id}>
-                    <a href={source.url} target="_blank" rel="noreferrer noopener" className="text-link">
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-link"
+                    >
                       {source.name} <Icon name="external" size={11} />
                     </a>
                     <span className="muted small">{hostOf(source.url)}</span>

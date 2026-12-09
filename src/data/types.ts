@@ -5,14 +5,7 @@ export interface LocalizedText {
   ar: string;
 }
 
-export type Task =
-  | "chat"
-  | "coding"
-  | "rag"
-  | "agents"
-  | "reasoning"
-  | "multilingual"
-  | "vision";
+export type Task = "chat" | "coding" | "rag" | "agents" | "reasoning" | "multilingual" | "vision";
 
 export type ModelType = "language" | "multimodal" | "embedding";
 export type Openness = "open_weights" | "proprietary";
@@ -110,13 +103,7 @@ export interface HardwarePreset {
   os: "linux" | "windows" | "macos";
 }
 
-export type SourceCategory =
-  | "hubs"
-  | "code"
-  | "benchmarks"
-  | "news"
-  | "hardware"
-  | "security";
+export type SourceCategory = "hubs" | "code" | "benchmarks" | "news" | "hardware" | "security";
 
 export type SecurityKind = "tool" | "platform" | "model" | "framework" | "benchmark";
 
@@ -155,12 +142,7 @@ export interface Source {
   builtin?: boolean;
 }
 
-export type ChangeType =
-  | "release"
-  | "price"
-  | "benchmark"
-  | "deprecation"
-  | "project";
+export type ChangeType = "release" | "price" | "benchmark" | "deprecation" | "project";
 
 export interface ChangeEvent {
   id: string;

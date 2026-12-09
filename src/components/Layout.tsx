@@ -156,11 +156,19 @@ export function Header() {
 
       {menuOpen && (
         <div className="drawer-overlay" role="dialog" aria-modal="true" aria-label={t("nav.menu")}>
-          <button className="drawer-backdrop" aria-label={t("common.close")} onClick={() => setMenuOpen(false)} />
+          <button
+            className="drawer-backdrop"
+            aria-label={t("common.close")}
+            onClick={() => setMenuOpen(false)}
+          />
           <aside className="drawer">
             <div className="drawer-head">
               <span className="brand-name">AIWatch</span>
-              <button className="icon-btn" onClick={() => setMenuOpen(false)} aria-label={t("nav.close")}>
+              <button
+                className="icon-btn"
+                onClick={() => setMenuOpen(false)}
+                aria-label={t("nav.close")}
+              >
                 <Icon name="close" size={20} />
               </button>
             </div>

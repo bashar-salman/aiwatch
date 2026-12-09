@@ -27,7 +27,10 @@ const rows: LocalRow[] = localModels.map((model) => {
   const artifacts = artifactsFor(model);
   const quantized = artifacts.filter((artifact) => !artifact.original);
   const q4 = artifacts.find((artifact) => artifact.quant === "Q4_K_M") ?? quantized[0];
-  const smallest = quantized.reduce((min, artifact) => Math.min(min, artifact.sizeGb), Number.POSITIVE_INFINITY);
+  const smallest = quantized.reduce(
+    (min, artifact) => Math.min(min, artifact.sizeGb),
+    Number.POSITIVE_INFINITY,
+  );
   return {
     model,
     q4Size: q4.sizeGb,
@@ -37,7 +40,11 @@ const rows: LocalRow[] = localModels.map((model) => {
     quantSizes: ["Q8_0", "Q6_K", "Q5_K_M", "Q4_K_M", "Q3_K_M", "Q2_K"]
       .map((quant) => artifacts.find((artifact) => artifact.quant === quant))
       .filter((artifact): artifact is NonNullable<typeof artifact> => Boolean(artifact))
-      .map((artifact) => ({ quant: artifact.quant, sizeGb: artifact.sizeGb, qualityDeltaPct: artifact.qualityDeltaPct })),
+      .map((artifact) => ({
+        quant: artifact.quant,
+        sizeGb: artifact.sizeGb,
+        qualityDeltaPct: artifact.qualityDeltaPct,
+      })),
   };
 });
 
@@ -59,7 +66,12 @@ export function LocalModels() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = rows.filter(({ model }) => {
-      if (q && !`${model.name} ${model.vendor} ${model.family} ${model.license} ${model.tags.join(" ")}`.toLowerCase().includes(q)) {
+      if (
+        q &&
+        !`${model.name} ${model.vendor} ${model.family} ${model.license} ${model.tags.join(" ")}`
+          .toLowerCase()
+          .includes(q)
+      ) {
         return false;
       }
       if (!sizeMatches(model.paramsTotalB, size)) return false;
@@ -75,7 +87,10 @@ export function LocalModels() {
     });
   }, [query, size, commercial, sort]);
 
-  const newest = rows.reduce((latest, row) => (row.model.releaseDate > latest ? row.model.releaseDate : latest), "");
+  const newest = rows.reduce(
+    (latest, row) => (row.model.releaseDate > latest ? row.model.releaseDate : latest),
+    "",
+  );
   const smallest = rows.reduce((min, row) => Math.min(min, row.q4Size), Number.POSITIVE_INFINITY);
 
   const reset = () => {
@@ -123,7 +138,11 @@ export function LocalModels() {
             aria-label={t("common.search")}
           />
           {query && (
-            <button className="icon-btn small" onClick={() => setQuery("")} aria-label={t("common.reset")}>
+            <button
+              className="icon-btn small"
+              onClick={() => setQuery("")}
+              aria-label={t("common.reset")}
+            >
               <Icon name="close" size={15} />
             </button>
           )}
@@ -242,7 +261,9 @@ export function LocalModels() {
                       {runtime}
                     </span>
                   ))}
-                  <span className="runtime-note">{t("local.artifacts")}: {row.artifactCount}</span>
+                  <span className="runtime-note">
+                    {t("local.artifacts")}: {row.artifactCount}
+                  </span>
                 </div>
 
                 <div className="local-card-foot">

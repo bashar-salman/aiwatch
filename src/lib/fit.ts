@@ -1,14 +1,7 @@
 import { artifactsFor } from "./artifacts";
 import { models } from "../data/models";
 import { deviceById, hardwarePresets, runtimeById, runtimes } from "../data/hardware";
-import type {
-  Artifact,
-  HardwareInput,
-  FitPreferences,
-  Model,
-  Runtime,
-  Task,
-} from "../data/types";
+import type { Artifact, HardwareInput, FitPreferences, Model, Runtime, Task } from "../data/types";
 import type { MessageKey } from "../i18n/en";
 import { clamp } from "./format";
 
@@ -135,9 +128,7 @@ export function hardwareSummaryParts(input: HardwareInput) {
   const gpuLabel =
     gpus.length === 0
       ? null
-      : gpus
-          .map((g) => `${g.name}${g.count > 1 ? ` ×${g.count}` : ""}`)
-          .join(" + ");
+      : gpus.map((g) => `${g.name}${g.count > 1 ? ` ×${g.count}` : ""}`).join(" + ");
   return { gpuLabel, ramGb: input.ramGb, os: input.os, cpu: input.cpu };
 }
 
@@ -243,7 +234,6 @@ function computeSpeed(
   memory: MemoryBreakdown,
 ): SpeedEstimate {
   const gpus = input.gpus.filter((g) => g.vramGb > 0);
-  const totalVram = gpus.reduce((sum, g) => sum + g.vramGb * g.count, 0);
   const gpuBwRaw = gpus.reduce((sum, g) => sum + g.bandwidthGbs * g.count, 0);
   const parallelPenalty = gpus.length > 1 ? 0.85 : 1;
   const gpuBw = gpuBwRaw * parallelPenalty;
@@ -262,11 +252,7 @@ function computeSpeed(
 
   if (unified || gpus.length === 0) {
     bandwidth = unified ? Math.max(gpuBw, 40) : cpuBw;
-    efficiency = unified
-      ? runtime.id === "mlx"
-        ? 0.56
-        : 0.44
-      : runtime.cpuEfficiency;
+    efficiency = unified ? (runtime.id === "mlx" ? 0.56 : 0.44) : runtime.cpuEfficiency;
   } else {
     const offloaded =
       verdict === "offload"
@@ -280,19 +266,18 @@ function computeSpeed(
 
   // TTFT: prefill is compute-bound.
   const device = gpus[0] ? deviceById(gpus[0].id) : undefined;
-  const computeTflops = unified ? 20 : gpus.length > 0 ? device?.fp16Tflops ?? 20 : 1.5;
+  const computeTflops = unified ? 20 : gpus.length > 0 ? (device?.fp16Tflops ?? 20) : 1.5;
   const prefillTps = Math.max(
     2,
     (computeTflops * 1e12 * 0.32) / (2 * Math.max(model.paramsActiveB, 0.5) * 1e9),
   );
   const ttftMs = Math.round((1000 / prefillTps) * 1000 + 180 + batch * 40);
 
-  const confidence: Confidence =
-    input.gpus.some((g) => !deviceById(g.id))
-      ? "C"
-      : gpus.length === 0 || unified
-        ? "B"
-        : "B";
+  const confidence: Confidence = input.gpus.some((g) => !deviceById(g.id))
+    ? "C"
+    : gpus.length === 0 || unified
+      ? "B"
+      : "B";
 
   return {
     low: +Math.max(0.3, mid * 0.72).toFixed(1),
@@ -349,10 +334,7 @@ function memoryModel(
   };
 }
 
-function verdictFor(
-  memory: MemoryBreakdown,
-  input: HardwareInput,
-): FitVerdict {
+function verdictFor(memory: MemoryBreakdown, input: HardwareInput): FitVerdict {
   const hasGpu = input.gpus.some((g) => g.vramGb > 0);
   const unified = input.unifiedMemory || (hasGpu && input.gpus.every((g) => g.unified));
 
@@ -372,12 +354,7 @@ function verdictFor(
   return "no_fit";
 }
 
-function commandFor(
-  model: Model,
-  artifact: Artifact,
-  runtime: Runtime,
-  context: number,
-): string {
+function commandFor(model: Model, artifact: Artifact, runtime: Runtime, context: number): string {
   const repo = model.hfRepo ?? `${model.vendor}/${model.name}`;
   switch (runtime.id) {
     case "ollama":
@@ -471,8 +448,7 @@ export function runFit(input: HardwareInput, prefs: FitPreferences): FitResult {
       const m = clamp(memory.headroomGb / Math.max(memory.availableGb, 1), 0, 1);
       const c = clamp(Math.log2(Math.max(model.contextWindow, 2048) / 2048) / Math.log2(64), 0, 1);
       const l = 1;
-      const utility =
-        weights.q * q + weights.s * s + weights.m * m + weights.c * c + weights.l * l;
+      const utility = weights.q * q + weights.s * s + weights.m * m + weights.c * c + weights.l * l;
 
       const candidate: Recommendation = {
         model,
@@ -481,7 +457,12 @@ export function runFit(input: HardwareInput, prefs: FitPreferences): FitResult {
         verdict,
         memory,
         speed,
-        quality: { taskScore: score, quantDeltaPct: artifact.qualityDeltaPct, adjusted, substituted },
+        quality: {
+          taskScore: score,
+          quantDeltaPct: artifact.qualityDeltaPct,
+          adjusted,
+          substituted,
+        },
         utility: +utility.toFixed(4),
         command: commandFor(model, artifact, runtime, prefs.contextTokens),
       };
@@ -491,7 +472,11 @@ export function runFit(input: HardwareInput, prefs: FitPreferences): FitResult {
     if (!best) {
       excluded.push({
         model,
-        reason: tooBig ? "fit.excludedReasonMemory" : runtimeMissing ? "fit.excludedReasonRuntime" : "fit.excludedReasonDownload",
+        reason: tooBig
+          ? "fit.excludedReasonMemory"
+          : runtimeMissing
+            ? "fit.excludedReasonRuntime"
+            : "fit.excludedReasonDownload",
         vars: tooBig
           ? { need: Math.round((model.paramsTotalB * 2.6) / 8), have: Math.round(usableVramApprox) }
           : { max: prefs.maxDownloadGb },
@@ -542,7 +527,9 @@ export function encodeFit(input: HardwareInput, prefs: FitPreferences): string {
   return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 }
 
-export function decodeFit(value: string): { input: HardwareInput; preferences: FitPreferences } | null {
+export function decodeFit(
+  value: string,
+): { input: HardwareInput; preferences: FitPreferences } | null {
   try {
     const normalized = value.replaceAll("-", "+").replaceAll("_", "/");
     const binary = atob(normalized);

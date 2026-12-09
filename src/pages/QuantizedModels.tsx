@@ -69,8 +69,14 @@ export function QuantizedModels() {
     });
   }, [format, maxSize, sort]);
 
-  const newest = rows.reduce((latest, row) => (row.model.releaseDate > latest ? row.model.releaseDate : latest), "");
-  const smallest = rows.reduce((min, row) => Math.min(min, row.q4.sizeGb), Number.POSITIVE_INFINITY);
+  const newest = rows.reduce(
+    (latest, row) => (row.model.releaseDate > latest ? row.model.releaseDate : latest),
+    "",
+  );
+  const smallest = rows.reduce(
+    (min, row) => Math.min(min, row.q4.sizeGb),
+    Number.POSITIVE_INFINITY,
+  );
 
   const reset = () => {
     setFormat("all");
@@ -110,7 +116,10 @@ export function QuantizedModels() {
         <div className="filter-grid compact-filter-grid">
           <label>
             <span>{t("quant.format")}</span>
-            <select value={format} onChange={(e) => setFormat(e.target.value as "all" | ArtifactFormat)}>
+            <select
+              value={format}
+              onChange={(e) => setFormat(e.target.value as "all" | ArtifactFormat)}
+            >
               <option value="all">{t("quant.formatAll")}</option>
               {QUANT_FORMATS.map((item) => (
                 <option key={item} value={item}>
@@ -200,7 +209,10 @@ export function QuantizedModels() {
 
                 <div className="quant-table">
                   {shown.map((artifact) => (
-                    <div className={`quant-line${artifact.quant === "Q4_K_M" ? " recommended" : ""}`} key={`${artifact.quant}-${artifact.format}`}>
+                    <div
+                      className={`quant-line${artifact.quant === "Q4_K_M" ? " recommended" : ""}`}
+                      key={`${artifact.quant}-${artifact.format}`}
+                    >
                       <span className="quant-name">
                         {artifact.quant}
                         {artifact.quant === "Q4_K_M" && <em>{t("quant.best")}</em>}
@@ -213,7 +225,10 @@ export function QuantizedModels() {
                         {artifact.qualityDeltaPct === 0 ? (
                           "—"
                         ) : (
-                          <bdi dir="ltr">{artifact.qualityDeltaPct > 0 ? "+" : ""}{artifact.qualityDeltaPct.toFixed(1)}%</bdi>
+                          <bdi dir="ltr">
+                            {artifact.qualityDeltaPct > 0 ? "+" : ""}
+                            {artifact.qualityDeltaPct.toFixed(1)}%
+                          </bdi>
                         )}
                       </span>
                     </div>

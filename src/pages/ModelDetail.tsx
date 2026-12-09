@@ -91,17 +91,25 @@ export function ModelDetail({ slug }: { slug: string }) {
               <h1>{model.name}</h1>
               <div className="badge-row">
                 <Badge tone={model.openness === "open_weights" ? "green" : "default"}>
-                  {model.openness === "open_weights" ? t("models.openWeights") : t("models.proprietary")}
+                  {model.openness === "open_weights"
+                    ? t("models.openWeights")
+                    : t("models.proprietary")}
                 </Badge>
                 <Badge tone="blue">{model.license}</Badge>
-                <Badge tone={model.status === "ga" ? "green" : model.status === "preview" ? "amber" : "red"}>
+                <Badge
+                  tone={
+                    model.status === "ga" ? "green" : model.status === "preview" ? "amber" : "red"
+                  }
+                >
                   {model.status === "ga"
                     ? t("models.statusGa")
                     : model.status === "preview"
                       ? t("models.statusPreview")
                       : t("models.statusDeprecated")}
                 </Badge>
-                {!model.commercialUse && <Badge tone="amber">{t("models.licenseNonCommercial")}</Badge>}
+                {!model.commercialUse && (
+                  <Badge tone="amber">{t("models.licenseNonCommercial")}</Badge>
+                )}
               </div>
             </div>
           </div>
@@ -116,12 +124,20 @@ export function ModelDetail({ slug }: { slug: string }) {
                 {t("models.detailFitCta")}
               </button>
             ) : (
-              <a className="btn btn-primary" href={model.sources[0]?.url} target="_blank" rel="noreferrer">
+              <a
+                className="btn btn-primary"
+                href={model.sources[0]?.url}
+                target="_blank"
+                rel="noreferrer"
+              >
                 <Icon name="external" size={16} />
                 {t("sources.visit")}
               </a>
             )}
-            <button className="btn btn-ghost" onClick={() => navigate(`/compare?ids=${model.slug}`)}>
+            <button
+              className="btn btn-ghost"
+              onClick={() => navigate(`/compare?ids=${model.slug}`)}
+            >
               <Icon name="compare" size={16} />
               {t("models.detailCompareCta")}
             </button>
@@ -168,13 +184,22 @@ export function ModelDetail({ slug }: { slug: string }) {
             <SectionHeading title={t("models.detailSpecs")} />
             <div className="spec-grid">
               <Spec label={t("models.detailFamily")} value={model.family} />
-              <Spec label={t("models.detailArchitecture")} value={model.architecture === "moe" ? "MoE" : "Dense"} />
+              <Spec
+                label={t("models.detailArchitecture")}
+                value={model.architecture === "moe" ? "MoE" : "Dense"}
+              />
               <Spec label={t("models.detailParams")} value={`${model.paramsTotalB}B`} />
               {model.architecture === "moe" && (
                 <Spec label={t("models.detailActiveParams")} value={`${model.paramsActiveB}B`} />
               )}
-              <Spec label={t("models.detailContext")} value={`${fmtNum(model.contextWindow, locale)} ${t("unit.tokens")}`} />
-              <Spec label={t("models.detailMaxOutput")} value={`${fmtNum(model.maxOutput, locale)} ${t("unit.tokens")}`} />
+              <Spec
+                label={t("models.detailContext")}
+                value={`${fmtNum(model.contextWindow, locale)} ${t("unit.tokens")}`}
+              />
+              <Spec
+                label={t("models.detailMaxOutput")}
+                value={`${fmtNum(model.maxOutput, locale)} ${t("unit.tokens")}`}
+              />
               <Spec label={t("models.detailLayers")} value={String(model.layers)} />
               <Spec label={t("models.detailKvHeads")} value={String(model.kvHeads)} />
               <Spec label={t("models.detailFormula")} value={model.kvFormula.toUpperCase()} />
@@ -226,12 +251,16 @@ export function ModelDetail({ slug }: { slug: string }) {
                       <tr key={artifact.quant} className={artifact.original ? "row-original" : ""}>
                         <td>
                           <strong>{artifact.quant}</strong>
-                          {artifact.original && <Badge tone="violet">{t("models.detailOriginal")}</Badge>}
+                          {artifact.original && (
+                            <Badge tone="violet">{t("models.detailOriginal")}</Badge>
+                          )}
                         </td>
                         <td className="mono">{artifact.format}</td>
                         <td>{artifact.sizeGb.toFixed(1)} GB</td>
                         <td className={artifact.qualityDeltaPct === 0 ? "muted" : "delta"}>
-                          {artifact.qualityDeltaPct === 0 ? "—" : `${artifact.qualityDeltaPct.toFixed(1)}%`}
+                          {artifact.qualityDeltaPct === 0
+                            ? "—"
+                            : `${artifact.qualityDeltaPct.toFixed(1)}%`}
                         </td>
                         <td className="runtimes-cell">{artifact.runtimes.join(", ")}</td>
                       </tr>

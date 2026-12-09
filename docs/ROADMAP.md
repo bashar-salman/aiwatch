@@ -1,0 +1,149 @@
+# AIWatch Roadmap
+
+AIWatch is a free, open-source, non-commercial project. The goal is to make it
+the most trustworthy bilingual (English/Arabic) answer to two questions:
+
+1. What changed in the AI ecosystem?
+2. Will this model run on my machine?
+
+There is no backend requirement, no account, no advertising, and no telemetry.
+Data is fetched from public sources, validated, and published as static files.
+The same web build ships as a Linux package, an Android app, and a Windows
+desktop application.
+
+## Principles
+
+- **Static-first** — the app works offline and can be hosted on GitHub Pages.
+- **Trust-first** — every data point has a source, a timestamp and a confidence
+  level.
+- **Privacy-first** — user data stays on the device.
+- **Reproducible** — every release is built by CI from a tagged commit.
+- **Bilingual by design** — Arabic and RTL are first-class, not an afterthought.
+
+## Phase 0 — Repository foundation
+
+Status: complete
+
+- [x] Community files: code of conduct, security policy, changelog, citation.
+- [x] Issue and pull-request templates.
+- [x] Editor, lint and formatting configuration.
+- [x] Node version pinning and package metadata.
+- [x] README badges and repository topics.
+- [x] Confirm no secrets or build output are tracked.
+
+Acceptance: a new contributor can clone, install, build and understand the
+project in under ten minutes.
+
+## Phase 1 — Engineering quality
+
+Status: complete
+
+- [x] Unit tests for the fit engine, storage and data helpers.
+- [x] Component tests with Testing Library.
+- [x] End-to-end smoke tests with Playwright.
+- [x] Accessibility checks with axe.
+- [x] ESLint and Prettier enforced in CI.
+- [x] CI runs typecheck, lint, tests and production build.
+- [x] Error boundary with a translated fallback.
+- [x] Route-level code splitting.
+- [x] Bundle-size budget.
+- [x] Coverage target: 80% for core logic.
+
+Current coverage: 90.8% statements, 81.5% branches, 97.1% functions over the
+fit engine, storage and formatting helpers.
+
+Acceptance: all checks are green in CI, Lighthouse is 95+ on core pages, and
+there are no console errors in the main flows.
+
+## Phase 2 — Trusted data layer
+
+Status: planned
+
+- [ ] Scheduled data workflows using GitHub Actions.
+- [ ] Fetchers for Hugging Face, GitHub releases, Hacker News and security data.
+- [ ] JSON schemas and runtime validation for every published dataset.
+- [ ] Provenance fields: source URL, fetched time, verified time, confidence.
+- [ ] Generated `alerts.json` shared by all users.
+- [ ] App reads published data with a bundled offline fallback.
+- [ ] Data status page explaining freshness and failures.
+- [ ] Keep only the last 30 days of history to avoid repository bloat.
+
+Acceptance: the scheduled workflow updates data without intervention, one
+failing source does not break the build, and every item is traceable.
+
+## Phase 3 — Windows and desktop
+
+Status: planned
+
+- [ ] Add a Tauri 2 desktop shell around the existing web build.
+- [ ] Configure `com.aiwatch.app`, product name, icons and capabilities.
+- [ ] Produce an MSI and an NSIS installer on `windows-latest`.
+- [ ] Keep the Debian and Android builds working.
+- [ ] Add a desktop settings panel with version, platform and data folder.
+- [ ] Document SmartScreen behaviour for unsigned builds.
+
+Acceptance: the MSI installs on Windows 10/11, the app opens, switches language
+and stores data locally; CI produces all installers.
+
+## Phase 4 — World-class product experience
+
+Status: planned
+
+- [ ] Verified fit results with community benchmark submissions.
+- [ ] Security intelligence: CVEs, model file safety, licence risk.
+- [ ] Full-text search, saved filters and clearer comparisons.
+- [ ] Arabic AI glossary and complete RTL visual regression tests.
+- [ ] Shareable fit report links and PDF export.
+- [ ] WCAG AA audit and fixes.
+
+Acceptance: non-experts can understand a recommendation, every number is
+traceable, and the Arabic experience matches the English one.
+
+## Phase 5 — GitHub launch
+
+Status: planned
+
+- [ ] Professional README with screenshots, demo link and platform table.
+- [ ] Architecture, data-source, methodology and releasing docs.
+- [ ] GitHub Pages demo.
+- [ ] Releases with MSI, EXE, DEB, APK, checksums and PDF guides.
+- [ ] Discussions, good-first issues and a public roadmap.
+- [ ] Repository topics and social preview.
+
+Acceptance: a visitor can understand, try and install the project within
+minutes; every release is reproducible and checksummed.
+
+## Phase 6 — Long-term differentiation
+
+Status: ongoing
+
+- [ ] Verified fit score with real-world measurements.
+- [ ] MCP server so AI agents can query AIWatch.
+- [ ] CLI for hardware-fit queries.
+- [ ] RSS/Atom feeds generated from `alerts.json`.
+- [ ] Model supply-chain and security advisory coverage.
+
+## Success metrics
+
+| Metric | Target |
+| --- | --- |
+| Data freshness | under 24 hours |
+| Fit accuracy | within ±15% of measured performance |
+| Lighthouse performance | 95+ |
+| Accessibility | WCAG AA |
+| Core logic coverage | 80%+ |
+| Initial JS | under 180 KB gzip |
+| Privacy | zero tracking, zero accounts, zero ads |
+| Platforms | Windows, Linux, Android and web from CI |
+
+## Release cadence
+
+- `1.x` — quality, data and desktop foundation.
+- `2.0` — Windows desktop, trusted data layer and GitHub launch.
+- `2.x` — verified fit, search, accessibility and security intelligence.
+- `3.0` — integrations (MCP, CLI, feeds) and community benchmarks.
+
+## How to contribute
+
+See [CONTRIBUTING.md](../CONTRIBUTING.md). Data corrections must link a primary
+source. Security reports follow [SECURITY.md](../SECURITY.md).

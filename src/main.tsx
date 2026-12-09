@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { App } from "./App";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { I18nProvider } from "./i18n";
 import { SyncProvider } from "./lib/sync";
 import { applyTheme, type Theme } from "./lib/theme";
@@ -27,9 +28,11 @@ if ("serviceWorker" in navigator && window.location.protocol.startsWith("http"))
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
     <I18nProvider>
-      <SyncProvider>
-        <App />
-      </SyncProvider>
+      <ErrorBoundary>
+        <SyncProvider>
+          <App />
+        </SyncProvider>
+      </ErrorBoundary>
     </I18nProvider>
   </React.StrictMode>,
 );

@@ -40,7 +40,11 @@ export function SnapshotPanel({ compact = false }: { compact?: boolean }) {
               {t("alerts.newCount", { n: unread })}
             </Link>
           )}
-          <button className="btn btn-small btn-primary" onClick={() => void sync()} disabled={syncing}>
+          <button
+            className="btn btn-small btn-primary"
+            onClick={() => void sync()}
+            disabled={syncing}
+          >
             <Icon name="refresh" size={15} className={syncing ? "spin" : undefined} />
             {syncing ? t("sync.syncing") : t("sync.now")}
           </button>
@@ -63,7 +67,9 @@ export function SnapshotPanel({ compact = false }: { compact?: boolean }) {
             <span key={source.id} className={`snapshot-source${source.ok ? "" : " failed"}`}>
               <span className="snapshot-dot" />
               {source.label}
-              <em>{source.ok ? t("sync.sourceOk", { n: source.count }) : t("sync.sourceFailed")}</em>
+              <em>
+                {source.ok ? t("sync.sourceOk", { n: source.count }) : t("sync.sourceFailed")}
+              </em>
             </span>
           ))}
         </div>

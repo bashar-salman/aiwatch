@@ -44,7 +44,9 @@ export function Alerts() {
   const kindLabel = (kind: AlertKind, createdAt: string) => {
     if (kind === "model") {
       const age = Date.now() - Date.parse(createdAt);
-      return Number.isFinite(age) && age > 30 * DAY ? t("alerts.kindRising") : t("alerts.kindModel");
+      return Number.isFinite(age) && age > 30 * DAY
+        ? t("alerts.kindRising")
+        : t("alerts.kindModel");
     }
     if (kind === "news") return t("alerts.kindNews");
     return t("alerts.kindRelease");
@@ -97,7 +99,11 @@ export function Alerts() {
               />
               <span>{t("alerts.unreadOnly")}</span>
             </label>
-            <button className="btn btn-small btn-ghost" onClick={markAllRead} disabled={unreadCount === 0}>
+            <button
+              className="btn btn-small btn-ghost"
+              onClick={markAllRead}
+              disabled={unreadCount === 0}
+            >
               <Icon name="checkCircle" size={15} />
               {t("alerts.markAllRead")}
             </button>
@@ -137,7 +143,9 @@ export function Alerts() {
 
                 <div className="alert-body">
                   <div className="alert-head">
-                    <span className={`alert-kind ${alert.kind}`}>{kindLabel(alert.kind, alert.createdAt)}</span>
+                    <span className={`alert-kind ${alert.kind}`}>
+                      {kindLabel(alert.kind, alert.createdAt)}
+                    </span>
                     <span className="alert-time">{fmtRelative(alert.createdAt, locale)}</span>
                   </div>
                   <a

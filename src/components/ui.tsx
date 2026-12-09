@@ -98,7 +98,9 @@ export function ModelCard({ model }: { model: Model }) {
       <div className="badge-row">
         <Badge tone="blue">{model.paramsTotalB}B</Badge>
         <Badge tone="violet">{fmtNum(model.contextWindow / 1024, locale)}K ctx</Badge>
-        <Badge tone={isLocal ? "green" : "default"}>{isLocal ? t("models.local") : t("models.apiOnly")}</Badge>
+        <Badge tone={isLocal ? "green" : "default"}>
+          {isLocal ? t("models.local") : t("models.apiOnly")}
+        </Badge>
         {!model.commercialUse && <Badge tone="amber">{t("models.licenseNonCommercial")}</Badge>}
       </div>
 
@@ -121,7 +123,15 @@ const eventTone: Record<ChangeEvent["type"], "green" | "blue" | "amber" | "red" 
   project: "amber",
 };
 
-export function EventItem({ event, compact = false, unread = false }: { event: ChangeEvent; compact?: boolean; unread?: boolean }) {
+export function EventItem({
+  event,
+  compact = false,
+  unread = false,
+}: {
+  event: ChangeEvent;
+  compact?: boolean;
+  unread?: boolean;
+}) {
   const { t, locale } = useI18n();
   const typeLabel =
     event.type === "release"
@@ -171,7 +181,11 @@ export function EventItem({ event, compact = false, unread = false }: { event: C
   );
 }
 
-export function VerdictBadge({ verdict }: { verdict: "comfortable" | "tight" | "offload" | "no_fit" }) {
+export function VerdictBadge({
+  verdict,
+}: {
+  verdict: "comfortable" | "tight" | "offload" | "no_fit";
+}) {
   const { t } = useI18n();
   const label =
     verdict === "comfortable"
@@ -181,16 +195,30 @@ export function VerdictBadge({ verdict }: { verdict: "comfortable" | "tight" | "
         : verdict === "offload"
           ? t("fit.offload")
           : t("fit.noFit");
-  const tone = verdict === "comfortable" ? "green" : verdict === "tight" ? "amber" : verdict === "offload" ? "orange" : "red";
+  const tone =
+    verdict === "comfortable"
+      ? "green"
+      : verdict === "tight"
+        ? "amber"
+        : verdict === "offload"
+          ? "orange"
+          : "red";
   return <Badge tone={tone as "green" | "amber" | "orange" | "red"}>{label}</Badge>;
 }
 
 export function ConfidenceBadge({ level }: { level: "A" | "B" | "C" }) {
   const { t } = useI18n();
   const label =
-    level === "A" ? t("fit.measuredLabel") : level === "B" ? t("fit.calibratedLabel") : t("fit.estimatedLabel");
+    level === "A"
+      ? t("fit.measuredLabel")
+      : level === "B"
+        ? t("fit.calibratedLabel")
+        : t("fit.estimatedLabel");
   return (
-    <span className={`confidence confidence-${level}`} title={t(`fit.confidence${level}` as "fit.confidenceA")}>
+    <span
+      className={`confidence confidence-${level}`}
+      title={t(`fit.confidence${level}` as "fit.confidenceA")}
+    >
       {level} · {label}
     </span>
   );
@@ -216,12 +244,28 @@ export function MemoryBar({
   const scale = Math.max(usable, total) * 1.05 || 1;
   const width = (v: number) => `${Math.max(0, (v / scale) * 100)}%`;
   return (
-    <div className="memory-bar" role="img" aria-label={`${total.toFixed(1)} GB of ${usable.toFixed(1)} GB`}>
+    <div
+      className="memory-bar"
+      role="img"
+      aria-label={`${total.toFixed(1)} GB of ${usable.toFixed(1)} GB`}
+    >
       <div className="memory-seg seg-weights" style={{ width: width(weights) }} title="Weights" />
       <div className="memory-seg seg-kv" style={{ width: width(kv) }} title="KV cache" />
-      <div className="memory-seg seg-workspace" style={{ width: width(workspace) }} title="Workspace" />
-      <div className="memory-seg seg-overhead" style={{ width: width(overhead) }} title="Overhead" />
-      <div className="memory-seg seg-frag" style={{ width: width(fragmentation) }} title="Fragmentation" />
+      <div
+        className="memory-seg seg-workspace"
+        style={{ width: width(workspace) }}
+        title="Workspace"
+      />
+      <div
+        className="memory-seg seg-overhead"
+        style={{ width: width(overhead) }}
+        title="Overhead"
+      />
+      <div
+        className="memory-seg seg-frag"
+        style={{ width: width(fragmentation) }}
+        title="Fragmentation"
+      />
       <div className="memory-usable-mark" style={{ insetInlineStart: width(usable) }} />
     </div>
   );
