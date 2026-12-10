@@ -2,10 +2,11 @@ import { useMemo, useState } from "react";
 import { models, modelCategories } from "../data/models";
 import { securityEntries, securityFocusAreas, securityKinds } from "../data/security";
 import type { SecurityFocus, SecurityKind } from "../data/types";
-import { useI18n } from "../i18n";
+import { useI18n, type MessageKey } from "../i18n";
 import { fmtCompact, fmtRelative } from "../lib/format";
 import { useLiveNews } from "../lib/live";
-import { Link } from "../lib/router";
+import { Link, useRoute } from "../lib/router";
+import { useSync } from "../lib/sync";
 import { Icon } from "../components/Icon";
 import { ModelsTabs } from "../components/ModelsTabs";
 import { Badge, ModelCard, PageHeader, SectionHeading } from "../components/ui";
@@ -18,12 +19,34 @@ function hostOf(url: string): string {
   }
 }
 
+const SEVERITY_LABEL: Record<string, MessageKey> = {
+  critical: "cyber.severity.critical",
+  high: "cyber.severity.high",
+  medium: "cyber.severity.medium",
+  low: "cyber.severity.low",
+  unknown: "cyber.severity.unknown",
+};
+
+const SAFETY_KEYS = [
+  ["cyber.safetyFormats", "cyber.safetyFormatsDesc"],
+  ["cyber.safetySource", "cyber.safetySourceDesc"],
+  ["cyber.safetyRemote", "cyber.safetyRemoteDesc"],
+  ["cyber.safetyScan", "cyber.safetyScanDesc"],
+] as const;
+
 export function Cyber() {
   const { t, locale } = useI18n();
-  const [query, setQuery] = useState("");
+  const route = useRoute();
+  const { published } = useSync();
+  const [query, setQuery] = useState(route.query.get("q") ?? "");
   const [kind, setKind] = useState<SecurityKind | "all">("all");
   const [focus, setFocus] = useState<SecurityFocus | "all">("all");
   const news = useLiveNews("LLM security OR prompt injection OR AI red team OR model supply chain");
+
+  const advisories = useMemo(
+    () => (published?.alerts ?? []).filter((alert) => alert.kind === "security").slice(0, 6),
+    [published],
+  );
 
   const securityModels = useMemo(
     () => models.filter((model) => modelCategories(model).includes("cybersecurity")),
@@ -99,7 +122,7 @@ export function Cyber() {
             </div>
             <p className="live-desc">{t("cyber.liveDesc")}</p>
             {news.loading && (
-              <div className="skeleton-list" aria-label={t("common.loading")}>
+              <div className="skeleton-list" role="status" aria-label={t("common.loading")}>
                 {Array.from({ length: 4 }).map((_, i) => (
                   <div className="skeleton-row" key={i} />
                 ))}
@@ -308,6 +331,74 @@ export function Cyber() {
             ))}
           </div>
         )}
+      </section>
+
+      <section className="section">
+        <SectionHeading
+          title={t("cyber.advisories")}
+          subtitle={t("cyber.advisoriesSubtitle")}
+          action={
+            <Link to="/alerts" className="btn btn-small btn-ghost">
+              {t("common.viewAll")} <Icon name="arrowRight" size={14} />
+            </Link>
+          }
+        />
+        {advisories.length === 0 ? (
+          <p className="muted">{t("cyber.noAdvisories")}</p>
+        ) : (
+          <div className="advisory-list">
+            {advisories.map((alert) => {
+              const level =
+                alert.tags.find((tag) => ["critical", "high", "medium", "low"].includes(tag)) ??
+                "unknown";
+              return (
+                <a
+                  key={alert.id}
+                  className="advisory-card card"
+                  href={alert.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  <div className="advisory-head">
+                    <Badge
+                      tone={
+                        level === "critical" || level === "high"
+                          ? "red"
+                          : level === "medium"
+                            ? "amber"
+                            : "blue"
+                      }
+                    >
+                      {t(SEVERITY_LABEL[level] ?? "cyber.severity.unknown")}
+                    </Badge>
+                    <span className="advisory-id">{alert.id.replace(/^security:/, "")}</span>
+                    <span className="advisory-time">{fmtRelative(alert.publishedAt, locale)}</span>
+                  </div>
+                  <strong>{alert.title}</strong>
+                  <p>{alert.summary}</p>
+                  <span className="advisory-source">
+                    {alert.sourceName} <Icon name="external" size={12} />
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      <section className="section">
+        <SectionHeading title={t("cyber.safety")} subtitle={t("cyber.safetySubtitle")} />
+        <div className="safety-grid">
+          {SAFETY_KEYS.map(([title, detail]) => (
+            <div className="safety-card card" key={title}>
+              <span className="safety-icon">
+                <Icon name="shield" size={16} />
+              </span>
+              <h3>{t(title)}</h3>
+              <p>{t(detail)}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="section">

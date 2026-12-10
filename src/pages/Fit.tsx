@@ -591,6 +591,8 @@ export function Fit() {
                 max={131072}
                 step={512}
                 value={prefs.contextTokens}
+                aria-label={t("fit.contextTokens")}
+                aria-valuetext={fmtNum(prefs.contextTokens, locale)}
                 onChange={(e) => setPrefs({ ...prefs, contextTokens: Number(e.target.value) })}
               />
               <div className="context-presets">
@@ -614,6 +616,8 @@ export function Fit() {
                 min={0}
                 max={100}
                 value={Math.round(prefs.qualityVsSpeed * 100)}
+                aria-label={t("fit.qualitySpeed")}
+                aria-valuetext={qualityLabel}
                 onChange={(e) =>
                   setPrefs({ ...prefs, qualityVsSpeed: Number(e.target.value) / 100 })
                 }
@@ -664,14 +668,14 @@ export function Fit() {
               </label>
             </div>
 
-            <div className="check-row">
+            <label className="check-row">
               <input
                 type="checkbox"
                 checked={prefs.commercialUse}
                 onChange={(e) => setPrefs({ ...prefs, commercialUse: e.target.checked })}
               />
               <span>{t("fit.commercialUse")}</span>
-            </div>
+            </label>
             <p className="field-help">{t("fit.commercialHelp")}</p>
 
             <div className="field">

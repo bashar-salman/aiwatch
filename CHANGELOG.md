@@ -28,6 +28,18 @@ All notable changes to AIWatch are documented here. The format follows
 - SmartScreen, checksum and code-signing guidance in `docs/DESKTOP.md`.
 - A desktop workflow that also builds the Debian package and checks the Android
   build script, so Linux and Android stay verified.
+- Universal search across models, pages, the security directory and published
+  advisories, with a live result count.
+- Persistent model filters and up to eight named saved filter presets.
+- Difference-only comparison, per-model best-count badges and a comparison
+  legend.
+- A security and risk card on every model, with explainable findings for
+  unsafe variants, deprecated or preview releases, pickle formats, closed
+  weights, non-commercial licences and unverified benchmarks.
+- A model-file-safety guide and a live security-advisory feed on the AI
+  security page.
+- An axe audit that now fails CI on serious as well as critical WCAG AA
+  violations, with contrast and labeling fixes across the main pages.
 
 ## [1.1.0] - 2026-12-08
 

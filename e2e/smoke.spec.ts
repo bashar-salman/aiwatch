@@ -27,13 +27,55 @@ test.describe("AIWatch smoke", () => {
     await expect(page.locator("main h1").first()).toBeVisible();
   });
 
-  test("has no critical accessibility violations on the home page", async ({ page }) => {
+  test("has no serious accessibility violations on the main pages", async ({ page }) => {
+    for (const route of ["/", "/models", "/models/cyber", "/compare", "/fit", "/settings"]) {
+      await page.goto(`/#${route}`);
+      await expect(page.locator("main h1").first()).toBeVisible();
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze();
+      const blocking = results.violations.filter(
+        (violation) => violation.impact === "critical" || violation.impact === "serious",
+      );
+      expect(blocking, `serious axe violations on ${route}`).toEqual([]);
+    }
+  });
+
+  test("searches models, security tools and pages", async ({ page }) => {
     await page.goto("/#/");
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-      .analyze();
-    const critical = results.violations.filter((violation) => violation.impact === "critical");
-    expect(critical).toEqual([]);
+    await page
+      .getByRole("button", { name: /Search/ })
+      .first()
+      .click();
+    const input = page.getByPlaceholder("Search models, devices, sources…");
+    await input.fill("garak");
+    await expect(page.getByText("Security directory", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: /Garak/ }).click();
+    await expect(page).toHaveURL(/\/models\/cyber/);
+    await expect(page.locator("main h1").first()).toBeVisible();
+    await expect(page.getByText("Garak", { exact: true }).first()).toBeVisible();
+  });
+
+  test("persists a saved model filter across reloads", async ({ page }) => {
+    await page.goto("/#/models");
+    await page.getByPlaceholder("Search by name, vendor, family or tag…").fill("qwen");
+    await page.getByRole("button", { name: "Save filter" }).click();
+    const preset = page.getByRole("button", { name: "qwen", exact: true });
+    await expect(preset).toBeVisible();
+
+    await page.reload();
+    await expect(page.getByRole("button", { name: "qwen", exact: true })).toBeVisible();
+
+    await page.getByRole("button", { name: "Remove filter qwen" }).click();
+    await expect(page.getByRole("button", { name: "qwen", exact: true })).toHaveCount(0);
+  });
+
+  test("toggles difference-only comparison", async ({ page }) => {
+    await page.goto("/#/compare?ids=qwen-qwen3-32b,meta-llama-3-3-70b");
+    await expect(page.locator("table.compare-table")).toBeVisible();
+    const toggle = page.getByRole("button", { name: "Only differences" });
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
   });
 
   test("serves a validated published snapshot", async ({ request }) => {

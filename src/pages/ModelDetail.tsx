@@ -4,6 +4,7 @@ import { useI18n } from "../i18n";
 import { Link, navigate } from "../lib/router";
 import { fmtDate, fmtNum } from "../lib/format";
 import { artifactsFor } from "../lib/artifacts";
+import { assessModelRisk, RISK_MESSAGE_KEYS } from "../lib/modelRisk";
 import { useStoredState } from "../lib/storage";
 import { Icon } from "../components/Icon";
 import { Badge, CopyButton, PageHeader, ScoreBar, SectionHeading } from "../components/ui";
@@ -15,6 +16,16 @@ export function ModelDetail({ slug }: { slug: string }) {
   const [watchedToast, setWatchedToast] = useState(false);
 
   const artifacts = useMemo(() => (model ? artifactsFor(model) : []), [model]);
+  const risk = useMemo(
+    () =>
+      model
+        ? assessModelRisk(
+            model,
+            artifacts.map((artifact) => artifact.format),
+          )
+        : null,
+    [model, artifacts],
+  );
   const related = useMemo(() => {
     if (!model) return [];
     const key = model.benchmarks.coding ? "coding" : "reasoning";
@@ -317,6 +328,39 @@ export function ModelDetail({ slug }: { slug: string }) {
               ))}
             </ul>
           </section>
+
+          {risk && (
+            <section className="side-card card risk-card">
+              <div className="risk-head">
+                <h3>{t("risk.title")}</h3>
+                <Badge
+                  tone={risk.level === "high" ? "red" : risk.level === "medium" ? "amber" : "green"}
+                >
+                  {t(`risk.level.${risk.level}`)}
+                </Badge>
+              </div>
+              {risk.findings.length === 0 ? (
+                <p className="risk-empty">{t("risk.none")}</p>
+              ) : (
+                <ul className="risk-list">
+                  {risk.findings.map((finding) => {
+                    const keys = RISK_MESSAGE_KEYS[finding.id];
+                    return (
+                      <li key={finding.id} className={`risk-${finding.level}`}>
+                        <strong>{keys ? t(keys.title) : finding.id}</strong>
+                        <span>{keys ? t(keys.detail) : ""}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+              <p className="note-line">
+                <Icon name="info" size={13} />
+                {t(risk.safeFormats ? "risk.filesSafe" : "risk.filesUnsafe")}
+              </p>
+              <p className="note-line">{t("risk.advice")}</p>
+            </section>
+          )}
 
           <section className="side-card card">
             <h3>{t("models.detailTags")}</h3>

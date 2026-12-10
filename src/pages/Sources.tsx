@@ -122,7 +122,7 @@ export function Sources() {
             </div>
             <p className="live-desc">{t("sources.liveDesc")}</p>
             {news.loading && (
-              <div className="skeleton-list" aria-label={t("common.loading")}>
+              <div className="skeleton-list" role="status" aria-label={t("common.loading")}>
                 {Array.from({ length: 5 }).map((_, i) => (
                   <div className="skeleton-row" key={i} />
                 ))}
@@ -182,7 +182,7 @@ export function Sources() {
                 : "The most-downloaded text-generation models on Hugging Face, from their public API."}
             </p>
             {trending.loading && (
-              <div className="skeleton-list" aria-label={t("common.loading")}>
+              <div className="skeleton-list" role="status" aria-label={t("common.loading")}>
                 {Array.from({ length: 5 }).map((_, i) => (
                   <div className="skeleton-row" key={i} />
                 ))}

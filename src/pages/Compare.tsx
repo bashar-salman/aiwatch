@@ -25,6 +25,7 @@ export function Compare() {
   const [selected, setSelected] = useState<string[]>(initial);
   const [picker, setPicker] = useState("");
   const [shareMsg, setShareMsg] = useState("");
+  const [diffOnly, setDiffOnly] = useState(false);
 
   useEffect(() => {
     const ids = (route.query.get("ids") || "")
@@ -131,6 +132,28 @@ export function Compare() {
     },
   ];
 
+  const formatted = (row: Row, model: (typeof models)[number]) => {
+    const value = row.value(model);
+    return value === null ? "—" : row.format(value, model);
+  };
+
+  const leaderCounts = new Map<string, number>(chosen.map((model) => [model.id, 0]));
+  for (const row of rows) {
+    const values = chosen.map((model) => row.value(model));
+    const numeric = values.filter((value): value is number => typeof value === "number");
+    if (numeric.length <= 1 || !row.best) continue;
+    const bestValue = row.best === "max" ? Math.max(...numeric) : Math.min(...numeric);
+    chosen.forEach((model, index) => {
+      if (values[index] === bestValue) {
+        leaderCounts.set(model.id, (leaderCounts.get(model.id) ?? 0) + 1);
+      }
+    });
+  }
+
+  const visibleRows = diffOnly
+    ? rows.filter((row) => new Set(chosen.map((model) => formatted(row, model))).size > 1)
+    : rows;
+
   const add = (slug: string) => {
     if (!slug || selected.includes(slug) || selected.length >= 4) return;
     setSelected([...selected, slug]);
@@ -232,6 +255,15 @@ export function Compare() {
           {selected.length === 0 && <span className="muted">{t("compare.empty")}</span>}
         </div>
         {selected.length >= 4 && <span className="muted small">{t("compare.maxModels")}</span>}
+        <button
+          className="btn btn-small btn-ghost compare-diff-toggle"
+          aria-pressed={diffOnly}
+          onClick={() => setDiffOnly((value) => !value)}
+          disabled={chosen.length < 2}
+        >
+          <Icon name="sliders" size={14} />
+          {t("compare.onlyDifferences")}
+        </button>
       </div>
 
       {chosen.length >= 2 ? (
@@ -239,22 +271,34 @@ export function Compare() {
           <table className="data-table compare-table">
             <thead>
               <tr>
-                <th>{t("compare.dimension")}</th>
-                {chosen.map((m) => (
-                  <th key={m.id}>
+                <th scope="col">{t("compare.dimension")}</th>
+                {chosen.map((m, index) => (
+                  <th scope="col" key={m.id}>
                     <div className="compare-head">
                       <strong>{m.name}</strong>
                       <span>{m.vendor}</span>
                       <Badge tone={m.openness === "open_weights" ? "green" : "default"}>
                         {m.openness === "open_weights" ? t("models.local") : t("models.apiOnly")}
                       </Badge>
+                      {chosen.length >= 2 && (leaderCounts.get(m.id) ?? 0) > 0 && (
+                        <Badge tone="violet">
+                          {t("compare.leader", { n: leaderCounts.get(m.id) ?? 0 })}
+                        </Badge>
+                      )}
                     </div>
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => {
+              {visibleRows.length === 0 && (
+                <tr>
+                  <td colSpan={chosen.length + 1} className="compare-no-diff">
+                    {t("compare.noDifferences")}
+                  </td>
+                </tr>
+              )}
+              {visibleRows.map((row) => {
                 const values = chosen.map((m) => row.value(m));
                 const numeric = values.filter((v): v is number => typeof v === "number");
                 const bestValue =
@@ -286,6 +330,10 @@ export function Compare() {
               })}
             </tbody>
           </table>
+          <p className="compare-legend">
+            <Icon name="info" size={13} />
+            {t("compare.bestLegend")}
+          </p>
         </div>
       ) : (
         <div className="empty-state card">

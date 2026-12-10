@@ -95,14 +95,21 @@ runtime information; the web settings already cover language, theme and data.
 
 ## Phase 4 — World-class product experience
 
-Status: planned
+Status: core scope complete
 
 - [ ] Verified fit results with community benchmark submissions.
-- [ ] Security intelligence: CVEs, model file safety, licence risk.
-- [ ] Full-text search, saved filters and clearer comparisons.
+- [x] Security intelligence: CVEs, model file safety, licence risk.
+- [x] Full-text search, saved filters and clearer comparisons.
 - [ ] Arabic AI glossary and complete RTL visual regression tests.
 - [ ] Shareable fit report links and PDF export.
-- [ ] WCAG AA audit and fixes.
+- [x] WCAG AA audit and fixes.
+
+Delivered: universal search across models, pages, the security directory and
+published advisories; persistent model filters with up to eight saved presets;
+difference-only comparison with per-model leader badges; a security and risk
+card on every model; a model-file-safety guide and live advisories on the
+security page; and an axe audit that fails CI on serious or critical WCAG AA
+violations.
 
 Acceptance: non-experts can understand a recommendation, every number is
 traceable, and the Arabic experience matches the English one.

@@ -15,6 +15,8 @@ export default defineConfig({
         "src/lib/storage.ts",
         "src/lib/format.ts",
         "src/lib/published.ts",
+        "src/lib/modelFilters.ts",
+        "src/lib/modelRisk.ts",
       ],
       thresholds: {
         lines: 70,

@@ -1,72 +1,74 @@
-import { useMemo, useState } from "react";
-import {
-  categoryCounts,
-  modelCategories,
-  modelCategoryOrder,
-  models,
-  vendors,
-} from "../data/models";
-import { useI18n } from "../i18n";
+import { useMemo } from "react";
+import { categoryCounts, modelCategoryOrder, models, vendors } from "../data/models";
+import type { Task } from "../data/types";
+import { useI18n, type MessageKey } from "../i18n";
 import { Icon } from "../components/Icon";
 import { ModelsTabs } from "../components/ModelsTabs";
 import { ModelCard, PageHeader } from "../components/ui";
-import type { ModelCategory, Task } from "../data/types";
+import {
+  addPreset,
+  defaultModelFilters,
+  matchesFilters,
+  MAX_SAVED_FILTERS,
+  removePreset,
+  sanitizeFilters,
+  sortModels,
+  type ModelFilters,
+  type SavedFilterPreset,
+} from "../lib/modelFilters";
+import { useStoredState } from "../lib/storage";
 
-type SortKey = "quality" | "newest" | "params" | "context";
+const TASK_LABEL: Record<Exclude<Task, "rag">, MessageKey> = {
+  chat: "fit.taskChat",
+  coding: "fit.taskCoding",
+  reasoning: "fit.taskReasoning",
+  multilingual: "fit.taskMultilingual",
+  agents: "fit.taskAgents",
+  vision: "fit.taskVision",
+};
 
 export function Models() {
   const { t } = useI18n();
-  const [query, setQuery] = useState("");
-  const [vendor, setVendor] = useState("all");
-  const [openness, setOpenness] = useState("all");
-  const [category, setCategory] = useState<"all" | ModelCategory>("all");
-  const [task, setTask] = useState<"all" | Task>("all");
-  const [commercial, setCommercial] = useState("all");
-  const [sort, setSort] = useState<SortKey>("quality");
+  const [storedFilters, setStoredFilters] = useStoredState<ModelFilters>(
+    "modelFilters",
+    defaultModelFilters,
+  );
+  const [presets, setPresets] = useStoredState<SavedFilterPreset[]>("savedModelFilters", []);
+  const filters = useMemo(() => sanitizeFilters(storedFilters), [storedFilters]);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const list = models.filter((m) => {
-      if (q) {
-        const haystack = [m.name, m.vendor, m.family, m.slug, m.license, ...m.tags]
-          .join(" ")
-          .toLowerCase();
-        if (!haystack.includes(q)) return false;
-      }
-      if (vendor !== "all" && m.vendor !== vendor) return false;
-      if (openness === "open" && m.openness !== "open_weights") return false;
-      if (openness === "api" && m.openness !== "proprietary") return false;
-      if (category !== "all" && !modelCategories(m).includes(category)) return false;
-      if (commercial === "yes" && !m.commercialUse) return false;
-      if (commercial === "no" && m.commercialUse) return false;
-      if (task !== "all" && typeof m.benchmarks[task] !== "number") return false;
-      return true;
-    });
+  const update = (patch: Partial<ModelFilters>) => setStoredFilters({ ...filters, ...patch });
 
-    return list.sort((a, b) => {
-      if (sort === "newest") return b.releaseDate.localeCompare(a.releaseDate);
-      if (sort === "params") return b.paramsTotalB - a.paramsTotalB;
-      if (sort === "context") return b.contextWindow - a.contextWindow;
-      const score = (m: (typeof models)[number]) =>
-        Math.max(
-          m.benchmarks.coding ?? 0,
-          m.benchmarks.reasoning ?? 0,
-          m.benchmarks.knowledge ?? 0,
-          m.benchmarks.chat ?? 0,
-        );
-      return score(b) - score(a);
-    });
-  }, [query, vendor, openness, category, task, commercial, sort]);
+  const filtered = useMemo(
+    () =>
+      sortModels(
+        models.filter((model) => matchesFilters(model, filters)),
+        filters.sort,
+      ),
+    [filters],
+  );
 
-  const reset = () => {
-    setQuery("");
-    setVendor("all");
-    setOpenness("all");
-    setCategory("all");
-    setTask("all");
-    setCommercial("all");
-    setSort("quality");
-  };
+  const reset = () => setStoredFilters(defaultModelFilters);
+
+  const presetLabel =
+    [
+      filters.query.trim(),
+      filters.vendor !== "all" ? filters.vendor : "",
+      filters.category !== "all" ? t(`category.${filters.category}`) : "",
+      filters.task !== "all" && filters.task !== "rag" ? t(TASK_LABEL[filters.task]) : "",
+      filters.openness !== "all"
+        ? t(filters.openness === "open" ? "models.openWeights" : "models.proprietary")
+        : "",
+      filters.commercial !== "all"
+        ? t(filters.commercial === "yes" ? "common.yes" : "common.no")
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" · ") || t("models.allModels");
+
+  const savePreset = () => setPresets((current) => addPreset(current, presetLabel, filters));
+  const applyPreset = (preset: SavedFilterPreset) =>
+    setStoredFilters(sanitizeFilters(preset.filters));
+  const deletePreset = (id: string) => setPresets((current) => removePreset(current, id));
 
   return (
     <div className="page">
@@ -83,15 +85,15 @@ export function Models() {
         <div className="search-field">
           <Icon name="search" size={17} />
           <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            value={filters.query}
+            onChange={(e) => update({ query: e.target.value })}
             placeholder={t("models.searchPlaceholder")}
             aria-label={t("common.search")}
           />
-          {query && (
+          {filters.query && (
             <button
               className="icon-btn small"
-              onClick={() => setQuery("")}
+              onClick={() => update({ query: "" })}
               aria-label={t("common.reset")}
             >
               <Icon name="close" size={15} />
@@ -102,7 +104,7 @@ export function Models() {
         <div className="filter-grid">
           <label>
             <span>{t("models.vendor")}</span>
-            <select value={vendor} onChange={(e) => setVendor(e.target.value)}>
+            <select value={filters.vendor} onChange={(e) => update({ vendor: e.target.value })}>
               <option value="all">{t("common.all")}</option>
               {vendors.map((v) => (
                 <option key={v} value={v}>
@@ -114,7 +116,10 @@ export function Models() {
 
           <label>
             <span>{t("models.openness")}</span>
-            <select value={openness} onChange={(e) => setOpenness(e.target.value)}>
+            <select
+              value={filters.openness}
+              onChange={(e) => update({ openness: e.target.value as ModelFilters["openness"] })}
+            >
               <option value="all">{t("common.all")}</option>
               <option value="open">{t("models.openWeights")}</option>
               <option value="api">{t("models.proprietary")}</option>
@@ -124,8 +129,8 @@ export function Models() {
           <label>
             <span>{t("models.category")}</span>
             <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value as "all" | ModelCategory)}
+              value={filters.category}
+              onChange={(e) => update({ category: e.target.value as ModelFilters["category"] })}
             >
               <option value="all">{t("models.categoryAll")}</option>
               {modelCategoryOrder.map((item) => (
@@ -138,7 +143,10 @@ export function Models() {
 
           <label>
             <span>{t("models.task")}</span>
-            <select value={task} onChange={(e) => setTask(e.target.value as "all" | Task)}>
+            <select
+              value={filters.task}
+              onChange={(e) => update({ task: e.target.value as ModelFilters["task"] })}
+            >
               <option value="all">{t("common.all")}</option>
               <option value="coding">{t("fit.taskCoding")}</option>
               <option value="reasoning">{t("fit.taskReasoning")}</option>
@@ -151,7 +159,10 @@ export function Models() {
 
           <label>
             <span>{t("models.commercial")}</span>
-            <select value={commercial} onChange={(e) => setCommercial(e.target.value)}>
+            <select
+              value={filters.commercial}
+              onChange={(e) => update({ commercial: e.target.value as ModelFilters["commercial"] })}
+            >
               <option value="all">{t("common.all")}</option>
               <option value="yes">{t("common.yes")}</option>
               <option value="no">{t("common.no")}</option>
@@ -160,7 +171,10 @@ export function Models() {
 
           <label>
             <span>{t("models.sort")}</span>
-            <select value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
+            <select
+              value={filters.sort}
+              onChange={(e) => update({ sort: e.target.value as ModelFilters["sort"] })}
+            >
               <option value="quality">{t("models.sortQuality")}</option>
               <option value="newest">{t("models.sortNewest")}</option>
               <option value="params">{t("models.sortParams")}</option>
@@ -172,6 +186,39 @@ export function Models() {
             <Icon name="refresh" size={15} />
             {t("common.reset")}
           </button>
+        </div>
+
+        <div className="saved-filter-row">
+          <button
+            className="btn btn-small btn-ghost"
+            onClick={savePreset}
+            disabled={presets.length >= MAX_SAVED_FILTERS}
+            title={
+              presets.length >= MAX_SAVED_FILTERS
+                ? t("models.maxFilters", { n: MAX_SAVED_FILTERS })
+                : t("models.saveFilterHint")
+            }
+          >
+            <Icon name="plus" size={14} />
+            {t("models.saveFilter")}
+          </button>
+          {presets.length > 0 && (
+            <span className="saved-filter-label">{t("models.savedFilters")}</span>
+          )}
+          {presets.map((preset) => (
+            <span className="picked-chip" key={preset.id}>
+              <button className="chip-apply" onClick={() => applyPreset(preset)}>
+                {preset.name}
+              </button>
+              <button
+                className="chip-remove"
+                onClick={() => deletePreset(preset.id)}
+                aria-label={t("models.removeFilter", { name: preset.name })}
+              >
+                <Icon name="close" size={11} />
+              </button>
+            </span>
+          ))}
         </div>
       </div>
 
