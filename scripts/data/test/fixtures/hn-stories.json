@@ -1,0 +1,37 @@
+{
+  "hits": [
+    {
+      "objectID": "41001",
+      "title": "A new open model lands with strong local performance",
+      "url": "https://example.com/open-model",
+      "points": 240,
+      "num_comments": 71,
+      "author": "alice",
+      "created_at": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "objectID": "41002",
+      "title": "Ask HN: What runs on a 12 GB GPU?",
+      "url": null,
+      "points": 42,
+      "num_comments": 19,
+      "author": "bob",
+      "created_at": "2026-12-06T09:00:00.000Z"
+    },
+    {
+      "objectID": "41003",
+      "title": "An old story outside the retention window",
+      "url": "https://example.com/old",
+      "points": 1,
+      "num_comments": 0,
+      "author": "carol",
+      "created_at": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "objectID": "41004",
+      "title": "   ",
+      "url": "https://example.com/empty-title",
+      "created_at": "2026-12-07T11:00:00.000Z"
+    }
+  ]
+}

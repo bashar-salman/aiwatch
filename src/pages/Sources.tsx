@@ -6,6 +6,7 @@ import { useLiveNews, useTrendingModels } from "../lib/live";
 import { useStoredState } from "../lib/storage";
 import { fmtCompact, fmtRelative } from "../lib/format";
 import { Icon } from "../components/Icon";
+import { DataStatusPanel } from "../components/DataStatusPanel";
 import { SnapshotPanel } from "../components/SnapshotPanel";
 import { Badge, PageHeader, SectionHeading } from "../components/ui";
 
@@ -100,6 +101,7 @@ export function Sources() {
       />
 
       <SnapshotPanel />
+      <DataStatusPanel />
 
       <section className="section sources-live">
         <div className="home-split">

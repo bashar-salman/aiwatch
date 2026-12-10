@@ -13,6 +13,7 @@ const KIND_ICON = {
   model: "models",
   news: "sparkles",
   release: "github",
+  security: "shield",
 } as const;
 
 export function Alerts() {
@@ -27,6 +28,7 @@ export function Alerts() {
       model: alerts.filter((alert) => alert.kind === "model").length,
       news: alerts.filter((alert) => alert.kind === "news").length,
       release: alerts.filter((alert) => alert.kind === "release").length,
+      security: alerts.filter((alert) => alert.kind === "security").length,
     }),
     [alerts],
   );
@@ -49,6 +51,7 @@ export function Alerts() {
         : t("alerts.kindModel");
     }
     if (kind === "news") return t("alerts.kindNews");
+    if (kind === "security") return t("alerts.kindSecurity");
     return t("alerts.kindRelease");
   };
 
@@ -57,6 +60,7 @@ export function Alerts() {
     { id: "model", label: t("alerts.models"), count: counts.model },
     { id: "news", label: t("alerts.news"), count: counts.news },
     { id: "release", label: t("alerts.releases"), count: counts.release },
+    { id: "security", label: t("alerts.security"), count: counts.security },
   ];
 
   return (

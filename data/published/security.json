@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T02:15:00.304Z",
+  "items": [
+    {
+      "id": "GHSA-2cjj-h43h-m6xj",
+      "title": "dcap-qvl: Unauthenticated CRL handling in the JavaScript verifier allows DCAP certificate-revocation bypass",
+      "url": "https://github.com/advisories/GHSA-2cjj-h43h-m6xj",
+      "publishedAt": "2026-12-08T21:19:00.000Z",
+      "severity": "high",
+      "packages": ["@phala/dcap-qvl"],
+      "summary": "Summary The pure-JavaScript @phala/dcap-qvl verifier does not authenticate the CRLs supplied in DCAP collateral. It decodes each CRL and scans revokedCertificates, but it never verifies the CRL signature, never validates the CRL issuer or uses the pckcrlissuerchain the fetcher already returns, and never enforces thisUpdate/nextUpdate. It also fails open on malformed CRLs. A consumer that lets attacker-influenced collateral reach verify() therefore lets the attacker choose the revocation result: a well-formed CRL signed by any key is accepted, and the accept/reject outcome flips solely on whet…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-2cjj-h43h-m6xj",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-fpxw-qr53-pxfp",
+      "title": "LLM Council: verify() transmits committed credential files (.env, .npmrc, .yarnrc) to third-party LLM providers",
+      "url": "https://github.com/advisories/GHSA-fpxw-qr53-pxfp",
+      "publishedAt": "2026-12-07T22:40:50.000Z",
+      "severity": "medium",
+      "packages": ["llm-council-core"],
+      "summary": "Impact llm-council-core's verify() assembles a prompt from file contents read out of a git snapshot and sends it to the configured third-party LLM provider(s) (OpenRouter, Anthropic, OpenAI, …). Two independent defects caused committed credential files to be included in that prompt, and therefore transmitted off-machine (CWE-200). 1. targetpaths=None bypassed all filtering (#543). The text/garbage filters ran only when a caller passed an explicit targetpaths. With targetpaths omitted — the default at both runverification() and the MCP verify tool — the pipeline ran git diff-tree --name-only a…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-fpxw-qr53-pxfp",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-jjv7-h974-mjch",
+      "title": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
+      "url": "https://github.com/advisories/GHSA-jjv7-h974-mjch",
+      "publishedAt": "2026-12-04T23:01:14.000Z",
+      "severity": "high",
+      "packages": ["istio.io/istio"],
+      "summary": "Summary A URI SAN is a context-specific, primitive GeneralName with tag number 6 (identifier octet 0x86). ExtractIDsFromSAN (san.go) matched on the tag number alone, ignoring the ASN.1 class and the constructed bit, and an unmapped tag fell through to a DNS identity. So an entry in another class with tag 6 (application-class 0x46), a constructed 0xa6, or a spiffe:// value carried in a dNSName/rfc822Name slot was returned as an identity. Go crypto/x509 and the TLS layer surface only the single legitimate URI, so TLS verification and the signer's own authorization check never see the extra entr…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-jjv7-h974-mjch",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-vwc3-94w5-r373",
+      "title": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
+      "url": "https://github.com/advisories/GHSA-vwc3-94w5-r373",
+      "publishedAt": "2026-12-04T22:54:05.000Z",
+      "severity": "high",
+      "packages": ["istio.io/istio"],
+      "summary": "Summary When Kubernetes Gateway API support is disabled (PILOTENABLEGATEWAYAPI=false), istiod can be made to panic with a nil pointer dereference through either of two paths: 1. adding the gateway.networking.k8s.io/gateway-name label to an injected workload pod (panic while generating the pod's inbound listeners), or 2. creating an Istio Gateway (networking.istio.io) whose TLS credentialName/credentialNames (or a kubernetes-gateway:// caCertCredentialName) references a Secret in another namespace (panic while merging gateway servers for the gateway proxy). Both can be triggered with namespace…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-vwc3-94w5-r373",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-vvpg-rrww-wpmh",
+      "title": "vLLM: Permissive default CORS origins allow cross-origin requests to the vLLM HTTP server",
+      "url": "https://github.com/advisories/GHSA-vvpg-rrww-wpmh",
+      "publishedAt": "2026-10-28T21:15:49.000Z",
+      "severity": "low",
+      "packages": ["vllm"],
+      "summary": "Summary The OpenAI-compatible server registers Starlette CORSMiddleware with allowedorigins defaulting to [\"\"], and performs no authentication unless --api-key (or VLLMAPIKEY) is configured. A web page on any origin can send requests to a vLLM server that the victim's browser can reach (for example localhost or an internal/VPN address) and read the responses. The default allowcredentials=False blocks cookie-bearing cross-origin requests; because vLLM authenticates with a bearer header rather than cookies, the wildcard still permits untokenized access to an unauthenticated server and read acce…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-vvpg-rrww-wpmh",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-8397-8qf6-f2gm",
+      "title": "vLLM: Phi-4 multimodal audio encoder materializes and retains full attention matrices: a single max-length audio OOM-crashes the vLLM engine",
+      "url": "https://github.com/advisories/GHSA-8397-8qf6-f2gm",
+      "publishedAt": "2026-10-28T21:15:41.000Z",
+      "severity": "medium",
+      "packages": ["vllm"],
+      "summary": "Summary The Phi-4 multimodal audio encoder (phi4mmaudio.py / phi4mmutils.py) runs its conformer attention in eager mode by default: the official HF config of microsoft/Phi-4-multimodal-instruct does not set useptscaleddotproductattention, so the default False applies (phi4mmaudio.py:166, :876; phi4mmutils.py:1669). The eager path fully materializes the attention probability matrix of shape [nchunks, 16, 500, 500] per layer — and then stores it on the module: self.attn = attn (phi4mmutils.py:1802, a torch.jit.Attribute declared at :1693), keeping a live reference for every one of the 24 encode…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-8397-8qf6-f2gm",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-gq5q-89c7-vhvx",
+      "title": "vLLM DeepSeek-OCR image processing vulnerable to denial of service",
+      "url": "https://github.com/advisories/GHSA-gq5q-89c7-vhvx",
+      "publishedAt": "2026-10-28T21:15:35.000Z",
+      "severity": "medium",
+      "packages": ["vllm"],
+      "summary": "Summary Any vLLM deployment serving a model of the DeepSeek-OCR family — deepseek-ai/DeepSeek-OCR, deepseek-ai/DeepSeek-OCR-2, or baidu/Unlimited-OCR (whose UnlimitedOCRForCausalLM subclasses DeepseekOCRForCausalLM) — can be killed by a single unauthenticated chat request carrying an ordinary, schema-valid PNG image, under completely default server configuration. The image model's input validation contains a guard inherited from the upstream DeepSeek-OCR reference implementation: In the original research code this was an empty-batch shortcut; in vLLM's serving architecture pixelvalues is the …",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-gq5q-89c7-vhvx",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-h3rc-j82p-2c3h",
+      "title": "vLLM: Untrusted EPS inputs can trigger denial of service or Ghostscript RCE",
+      "url": "https://github.com/advisories/GHSA-h3rc-j82p-2c3h",
+      "publishedAt": "2026-10-28T21:15:29.000Z",
+      "severity": "high",
+      "packages": ["vllm"],
+      "summary": "Summary In vLLM 0.30.0, ImageMediaIO passes attacker-controlled image bytes to Pillow's format autodetection without restricting the accepted formats; the request's MIME label does not constrain decoder selection. An EPS payload labeled image/png reached the host's Ghostscript executable. On a host with Ghostscript affected by CVE-2024-29510, this exposes the known Ghostscript sandbox escape through vLLM's image-loading path and can execute commands with the vLLM process's privileges. A bounded marker-command payload executed through the PyPI wheel's actual ImageMediaIO.loadbase64() implement…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-h3rc-j82p-2c3h",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-6757-hggm-hp2w",
+      "title": "vLLM: Public multimodal SHM handle forgery reaches worker-side pickle.loads() with insecure serialization disabled",
+      "url": "https://github.com/advisories/GHSA-6757-hggm-hp2w",
+      "publishedAt": "2026-10-28T21:15:15.000Z",
+      "severity": "high",
+      "packages": ["vllm"],
+      "summary": "Affected - Ecosystem / package: pip / vllm - Affected versions: vLLM < 0.32.0. Summary When --mm-processor-cache-type shm is enabled, vLLM's multimodal SHM cache represents a cached item with an address and monotonicid pair and treats that pair as authority to dereference shared memory in the worker. A public scale-out request can supply its own multimodal features.kwargsdata, so an authenticated caller can forge an inner SHM carrier that points at attacker-controlled bytes already staged in the ring buffer. The worker then reaches pickle.loads() while deserializing the forged object. This is…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-6757-hggm-hp2w",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    }
+  ]
+}

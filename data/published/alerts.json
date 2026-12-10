@@ -1,0 +1,1376 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T02:15:00.304Z",
+  "items": [
+    {
+      "id": "release:ggml-org/llama.cpp:474532305",
+      "kind": "release",
+      "title": "llama.cpp b13084",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13084",
+      "summary": "server: notify download progress for router clients (#33835) server: notify download progress for router clients In router mode, a model instance that downloads files while loading (e.g. a draft-mtp model) reported no progress, so from the outside it looks like nothing happens. Relay the download progress and result to the router so clients can display it via /models/sse. Assisted-by: Qwen 4 35b nits --------- Co-authored-by: Xuan Son Nguyen Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XC…",
+      "sourceId": "github:ggml-org/llama.cpp",
+      "sourceName": "GitHub · llama.cpp",
+      "publishedAt": "2026-12-09T00:56:00.000Z",
+      "tags": ["release", "llama.cpp"],
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13084",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "security:GHSA-2cjj-h43h-m6xj",
+      "kind": "security",
+      "title": "GHSA-2cjj-h43h-m6xj · dcap-qvl: Unauthenticated CRL handling in the JavaScript verifier allows DCAP certificate-revocation bypass",
+      "url": "https://github.com/advisories/GHSA-2cjj-h43h-m6xj",
+      "summary": "HIGH · @phala/dcap-qvl",
+      "sourceId": "github-advisories",
+      "sourceName": "GitHub Advisories",
+      "publishedAt": "2026-12-08T21:19:00.000Z",
+      "tags": ["security", "high", "@phala/dcap-qvl"],
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-2cjj-h43h-m6xj",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:ggml-org/llama.cpp:474333287",
+      "kind": "release",
+      "title": "llama.cpp b13083",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13083",
+      "summary": "ggml-alloc: reuse view parents in place (#34030) The view parent branch of ggmlgallocrallocatenode has been dead since the allocator assigns addresses lazily: the ownership check ran on the view itself, which is never allocated, so every view parent was treated as external. Check the ownership on the view source, require a zero view offset (data pointers are still NULL during the reservation, so comparing them was always true) and take the address of the view source, which holds the allocation. An op that reads a reshaped parent is computed in place again without an explicit inplace call. On …",
+      "sourceId": "github:ggml-org/llama.cpp",
+      "sourceName": "GitHub · llama.cpp",
+      "publishedAt": "2026-12-08T21:04:54.000Z",
+      "tags": ["release", "llama.cpp"],
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13083",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:ggml-org/llama.cpp:474315060",
+      "kind": "release",
+      "title": "llama.cpp b13082",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13082",
+      "summary": "metal : optimize F8E4M3 dequantization (#33999) Assisted-by: Antigravity Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) - Ubuntu x64 (OpenVINO) - …",
+      "sourceId": "github:ggml-org/llama.cpp",
+      "sourceName": "GitHub · llama.cpp",
+      "publishedAt": "2026-12-08T20:47:38.000Z",
+      "tags": ["release", "llama.cpp"],
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13082",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:ggml-org/llama.cpp:474283325",
+      "kind": "release",
+      "title": "llama.cpp b13081",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13081",
+      "summary": "metal : support kvrows for F8E4M3 FLASHATTNEXT (#34025) Assisted-by: Antigravity Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) - Ubuntu x64 (Open…",
+      "sourceId": "github:ggml-org/llama.cpp",
+      "sourceName": "GitHub · llama.cpp",
+      "publishedAt": "2026-12-08T20:18:13.000Z",
+      "tags": ["release", "llama.cpp"],
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13081",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:vllm-project/vllm:473604175",
+      "kind": "release",
+      "title": "vLLM v0.35.0",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "summary": "v0.35.0 Highlights This release features 1709 commits from 571 contributors (193 new)! New models: Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X with specialized decode, DCP, P/D disaggregation, and GQA DSpark drafts (#66037, #66532, #65685, #66027, #68701); Tencent HY4 and HY4 Flash with multimodal support, DFly speculative decoding, and ROCm MI355X enablement (#68296, #68875, #68839, #70300); Thinking Machines Inkling 2 Small (594B-A17B, 1M context, DSpark) and Inkling 2 Mini across Blackwell, Hopper, Ada, Ampere, and Rubin (#67325, #67880, #69028, #69165, #7018…",
+      "sourceId": "github:vllm-project/vllm",
+      "sourceName": "GitHub · vLLM",
+      "publishedAt": "2026-12-08T11:07:57.000Z",
+      "tags": ["release", "vllm"],
+      "provenance": {
+        "sourceId": "github:vllm-project/vllm",
+        "sourceName": "GitHub · vLLM",
+        "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "security:GHSA-fpxw-qr53-pxfp",
+      "kind": "security",
+      "title": "GHSA-fpxw-qr53-pxfp · LLM Council: verify() transmits committed credential files (.env, .npmrc, .yarnrc) to third-party LLM providers",
+      "url": "https://github.com/advisories/GHSA-fpxw-qr53-pxfp",
+      "summary": "MEDIUM · llm-council-core",
+      "sourceId": "github-advisories",
+      "sourceName": "GitHub Advisories",
+      "publishedAt": "2026-12-07T22:40:50.000Z",
+      "tags": ["security", "medium", "llm-council-core"],
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-fpxw-qr53-pxfp",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:huggingface/transformers:472603638",
+      "kind": "release",
+      "title": "Transformers v5.27.0",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
+      "summary": "Release v5.27.0 New Model additions Cohere ASR v2 Cohere ASR v2 is a Conformer encoder-decoder speech recognition model from Cohere and the successor to Cohere ASR. It comes in two sizes, 2.15B parameters and a 0.45B \"nano\" version. It adds rotary position embeddings, QK normalization, SwiGLU feed-forward layers, RMSNorm, and grouped-query attention in the decoder. It transcribes 14 languages, with optional language detection, verbatim or clean transcript modes, long-audio chunking, and word-level timestamps at 10 ms or 80 ms resolution via CTC and word-boundary alignment heads. Links: Docume…",
+      "sourceId": "github:huggingface/transformers",
+      "sourceName": "GitHub · Transformers",
+      "publishedAt": "2026-12-07T17:05:26.000Z",
+      "tags": ["release", "transformers"],
+      "provenance": {
+        "sourceId": "github:huggingface/transformers",
+        "sourceName": "GitHub · Transformers",
+        "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:Akahsizrr/voltron-1.2-mini",
+      "kind": "model",
+      "title": "Akahsizrr/voltron-1.2-mini",
+      "url": "https://huggingface.co/Akahsizrr/voltron-1.2-mini",
+      "summary": "text-generation · ♥ 21 · ↓ 328",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-06T21:37:02.000Z",
+      "tags": ["code", "reasoning", "math", "custom_code", "model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/Akahsizrr/voltron-1.2-mini",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:SC117/Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF",
+      "kind": "model",
+      "title": "SC117/Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF",
+      "summary": "text-generation · ♥ 70 · ↓ 51139",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-06T11:17:53.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF",
+      "kind": "model",
+      "title": "alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF",
+      "url": "https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF",
+      "summary": "text-generation · ♥ 184 · ↓ 55736",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-06T10:24:09.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:abhisheke203/cadence-9b",
+      "kind": "model",
+      "title": "abhisheke203/cadence-9b",
+      "url": "https://huggingface.co/abhisheke203/cadence-9b",
+      "summary": "text-generation · ♥ 118 · ↓ 172",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-06T09:46:38.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/abhisheke203/cadence-9b",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:peonist-ai/halogen-qwen4-35b-a3b-ht4",
+      "kind": "model",
+      "title": "peonist-ai/halogen-qwen4-35b-a3b-ht4",
+      "url": "https://huggingface.co/peonist-ai/halogen-qwen4-35b-a3b-ht4",
+      "summary": "text-generation · ♥ 24 · ↓ 0",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-06T04:44:15.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/peonist-ai/halogen-qwen4-35b-a3b-ht4",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:nokeepai/Qwen4-35B-A3B-Unbound",
+      "kind": "model",
+      "title": "nokeepai/Qwen4-35B-A3B-Unbound",
+      "url": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound",
+      "summary": "text-generation · ♥ 39 · ↓ 404",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-05T08:46:06.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
+      "kind": "model",
+      "title": "MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
+      "url": "https://huggingface.co/MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
+      "summary": "text-generation · ♥ 37 · ↓ 815",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-05T02:31:33.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:OBLITERATUS/Qwen4-35B-A3B-OBLITERATED-GGUF",
+      "kind": "model",
+      "title": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED-GGUF",
+      "url": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED-GGUF",
+      "summary": "text-generation · ♥ 28 · ↓ 3303",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-05T00:50:14.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED-GGUF",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "security:GHSA-jjv7-h974-mjch",
+      "kind": "security",
+      "title": "GHSA-jjv7-h974-mjch · Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
+      "url": "https://github.com/advisories/GHSA-jjv7-h974-mjch",
+      "summary": "HIGH · istio.io/istio",
+      "sourceId": "github-advisories",
+      "sourceName": "GitHub Advisories",
+      "publishedAt": "2026-12-04T23:01:14.000Z",
+      "tags": ["security", "high", "istio.io/istio"],
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-jjv7-h974-mjch",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "security:GHSA-vwc3-94w5-r373",
+      "kind": "security",
+      "title": "GHSA-vwc3-94w5-r373 · istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
+      "url": "https://github.com/advisories/GHSA-vwc3-94w5-r373",
+      "summary": "HIGH · istio.io/istio",
+      "sourceId": "github-advisories",
+      "sourceName": "GitHub Advisories",
+      "publishedAt": "2026-12-04T22:54:05.000Z",
+      "tags": ["security", "high", "istio.io/istio"],
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-vwc3-94w5-r373",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:agentionai/Qwen4-35B-A3B-AP-GGUF",
+      "kind": "model",
+      "title": "agentionai/Qwen4-35B-A3B-AP-GGUF",
+      "url": "https://huggingface.co/agentionai/Qwen4-35B-A3B-AP-GGUF",
+      "summary": "text-generation · ♥ 22 · ↓ 18851",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-04T19:12:57.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/agentionai/Qwen4-35B-A3B-AP-GGUF",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:Gryphe/Qwen4-35B-A3B-StyleTune",
+      "kind": "model",
+      "title": "Gryphe/Qwen4-35B-A3B-StyleTune",
+      "url": "https://huggingface.co/Gryphe/Qwen4-35B-A3B-StyleTune",
+      "summary": "text-generation · ♥ 67 · ↓ 629",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-04T09:19:32.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/Gryphe/Qwen4-35B-A3B-StyleTune",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:black-forest-labs/flung-8b",
+      "kind": "model",
+      "title": "black-forest-labs/flung-8b",
+      "url": "https://huggingface.co/black-forest-labs/flung-8b",
+      "summary": "text-generation · ♥ 395 · ↓ 2890",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-04T09:17:50.000Z",
+      "tags": ["custom_code", "model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/black-forest-labs/flung-8b",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v2-GGUF",
+      "kind": "model",
+      "title": "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v2-GGUF",
+      "url": "https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v2-GGUF",
+      "summary": "text-generation · ♥ 42 · ↓ 215820",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-04T08:28:16.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v2-GGUF",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:orcarouter/Qwen4-35B-A3B-abliterated-MLX",
+      "kind": "model",
+      "title": "orcarouter/Qwen4-35B-A3B-abliterated-MLX",
+      "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-MLX",
+      "summary": "text-generation · ♥ 224 · ↓ 0",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-04T08:02:42.000Z",
+      "tags": ["reasoning", "model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-MLX",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "kind": "model",
+      "title": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "summary": "text-generation · ♥ 1003 · ↓ 277656",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-04T05:56:38.000Z",
+      "tags": ["reasoning", "model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:strata-engine/Qwen4-35B-A3B-Strata",
+      "kind": "model",
+      "title": "strata-engine/Qwen4-35B-A3B-Strata",
+      "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
+      "summary": "text-generation · ♥ 622 · ↓ 1024642",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-04T05:44:10.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:bartowski/Qwen4-35B-A3B-GGUF",
+      "kind": "model",
+      "title": "bartowski/Qwen4-35B-A3B-GGUF",
+      "url": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
+      "summary": "text-generation · ♥ 77 · ↓ 362596",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-04T05:12:02.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:AGofficial/Qwen4-9b-Preview",
+      "kind": "model",
+      "title": "AGofficial/Qwen4-9b-Preview",
+      "url": "https://huggingface.co/AGofficial/Qwen4-9b-Preview",
+      "summary": "text-generation · ♥ 27 · ↓ 8142",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-04T03:52:07.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/AGofficial/Qwen4-9b-Preview",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:ollama/ollama:468643389",
+      "kind": "release",
+      "title": "Ollama v0.40.21",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+      "summary": "Qwen4-35B-A3B Alibaba's new Qwen4-35B-A3B is now available. What's Changed build: add sm120 to cuda woa preset by @sarahwu185 in https://github.com/ollama/ollama/pull/20138 llama.cpp: version bump b12973 by @dhiltgen in https://github.com/ollama/ollama/pull/20145 docs: document licenses field in show api by @mintlify[bot] in https://github.com/ollama/ollama/pull/20125 New Contributors @mintlify[bot] made their first contribution in https://github.com/ollama/ollama/pull/20125 @sarahwu185 made their first contribution in https://github.com/ollama/ollama/pull/20138 Full Changelog: https://github…",
+      "sourceId": "github:ollama/ollama",
+      "sourceName": "GitHub · Ollama",
+      "publishedAt": "2026-12-04T03:20:31.000Z",
+      "tags": ["release", "ollama"],
+      "provenance": {
+        "sourceId": "github:ollama/ollama",
+        "sourceName": "GitHub · Ollama",
+        "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:NVIDIA/garak:468632214",
+      "kind": "release",
+      "title": "Garak v0.18.0",
+      "url": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
+      "summary": "What's Changed New features Technique & Intent Expansion This expanded feature represents a significant shift in the default probes run against a target, users should evaluate the new default active probes for application to their context. No probes are removed only deactivated allowing explicit activation of previous probes when appropriate. feat(probes): signal when an IntentProbe is skipped for inactive intents by @WatchTree-19 in https://github.com/NVIDIA/garak/pull/1903 feat(cas): extract probe intents into reusable stubs by @patriciapampanelli in https://github.com/NVIDIA/garak/pull/235…",
+      "sourceId": "github:NVIDIA/garak",
+      "sourceName": "GitHub · Garak",
+      "publishedAt": "2026-12-04T03:02:04.000Z",
+      "tags": ["release", "garak"],
+      "provenance": {
+        "sourceId": "github:NVIDIA/garak",
+        "sourceName": "GitHub · Garak",
+        "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:huggingface/transformers:468586300",
+      "kind": "release",
+      "title": "Transformers v5.26.0",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
+      "summary": "New Model additions Qwen4 Qwen4 is a model that combines Gated DeltaNet and Qwen Sparse Attention with GatedResidual connections and a dense SwiGLU feed-forward network. In Hugging Face Transformers, Qwen4ForCausalLM handles text generation, and Qwen4ForConditionalGeneration handles image and video inputs. The documentation shows usage with the Qwen/Qwen4-27B checkpoint. Links: Documentation Add qwen4 (#51678) by @vasqu in #51678 Qwen4 MoE Qwen4 MoE uses the mixture-of-experts and per-layer embedding architecture described in Qwen4-Exp. Qwen4MoeForCausalLM handles text generation, and Qwen4Mo…",
+      "sourceId": "github:huggingface/transformers",
+      "sourceName": "GitHub · Transformers",
+      "publishedAt": "2026-12-04T02:09:29.000Z",
+      "tags": ["release", "transformers"],
+      "provenance": {
+        "sourceId": "github:huggingface/transformers",
+        "sourceName": "GitHub · Transformers",
+        "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:bartowski/MiniCPM5-15B-A2.5B-GGUF",
+      "kind": "model",
+      "title": "bartowski/MiniCPM5-15B-A2.5B-GGUF",
+      "url": "https://huggingface.co/bartowski/MiniCPM5-15B-A2.5B-GGUF",
+      "summary": "text-generation · ♥ 31 · ↓ 37473",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-03T15:00:05.000Z",
+      "tags": [
+        "tool-calling",
+        "dataset:openbmb/ultradata-math",
+        "dataset:openbmb/ultradata-code",
+        "model"
+      ],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/bartowski/MiniCPM5-15B-A2.5B-GGUF",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:promptfoo/promptfoo:466995823",
+      "kind": "release",
+      "title": "promptfoo 0.127.0",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
+      "summary": "0.127.0 (2026-12-02) ⚠ BREAKING CHANGES deps: update proxy-agent and reject FTP-hosted PAC (#12614) deps: Promptfoo requires Node.js ^22.22.2, ^24.15.0 or >=26. Features providers: add portable Bedrock Converse schemas (#11825) (a931683) providers: add portable Gemini config schemas (#11824) (07a2023) providers: expose LiteLLM config schemas (#12613) (018fc35) providers: expose Vertex Responses config schemas (#12643) (44770eb) providers: support config.model for Vertex Responses (#12785) (1b84a3b) providers: support OpenAI on Google Cloud (#11905) (a6c2dff) redteam: add AIUC-1 framework pres…",
+      "sourceId": "github:promptfoo/promptfoo",
+      "sourceName": "GitHub · promptfoo",
+      "publishedAt": "2026-12-02T22:46:07.000Z",
+      "tags": ["release", "promptfoo"],
+      "provenance": {
+        "sourceId": "github:promptfoo/promptfoo",
+        "sourceName": "GitHub · promptfoo",
+        "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:huggingface/transformers:466646567",
+      "kind": "release",
+      "title": "Transformers v5.25.1",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
+      "summary": "Patch release v5.25.1 A mix of very different issues, some tokenizers, modeling, and kernels. See the full list below: - Honor tokenizer-configured control-token sanitization in chat templates (#51599) by @younggyoseo - Fix Gemma 4 per-layer inputs under tensor parallelism (#51566) by @dacorvo - Fix activatepastrecording default value (#51640) by @Cyrilvallez - [kernels] Use mamba-ssm v6 and flash-attn4 v2 (#51587) by @kashif - [Kernels] Adjust kernels compat (#51621) by @vasqu Full Changelog: https://github.com/huggingface/transformers/compare/v5.25.0...v5.25.1",
+      "sourceId": "github:huggingface/transformers",
+      "sourceName": "GitHub · Transformers",
+      "publishedAt": "2026-12-02T17:30:34.000Z",
+      "tags": ["release", "transformers"],
+      "provenance": {
+        "sourceId": "github:huggingface/transformers",
+        "sourceName": "GitHub · Transformers",
+        "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:unsloth/flint-v1.1-GGUF",
+      "kind": "model",
+      "title": "unsloth/flint-v1.1-GGUF",
+      "url": "https://huggingface.co/unsloth/flint-v1.1-GGUF",
+      "summary": "text-generation · ♥ 93 · ↓ 46367",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-02T13:51:21.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/unsloth/flint-v1.1-GGUF",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:RecursiveSI/flint-v1.1",
+      "kind": "model",
+      "title": "RecursiveSI/flint-v1.1",
+      "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+      "summary": "text-generation · ♥ 327 · ↓ 3856",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-02T04:30:48.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/RecursiveSI/flint-v1.1",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:mrfakename/Ergo-Abliterated",
+      "kind": "model",
+      "title": "mrfakename/Ergo-Abliterated",
+      "url": "https://huggingface.co/mrfakename/Ergo-Abliterated",
+      "summary": "text-generation · ♥ 38 · ↓ 15952",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-01T22:03:02.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/mrfakename/Ergo-Abliterated",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:OpenUncensored/Ergo-Uncensored",
+      "kind": "model",
+      "title": "OpenUncensored/Ergo-Uncensored",
+      "url": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
+      "summary": "text-generation · ♥ 461 · ↓ 4297",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-01T20:31:03.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:RightNowAI/RightNow-Mini",
+      "kind": "model",
+      "title": "RightNowAI/RightNow-Mini",
+      "url": "https://huggingface.co/RightNowAI/RightNow-Mini",
+      "summary": "text-generation · ♥ 90 · ↓ 1444",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-01T19:45:24.000Z",
+      "tags": ["code", "model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/RightNowAI/RightNow-Mini",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:huggingface/transformers:465143078",
+      "kind": "release",
+      "title": "Transformers v5.25.0",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
+      "summary": "Release v5.25.0 New Model additions Ergo Amazon Ergo is a frontier open-weights model for software engineering and agentic workflows. Ergo is designed to tackle complex, long-running tasks while being fast and cost efficient. Ergo is a 1.1 trillion parameter mixture-of-experts model with 55 billion active parameters and a 1M-token context window. Links: Documentation | Model weights | Official Post Add new model Ergo (#51575) by @jfc4050 in #51575 Kolibri11 Kolibri 1.1 is Aleph Alpha's successor to Kolibri 1. It is a causal language model that keeps the mixture-of-experts layers and sliding-w…",
+      "sourceId": "github:huggingface/transformers",
+      "sourceName": "GitHub · Transformers",
+      "publishedAt": "2026-12-01T18:05:19.000Z",
+      "tags": ["release", "transformers"],
+      "provenance": {
+        "sourceId": "github:huggingface/transformers",
+        "sourceName": "GitHub · Transformers",
+        "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:inclusionAI/Qwen3.8-27B-UBTree",
+      "kind": "model",
+      "title": "inclusionAI/Qwen3.8-27B-UBTree",
+      "url": "https://huggingface.co/inclusionAI/Qwen3.8-27B-UBTree",
+      "summary": "text-generation · ♥ 88 · ↓ 2397",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-12-01T11:35:57.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/inclusionAI/Qwen3.8-27B-UBTree",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:ukisai/Swift-Inkling-2-GSQ-RCO-GGUF",
+      "kind": "model",
+      "title": "ukisai/Swift-Inkling-2-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/ukisai/Swift-Inkling-2-GSQ-RCO-GGUF",
+      "summary": "text-generation · ♥ 79 · ↓ 13144",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-11-30T15:58:26.000Z",
+      "tags": ["reasoning", "model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/ukisai/Swift-Inkling-2-GSQ-RCO-GGUF",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:PreTrainBench/gemini-4-neon-seed2",
+      "kind": "model",
+      "title": "PreTrainBench/gemini-4-neon-seed2",
+      "url": "https://huggingface.co/PreTrainBench/gemini-4-neon-seed2",
+      "summary": "text-generation · ♥ 31 · ↓ 1481",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-11-30T14:51:49.000Z",
+      "tags": ["custom_code", "model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/PreTrainBench/gemini-4-neon-seed2",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:soketlabs/EKA-1",
+      "kind": "model",
+      "title": "soketlabs/EKA-1",
+      "url": "https://huggingface.co/soketlabs/EKA-1",
+      "summary": "text-generation · ♥ 115 · ↓ 3104",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-11-30T13:27:12.000Z",
+      "tags": ["custom_code", "model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/soketlabs/EKA-1",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:allenai/DR-Tulu2-4B",
+      "kind": "model",
+      "title": "allenai/DR-Tulu2-4B",
+      "url": "https://huggingface.co/allenai/DR-Tulu2-4B",
+      "summary": "text-generation · ♥ 88 · ↓ 4667",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-11-30T10:42:06.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/allenai/DR-Tulu2-4B",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:ollama/ollama:461309308",
+      "kind": "release",
+      "title": "Ollama v0.40.20",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
+      "summary": "Medgemma 2 Medgemma 2 is Google's most advanced open model for health AI, built for real-world clinical workflows. Molmo 3 Molmo 3 is Ai2's open vision-language model family, available in 4B and 8B sizes. It adds stronger multi-image, 3D and spatial understanding, with support for pointing and segmentation. By @pdevine in #20126 and #20131. Note: Molmo 3 is supported on Apple silicon in this release. Support for other platforms is coming. What's Changed - Chats on Apple silicon now retain restore points by @jmorganca in #20012 - Faster Inkling speculative decoding for batched requests on Appl…",
+      "sourceId": "github:ollama/ollama",
+      "sourceName": "GitHub · Ollama",
+      "publishedAt": "2026-11-28T23:06:39.000Z",
+      "tags": ["release", "ollama"],
+      "provenance": {
+        "sourceId": "github:ollama/ollama",
+        "sourceName": "GitHub · Ollama",
+        "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:MinimaLabs/KLM-1.6-Chat",
+      "kind": "model",
+      "title": "MinimaLabs/KLM-1.6-Chat",
+      "url": "https://huggingface.co/MinimaLabs/KLM-1.6-Chat",
+      "summary": "text-generation · ♥ 169 · ↓ 2671",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-11-28T14:20:58.000Z",
+      "tags": [
+        "custom_code",
+        "reasoning",
+        "tool-use",
+        "dataset:nvidia/nemotron-sft-math-v4",
+        "model"
+      ],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/MinimaLabs/KLM-1.6-Chat",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:Amazon-FMR/Ergo-bf16",
+      "kind": "model",
+      "title": "Amazon-FMR/Ergo-bf16",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo-bf16",
+      "summary": "text-generation · ♥ 143 · ↓ 4574",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-11-27T21:38:26.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/Amazon-FMR/Ergo-bf16",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:vaultpls/LFM3-1.7B-Looped",
+      "kind": "model",
+      "title": "vaultpls/LFM3-1.7B-Looped",
+      "url": "https://huggingface.co/vaultpls/LFM3-1.7B-Looped",
+      "summary": "text-generation · ♥ 45 · ↓ 8328",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-11-27T20:02:35.000Z",
+      "tags": ["custom_code", "model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/vaultpls/LFM3-1.7B-Looped",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:ollama/ollama:459061903",
+      "kind": "release",
+      "title": "Ollama v0.40.19",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
+      "summary": "What's Changed inkling2: faster short histories, draft proposals and conv snapshots by @dhiltgen in https://github.com/ollama/ollama/pull/19881 mlxrunner: compact Engram history buffers by @pdevine in https://github.com/ollama/ollama/pull/19913 bump llama-server by @pdevine in https://github.com/ollama/ollama/pull/19917 Full Changelog: https://github.com/ollama/ollama/compare/v0.40.18...v0.40.19-rc0",
+      "sourceId": "github:ollama/ollama",
+      "sourceName": "GitHub · Ollama",
+      "publishedAt": "2026-11-26T17:52:02.000Z",
+      "tags": ["release", "ollama"],
+      "provenance": {
+        "sourceId": "github:ollama/ollama",
+        "sourceName": "GitHub · Ollama",
+        "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "kind": "model",
+      "title": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "summary": "text-generation · ♥ 1085 · ↓ 363720",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-11-26T13:01:01.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "kind": "model",
+      "title": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "summary": "text-generation · ♥ 1445 · ↓ 1237445",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-11-24T16:32:20.000Z",
+      "tags": ["tool-calling", "model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:ollama/ollama:456227993",
+      "kind": "release",
+      "title": "Ollama v0.40.18",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
+      "summary": "What's Changed mlx: fuse Inkling residual mixing on Metal by @dhiltgen in https://github.com/ollama/ollama/pull/19808 mlxrunner: share tensor helpers and model setup across architectures by @jaingaurav in https://github.com/ollama/ollama/pull/19805 llama.cpp: version bump b12651 + remove jetpack5 support by @pdevine in https://github.com/ollama/ollama/pull/19865 inkling2: faster Metal decode, prefill and draft rounds by @dhiltgen in https://github.com/ollama/ollama/pull/19843 Full Changelog: https://github.com/ollama/ollama/compare/v0.40.17...v0.40.18-rc0",
+      "sourceId": "github:ollama/ollama",
+      "sourceName": "GitHub · Ollama",
+      "publishedAt": "2026-11-24T04:18:13.000Z",
+      "tags": ["release", "ollama"],
+      "provenance": {
+        "sourceId": "github:ollama/ollama",
+        "sourceName": "GitHub · Ollama",
+        "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:Amazon-FMR/Ergo",
+      "kind": "model",
+      "title": "Amazon-FMR/Ergo",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "summary": "text-generation · ♥ 2746 · ↓ 31798",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-11-23T19:59:25.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/Amazon-FMR/Ergo",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:orcarouter/Inkling-2-Mini-abliterated-GGUF",
+      "kind": "model",
+      "title": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
+      "url": "https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF",
+      "summary": "text-generation · ♥ 544 · ↓ 41705",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-11-23T05:14:32.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "news:50587783",
+      "kind": "news",
+      "title": "Show HN: Stop applying to jobs using AI-generated resume",
+      "url": "https://unmark.grandimam.com/",
+      "summary": "▲ 5 · 4 comments · unmark.grandimam.com",
+      "sourceId": "hacker-news",
+      "sourceName": "Hacker News",
+      "publishedAt": "2026-11-21T10:21:01.000Z",
+      "tags": ["news", "unmark.grandimam.com"],
+      "provenance": {
+        "sourceId": "hacker-news",
+        "sourceName": "Hacker News",
+        "sourceUrl": "https://news.ycombinator.com/item?id=50587783",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "model:Aleph-Alpha/Bienenelfe-1.1",
+      "kind": "model",
+      "title": "Aleph-Alpha/Bienenelfe-1.1",
+      "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1",
+      "summary": "text-generation · ♥ 181 · ↓ 5436",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-11-20T09:01:10.000Z",
+      "tags": ["reasoning", "model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/Aleph-Alpha/Bienenelfe-1.1",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:InfiX-ai/InfiX-V1-base",
+      "kind": "model",
+      "title": "InfiX-ai/InfiX-V1-base",
+      "url": "https://huggingface.co/InfiX-ai/InfiX-V1-base",
+      "summary": "text-generation · ♥ 1034 · ↓ 5462",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-11-20T07:33:29.000Z",
+      "tags": ["custom_code", "model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/InfiX-ai/InfiX-V1-base",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+      "kind": "model",
+      "title": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+      "summary": "text-generation · ♥ 84 · ↓ 11709",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-11-18T20:44:14.000Z",
+      "tags": ["model"],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:promptfoo/promptfoo:450425627",
+      "kind": "release",
+      "title": "promptfoo code-scan-action-0.2.3",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/code-scan-action-0.2.3",
+      "summary": "0.2.3 (2026-11-18) Changes - Full-repository scans use the patched filesystem MCP server 2.3.0 and can share eligible committed text files from the compared revision with the hosted scanner. Working-tree changes and untracked files stay outside that snapshot. Set diffsOnly: true in the scan configuration to share only the Git diff. The action runs the scanner with its bundled Node.js 24 runtime. #12185 - After each scan, the action removes its temporary Promptfoo CLI installation, including when the scan fails. The release workflow attests the executable payload before publishing it to the ac…",
+      "sourceId": "github:promptfoo/promptfoo",
+      "sourceName": "GitHub · promptfoo",
+      "publishedAt": "2026-11-18T19:00:08.000Z",
+      "tags": ["release", "promptfoo"],
+      "provenance": {
+        "sourceId": "github:promptfoo/promptfoo",
+        "sourceName": "GitHub · promptfoo",
+        "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/code-scan-action-0.2.3",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:promptfoo/promptfoo:450394492",
+      "kind": "release",
+      "title": "promptfoo 0.126.0",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
+      "summary": "0.126.0 (2026-11-18) Before upgrading - Derived metrics. Check string formulas in derivedMetrics. Arithmetic, comparisons, ternaries and score names such as count still work. Function calls, property access, assignments and formulas longer than 1,024 characters now stop the evaluation before any test cases run. For example, replace max(a, b) with a > b ? a : b. For more complex logic, use a function in a JavaScript config. Formula syntax · #12125 - Full-repository code scans. Install and run Promptfoo with Node.js 24 or later for full scans. Diff-only scans still work on Node.js 22.22 or late…",
+      "sourceId": "github:promptfoo/promptfoo",
+      "sourceName": "GitHub · promptfoo",
+      "publishedAt": "2026-11-18T18:30:50.000Z",
+      "tags": ["release", "promptfoo"],
+      "provenance": {
+        "sourceId": "github:promptfoo/promptfoo",
+        "sourceName": "GitHub · promptfoo",
+        "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:openbmb/MiniCPM5-15B-A2.5B-GGUF",
+      "kind": "model",
+      "title": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
+      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
+      "summary": "text-generation · ♥ 271 · ↓ 136604",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-11-18T13:00:12.000Z",
+      "tags": [
+        "tool-calling",
+        "dataset:openbmb/ultradata-math",
+        "dataset:openbmb/ultradata-code",
+        "model"
+      ],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "model:openbmb/MiniCPM5-15B-A2.5B",
+      "kind": "model",
+      "title": "openbmb/MiniCPM5-15B-A2.5B",
+      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "summary": "text-generation · ♥ 1053 · ↓ 22164",
+      "sourceId": "huggingface",
+      "sourceName": "Hugging Face",
+      "publishedAt": "2026-11-18T12:49:58.000Z",
+      "tags": [
+        "tool-calling",
+        "dataset:openbmb/ultradata-math",
+        "dataset:openbmb/ultradata-code",
+        "model"
+      ],
+      "provenance": {
+        "sourceId": "huggingface",
+        "sourceName": "Hugging Face",
+        "sourceUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "release:vllm-project/vllm:447739190",
+      "kind": "release",
+      "title": "vLLM v0.34.0",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+      "summary": "v0.34.0 1,061 commits from 412 contributors (120 new). Thank you! TL;DR - 10 new models (Mistral Large 4, MiniMax-M3.1-Flash, Nemotron-3.5-Transcribe, and more!) - Extensible KV cache is on by default: vLLM sizes the KV cache from memory actually free after warmup, so most models get a bigger cache and more throughput - in most cases you should now remove gpumemoryutilization from your configs. - Model Runner V1 is gone. Model Runner V2 is now the only GPU runner. - Big speedups on Blackwell and MI355X: up to 1.95× decode (Step5 on GB200), 1.6× throughput (GLM-5.3-Flash), 1.24–1.40× faster lo…",
+      "sourceId": "github:vllm-project/vllm",
+      "sourceName": "GitHub · vLLM",
+      "publishedAt": "2026-11-16T23:22:00.000Z",
+      "tags": ["release", "vllm"],
+      "provenance": {
+        "sourceId": "github:vllm-project/vllm",
+        "sourceName": "GitHub · vLLM",
+        "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "news:50484682",
+      "kind": "news",
+      "title": "Show HN: Langfuse AI Gateway, open source rust gateway to trace every LLM call",
+      "url": "https://github.com/langfuse/langfuse/tree/main/ai-gateway",
+      "summary": "▲ 9 · 1 comments · github.com",
+      "sourceId": "hacker-news",
+      "sourceName": "Hacker News",
+      "publishedAt": "2026-11-13T15:10:20.000Z",
+      "tags": ["news", "github.com"],
+      "provenance": {
+        "sourceId": "hacker-news",
+        "sourceName": "Hacker News",
+        "sourceUrl": "https://news.ycombinator.com/item?id=50484682",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "news:50454625",
+      "kind": "news",
+      "title": "Show HN: Yogurt – Free, private, open-source alternative to Granola",
+      "url": "https://github.com/FrigadeHQ/yogurt",
+      "summary": "▲ 308 · 119 comments · github.com",
+      "sourceId": "hacker-news",
+      "sourceName": "Hacker News",
+      "publishedAt": "2026-11-11T15:33:06.000Z",
+      "tags": ["news", "github.com"],
+      "provenance": {
+        "sourceId": "hacker-news",
+        "sourceName": "Hacker News",
+        "sourceUrl": "https://news.ycombinator.com/item?id=50454625",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "news:50439671",
+      "kind": "news",
+      "title": "Show HN: Simstim – local call transcription on Mac into .md files",
+      "url": "https://github.com/pgrekovich/simstim",
+      "summary": "▲ 1 · 0 comments · github.com",
+      "sourceId": "hacker-news",
+      "sourceName": "Hacker News",
+      "publishedAt": "2026-11-10T12:56:17.000Z",
+      "tags": ["news", "github.com"],
+      "provenance": {
+        "sourceId": "hacker-news",
+        "sourceName": "Hacker News",
+        "sourceUrl": "https://news.ycombinator.com/item?id=50439671",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "security:GHSA-vvpg-rrww-wpmh",
+      "kind": "security",
+      "title": "GHSA-vvpg-rrww-wpmh · vLLM: Permissive default CORS origins allow cross-origin requests to the vLLM HTTP server",
+      "url": "https://github.com/advisories/GHSA-vvpg-rrww-wpmh",
+      "summary": "LOW · vllm",
+      "sourceId": "github-advisories",
+      "sourceName": "GitHub Advisories",
+      "publishedAt": "2026-10-28T21:15:49.000Z",
+      "tags": ["security", "low", "vllm"],
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-vvpg-rrww-wpmh",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "security:GHSA-8397-8qf6-f2gm",
+      "kind": "security",
+      "title": "GHSA-8397-8qf6-f2gm · vLLM: Phi-4 multimodal audio encoder materializes and retains full attention matrices: a single max-length audio OOM-crashes the vLLM engine",
+      "url": "https://github.com/advisories/GHSA-8397-8qf6-f2gm",
+      "summary": "MEDIUM · vllm",
+      "sourceId": "github-advisories",
+      "sourceName": "GitHub Advisories",
+      "publishedAt": "2026-10-28T21:15:41.000Z",
+      "tags": ["security", "medium", "vllm"],
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-8397-8qf6-f2gm",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "security:GHSA-gq5q-89c7-vhvx",
+      "kind": "security",
+      "title": "GHSA-gq5q-89c7-vhvx · vLLM DeepSeek-OCR image processing vulnerable to denial of service",
+      "url": "https://github.com/advisories/GHSA-gq5q-89c7-vhvx",
+      "summary": "MEDIUM · vllm",
+      "sourceId": "github-advisories",
+      "sourceName": "GitHub Advisories",
+      "publishedAt": "2026-10-28T21:15:35.000Z",
+      "tags": ["security", "medium", "vllm"],
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-gq5q-89c7-vhvx",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "security:GHSA-h3rc-j82p-2c3h",
+      "kind": "security",
+      "title": "GHSA-h3rc-j82p-2c3h · vLLM: Untrusted EPS inputs can trigger denial of service or Ghostscript RCE",
+      "url": "https://github.com/advisories/GHSA-h3rc-j82p-2c3h",
+      "summary": "HIGH · vllm",
+      "sourceId": "github-advisories",
+      "sourceName": "GitHub Advisories",
+      "publishedAt": "2026-10-28T21:15:29.000Z",
+      "tags": ["security", "high", "vllm"],
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-h3rc-j82p-2c3h",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "security:GHSA-6757-hggm-hp2w",
+      "kind": "security",
+      "title": "GHSA-6757-hggm-hp2w · vLLM: Public multimodal SHM handle forgery reaches worker-side pickle.loads() with insecure serialization disabled",
+      "url": "https://github.com/advisories/GHSA-6757-hggm-hp2w",
+      "summary": "HIGH · vllm",
+      "sourceId": "github-advisories",
+      "sourceName": "GitHub Advisories",
+      "publishedAt": "2026-10-28T21:15:15.000Z",
+      "tags": ["security", "high", "vllm"],
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-6757-hggm-hp2w",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    }
+  ]
+}

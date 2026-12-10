@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/bashar-salman/aiwatch/actions/workflows/ci.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/bashar-salman/aiwatch/actions/workflows/codeql.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/codeql.yml)
+[![Data refresh](https://github.com/bashar-salman/aiwatch/actions/workflows/data.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/data.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.1.0-informational.svg)](CHANGELOG.md)
 [![Platforms](https://img.shields.io/badge/platforms-web%20%C2%B7%20linux%20%C2%B7%20android-2ea44f.svg)](#packaging)
@@ -109,6 +110,8 @@ npm run format:check  # Prettier
 npm run typecheck     # TypeScript
 npm test              # Vitest unit and component tests
 npm run test:coverage # coverage for core logic (70%+ thresholds)
+npm run data:test     # offline data pipeline tests
+npm run data:validate # published JSON schemas and cross-checks
 npm run e2e           # Playwright smoke and axe checks
 npm run check:bundle  # first-paint bundle budget
 npm run verify        # all of the above except e2e
@@ -142,6 +145,10 @@ The Vite `base` is `./`, so the same `dist/` works at a domain root, in a subdir
 | `npm run docs` | Regenerate the English/Arabic PDF guides |
 | `npm run package:deb` | Build `release/aiwatch_1.1.0_amd64.deb` |
 | `npm run package:apk` | Build `release/AIWatch-1.1.0.apk` (requires Android SDK) |
+| `npm run data:update` | Fetch public sources, write and validate `data/published/` |
+| `npm run data:validate` | Schema and cross-document checks for published data |
+| `npm run data:test` | Offline normalizer, alert and validator tests |
+| `npm run sync-data` | Copy published data into `public/data/` for the build |
 
 ### PDF prerequisites
 
@@ -232,37 +239,55 @@ This repository ships **seed data** for models, devices and benchmark indices. I
 
 ## Data and sources
 
-- Model registry: 28 seed models — 24 open-weight and 4 proprietary/hosted.
-- AI security directory: 27 curated entries (tools, platforms, frameworks, benchmarks, security models).
-- Hardware: 44 devices (NVIDIA, AMD, Apple, Intel, CPU-only) and 8 presets.
-- Sources: 37 curated entries across hubs, code, benchmarks, news, hardware and security.
-- Events: 12 sample change events.
-- Custom sources, saved fit profiles, watchlist, sync snapshot, alerts and read state are stored in `localStorage` under `aiwatch.v1.`.
+AIWatch has two data layers:
 
-Live requests are limited to:
+1. **Curated registry** — 28 seed models (24 open-weight, 4 hosted), 44 hardware
+   devices, a 27-entry security directory and 37 curated sources. This ships
+   with the app and describes the static taxonomy.
+2. **Published snapshot** — GitHub Actions fetches public APIs every six hours,
+   validates every record against a JSON Schema, and commits the result to
+   `data/published/`. The app fetches that snapshot at runtime and falls back to
+   a small bundled snapshot when offline.
+
+Every published record carries its source URL, fetch time, verification time
+and confidence (`A` first-party, `B` community, `C` curated). A failing source
+never breaks the build: its status is marked in `status.json` and its previous
+records are kept. See [docs/DATA.md](docs/DATA.md) for schemas and the failure
+policy.
+
+Custom sources, saved fit profiles, watchlist, sync snapshot, alerts and read
+state are stored in `localStorage` under `aiwatch.v1.`.
+
+Live client requests are limited to:
 
 - `https://hn.algolia.com/api/v1/...` (Hacker News search)
 - `https://huggingface.co/api/models?...` (public model list)
 - `https://api.github.com/repos/.../releases?...` (public release feeds)
 
-All are public, keyless and CORS-friendly. GitHub applies anonymous rate limits. No request contains personal data.
+The scheduled pipeline uses the same public endpoints plus GitHub Security
+Advisories. All are keyless for users and contain no personal data.
 
 ## Project structure
 
 ```text
 aiwatch/
 ├── src/
-│   ├── components/      UI shell, icons, search, shared components
+│   ├── components/      UI shell, icons, search, data status, shared components
 │   ├── data/            models, security, hardware, sources, events, types
 │   ├── i18n/            English and Arabic dictionaries
-│   ├── lib/             fit engine, router, storage, theme, live data, sync
+│   ├── lib/             fit engine, router, storage, published data, sync
 │   ├── pages/           fourteen routes
 │   ├── App.tsx
 │   ├── main.tsx
 │   └── styles.css       design system, RTL, responsive, print
+├── data/
+│   ├── schema/          JSON Schema 2020-12 for every published record
+│   └── published/       validated static snapshots committed by the workflow
+├── scripts/
+│   ├── data/            fetchers, normalizers, validator and offline tests
+│   └── build-docs.sh    PDF guide builder
 ├── public/              icons, manifest, service worker, fonts, PDFs
-├── docs/                HTML sources + generated PDF guides
-├── scripts/             docs build
+├── docs/                HTML sources, DATA.md, ROADMAP.md + generated PDFs
 ├── packaging/deb/       .deb builder, launcher, server, desktop entry
 ├── packaging/android/   WebView project + APK builder
 └── release/             generated packages (git-ignored)

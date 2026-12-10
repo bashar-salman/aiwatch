@@ -35,4 +35,26 @@ test.describe("AIWatch smoke", () => {
     const critical = results.violations.filter((violation) => violation.impact === "critical");
     expect(critical).toEqual([]);
   });
+
+  test("serves a validated published snapshot", async ({ request }) => {
+    const manifest = await (await request.get("/data/manifest.json")).json();
+    expect(manifest.schemaVersion).toBe(1);
+    expect(manifest.counts.alerts).toBeGreaterThan(0);
+
+    const alerts = await (await request.get("/data/alerts.json")).json();
+    expect(alerts.items.length).toBeGreaterThan(0);
+    expect(alerts.items[0].provenance.sourceUrl).toMatch(/^https?:\/\//);
+    expect(alerts.items[0].provenance.verifiedAt).toBeTruthy();
+  });
+
+  test("shows data freshness and filters security alerts", async ({ page }) => {
+    await page.goto("/#/sources");
+    await expect(page.getByText("Published data", { exact: true })).toBeVisible();
+    await expect(page.getByText("Live pipeline", { exact: true })).toBeVisible();
+
+    await page.goto("/#/alerts");
+    const security = page.getByRole("button", { name: /Security/ });
+    await security.click();
+    await expect(security).toHaveAttribute("aria-pressed", "true");
+  });
 });

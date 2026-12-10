@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T02:15:00.304Z",
+  "sources": [
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "url": "https://huggingface.co/models",
+      "ok": true,
+      "count": 40,
+      "fetchedAt": "2026-12-09T02:14:58.986Z",
+      "durationMs": 408,
+      "confidence": "A"
+    },
+    {
+      "id": "hacker-news",
+      "name": "Hacker News",
+      "url": "https://news.ycombinator.com/",
+      "ok": true,
+      "count": 4,
+      "fetchedAt": "2026-12-09T02:14:59.191Z",
+      "durationMs": 465,
+      "confidence": "B"
+    },
+    {
+      "id": "github-advisories",
+      "name": "GitHub Advisories",
+      "url": "https://github.com/advisories",
+      "ok": true,
+      "count": 9,
+      "fetchedAt": "2026-12-09T02:15:00.304Z",
+      "durationMs": 1519,
+      "confidence": "A"
+    },
+    {
+      "id": "github:ggml-org/llama.cpp",
+      "name": "GitHub · llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/releases",
+      "ok": true,
+      "count": 4,
+      "fetchedAt": "2026-12-09T02:14:59.090Z",
+      "durationMs": 359,
+      "confidence": "A"
+    },
+    {
+      "id": "github:huggingface/transformers",
+      "name": "GitHub · Transformers",
+      "url": "https://github.com/huggingface/transformers/releases",
+      "ok": true,
+      "count": 4,
+      "fetchedAt": "2026-12-09T02:14:59.042Z",
+      "durationMs": 293,
+      "confidence": "A"
+    },
+    {
+      "id": "github:NVIDIA/garak",
+      "name": "GitHub · Garak",
+      "url": "https://github.com/NVIDIA/garak/releases",
+      "ok": true,
+      "count": 1,
+      "fetchedAt": "2026-12-09T02:14:59.015Z",
+      "durationMs": 276,
+      "confidence": "A"
+    },
+    {
+      "id": "github:ollama/ollama",
+      "name": "GitHub · Ollama",
+      "url": "https://github.com/ollama/ollama/releases",
+      "ok": true,
+      "count": 4,
+      "fetchedAt": "2026-12-09T02:14:59.134Z",
+      "durationMs": 400,
+      "confidence": "A"
+    },
+    {
+      "id": "github:promptfoo/promptfoo",
+      "name": "GitHub · promptfoo",
+      "url": "https://github.com/promptfoo/promptfoo/releases",
+      "ok": true,
+      "count": 3,
+      "fetchedAt": "2026-12-09T02:14:59.350Z",
+      "durationMs": 606,
+      "confidence": "A"
+    },
+    {
+      "id": "github:vllm-project/vllm",
+      "name": "GitHub · vLLM",
+      "url": "https://github.com/vllm-project/vllm/releases",
+      "ok": true,
+      "count": 2,
+      "fetchedAt": "2026-12-09T02:14:59.119Z",
+      "durationMs": 378,
+      "confidence": "A"
+    }
+  ],
+  "freshness": {
+    "newestItemAt": "2026-12-09T00:56:00.000Z",
+    "oldestItemAt": "2026-10-28T21:15:15.000Z",
+    "stale": false
+  }
+}

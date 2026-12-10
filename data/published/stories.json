@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T02:15:00.304Z",
+  "items": [
+    {
+      "id": "50587783",
+      "title": "Show HN: Stop applying to jobs using AI-generated resume",
+      "url": "https://unmark.grandimam.com/",
+      "host": "unmark.grandimam.com",
+      "points": 5,
+      "comments": 4,
+      "author": "grandimam",
+      "createdAt": "2026-11-21T10:21:01.000Z",
+      "provenance": {
+        "sourceId": "hacker-news",
+        "sourceName": "Hacker News",
+        "sourceUrl": "https://news.ycombinator.com/item?id=50587783",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "50484682",
+      "title": "Show HN: Langfuse AI Gateway, open source rust gateway to trace every LLM call",
+      "url": "https://github.com/langfuse/langfuse/tree/main/ai-gateway",
+      "host": "github.com",
+      "points": 9,
+      "comments": 1,
+      "author": "clemo_ra",
+      "createdAt": "2026-11-13T15:10:20.000Z",
+      "provenance": {
+        "sourceId": "hacker-news",
+        "sourceName": "Hacker News",
+        "sourceUrl": "https://news.ycombinator.com/item?id=50484682",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "50454625",
+      "title": "Show HN: Yogurt – Free, private, open-source alternative to Granola",
+      "url": "https://github.com/FrigadeHQ/yogurt",
+      "host": "github.com",
+      "points": 308,
+      "comments": 119,
+      "author": "brownrout",
+      "createdAt": "2026-11-11T15:33:06.000Z",
+      "provenance": {
+        "sourceId": "hacker-news",
+        "sourceName": "Hacker News",
+        "sourceUrl": "https://news.ycombinator.com/item?id=50454625",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "50439671",
+      "title": "Show HN: Simstim – local call transcription on Mac into .md files",
+      "url": "https://github.com/pgrekovich/simstim",
+      "host": "github.com",
+      "points": 1,
+      "comments": 0,
+      "author": "pgrekovich",
+      "createdAt": "2026-11-10T12:56:17.000Z",
+      "provenance": {
+        "sourceId": "hacker-news",
+        "sourceName": "Hacker News",
+        "sourceUrl": "https://news.ycombinator.com/item?id=50439671",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "B"
+      }
+    }
+  ]
+}

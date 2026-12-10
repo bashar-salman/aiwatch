@@ -1,0 +1,38 @@
+[
+  {
+    "id": "Qwen/Qwen4-35B-A3B",
+    "likes": 412,
+    "downloads": 92000,
+    "pipeline_tag": "text-generation",
+    "createdAt": "2026-12-06T08:00:00.000Z",
+    "tags": ["text-generation", "code", "tool-use"],
+    "library_name": "transformers"
+  },
+  {
+    "id": "acme/tiny-lora-adapter",
+    "likes": 5,
+    "downloads": 10,
+    "pipeline_tag": "text-generation",
+    "createdAt": "2026-12-05T08:00:00.000Z",
+    "tags": ["lora", "adapter"],
+    "library_name": "peft"
+  },
+  {
+    "id": "meta/Llama-4-8B",
+    "likes": 300,
+    "downloads": 75000,
+    "pipeline_tag": "text-generation",
+    "createdAt": "2026-11-20T08:00:00.000Z",
+    "tags": ["text-generation", "reasoning"],
+    "library_name": "transformers"
+  },
+  {
+    "id": "old/Too-Old-Model",
+    "likes": 1,
+    "downloads": 2,
+    "pipeline_tag": "text-generation",
+    "createdAt": "2025-01-01T08:00:00.000Z",
+    "tags": ["text-generation"],
+    "library_name": "transformers"
+  }
+]

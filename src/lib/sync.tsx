@@ -8,6 +8,12 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import {
+  bundledBundle,
+  fetchPublished,
+  type PublishedAlert,
+  type PublishedBundle,
+} from "./published";
 import { readJSON, useStoredState } from "./storage";
 
 /*
@@ -18,7 +24,7 @@ import { readJSON, useStoredState } from "./storage";
  * this device. Nothing is uploaded and no key is required.
  */
 
-export type AlertKind = "model" | "news" | "release";
+export type AlertKind = "model" | "news" | "release" | "security";
 
 export interface SnapshotModel {
   id: string;
@@ -84,6 +90,9 @@ interface SyncContextValue {
   syncing: boolean;
   error: boolean;
   partial: boolean;
+  published: PublishedBundle | null;
+  publishedLoading: boolean;
+  publishedError: boolean;
   sync: () => Promise<void>;
   markRead: (id: string) => void;
   markAllRead: () => void;
@@ -365,6 +374,20 @@ function buildAlerts(next: LiveSnapshot, previous: LiveSnapshot | null): SyncAle
   return alerts;
 }
 
+function toSyncAlert(alert: PublishedAlert): SyncAlert {
+  return {
+    id: alert.id,
+    kind: alert.kind,
+    title: alert.title,
+    url: alert.url,
+    source: alert.sourceName,
+    createdAt: alert.publishedAt,
+    summary: alert.summary,
+    meta: `${alert.provenance.confidence} · ${alert.provenance.verifiedAt.slice(0, 10)}`,
+    read: false,
+  };
+}
+
 function mergeAlerts(current: SyncAlert[], incoming: SyncAlert[]): SyncAlert[] {
   const byId = new Map(current.map((alert) => [alert.id, alert]));
   for (const alert of incoming) {
@@ -383,6 +406,9 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   const [syncing, setSyncing] = useState(false);
   const [error, setError] = useState(false);
   const [partial, setPartial] = useState(false);
+  const [published, setPublished] = useState<PublishedBundle | null>(null);
+  const [publishedLoading, setPublishedLoading] = useState(true);
+  const [publishedError, setPublishedError] = useState(false);
   const running = useRef(false);
   const autoStarted = useRef(false);
 
@@ -473,6 +499,41 @@ export function SyncProvider({ children }: { children: ReactNode }) {
     }
   }, [sync]);
 
+  // Load the shared static snapshot first. It is smaller and faster than the
+  // per-device live sync, and it is the same for every user.
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 9000);
+    setPublishedLoading(true);
+
+    fetchPublished(import.meta.env.BASE_URL, controller.signal)
+      .then((bundle) => {
+        if (controller.signal.aborted) return;
+        setPublished(bundle);
+        setPublishedError(false);
+        if (bundle.alerts.length > 0) {
+          setAlerts((current) => mergeAlerts(current, bundle.alerts.map(toSyncAlert)));
+        }
+      })
+      .catch(() => {
+        if (controller.signal.aborted) return;
+        const bundle = bundledBundle();
+        setPublished(bundle);
+        setPublishedError(true);
+        if (bundle.alerts.length > 0) {
+          setAlerts((current) => mergeAlerts(current, bundle.alerts.map(toSyncAlert)));
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setPublishedLoading(false);
+      });
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [setAlerts]);
+
   const markRead = useCallback(
     (id: string) => {
       setAlerts((current) =>
@@ -500,6 +561,9 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       syncing,
       error,
       partial,
+      published,
+      publishedLoading,
+      publishedError,
       sync,
       markRead,
       markAllRead,
@@ -512,6 +576,9 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       syncing,
       error,
       partial,
+      published,
+      publishedLoading,
+      publishedError,
       sync,
       markRead,
       markAllRead,

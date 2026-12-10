@@ -37,10 +37,16 @@
     "e2e": "playwright test",
     "e2e:install": "playwright install chromium",
     "check:bundle": "node scripts/check-bundle.mjs",
-    "verify": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run build && npm run check:bundle",
+    "verify": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run data:test && npm run data:validate && npm run build && npm run check:bundle",
     "docs": "bash scripts/build-docs.sh",
     "package:deb": "bash packaging/deb/build-deb.sh",
-    "package:apk": "bash packaging/android/build-apk.sh"
+    "package:apk": "bash packaging/android/build-apk.sh",
+    "predev": "npm run sync-data",
+    "prebuild": "npm run sync-data",
+    "sync-data": "node scripts/data/copy-public.mjs",
+    "data:update": "node scripts/data/run.mjs",
+    "data:validate": "node scripts/data/validate-cli.mjs",
+    "data:test": "node --test scripts/data/test/*.test.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -58,6 +64,8 @@
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^5.2.0",
     "@vitest/coverage-v8": "4.1.11",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
     "eslint": "^9.39.5",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.26",

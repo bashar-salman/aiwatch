@@ -57,16 +57,20 @@ there are no console errors in the main flows.
 
 ## Phase 2 — Trusted data layer
 
-Status: planned
+Status: complete
 
-- [ ] Scheduled data workflows using GitHub Actions.
-- [ ] Fetchers for Hugging Face, GitHub releases, Hacker News and security data.
-- [ ] JSON schemas and runtime validation for every published dataset.
-- [ ] Provenance fields: source URL, fetched time, verified time, confidence.
-- [ ] Generated `alerts.json` shared by all users.
-- [ ] App reads published data with a bundled offline fallback.
-- [ ] Data status page explaining freshness and failures.
-- [ ] Keep only the last 30 days of history to avoid repository bloat.
+- [x] Scheduled data workflows using GitHub Actions.
+- [x] Fetchers for Hugging Face, GitHub releases, Hacker News and security data.
+- [x] JSON schemas and runtime validation for every published dataset.
+- [x] Provenance fields: source URL, fetched time, verified time, confidence.
+- [x] Generated `alerts.json` shared by all users.
+- [x] App reads published data with a bundled offline fallback.
+- [x] Data status page explaining freshness and failures.
+- [x] Keep only the last 30 days of history to avoid repository bloat.
+
+Security advisories use a 90-day window because they stay relevant longer.
+See [DATA.md](DATA.md) for the schema, sources, confidence levels and failure
+policy.
 
 Acceptance: the scheduled workflow updates data without intervention, one
 failing source does not break the build, and every item is traceable.

@@ -1,0 +1,273 @@
+import { bundledAlerts } from "../data/published-fallback";
+
+/*
+ * Client for the static data layer.
+ *
+ * The scheduled workflow publishes validated JSON next to the app. The app
+ * fetches that snapshot at runtime and falls back to a small bundled snapshot
+ * when the network is unavailable. No account, key or telemetry is involved.
+ */
+
+export type PublishedAlertKind = "model" | "release" | "news" | "security";
+export type Confidence = "A" | "B" | "C";
+
+export interface PublishedProvenance {
+  sourceId: string;
+  sourceName: string;
+  sourceUrl: string;
+  fetchedAt: string;
+  verifiedAt: string;
+  confidence: Confidence;
+}
+
+export interface PublishedAlert {
+  id: string;
+  kind: PublishedAlertKind;
+  title: string;
+  url: string;
+  summary?: string;
+  sourceId: string;
+  sourceName: string;
+  publishedAt: string;
+  tags: string[];
+  provenance: PublishedProvenance;
+}
+
+export interface PublishedSourceStatus {
+  id: string;
+  name: string;
+  url: string;
+  ok: boolean;
+  count: number;
+  fetchedAt: string;
+  durationMs: number;
+  confidence: Confidence;
+  error?: string;
+}
+
+export interface PublishedStatusDocument {
+  schemaVersion: 1;
+  generatedAt: string;
+  sources: PublishedSourceStatus[];
+  freshness: {
+    newestItemAt: string | null;
+    oldestItemAt: string | null;
+    stale: boolean;
+  };
+}
+
+export interface PublishedManifest {
+  schemaVersion: 1;
+  generatedAt: string;
+  generator: string;
+  retentionDays: number;
+  staleAfterHours: number;
+  counts: {
+    alerts: number;
+    models: number;
+    stories: number;
+    releases: number;
+    security: number;
+  };
+  sources: { id: string; name: string; ok: boolean; count: number }[];
+}
+
+export interface PublishedBundle {
+  alerts: PublishedAlert[];
+  status: PublishedStatusDocument;
+  manifest: PublishedManifest;
+  mode: "live" | "bundled";
+  stale: boolean;
+  loadedAt: string;
+}
+
+const KINDS: PublishedAlertKind[] = ["model", "release", "news", "security"];
+const CONFIDENCES: Confidence[] = ["A", "B", "C"];
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function isString(value: unknown, min = 1): value is string {
+  return typeof value === "string" && value.trim().length >= min;
+}
+
+function isHttpUrl(value: unknown): value is string {
+  if (!isString(value)) return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+function isIsoDate(value: unknown): value is string {
+  return isString(value) && Number.isFinite(Date.parse(value));
+}
+
+function isProvenance(value: unknown): value is PublishedProvenance {
+  if (!isRecord(value)) return false;
+  return (
+    isString(value.sourceId) &&
+    isString(value.sourceName) &&
+    isHttpUrl(value.sourceUrl) &&
+    isIsoDate(value.fetchedAt) &&
+    isIsoDate(value.verifiedAt) &&
+    CONFIDENCES.includes(value.confidence as Confidence)
+  );
+}
+
+export function isPublishedAlert(value: unknown): value is PublishedAlert {
+  if (!isRecord(value)) return false;
+  return (
+    isString(value.id, 3) &&
+    KINDS.includes(value.kind as PublishedAlertKind) &&
+    isString(value.title) &&
+    isHttpUrl(value.url) &&
+    (value.summary === undefined || typeof value.summary === "string") &&
+    isString(value.sourceId) &&
+    isString(value.sourceName) &&
+    isIsoDate(value.publishedAt) &&
+    Array.isArray(value.tags) &&
+    value.tags.every((tag) => typeof tag === "string") &&
+    isProvenance(value.provenance)
+  );
+}
+
+export function parseAlertsDocument(value: unknown): { items: PublishedAlert[] } | null {
+  if (!isRecord(value) || value.schemaVersion !== 1 || !isIsoDate(value.generatedAt)) {
+    return null;
+  }
+  if (!Array.isArray(value.items)) return null;
+  return { items: value.items.filter(isPublishedAlert) };
+}
+
+export function parseManifest(value: unknown): PublishedManifest | null {
+  if (!isRecord(value) || value.schemaVersion !== 1) return null;
+  if (!isIsoDate(value.generatedAt) || !isString(value.generator)) return null;
+  if (!isRecord(value.counts) || !Array.isArray(value.sources)) return null;
+  const counts = value.counts;
+  for (const key of ["alerts", "models", "stories", "releases", "security"]) {
+    if (typeof counts[key] !== "number" || counts[key] < 0) return null;
+  }
+  return value as unknown as PublishedManifest;
+}
+
+export function parseStatus(value: unknown): PublishedStatusDocument | null {
+  if (!isRecord(value) || value.schemaVersion !== 1 || !isIsoDate(value.generatedAt)) {
+    return null;
+  }
+  if (!Array.isArray(value.sources)) return null;
+  const sources = value.sources.filter((source): source is PublishedSourceStatus => {
+    if (!isRecord(source)) return false;
+    return (
+      isString(source.id) &&
+      isString(source.name) &&
+      isHttpUrl(source.url) &&
+      typeof source.ok === "boolean" &&
+      typeof source.count === "number" &&
+      isIsoDate(source.fetchedAt) &&
+      typeof source.durationMs === "number" &&
+      CONFIDENCES.includes(source.confidence as Confidence)
+    );
+  });
+  if (sources.length !== value.sources.length) return null;
+  return { ...(value as unknown as PublishedStatusDocument), sources };
+}
+
+async function fetchJson(root: URL, name: string, signal?: AbortSignal): Promise<unknown> {
+  const response = await fetch(new URL(`data/${name}.json`, root), {
+    signal,
+    headers: { Accept: "application/json" },
+    cache: "no-cache",
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status} for ${name}.json`);
+  return response.json();
+}
+
+export function isStale(generatedAt: string, staleAfterHours: number, now = Date.now()): boolean {
+  const time = Date.parse(generatedAt);
+  if (!Number.isFinite(time)) return true;
+  return now - time > staleAfterHours * 3_600_000;
+}
+
+export async function fetchPublished(
+  baseUrl: string,
+  signal?: AbortSignal,
+): Promise<PublishedBundle> {
+  const root = new URL(baseUrl || "./", window.location.href);
+  const [alertsRaw, manifestRaw, statusRaw] = await Promise.all([
+    fetchJson(root, "alerts", signal),
+    fetchJson(root, "manifest", signal),
+    fetchJson(root, "status", signal),
+  ]);
+
+  const alerts = parseAlertsDocument(alertsRaw);
+  const manifest = parseManifest(manifestRaw);
+  const status = parseStatus(statusRaw);
+  if (!alerts || !manifest || !status) throw new Error("Published data failed validation");
+
+  return {
+    alerts: alerts.items,
+    manifest,
+    status,
+    mode: "live",
+    stale: isStale(manifest.generatedAt, manifest.staleAfterHours),
+    loadedAt: new Date().toISOString(),
+  };
+}
+
+export function bundledBundle(loadedAt = new Date().toISOString()): PublishedBundle {
+  const alerts = bundledAlerts;
+  const generatedAt = alerts[0]?.publishedAt ?? loadedAt;
+  const dates = alerts.map((alert) => Date.parse(alert.publishedAt)).filter(Number.isFinite);
+  const newestItemAt = dates.length ? new Date(Math.max(...dates)).toISOString() : null;
+  const oldestItemAt = dates.length ? new Date(Math.min(...dates)).toISOString() : null;
+  const counts = {
+    alerts: alerts.length,
+    models: 0,
+    stories: 0,
+    releases: 0,
+    security: 0,
+  };
+  const sources: PublishedSourceStatus[] = [
+    {
+      id: "bundled",
+      name: "AIWatch seed",
+      url: "https://github.com/bashar-salman/aiwatch",
+      ok: true,
+      count: alerts.length,
+      fetchedAt: generatedAt,
+      durationMs: 0,
+      confidence: "C",
+    },
+  ];
+
+  return {
+    alerts,
+    status: {
+      schemaVersion: 1,
+      generatedAt,
+      sources,
+      freshness: { newestItemAt, oldestItemAt, stale: true },
+    },
+    manifest: {
+      schemaVersion: 1,
+      generatedAt,
+      generator: "aiwatch-data/1.0.0",
+      retentionDays: 30,
+      staleAfterHours: 24,
+      counts,
+      sources: sources.map((source) => ({
+        id: source.id,
+        name: source.name,
+        ok: source.ok,
+        count: source.count,
+      })),
+    },
+    mode: "bundled",
+    stale: true,
+    loadedAt,
+  };
+}

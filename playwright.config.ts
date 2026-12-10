@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 4174;
+// Avoid 4174: an installed AIWatch package uses it for its local launcher.
+const PORT = 4181;
 const baseURL = `http://127.0.0.1:${PORT}`;
 
 export default defineConfig({

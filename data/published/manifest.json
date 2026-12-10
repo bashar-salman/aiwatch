@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T02:15:00.304Z",
+  "generator": "aiwatch-data/1.0.0",
+  "retentionDays": 30,
+  "staleAfterHours": 24,
+  "counts": {
+    "alerts": 71,
+    "models": 40,
+    "stories": 4,
+    "releases": 18,
+    "security": 9
+  },
+  "sources": [
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "ok": true,
+      "count": 40
+    },
+    {
+      "id": "hacker-news",
+      "name": "Hacker News",
+      "ok": true,
+      "count": 4
+    },
+    {
+      "id": "github-advisories",
+      "name": "GitHub Advisories",
+      "ok": true,
+      "count": 9
+    },
+    {
+      "id": "github:ggml-org/llama.cpp",
+      "name": "GitHub · llama.cpp",
+      "ok": true,
+      "count": 4
+    },
+    {
+      "id": "github:huggingface/transformers",
+      "name": "GitHub · Transformers",
+      "ok": true,
+      "count": 4
+    },
+    {
+      "id": "github:NVIDIA/garak",
+      "name": "GitHub · Garak",
+      "ok": true,
+      "count": 1
+    },
+    {
+      "id": "github:ollama/ollama",
+      "name": "GitHub · Ollama",
+      "ok": true,
+      "count": 4
+    },
+    {
+      "id": "github:promptfoo/promptfoo",
+      "name": "GitHub · promptfoo",
+      "ok": true,
+      "count": 3
+    },
+    {
+      "id": "github:vllm-project/vllm",
+      "name": "GitHub · vLLM",
+      "ok": true,
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T02:15:00.304Z",
+  "items": [
+    {
+      "id": "ggml-org/llama.cpp:474532305",
+      "repo": "ggml-org/llama.cpp",
+      "label": "llama.cpp",
+      "tag": "b13084",
+      "name": "b13084",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13084",
+      "publishedAt": "2026-12-09T00:56:00.000Z",
+      "summary": "server: notify download progress for router clients (#33835) server: notify download progress for router clients In router mode, a model instance that downloads files while loading (e.g. a draft-mtp model) reported no progress, so from the outside it looks like nothing happens. Relay the download progress and result to the router so clients can display it via /models/sse. Assisted-by: Qwen 4 35b nits --------- Co-authored-by: Xuan Son Nguyen Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XC…",
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13084",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "ggml-org/llama.cpp:474333287",
+      "repo": "ggml-org/llama.cpp",
+      "label": "llama.cpp",
+      "tag": "b13083",
+      "name": "b13083",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13083",
+      "publishedAt": "2026-12-08T21:04:54.000Z",
+      "summary": "ggml-alloc: reuse view parents in place (#34030) The view parent branch of ggmlgallocrallocatenode has been dead since the allocator assigns addresses lazily: the ownership check ran on the view itself, which is never allocated, so every view parent was treated as external. Check the ownership on the view source, require a zero view offset (data pointers are still NULL during the reservation, so comparing them was always true) and take the address of the view source, which holds the allocation. An op that reads a reshaped parent is computed in place again without an explicit inplace call. On …",
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13083",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "ggml-org/llama.cpp:474315060",
+      "repo": "ggml-org/llama.cpp",
+      "label": "llama.cpp",
+      "tag": "b13082",
+      "name": "b13082",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13082",
+      "publishedAt": "2026-12-08T20:47:38.000Z",
+      "summary": "metal : optimize F8E4M3 dequantization (#33999) Assisted-by: Antigravity Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) - Ubuntu x64 (OpenVINO) - …",
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13082",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "ggml-org/llama.cpp:474283325",
+      "repo": "ggml-org/llama.cpp",
+      "label": "llama.cpp",
+      "tag": "b13081",
+      "name": "b13081",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13081",
+      "publishedAt": "2026-12-08T20:18:13.000Z",
+      "summary": "metal : support kvrows for F8E4M3 FLASHATTNEXT (#34025) Assisted-by: Antigravity Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) - Ubuntu x64 (Open…",
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13081",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "vllm-project/vllm:473604175",
+      "repo": "vllm-project/vllm",
+      "label": "vLLM",
+      "tag": "v0.35.0",
+      "name": "v0.35.0",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "publishedAt": "2026-12-08T11:07:57.000Z",
+      "summary": "v0.35.0 Highlights This release features 1709 commits from 571 contributors (193 new)! New models: Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X with specialized decode, DCP, P/D disaggregation, and GQA DSpark drafts (#66037, #66532, #65685, #66027, #68701); Tencent HY4 and HY4 Flash with multimodal support, DFly speculative decoding, and ROCm MI355X enablement (#68296, #68875, #68839, #70300); Thinking Machines Inkling 2 Small (594B-A17B, 1M context, DSpark) and Inkling 2 Mini across Blackwell, Hopper, Ada, Ampere, and Rubin (#67325, #67880, #69028, #69165, #7018…",
+      "provenance": {
+        "sourceId": "github:vllm-project/vllm",
+        "sourceName": "GitHub · vLLM",
+        "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "vllm-project/vllm:447739190",
+      "repo": "vllm-project/vllm",
+      "label": "vLLM",
+      "tag": "v0.34.0",
+      "name": "v0.34.0",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+      "publishedAt": "2026-11-16T23:22:00.000Z",
+      "summary": "v0.34.0 1,061 commits from 412 contributors (120 new). Thank you! TL;DR - 10 new models (Mistral Large 4, MiniMax-M3.1-Flash, Nemotron-3.5-Transcribe, and more!) - Extensible KV cache is on by default: vLLM sizes the KV cache from memory actually free after warmup, so most models get a bigger cache and more throughput - in most cases you should now remove gpumemoryutilization from your configs. - Model Runner V1 is gone. Model Runner V2 is now the only GPU runner. - Big speedups on Blackwell and MI355X: up to 1.95× decode (Step5 on GB200), 1.6× throughput (GLM-5.3-Flash), 1.24–1.40× faster lo…",
+      "provenance": {
+        "sourceId": "github:vllm-project/vllm",
+        "sourceName": "GitHub · vLLM",
+        "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "ollama/ollama:468643389",
+      "repo": "ollama/ollama",
+      "label": "Ollama",
+      "tag": "v0.40.21",
+      "name": "v0.40.21",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+      "publishedAt": "2026-12-04T03:20:31.000Z",
+      "summary": "Qwen4-35B-A3B Alibaba's new Qwen4-35B-A3B is now available. What's Changed build: add sm120 to cuda woa preset by @sarahwu185 in https://github.com/ollama/ollama/pull/20138 llama.cpp: version bump b12973 by @dhiltgen in https://github.com/ollama/ollama/pull/20145 docs: document licenses field in show api by @mintlify[bot] in https://github.com/ollama/ollama/pull/20125 New Contributors @mintlify[bot] made their first contribution in https://github.com/ollama/ollama/pull/20125 @sarahwu185 made their first contribution in https://github.com/ollama/ollama/pull/20138 Full Changelog: https://github…",
+      "provenance": {
+        "sourceId": "github:ollama/ollama",
+        "sourceName": "GitHub · Ollama",
+        "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "ollama/ollama:461309308",
+      "repo": "ollama/ollama",
+      "label": "Ollama",
+      "tag": "v0.40.20",
+      "name": "v0.40.20",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
+      "publishedAt": "2026-11-28T23:06:39.000Z",
+      "summary": "Medgemma 2 Medgemma 2 is Google's most advanced open model for health AI, built for real-world clinical workflows. Molmo 3 Molmo 3 is Ai2's open vision-language model family, available in 4B and 8B sizes. It adds stronger multi-image, 3D and spatial understanding, with support for pointing and segmentation. By @pdevine in #20126 and #20131. Note: Molmo 3 is supported on Apple silicon in this release. Support for other platforms is coming. What's Changed - Chats on Apple silicon now retain restore points by @jmorganca in #20012 - Faster Inkling speculative decoding for batched requests on Appl…",
+      "provenance": {
+        "sourceId": "github:ollama/ollama",
+        "sourceName": "GitHub · Ollama",
+        "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "ollama/ollama:459061903",
+      "repo": "ollama/ollama",
+      "label": "Ollama",
+      "tag": "v0.40.19",
+      "name": "v0.40.19",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
+      "publishedAt": "2026-11-26T17:52:02.000Z",
+      "summary": "What's Changed inkling2: faster short histories, draft proposals and conv snapshots by @dhiltgen in https://github.com/ollama/ollama/pull/19881 mlxrunner: compact Engram history buffers by @pdevine in https://github.com/ollama/ollama/pull/19913 bump llama-server by @pdevine in https://github.com/ollama/ollama/pull/19917 Full Changelog: https://github.com/ollama/ollama/compare/v0.40.18...v0.40.19-rc0",
+      "provenance": {
+        "sourceId": "github:ollama/ollama",
+        "sourceName": "GitHub · Ollama",
+        "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "ollama/ollama:456227993",
+      "repo": "ollama/ollama",
+      "label": "Ollama",
+      "tag": "v0.40.18",
+      "name": "v0.40.18",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
+      "publishedAt": "2026-11-24T04:18:13.000Z",
+      "summary": "What's Changed mlx: fuse Inkling residual mixing on Metal by @dhiltgen in https://github.com/ollama/ollama/pull/19808 mlxrunner: share tensor helpers and model setup across architectures by @jaingaurav in https://github.com/ollama/ollama/pull/19805 llama.cpp: version bump b12651 + remove jetpack5 support by @pdevine in https://github.com/ollama/ollama/pull/19865 inkling2: faster Metal decode, prefill and draft rounds by @dhiltgen in https://github.com/ollama/ollama/pull/19843 Full Changelog: https://github.com/ollama/ollama/compare/v0.40.17...v0.40.18-rc0",
+      "provenance": {
+        "sourceId": "github:ollama/ollama",
+        "sourceName": "GitHub · Ollama",
+        "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "huggingface/transformers:472603638",
+      "repo": "huggingface/transformers",
+      "label": "Transformers",
+      "tag": "v5.27.0",
+      "name": "Release v5.27.0",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
+      "publishedAt": "2026-12-07T17:05:26.000Z",
+      "summary": "Release v5.27.0 New Model additions Cohere ASR v2 Cohere ASR v2 is a Conformer encoder-decoder speech recognition model from Cohere and the successor to Cohere ASR. It comes in two sizes, 2.15B parameters and a 0.45B \"nano\" version. It adds rotary position embeddings, QK normalization, SwiGLU feed-forward layers, RMSNorm, and grouped-query attention in the decoder. It transcribes 14 languages, with optional language detection, verbatim or clean transcript modes, long-audio chunking, and word-level timestamps at 10 ms or 80 ms resolution via CTC and word-boundary alignment heads. Links: Docume…",
+      "provenance": {
+        "sourceId": "github:huggingface/transformers",
+        "sourceName": "GitHub · Transformers",
+        "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "huggingface/transformers:468586300",
+      "repo": "huggingface/transformers",
+      "label": "Transformers",
+      "tag": "v5.26.0",
+      "name": "Release v5.26.0",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
+      "publishedAt": "2026-12-04T02:09:29.000Z",
+      "summary": "New Model additions Qwen4 Qwen4 is a model that combines Gated DeltaNet and Qwen Sparse Attention with GatedResidual connections and a dense SwiGLU feed-forward network. In Hugging Face Transformers, Qwen4ForCausalLM handles text generation, and Qwen4ForConditionalGeneration handles image and video inputs. The documentation shows usage with the Qwen/Qwen4-27B checkpoint. Links: Documentation Add qwen4 (#51678) by @vasqu in #51678 Qwen4 MoE Qwen4 MoE uses the mixture-of-experts and per-layer embedding architecture described in Qwen4-Exp. Qwen4MoeForCausalLM handles text generation, and Qwen4Mo…",
+      "provenance": {
+        "sourceId": "github:huggingface/transformers",
+        "sourceName": "GitHub · Transformers",
+        "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "huggingface/transformers:466646567",
+      "repo": "huggingface/transformers",
+      "label": "Transformers",
+      "tag": "v5.25.1",
+      "name": "Patch release v5.25.1",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
+      "publishedAt": "2026-12-02T17:30:34.000Z",
+      "summary": "Patch release v5.25.1 A mix of very different issues, some tokenizers, modeling, and kernels. See the full list below: - Honor tokenizer-configured control-token sanitization in chat templates (#51599) by @younggyoseo - Fix Gemma 4 per-layer inputs under tensor parallelism (#51566) by @dacorvo - Fix activatepastrecording default value (#51640) by @Cyrilvallez - [kernels] Use mamba-ssm v6 and flash-attn4 v2 (#51587) by @kashif - [Kernels] Adjust kernels compat (#51621) by @vasqu Full Changelog: https://github.com/huggingface/transformers/compare/v5.25.0...v5.25.1",
+      "provenance": {
+        "sourceId": "github:huggingface/transformers",
+        "sourceName": "GitHub · Transformers",
+        "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "huggingface/transformers:465143078",
+      "repo": "huggingface/transformers",
+      "label": "Transformers",
+      "tag": "v5.25.0",
+      "name": "Release v5.25.0",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
+      "publishedAt": "2026-12-01T18:05:19.000Z",
+      "summary": "Release v5.25.0 New Model additions Ergo Amazon Ergo is a frontier open-weights model for software engineering and agentic workflows. Ergo is designed to tackle complex, long-running tasks while being fast and cost efficient. Ergo is a 1.1 trillion parameter mixture-of-experts model with 55 billion active parameters and a 1M-token context window. Links: Documentation | Model weights | Official Post Add new model Ergo (#51575) by @jfc4050 in #51575 Kolibri11 Kolibri 1.1 is Aleph Alpha's successor to Kolibri 1. It is a causal language model that keeps the mixture-of-experts layers and sliding-w…",
+      "provenance": {
+        "sourceId": "github:huggingface/transformers",
+        "sourceName": "GitHub · Transformers",
+        "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "NVIDIA/garak:468632214",
+      "repo": "NVIDIA/garak",
+      "label": "Garak",
+      "tag": "v0.18.0",
+      "name": "v0.18.0",
+      "url": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
+      "publishedAt": "2026-12-04T03:02:04.000Z",
+      "summary": "What's Changed New features Technique & Intent Expansion This expanded feature represents a significant shift in the default probes run against a target, users should evaluate the new default active probes for application to their context. No probes are removed only deactivated allowing explicit activation of previous probes when appropriate. feat(probes): signal when an IntentProbe is skipped for inactive intents by @WatchTree-19 in https://github.com/NVIDIA/garak/pull/1903 feat(cas): extract probe intents into reusable stubs by @patriciapampanelli in https://github.com/NVIDIA/garak/pull/235…",
+      "provenance": {
+        "sourceId": "github:NVIDIA/garak",
+        "sourceName": "GitHub · Garak",
+        "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "promptfoo/promptfoo:466995823",
+      "repo": "promptfoo/promptfoo",
+      "label": "promptfoo",
+      "tag": "0.127.0",
+      "name": "0.127.0",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
+      "publishedAt": "2026-12-02T22:46:07.000Z",
+      "summary": "0.127.0 (2026-12-02) ⚠ BREAKING CHANGES deps: update proxy-agent and reject FTP-hosted PAC (#12614) deps: Promptfoo requires Node.js ^22.22.2, ^24.15.0 or >=26. Features providers: add portable Bedrock Converse schemas (#11825) (a931683) providers: add portable Gemini config schemas (#11824) (07a2023) providers: expose LiteLLM config schemas (#12613) (018fc35) providers: expose Vertex Responses config schemas (#12643) (44770eb) providers: support config.model for Vertex Responses (#12785) (1b84a3b) providers: support OpenAI on Google Cloud (#11905) (a6c2dff) redteam: add AIUC-1 framework pres…",
+      "provenance": {
+        "sourceId": "github:promptfoo/promptfoo",
+        "sourceName": "GitHub · promptfoo",
+        "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "promptfoo/promptfoo:450425627",
+      "repo": "promptfoo/promptfoo",
+      "label": "promptfoo",
+      "tag": "code-scan-action-0.2.3",
+      "name": "code-scan-action: 0.2.3",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/code-scan-action-0.2.3",
+      "publishedAt": "2026-11-18T19:00:08.000Z",
+      "summary": "0.2.3 (2026-11-18) Changes - Full-repository scans use the patched filesystem MCP server 2.3.0 and can share eligible committed text files from the compared revision with the hosted scanner. Working-tree changes and untracked files stay outside that snapshot. Set diffsOnly: true in the scan configuration to share only the Git diff. The action runs the scanner with its bundled Node.js 24 runtime. #12185 - After each scan, the action removes its temporary Promptfoo CLI installation, including when the scan fails. The release workflow attests the executable payload before publishing it to the ac…",
+      "provenance": {
+        "sourceId": "github:promptfoo/promptfoo",
+        "sourceName": "GitHub · promptfoo",
+        "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/code-scan-action-0.2.3",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "promptfoo/promptfoo:450394492",
+      "repo": "promptfoo/promptfoo",
+      "label": "promptfoo",
+      "tag": "0.126.0",
+      "name": "0.126.0",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
+      "publishedAt": "2026-11-18T18:30:50.000Z",
+      "summary": "0.126.0 (2026-11-18) Before upgrading - Derived metrics. Check string formulas in derivedMetrics. Arithmetic, comparisons, ternaries and score names such as count still work. Function calls, property access, assignments and formulas longer than 1,024 characters now stop the evaluation before any test cases run. For example, replace max(a, b) with a > b ? a : b. For more complex logic, use a function in a JavaScript config. Formula syntax · #12125 - Full-repository code scans. Install and run Promptfoo with Node.js 24 or later for full scans. Diff-only scans still work on Node.js 22.22 or late…",
+      "provenance": {
+        "sourceId": "github:promptfoo/promptfoo",
+        "sourceName": "GitHub · promptfoo",
+        "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
+        "fetchedAt": "2026-12-09T02:14:58.567Z",
+        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "confidence": "A"
+      }
+    }
+  ]
+}

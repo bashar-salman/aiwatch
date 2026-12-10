@@ -1,0 +1,40 @@
+[
+  {
+    "ghsa_id": "GHSA-test-1111-aaaa",
+    "cve_id": "CVE-2026-1111",
+    "html_url": "https://github.com/advisories/GHSA-test-1111-aaaa",
+    "summary": "Transformers loads custom code before trust consent",
+    "description": "A crafted model repository could execute code during loading.",
+    "severity": "high",
+    "published_at": "2026-12-05T12:00:00.000Z",
+    "vulnerabilities": [{ "package": { "name": "transformers", "ecosystem": "pip" } }]
+  },
+  {
+    "ghsa_id": "GHSA-test-2222-bbbb",
+    "cve_id": null,
+    "html_url": "https://github.com/advisories/GHSA-test-2222-bbbb",
+    "summary": "Gradio path traversal in file upload",
+    "description": "A path traversal issue affects the upload handler.",
+    "severity": "critical",
+    "published_at": "2026-12-04T12:00:00.000Z",
+    "vulnerabilities": [{ "package": { "name": "gradio", "ecosystem": "pip" } }]
+  },
+  {
+    "ghsa_id": "GHSA-test-3333-cccc",
+    "html_url": "https://github.com/advisories/GHSA-test-3333-cccc",
+    "summary": "Old advisory outside retention",
+    "description": "Should be dropped.",
+    "severity": "low",
+    "published_at": "2025-01-01T00:00:00.000Z",
+    "vulnerabilities": []
+  },
+  {
+    "ghsa_id": "GHSA-test-4444-dddd",
+    "html_url": "https://github.com/advisories/GHSA-test-4444-dddd",
+    "summary": "Unrelated web framework issue",
+    "description": "A generic advisory.",
+    "severity": "medium",
+    "published_at": "2026-12-03T12:00:00.000Z",
+    "vulnerabilities": []
+  }
+]

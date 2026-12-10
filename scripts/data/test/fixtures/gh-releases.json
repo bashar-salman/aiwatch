@@ -1,0 +1,52 @@
+[
+  {
+    "id": 9001,
+    "html_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b5000",
+    "tag_name": "b5000",
+    "name": "b5000",
+    "body": "  Faster   quantized KV cache and a long-context fix.  ",
+    "published_at": "2026-12-07T07:00:00.000Z",
+    "draft": false,
+    "prerelease": false
+  },
+  {
+    "id": 9002,
+    "html_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b4999",
+    "tag_name": "b4999",
+    "name": "b4999",
+    "body": "Nightly build.",
+    "published_at": "2026-12-06T07:00:00.000Z",
+    "draft": false,
+    "prerelease": false
+  },
+  {
+    "id": 9003,
+    "html_url": "https://github.com/ggml-org/llama.cpp/releases/tag/draft",
+    "tag_name": "draft",
+    "name": "Draft release",
+    "body": "Not ready.",
+    "published_at": "2026-12-08T07:00:00.000Z",
+    "draft": true,
+    "prerelease": false
+  },
+  {
+    "id": 9004,
+    "html_url": "https://github.com/ggml-org/llama.cpp/releases/tag/rc",
+    "tag_name": "rc",
+    "name": "Release candidate",
+    "body": "Prerelease.",
+    "published_at": "2026-12-08T08:00:00.000Z",
+    "draft": false,
+    "prerelease": true
+  },
+  {
+    "id": 9005,
+    "html_url": "https://github.com/ggml-org/llama.cpp/releases/tag/old",
+    "tag_name": "old",
+    "name": "Old release",
+    "body": "Outside retention.",
+    "published_at": "2025-01-01T00:00:00.000Z",
+    "draft": false,
+    "prerelease": false
+  }
+]

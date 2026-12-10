@@ -12,6 +12,16 @@ All notable changes to AIWatch are documented here. The format follows
   issue templates and pull-request template.
 - ESLint, Prettier, Vitest, Testing Library, Playwright and axe.
 - A translated error boundary and route-level code splitting.
+- Trusted static data layer: scheduled GitHub Actions refresh, fetchers for
+  Hugging Face, GitHub releases, Hacker News and security advisories.
+- JSON Schema 2020-12 validation and cross-document checks for every published
+  dataset.
+- Provenance on every record: source URL, fetch time, verification time and
+  confidence level.
+- Shared `alerts.json`, a bundled offline fallback, and a data status panel
+  showing freshness, failures and source health.
+- Data pipeline tests, `data:update` / `data:validate` scripts and a six-hour
+  refresh workflow.
 
 ## [1.1.0] - 2026-12-08
 

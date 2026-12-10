@@ -43,6 +43,12 @@ jobs:
       - name: Unit tests with coverage
         run: npm run test:coverage
 
+      - name: Data pipeline tests
+        run: npm run data:test
+
+      - name: Validate published data
+        run: npm run data:validate
+
       - name: Build web app
         run: npm run build
 
