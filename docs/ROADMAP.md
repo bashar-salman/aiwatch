@@ -116,14 +116,20 @@ traceable, and the Arabic experience matches the English one.
 
 ## Phase 5 — GitHub launch
 
-Status: planned
+Status: complete
 
-- [ ] Professional README with screenshots, demo link and platform table.
-- [ ] Architecture, data-source, methodology and releasing docs.
-- [ ] GitHub Pages demo.
-- [ ] Releases with MSI, EXE, DEB, APK, checksums and PDF guides.
-- [ ] Discussions, good-first issues and a public roadmap.
-- [ ] Repository topics and social preview.
+- [x] Professional README with screenshots, demo link and platform table.
+- [x] Architecture, data-source, methodology and releasing docs.
+- [x] GitHub Pages demo workflow.
+- [x] Release workflow with MSI, EXE, DEB, APK, checksums and PDF guides.
+- [x] Public roadmap and a GitHub setup guide for Discussions and good-first issues.
+- [x] Repository topic list and social-preview image, applied via [GITHUB.md](GITHUB.md).
+
+Delivered: `pages.yml` deploys the web build from `main`; `release.yml` builds
+all four platform packages on a tag, writes `SHA256SUMS` and publishes a GitHub
+Release; `npm run screenshots` produces the README gallery and the 1280×640
+social preview; and Architecture, Methodology, Releasing and GitHub setup
+guides sit alongside the existing data and desktop docs.
 
 Acceptance: a visitor can understand, try and install the project within
 minutes; every release is reproducible and checksummed.

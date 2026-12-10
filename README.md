@@ -4,9 +4,10 @@
 [![CodeQL](https://github.com/bashar-salman/aiwatch/actions/workflows/codeql.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/codeql.yml)
 [![Data refresh](https://github.com/bashar-salman/aiwatch/actions/workflows/data.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/data.yml)
 [![Desktop](https://github.com/bashar-salman/aiwatch/actions/workflows/desktop.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/desktop.yml)
+[![Pages](https://github.com/bashar-salman/aiwatch/actions/workflows/pages.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.1.0-informational.svg)](CHANGELOG.md)
-[![Platforms](https://img.shields.io/badge/platforms-web%20%C2%B7%20linux%20%C2%B7%20android-2ea44f.svg)](#packaging)
+[![Platforms](https://img.shields.io/badge/platforms-web%20%C2%B7%20windows%20%C2%B7%20linux%20%C2%B7%20android-2ea44f.svg)](#packaging)
 
 **Know what changed. Know what fits.**
 
@@ -20,17 +21,22 @@ AIWatch is a bilingual (English / Arabic, full RTL) change-intelligence and loca
 
 Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bashar.a.salman@outlook.com)
 
+**[Open the live demo →](https://bashar-salman.github.io/aiwatch/)** · free, no account, no telemetry.
+
 ---
 
 ## Contents
 
 - [Features](#features)
+- [Screenshots](#screenshots)
 - [Screens](#screens)
+- [Documentation](#documentation)
 - [Roadmap](#roadmap)
 - [Quality and testing](#quality-and-testing)
 - [Quick start](#quick-start)
 - [Build](#build)
 - [Packaging](#packaging)
+- [Releases](#releases)
 - [User guides](#user-guides)
 - [How the fit engine works](#how-the-fit-engine-works)
 - [Data and sources](#data-and-sources)
@@ -70,6 +76,22 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 - Bundled Latin and Arabic font subsets (Inter, Cairo, Noto Naskh Arabic — OFL).
 - Light, dark and system themes; keyboard search (`Ctrl/Cmd + K`); skip link; reduced-motion support; print stylesheet.
 
+## Screenshots
+
+| Home | Model registry |
+| --- | --- |
+| ![Home](docs/screenshots/home.png) | ![Models](docs/screenshots/models.png) |
+
+| Security directory | Hardware fit |
+| --- | --- |
+| ![AI security](docs/screenshots/security.png) | ![Hardware fit](docs/screenshots/fit.png) |
+
+| Compare models | Arabic RTL |
+| --- | --- |
+| ![Compare](docs/screenshots/compare.png) | ![Arabic home](docs/screenshots/home-ar.png) |
+
+Generate them again with `npm run build && npm run screenshots`.
+
 ## Screens
 
 The application has fourteen routes:
@@ -90,6 +112,18 @@ The application has fourteen routes:
 | `/alerts` | New models, stories and tool releases since the last sync |
 | `/about` | Founder, methodology, data notice, PDF guides |
 | `/settings` | Language, theme, export/import/reset |
+
+## Documentation
+
+| Document | Contents |
+| --- | --- |
+| [Architecture](docs/ARCHITECTURE.md) | Layers, data flow, state, security posture |
+| [Data layer](docs/DATA.md) | Sources, schemas, provenance, retention, failure policy |
+| [Methodology](docs/METHODOLOGY.md) | Memory, speed, ranking, confidence and risk rules |
+| [Releasing](docs/RELEASING.md) | Versioning, tag workflow, checksums and signing |
+| [Desktop](docs/DESKTOP.md) | Tauri shell, SmartScreen and Windows installers |
+| [GitHub setup](docs/GITHUB.md) | Topics, Pages, Discussions and social preview |
+| [Roadmap](docs/ROADMAP.md) | Phases and success metrics |
 
 ## Roadmap
 
@@ -218,6 +252,30 @@ adb install -r release/AIWatch-1.1.0.apk
 
 The app loads the same `dist/` build from `file:///android_asset/www/`. External links open in the system browser.
 
+## Releases
+
+Every tagged release is built by GitHub Actions and attached to
+[GitHub Releases](https://github.com/bashar-salman/aiwatch/releases/latest).
+
+| Asset | Platform |
+| --- | --- |
+| `AIWatch_<version>_x64_en-US.msi` | Windows 10/11 (MSI) |
+| `AIWatch_<version>_x64-setup.exe` | Windows 10/11 (NSIS) |
+| `aiwatch_<version>_amd64.deb` | Debian / Ubuntu |
+| `AIWatch-<version>.apk` | Android 7.0+ |
+| `AIWatch-User-Guide-EN.pdf` | English guide |
+| `AIWatch-User-Guide-AR.pdf` | Arabic guide |
+| `SHA256SUMS` | Checksums for every asset |
+
+```bash
+sha256sum -c SHA256SUMS --ignore-missing        # Linux / macOS
+Get-FileHash .\AIWatch_1.1.0_x64_en-US.msi -Algorithm SHA256   # Windows
+```
+
+Windows installers are unsigned, so SmartScreen shows an "Unknown publisher"
+prompt. See [DESKTOP.md](docs/DESKTOP.md). The release process and how to add a
+code-signing certificate are documented in [RELEASING.md](docs/RELEASING.md).
+
 ## User guides
 
 - [English guide (PDF)](docs/AIWatch-User-Guide-EN.pdf)
@@ -304,9 +362,11 @@ aiwatch/
 │   └── published/       validated static snapshots committed by the workflow
 ├── scripts/
 │   ├── data/            fetchers, normalizers, validator and offline tests
-│   └── build-docs.sh    PDF guide builder
+│   ├── build-docs.sh    PDF guide builder
+│   └── screenshots.mjs  README screenshots and social preview
 ├── public/              icons, manifest, service worker, fonts, PDFs
-├── docs/                HTML sources, DATA.md, ROADMAP.md + generated PDFs
+├── docs/                guides, screenshots, DATA/ARCHITECTURE/METHODOLOGY + PDFs
+├── .github/workflows/   CI, CodeQL, data refresh, Pages and releases
 ├── src-tauri/           Tauri 2 desktop shell, config, icons and capabilities
 ├── packaging/deb/       .deb builder, launcher, server, desktop entry
 ├── packaging/android/   WebView project + APK builder
@@ -346,6 +406,8 @@ AIWatch تطبيق ثنائي اللغة (عربي/إنجليزي، بدعم ك�
 - **خصوصية**: بلا حساب وبلا تتبّع؛ تبقى ملفات العتاد في التخزين المحلي.
 
 المؤسس والمطوّر الرئيسي: **بشار سلمان** · [bashar.a.salman@outlook.com](mailto:bashar.a.salman@outlook.com)
+
+**[جرّب العرض الحي ←](https://bashar-salman.github.io/aiwatch/)** · مجاني، بلا حساب وبلا تتبّع.
 
 ## المزايا
 
@@ -449,6 +511,12 @@ decode_tokens_per_sec ≈ effective_bandwidth / bytes_read_per_token
 مستويات الثقة: **A** مقيسة على العتاد نفسه، **B** معايَرة من عتاد مشابه، **C** منمذجة من الذاكرة وعرض النطاق فقط.
 
 > **تنبيه:** البيانات المرفقة تجريبية للعرض وليست قياسات حية. تحقّق من القيم المهمة عبر المصادر الأصلية قبل الشراء أو النشر.
+
+## التوثيق والإصدارات
+
+- [المعمارية](docs/ARCHITECTURE.md) · [طبقة البيانات](docs/DATA.md) · [المنهجية](docs/METHODOLOGY.md)
+- [الإصدارات](https://github.com/bashar-salman/aiwatch/releases/latest) مع حزم MSI وEXE وDEB وAPK وبصمات `SHA256SUMS` ودليلَي PDF.
+- [دليل الإصدار](docs/RELEASING.md) وإعداد المستودع في [docs/GITHUB.md](docs/GITHUB.md).
 
 ## الخصوصية
 

@@ -39,6 +39,7 @@
     "check:bundle": "node scripts/check-bundle.mjs",
     "verify": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run data:test && npm run data:validate && npm run desktop:test && npm run build && npm run check:bundle",
     "docs": "bash scripts/build-docs.sh",
+    "screenshots": "node scripts/screenshots.mjs",
     "package:deb": "bash packaging/deb/build-deb.sh",
     "package:apk": "bash packaging/android/build-apk.sh",
     "predev": "npm run sync-data",

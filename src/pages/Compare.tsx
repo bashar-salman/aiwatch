@@ -272,7 +272,7 @@ export function Compare() {
             <thead>
               <tr>
                 <th scope="col">{t("compare.dimension")}</th>
-                {chosen.map((m, index) => (
+                {chosen.map((m) => (
                   <th scope="col" key={m.id}>
                     <div className="compare-head">
                       <strong>{m.name}</strong>

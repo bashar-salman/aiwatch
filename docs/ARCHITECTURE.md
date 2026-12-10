@@ -1,0 +1,110 @@
+# Architecture
+
+AIWatch is a static-first application. There is no backend, database or user
+account. Everything the app needs at runtime is either bundled in the build or
+published as validated JSON by GitHub Actions.
+
+## Overview
+
+```text
+                 ┌────────────────────────────────────────────┐
+                 │              GitHub Actions                │
+                 │  data.yml (6h) · pages.yml · release.yml   │
+                 └───────────────┬──────────────┬─────────────┘
+                                 │              │
+                    commits data/published/     │ deploys dist/
+                                 │              │
+                                 ▼              ▼
+   ┌──────────────────┐   ┌──────────────┐   ┌──────────────────┐
+   │ Public APIs      │──▶│ data/published│──▶│ GitHub Pages     │
+   │ HF · HN · GitHub │   │ JSON + schema │   │ static web app   │
+   └──────────────────┘   └──────┬───────┘   └────────┬─────────┘
+                                 │                     │
+                          bundled fallback      ┌──────▼─────────┐
+                                 └─────────────▶│ React + Vite   │
+                                                │ runtime client │
+                                                └──────┬─────────┘
+                                                       │
+                         ┌─────────────────────────────┼─────────────────────────┐
+                         ▼                             ▼                         ▼
+                  Browser (web)              Tauri 2 (Windows)          .deb / APK
+```
+
+## Layers
+
+| Layer | Location | Responsibility |
+| --- | --- | --- |
+| UI | `src/components`, `src/pages`, `src/styles.css` | Rendering, routing, RTL, themes, print |
+| Domain data | `src/data` | Curated models, hardware, security directory, sources |
+| Domain logic | `src/lib` | Fit engine, filters, risk assessment, router, storage, snapshot client |
+| Data pipeline | `scripts/data` | Fetch, normalize, validate and publish public records |
+| Delivery | `public`, `packaging`, `src-tauri` | Web assets, `.deb`, `.apk`, Windows MSI/NSIS |
+| Automation | `.github/workflows` | CI, CodeQL, data refresh, Pages, releases |
+
+## Runtime data flow
+
+1. `predev` / `prebuild` runs `scripts/data/copy-public.mjs`, copying the
+   committed `data/published/` snapshot into `public/data/`.
+2. Vite builds `dist/`. Every runtime request is relative (`base: "./"`), so
+   the same output works at a domain root, under a Pages sub-path, inside the
+   `.deb` server and inside the Android `file://` WebView.
+3. At startup the app fetches `./data/manifest.json` and the published
+   documents. If a fetch fails, `src/lib/published.ts` falls back to the
+   bundled seed snapshot and the UI marks the data as stale.
+4. Live panels call three keyless public endpoints directly (Hacker News,
+   Hugging Face, GitHub releases).
+
+## State
+
+Everything user-specific is local:
+
+| Key | Contents |
+| --- | --- |
+| `aiwatch.v1.lang` | Selected locale |
+| `aiwatch.v1.theme` | Light, dark or system |
+| `aiwatch.v1.profiles` | Saved hardware profiles |
+| `aiwatch.v1.watchlist` | Followed models |
+| `aiwatch.v1.sources` | Custom sources |
+| `aiwatch.v1.modelFilters` | Last model filters |
+| `aiwatch.v1.savedModelFilters` | Up to eight named filter presets |
+| `aiwatch.v1.alerts` | Read state and last seen snapshot |
+
+There is no server-side storage and no analytics. Export, import and reset live
+in **Settings → Local data**.
+
+## Build and delivery
+
+| Target | Command | Output |
+| --- | --- | --- |
+| Web | `npm run build` | `dist/` |
+| Windows | `npm run desktop:build` | MSI and NSIS under `src-tauri/target/release/bundle/` |
+| Linux | `npm run package:deb` | `release/aiwatch_<version>_amd64.deb` |
+| Android | `npm run package:apk` | `release/AIWatch-<version>.apk` |
+| Docs | `npm run docs` | Bilingual PDF guides |
+
+Windows installers are built on `windows-latest`, never cross-compiled from
+Linux. GitHub Pages serves the web build from `main`; tagged releases attach
+every installer plus `SHA256SUMS`.
+
+## Security posture
+
+- **No backend and no accounts**, so there is no server-side attack surface or
+  user database.
+- **Minimal Tauri capabilities**: `core:default` and `opener:default` only. The
+  desktop shell adds no commands and no network calls.
+- **Keyless public reads**; no user API keys are stored.
+- **Validated data**: every published record is checked against JSON Schema
+  2020-12 and cross-document invariants before commit.
+- **Untrusted input**: persisted filters and profiles are sanitized before use;
+  external links open in the system browser.
+
+## Extending
+
+- New model, device or security entry: edit `src/data/*` and run `npm run verify`.
+- New runtime source: add a fetcher, normalizer, schema and tests under
+  `scripts/data/` (see [DATA.md](DATA.md)).
+- New page: add a route in `src/lib/router.tsx`, a page in `src/pages/`, and
+  translation keys in both dictionaries.
+
+See [METHODOLOGY.md](METHODOLOGY.md) for the fit and risk models, and
+[RELEASING.md](RELEASING.md) for the release process.
