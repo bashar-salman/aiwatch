@@ -22,6 +22,12 @@ All notable changes to AIWatch are documented here. The format follows
   showing freshness, failures and source health.
 - Data pipeline tests, `data:update` / `data:validate` scripts and a six-hour
   refresh workflow.
+- Tauri 2 desktop shell for Windows with MSI and NSIS installers built on
+  `windows-latest`, a minimal capability set and system-browser link handling.
+- Desktop configuration tests and a `desktop:test` script.
+- SmartScreen, checksum and code-signing guidance in `docs/DESKTOP.md`.
+- A desktop workflow that also builds the Debian package and checks the Android
+  build script, so Linux and Android stay verified.
 
 ## [1.1.0] - 2026-12-08
 

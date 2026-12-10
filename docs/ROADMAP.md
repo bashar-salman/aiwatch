@@ -77,17 +77,21 @@ failing source does not break the build, and every item is traceable.
 
 ## Phase 3 — Windows and desktop
 
-Status: planned
+Status: complete (desktop settings panel deferred)
 
-- [ ] Add a Tauri 2 desktop shell around the existing web build.
-- [ ] Configure `com.aiwatch.app`, product name, icons and capabilities.
-- [ ] Produce an MSI and an NSIS installer on `windows-latest`.
-- [ ] Keep the Debian and Android builds working.
+- [x] Add a Tauri 2 desktop shell around the existing web build.
+- [x] Configure `com.basharsalman.aiwatch`, product name, icons and capabilities.
+- [x] Produce an MSI and an NSIS installer on `windows-latest`.
+- [x] Keep the Debian and Android builds working.
 - [ ] Add a desktop settings panel with version, platform and data folder.
-- [ ] Document SmartScreen behaviour for unsigned builds.
+- [x] Document SmartScreen behaviour for unsigned builds.
 
 Acceptance: the MSI installs on Windows 10/11, the app opens, switches language
 and stores data locally; CI produces all installers.
+
+See [DESKTOP.md](DESKTOP.md) for the build, SmartScreen and signing guidance.
+The desktop settings panel is deferred until the app needs Tauri-specific
+runtime information; the web settings already cover language, theme and data.
 
 ## Phase 4 — World-class product experience
 

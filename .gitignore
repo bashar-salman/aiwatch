@@ -23,3 +23,7 @@ packaging/android/.tooling/
 .idea/
 .vscode/
 *.log
+
+# Tauri build output
+src-tauri/target/
+src-tauri/gen/schemas/

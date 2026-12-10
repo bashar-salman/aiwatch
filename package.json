@@ -37,7 +37,7 @@
     "e2e": "playwright test",
     "e2e:install": "playwright install chromium",
     "check:bundle": "node scripts/check-bundle.mjs",
-    "verify": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run data:test && npm run data:validate && npm run build && npm run check:bundle",
+    "verify": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run data:test && npm run data:validate && npm run desktop:test && npm run build && npm run check:bundle",
     "docs": "bash scripts/build-docs.sh",
     "package:deb": "bash packaging/deb/build-deb.sh",
     "package:apk": "bash packaging/android/build-apk.sh",
@@ -46,7 +46,10 @@
     "sync-data": "node scripts/data/copy-public.mjs",
     "data:update": "node scripts/data/run.mjs",
     "data:validate": "node scripts/data/validate-cli.mjs",
-    "data:test": "node --test scripts/data/test/*.test.mjs"
+    "data:test": "node --test scripts/data/test/*.test.mjs",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build --bundles msi,nsis",
+    "desktop:test": "node scripts/test-desktop.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -56,6 +59,7 @@
     "@axe-core/playwright": "4.10.1",
     "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.65.2",
+    "@tauri-apps/cli": "^2.13.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.3",

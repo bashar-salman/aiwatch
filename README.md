@@ -3,6 +3,7 @@
 [![CI](https://github.com/bashar-salman/aiwatch/actions/workflows/ci.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/bashar-salman/aiwatch/actions/workflows/codeql.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/codeql.yml)
 [![Data refresh](https://github.com/bashar-salman/aiwatch/actions/workflows/data.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/data.yml)
+[![Desktop](https://github.com/bashar-salman/aiwatch/actions/workflows/desktop.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/desktop.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.1.0-informational.svg)](CHANGELOG.md)
 [![Platforms](https://img.shields.io/badge/platforms-web%20%C2%B7%20linux%20%C2%B7%20android-2ea44f.svg)](#packaging)
@@ -112,6 +113,7 @@ npm test              # Vitest unit and component tests
 npm run test:coverage # coverage for core logic (70%+ thresholds)
 npm run data:test     # offline data pipeline tests
 npm run data:validate # published JSON schemas and cross-checks
+npm run desktop:test  # Tauri config, icons and version invariants
 npm run e2e           # Playwright smoke and axe checks
 npm run check:bundle  # first-paint bundle budget
 npm run verify        # all of the above except e2e
@@ -143,6 +145,7 @@ The Vite `base` is `./`, so the same `dist/` works at a domain root, in a subdir
 | --- | --- |
 | `npm run build` | Type-check and build the web app into `dist/` |
 | `npm run docs` | Regenerate the English/Arabic PDF guides |
+| `npm run desktop:build` | Build the Windows MSI and NSIS installers (requires Rust) |
 | `npm run package:deb` | Build `release/aiwatch_1.1.0_amd64.deb` |
 | `npm run package:apk` | Build `release/AIWatch-1.1.0.apk` (requires Android SDK) |
 | `npm run data:update` | Fetch public sources, write and validate `data/published/` |
@@ -179,6 +182,22 @@ The APK build uses the standard SDK command-line tools without Gradle:
 See [`packaging/android/README.md`](packaging/android/README.md) for details.
 
 ## Packaging
+
+### Windows
+
+The desktop app is a Tauri 2 shell around the same web build. CI produces an
+MSI and an NSIS installer on `windows-latest`; the installers are unsigned, so
+Windows SmartScreen shows an "Unknown publisher" prompt. Read
+[`docs/DESKTOP.md`](docs/DESKTOP.md) before installing: it explains the prompt,
+checksum verification and the code-signing plan.
+
+```powershell
+npm ci
+npm run desktop:build
+```
+
+Outputs: `src-tauri/target/release/bundle/msi/*.msi` and
+`src-tauri/target/release/bundle/nsis/*.exe`.
 
 ### Debian / Ubuntu
 
@@ -288,6 +307,7 @@ aiwatch/
 │   └── build-docs.sh    PDF guide builder
 ├── public/              icons, manifest, service worker, fonts, PDFs
 ├── docs/                HTML sources, DATA.md, ROADMAP.md + generated PDFs
+├── src-tauri/           Tauri 2 desktop shell, config, icons and capabilities
 ├── packaging/deb/       .deb builder, launcher, server, desktop entry
 ├── packaging/android/   WebView project + APK builder
 └── release/             generated packages (git-ignored)
