@@ -136,13 +136,21 @@ minutes; every release is reproducible and checksummed.
 
 ## Phase 6 — Long-term differentiation
 
-Status: ongoing
+Status: core integrations complete
 
 - [ ] Verified fit score with real-world measurements.
-- [ ] MCP server so AI agents can query AIWatch.
-- [ ] CLI for hardware-fit queries.
-- [ ] RSS/Atom feeds generated from `alerts.json`.
-- [ ] Model supply-chain and security advisory coverage.
+- [x] MCP server so AI agents can query AIWatch.
+- [x] CLI for hardware-fit queries.
+- [x] RSS/Atom feeds generated from `alerts.json`.
+- [x] Model supply-chain and security advisory coverage.
+
+Delivered: `scripts/mcp-server.mjs` exposes six tools over stdio; `npm run fit`
+queries the real engine with text or JSON output; `npm run feeds` writes RSS 2.0
+and Atom from the published alerts; and the advisory pipeline now covers a
+broader AI supply chain. The remaining item is a verified, measured fit score.
+
+Acceptance: agents, scripts and feed readers can consume AIWatch without
+scraping the UI; the web app remains the primary experience.
 
 ## Success metrics
 

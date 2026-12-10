@@ -37,6 +37,7 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 - [Build](#build)
 - [Packaging](#packaging)
 - [Releases](#releases)
+- [Integrations](#integrations)
 - [User guides](#user-guides)
 - [How the fit engine works](#how-the-fit-engine-works)
 - [Data and sources](#data-and-sources)
@@ -75,6 +76,12 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 - Proper RTL layout using CSS logical properties.
 - Bundled Latin and Arabic font subsets (Inter, Cairo, Noto Naskh Arabic — OFL).
 - Light, dark and system themes; keyboard search (`Ctrl/Cmd + K`); skip link; reduced-motion support; print stylesheet.
+
+### Integrations
+- **MCP server** for agents and editors: model search, hardware fit, risk findings, alerts and data health over stdio.
+- **CLI** for hardware-fit queries with text or JSON output.
+- **RSS and Atom feeds** generated from the published alerts on every build.
+- Broader AI supply-chain advisory coverage across runtimes, training libraries, tokenizers, model formats and agent frameworks.
 
 ## Screenshots
 
@@ -276,6 +283,38 @@ Windows installers are unsigned, so SmartScreen shows an "Unknown publisher"
 prompt. See [DESKTOP.md](docs/DESKTOP.md). The release process and how to add a
 code-signing certificate are documented in [RELEASING.md](docs/RELEASING.md).
 
+## Integrations
+
+AIWatch is not only a web UI. The same registry and fit engine are available to
+agents, scripts and feed readers. Full setup is in
+[docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
+
+```bash
+npm run fit -- --device nv_4090 --task coding --limit 5   # CLI
+node scripts/mcp-server.mjs                               # MCP over stdio
+npm run feeds                                             # RSS + Atom
+```
+
+| Surface | Tools / files |
+| --- | --- |
+| MCP | `list_models`, `fit_hardware`, `model_risk`, `latest_alerts`, `data_status`, `list_devices` |
+| CLI | `--device`, `--ram`, `--vram`, `--task`, `--context`, `--commercial`, `--json` |
+| Feeds | [`feeds/alerts.xml`](https://bashar-salman.github.io/aiwatch/feeds/alerts.xml) · [`feeds/atom.xml`](https://bashar-salman.github.io/aiwatch/feeds/atom.xml) |
+
+MCP clients start the server directly with Node, so no npm banner reaches the
+JSON-RPC stream:
+
+```json
+{
+  "mcpServers": {
+    "aiwatch": {
+      "command": "node",
+      "args": ["/absolute/path/to/aiwatch/scripts/mcp-server.mjs"]
+    }
+  }
+}
+```
+
 ## User guides
 
 - [English guide (PDF)](docs/AIWatch-User-Guide-EN.pdf)
@@ -349,6 +388,7 @@ Advisories. All are keyless for users and contain no personal data.
 ```text
 aiwatch/
 ├── src/
+│   ├── cli/            shared CLI + MCP API over the fit engine
 │   ├── components/      UI shell, icons, search, data status, shared components
 │   ├── data/            models, security, hardware, sources, events, types
 │   ├── i18n/            English and Arabic dictionaries
@@ -362,7 +402,12 @@ aiwatch/
 │   └── published/       validated static snapshots committed by the workflow
 ├── scripts/
 │   ├── data/            fetchers, normalizers, validator and offline tests
+│   ├── test/            feed and MCP protocol tests
 │   ├── build-docs.sh    PDF guide builder
+│   ├── feeds.mjs        RSS 2.0 and Atom generator
+│   ├── mcp-protocol.mjs MCP JSON-RPC tool definitions and dispatch
+│   ├── mcp-server.mjs   stdio MCP server
+│   ├── run-ts.mjs       TypeScript loader for the CLI and MCP server
 │   └── screenshots.mjs  README screenshots and social preview
 ├── public/              icons, manifest, service worker, fonts, PDFs
 ├── docs/                guides, screenshots, DATA/ARCHITECTURE/METHODOLOGY + PDFs
@@ -438,6 +483,12 @@ AIWatch تطبيق ثنائي اللغة (عربي/إنجليزي، بدعم ك�
 - تخطيط RTL صحيح عبر خصائص CSS المنطقية.
 - خطوط لاتينية وعربية مضمّنة (Inter وCairo وNoto Naskh Arabic — رخصة OFL).
 - مظاهر فاتح وداكن والنظام، وبحث بلوحة المفاتيح (`Ctrl/Cmd + K`)، ودعم تقليل الحركة، وتنسيقات طباعة.
+
+### التكاملات
+- **خادم MCP** للوكلاء والمحررات: بحث النماذج، وملاءمة العتاد، والمخاطر، والتنبيهات، وحالة البيانات عبر stdio.
+- **أداة CLI** لاستعلامات ملاءمة العتاد بإخراج نصي أو JSON.
+- **تغذيتا RSS وAtom** مولّدتان من التنبيهات المنشورة عند كل بناء.
+- تغطية أوسع لتنبيهات سلسلة توريد الذكاء الاصطناعي: بيئات التشغيل ومكتبات التدريب والمكمّمات وصيغ النماذج وأطر الوكلاء.
 
 ## التشغيل السريع
 
@@ -517,6 +568,20 @@ decode_tokens_per_sec ≈ effective_bandwidth / bytes_read_per_token
 - [المعمارية](docs/ARCHITECTURE.md) · [طبقة البيانات](docs/DATA.md) · [المنهجية](docs/METHODOLOGY.md)
 - [الإصدارات](https://github.com/bashar-salman/aiwatch/releases/latest) مع حزم MSI وEXE وDEB وAPK وبصمات `SHA256SUMS` ودليلَي PDF.
 - [دليل الإصدار](docs/RELEASING.md) وإعداد المستودع في [docs/GITHUB.md](docs/GITHUB.md).
+
+## التكاملات
+
+يمكن استخدام السجل ومحرك الملاءمة نفسهما خارج الواجهة. الدليل الكامل في [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
+
+```bash
+npm run fit -- --device nv_4090 --task coding --limit 5   # CLI
+node scripts/mcp-server.mjs                               # MCP عبر stdio
+npm run feeds                                             # RSS وAtom
+```
+
+- **MCP**: `list_models` و`fit_hardware` و`model_risk` و`latest_alerts` و`data_status` و`list_devices`.
+- **CLI**: `--device` و`--ram` و`--vram` و`--task` و`--context` و`--commercial` و`--json`.
+- **التغذيات**: `feeds/alerts.xml` و`feeds/atom.xml`.
 
 ## الخصوصية
 

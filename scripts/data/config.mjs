@@ -50,13 +50,26 @@ export const SECURITY_PACKAGES = [
   { package: "tensorflow", ecosystem: "pip" },
   { package: "ollama", ecosystem: "pip" },
   { package: "langchain", ecosystem: "pip" },
+  { package: "langchain-core", ecosystem: "pip" },
   { package: "gradio", ecosystem: "pip" },
   { package: "vllm", ecosystem: "pip" },
   { package: "llama-index", ecosystem: "pip" },
+  { package: "llama-cpp-python", ecosystem: "pip" },
+  { package: "huggingface-hub", ecosystem: "pip" },
+  { package: "safetensors", ecosystem: "pip" },
+  { package: "tokenizers", ecosystem: "pip" },
+  { package: "accelerate", ecosystem: "pip" },
+  { package: "diffusers", ecosystem: "pip" },
+  { package: "sentence-transformers", ecosystem: "pip" },
+  { package: "peft", ecosystem: "pip" },
+  { package: "onnxruntime", ecosystem: "pip" },
+  { package: "xformers", ecosystem: "pip" },
+  { package: "mlflow", ecosystem: "pip" },
+  { package: "bentoml", ecosystem: "pip" },
 ];
 
 export const AI_ADVISORY_PATTERN =
-  /\b(llm|gpt|llama|transformers?|hugging\s?face|pytorch|torch|tensorflow|keras|jax|ollama|vllm|langchain|openai|anthropic|gradio|diffusers|onnx|safetensors|inference|cuda|nvidia|triton)\b/i;
+  /\b(llm|gpt|llama|llama[-\s]?cpp|transformers?|hugging\s?face|huggingface[-\s]?hub|pytorch|torch|tensorflow|keras|jax|ollama|vllm|langchain|openai|anthropic|mistral|groq|cohere|gradio|diffusers|sentence[-\s]?transformers|peft|onnx|onnxruntime|safetensors|tokenizers|accelerate|xformers|mlflow|bentoml|inference|cuda|nvidia|triton)\b/i;
 
 export const GENERAL_ADVISORY_URL =
   "https://api.github.com/advisories?per_page=100&sort=published&direction=desc";

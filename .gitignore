@@ -6,6 +6,7 @@ coverage/
 playwright-report/
 test-results/
 public/data/
+public/feeds/
 *.tsbuildinfo
 *.local
 .DS_Store

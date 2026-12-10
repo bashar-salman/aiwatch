@@ -1,0 +1,158 @@
+#!/usr/bin/env node
+/*
+ * AIWatch fit CLI — a thin shell over the same engine as the web app.
+ * Run: npm run fit -- --device nv_4090 --task coding
+ */
+import { parseArgs } from "node:util";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadTs } from "./run-ts.mjs";
+
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const { buildHardware, buildPreferences, fit, listDevices } = await loadTs("src/cli/api.ts", {
+  cwd: ROOT,
+});
+
+const HELP = `AIWatch fit
+
+Usage:
+  npm run fit -- [options]
+
+Options:
+  --device <id>        Hardware preset or GPU id (see --list-devices)
+  --ram <gb>           System RAM in GB
+  --vram <gb>          Override the first GPU's VRAM
+  --gpu-count <n>      Override the first GPU's count
+  --unified            Mark memory as unified
+  --os <name>          linux, windows, macos or android
+  --storage <gb>       Free storage in GB
+  --task <name>        chat, coding, rag, agents, reasoning, multilingual, vision
+  --context <tokens>   Target context window
+  --concurrency <n>    Parallel requests
+  --quality <0..1>     Quality/speed preference (1 = quality)
+  --commercial         Require a commercial-use license
+  --max-download <gb>  Download cap
+  --runtime <id>       auto, llama.cpp, mlx, vllm, ollama, ...
+  --limit <n>          Number of recommendations (default 10)
+  --json               Print the full JSON result
+  --list-devices       List preset and GPU ids
+  --help               Show this message
+`;
+
+function numeric(value) {
+  if (value === undefined) return undefined;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : undefined;
+}
+
+function gpuLabel(hardware) {
+  if (hardware.gpus.length === 0) return "CPU only";
+  return hardware.gpus.map((gpu) => `${gpu.name} ×${gpu.count}`).join(" + ");
+}
+
+function printDevices() {
+  const { presets, gpus } = listDevices();
+  console.log("Presets:");
+  for (const preset of presets) {
+    console.log(`  ${preset.id.padEnd(14)} ${preset.label} · ${preset.ramGb} GB · ${preset.os}`);
+  }
+  console.log("\nGPU / CPU ids:");
+  console.log("  " + gpus.map((device) => device.id).join(", "));
+}
+
+function main() {
+  const { values } = parseArgs({
+    options: {
+      device: { type: "string" },
+      ram: { type: "string" },
+      vram: { type: "string" },
+      "gpu-count": { type: "string" },
+      unified: { type: "boolean" },
+      os: { type: "string" },
+      storage: { type: "string" },
+      task: { type: "string" },
+      context: { type: "string" },
+      concurrency: { type: "string" },
+      quality: { type: "string" },
+      commercial: { type: "boolean" },
+      "max-download": { type: "string" },
+      runtime: { type: "string" },
+      limit: { type: "string" },
+      json: { type: "boolean" },
+      "list-devices": { type: "boolean" },
+      help: { type: "boolean" },
+    },
+    allowPositionals: false,
+  });
+
+  if (values.help) {
+    console.log(HELP);
+    return;
+  }
+  if (values["list-devices"]) {
+    printDevices();
+    return;
+  }
+
+  const hardware = buildHardware(values.device, {
+    ramGb: numeric(values.ram),
+    vramGb: numeric(values.vram),
+    gpuCount: numeric(values["gpu-count"]),
+    unified: values.unified || undefined,
+    os: values.os,
+    storageFreeGb: numeric(values.storage),
+  });
+  const preferences = buildPreferences({
+    task: values.task,
+    contextTokens: numeric(values.context),
+    concurrency: numeric(values.concurrency),
+    qualityVsSpeed: numeric(values.quality),
+    commercialUse: values.commercial || undefined,
+    maxDownloadGb: numeric(values["max-download"]),
+    runtime: values.runtime,
+  });
+  const result = fit(hardware, preferences, numeric(values.limit) ?? 10);
+
+  if (values.json) {
+    console.log(JSON.stringify(result, null, 2));
+    return;
+  }
+
+  console.log(`AIWatch fit · ${result.methodologyVersion}`);
+  console.log(
+    `${hardware.cpu} · ${hardware.ramGb} GB RAM · ${gpuLabel(hardware)} · ${hardware.os}`,
+  );
+  console.log(
+    `Task ${preferences.task} · context ${preferences.contextTokens} · concurrency ${preferences.concurrency} · Q/S ${preferences.qualityVsSpeed}`,
+  );
+  console.log("");
+
+  if (result.recommendations.length === 0) {
+    console.log("No model fits these constraints.");
+  } else {
+    console.log(
+      `${"#".padEnd(3)}${"Model".padEnd(26)}${"Verdict".padEnd(14)}${"Quality".padEnd(9)}${"tok/s".padEnd(14)}Memory`,
+    );
+    result.recommendations.forEach((rec, index) => {
+      const speed = `${rec.speed.low}–${rec.speed.high}`;
+      const memory = `${rec.memoryGb.total}/${rec.memoryGb.available} GB`;
+      console.log(
+        `${String(index + 1).padEnd(3)}${rec.name.slice(0, 25).padEnd(26)}${rec.verdict.padEnd(14)}${rec.quality.adjusted.toFixed(1).padEnd(9)}${speed.padEnd(14)}${memory}`,
+      );
+    });
+  }
+
+  console.log(`\nExcluded: ${result.excludedCount}`);
+  for (const item of result.excluded.slice(0, 8)) {
+    console.log(
+      `  ${item.name} — ${item.reason}${item.vars ? " " + JSON.stringify(item.vars) : ""}`,
+    );
+  }
+}
+
+try {
+  main();
+} catch (error) {
+  console.error(`error: ${error instanceof Error ? error.message : String(error)}`);
+  process.exit(1);
+}

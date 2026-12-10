@@ -37,6 +37,7 @@ published as validated JSON by GitHub Actions.
 | UI | `src/components`, `src/pages`, `src/styles.css` | Rendering, routing, RTL, themes, print |
 | Domain data | `src/data` | Curated models, hardware, security directory, sources |
 | Domain logic | `src/lib` | Fit engine, filters, risk assessment, router, storage, snapshot client |
+| Integrations | `src/cli`, `scripts/mcp-*`, `scripts/feeds.mjs` | MCP server, CLI and RSS/Atom feeds |
 | Data pipeline | `scripts/data` | Fetch, normalize, validate and publish public records |
 | Delivery | `public`, `packaging`, `src-tauri` | Web assets, `.deb`, `.apk`, Windows MSI/NSIS |
 | Automation | `.github/workflows` | CI, CodeQL, data refresh, Pages, releases |
@@ -85,6 +86,22 @@ in **Settings → Local data**.
 Windows installers are built on `windows-latest`, never cross-compiled from
 Linux. GitHub Pages serves the web build from `main`; tagged releases attach
 every installer plus `SHA256SUMS`.
+
+## Integrations
+
+The UI is not the only consumer of the domain layer:
+
+- **CLI** — `scripts/fit-cli.mjs` loads the shared `src/cli/api.ts` module
+  through `scripts/run-ts.mjs`, which bundles TypeScript with esbuild before
+  running it in Node.
+- **MCP server** — `scripts/mcp-server.mjs` loads the shared `src/cli/api.ts`
+  module, reads `data/published/` relative to the repository, and speaks
+  JSON-RPC over stdio. `scripts/mcp-protocol.mjs` holds the tool schemas and
+  dispatch, so it is unit-tested without a subprocess.
+- **Feeds** — `scripts/feeds.mjs` turns `alerts.json` into RSS 2.0 and Atom.
+  `predev` and `prebuild` regenerate them, so no generated XML is committed.
+
+See [INTEGRATIONS.md](INTEGRATIONS.md) for client setup and examples.
 
 ## Security posture
 
