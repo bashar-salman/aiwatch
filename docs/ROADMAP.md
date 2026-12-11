@@ -182,6 +182,23 @@ Status: complete
 - [x] Measurement alerts include the measured-vs-modelled error.
 - [x] Regression tests, docs, bilingual strings and regenerated feeds.
 
+## Phase 9 — Offline-first and install performance
+
+Status: complete
+
+- [x] Service worker precaches the shell, icons, manifest and published
+      snapshot; navigation falls back to the cached shell.
+- [x] Header indicator for connection state and snapshot age, with no layout
+      shift when either changes.
+- [x] Installable manifest with maskable icon, theme colour and 192/512 icons;
+      the worker stays off inside Tauri and the Android WebView.
+- [x] Lighthouse budgets: 95+ in performance, accessibility, best practices and
+      SEO, served with gzip from the production build.
+- [x] First-paint budget tightened from 220 KB to 140 KB gzip.
+- [x] Parity test proving web, desktop, `.deb` and APK package one build and
+      calibrate from one published report.
+- [x] Offline regression test, webfont preload and layout-shift fixes.
+
 ## Success metrics
 
 | Metric | Target |

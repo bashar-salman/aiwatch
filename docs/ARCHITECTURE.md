@@ -56,6 +56,45 @@ published as validated JSON by GitHub Actions.
 4. Live panels call three keyless public endpoints directly (Hacker News,
    Hugging Face, GitHub releases).
 
+## Offline and installability
+
+`public/sw.js` is a small, hand-written service worker rather than a generated
+precache list:
+
+- **Install** fetches the shell, the icons, the manifest and the nine published
+  JSON documents. Each request is independent, so one missing document cannot
+  break the install.
+- **Navigation** is cache-first with a background refresh; a deep link that is
+  not cached falls back to `index.html`.
+- **Published data** is network-first, so a fresh snapshot wins and the cached
+  copy covers a cold offline start.
+- **Third-party APIs** are never cached; live panels stay network-only.
+
+The header renders `ConnectionStatus`, which reads `navigator.onLine` and the
+snapshot's `generatedAt`. It always occupies the same width, so data arriving or
+a connection change never moves the layout.
+
+`public/manifest.webmanifest` is installable (`standalone`, 192/512 PNG icons,
+a maskable icon, theme and background colours). The worker is registered only
+for `http(s)`, so the Tauri shell and the Android `file://` WebView are
+unaffected and load the same `dist/` directly.
+
+Fonts live in `src/fonts/` so Vite hashes and emits them next to the
+stylesheet; a build-time plugin injects a `<link rel="preload">` for the Latin
+font, and `font-display: optional` keeps a slow font from reflowing the page.
+
+## Performance budgets
+
+- `scripts/check-bundle.mjs` measures the gzipped first-paint JS and CSS
+  referenced by `dist/index.html` and fails above 140 KB.
+- `scripts/serve-dist.mjs` serves `dist/` with gzip, immutable hashed assets and
+  an `index.html` fallback, matching a static host.
+- `npm run lighthouse` asserts 95+ in performance, accessibility, best
+  practices and SEO. `canonical` is skipped because the same build is deployed
+  at several hosts, and `errors-in-console` is skipped because the demo's live
+  third-party panels can return rate-limit responses that are reported in
+  `data/published/status.json` instead.
+
 ## State
 
 Everything user-specific is local:

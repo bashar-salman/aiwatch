@@ -2,8 +2,10 @@ import { lazy, Suspense } from "react";
 import { Layout } from "./components/Layout";
 import { useI18n } from "./i18n";
 import { useRoute } from "./lib/router";
+// The landing page is eager: it is the first paint, so deferring it only adds
+// a layout shift when the route chunk arrives.
+import { Home } from "./pages/Home";
 
-const Home = lazy(() => import("./pages/Home").then((module) => ({ default: module.Home })));
 const Models = lazy(() => import("./pages/Models").then((module) => ({ default: module.Models })));
 const LocalModels = lazy(() =>
   import("./pages/LocalModels").then((module) => ({ default: module.LocalModels })),

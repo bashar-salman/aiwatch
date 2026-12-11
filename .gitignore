@@ -28,3 +28,6 @@ packaging/android/.tooling/
 # Tauri build output
 src-tauri/target/
 src-tauri/gen/schemas/
+
+# Lighthouse CI reports
+.lighthouseci/

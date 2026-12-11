@@ -12,10 +12,7 @@ test.describe("AIWatch smoke", () => {
     await page.goto("/#/");
     const html = page.locator("html");
     const before = await html.getAttribute("dir");
-    await page
-      .locator('header button[aria-label="Language"], header button[aria-label="اللغة"]')
-      .first()
-      .click();
+    await page.locator("header .lang-btn").first().click();
     await expect(html).not.toHaveAttribute("dir", before ?? "ltr");
   });
 
@@ -107,5 +104,31 @@ test.describe("AIWatch smoke", () => {
     const security = page.getByRole("button", { name: /Security/ });
     await security.click();
     await expect(security).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("keeps the shell and snapshot usable with no network", async ({ page, context }) => {
+    await page.goto("/#/");
+    await expect(page.locator("main h1").first()).toBeVisible();
+
+    const controlled = () =>
+      page.evaluate(() => Boolean(navigator.serviceWorker?.controller)).catch(() => false);
+    if (!(await controlled())) {
+      await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller), null, {
+        timeout: 20_000,
+      });
+    }
+    // A reload with the worker in control populates the runtime cache for the
+    // module graph the dev server serves.
+    await page.reload();
+    await expect(page.getByText(/Data \d|Data …|البيانات/).first()).toBeVisible();
+
+    await context.setOffline(true);
+    try {
+      await page.reload();
+      await expect(page.locator("main h1").first()).toBeVisible();
+      await expect(page.getByText(/Offline|دون اتصال/).first()).toBeVisible();
+    } finally {
+      await context.setOffline(false);
+    }
   });
 });

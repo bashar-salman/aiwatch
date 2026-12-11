@@ -395,6 +395,12 @@ export const en = {
   "data.note":
     "Every item carries a source URL, fetch time, verification time and confidence. The pipeline keeps only the last 30 days and never uploads personal data.",
   "data.loading": "Loading published data…",
+  "status.dataPending": "Data …",
+  "status.dataAge": "Data {age}",
+  "status.dataAgeTitle": "Age of the snapshot this device is reading",
+  "status.offline": "Offline · data {age}",
+  "status.offlineNoData": "Offline",
+  "status.offlineTitle": "No network. Showing the cached app shell and the last snapshot.",
   "data.alerts": "Alerts",
   "data.models": "Models",
   "data.stories": "Stories",

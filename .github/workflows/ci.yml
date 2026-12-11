@@ -55,6 +55,9 @@ jobs:
       - name: Check bundle budget
         run: npm run check:bundle
 
+      - name: Lighthouse budgets
+        run: npm run lighthouse
+
       - name: Upload coverage
         if: always()
         uses: actions/upload-artifact@v4

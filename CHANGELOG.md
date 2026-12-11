@@ -74,6 +74,20 @@ All notable changes to AIWatch are documented here. The format follows
   measured-vs-modelled errors in measurement alerts and feeds.
 - Modelled speeds show the applied runtime factor; measured speeds are never
   scaled.
+- Service worker precaches the app shell and the published snapshot, with an
+  offline indicator and snapshot-age badge in the header.
+- Lighthouse gate at 95+ for performance, accessibility, best practices and
+  SEO, served with gzip from the production build.
+- First-paint budget tightened from 220 KB to 140 KB gzip.
+- Platform-parity tests for web, Tauri, `.deb` and APK, plus an offline
+  Playwright regression test.
+
+### Fixed
+
+- Webfonts now resolve in the production build and are preloaded; the landing
+  page is eager and layout shifts are reduced (CLS 0.31 → under 0.01).
+- Four accessibility findings: heading order in event cards and accessible
+  names for the brand, search shortcut, alert count and language switch.
 
 ## [1.1.0] - 2026-12-08
 

@@ -53,7 +53,8 @@
     "data:test": "node --test scripts/data/test/*.test.mjs scripts/test/*.test.mjs",
     "desktop:dev": "tauri dev",
     "desktop:build": "tauri build --bundles msi,nsis",
-    "desktop:test": "node scripts/test-desktop.mjs"
+    "desktop:test": "node scripts/test-desktop.mjs",
+    "lighthouse": "lhci autorun"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -62,6 +63,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.10.1",
     "@eslint/js": "^9.39.5",
+    "@lhci/cli": "^0.14.0",
     "@playwright/test": "^1.65.2",
     "@tauri-apps/cli": "^2.13.0",
     "@testing-library/dom": "^10.4.2",

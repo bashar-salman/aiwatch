@@ -377,6 +377,12 @@ export const ar: Dict = {
   "data.note":
     "كل عنصر يحمل رابط مصدر ووقت جلب ووقت تحقق ومستوى ثقة. يحتفظ الخط بآخر 30 يوماً فقط ولا يرفع أي بيانات شخصية.",
   "data.loading": "جارٍ تحميل البيانات المنشورة…",
+  "status.dataPending": "البيانات …",
+  "status.dataAge": "البيانات {age}",
+  "status.dataAgeTitle": "عمر اللقطة التي يقرأها هذا الجهاز",
+  "status.offline": "دون اتصال · البيانات {age}",
+  "status.offlineNoData": "دون اتصال",
+  "status.offlineTitle": "لا توجد شبكة. يُعرض هيكل التطبيق المخزّن وآخر لقطة محفوظة.",
   "data.alerts": "التنبيهات",
   "data.models": "النماذج",
   "data.stories": "الأخبار",

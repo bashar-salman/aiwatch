@@ -6,6 +6,7 @@ import { useTheme } from "../lib/theme";
 import { useSync } from "../lib/sync";
 import { Icon, type IconName } from "./Icon";
 import { SearchModal } from "./SearchModal";
+import { ConnectionStatus } from "./ConnectionStatus";
 
 interface NavItem {
   to: string;
@@ -57,7 +58,7 @@ export function Header() {
       </a>
       <header className="site-header">
         <div className="header-inner">
-          <Link to="/" className="brand" aria-label={t("app.name")}>
+          <Link to="/" className="brand">
             <span className="brand-mark">
               <Icon name="logo" size={26} />
             </span>
@@ -81,10 +82,12 @@ export function Header() {
           </nav>
 
           <div className="header-actions">
+            <ConnectionStatus />
+
             <button
               className="icon-btn search-trigger"
               onClick={() => setSearchOpen(true)}
-              aria-label={t("common.search")}
+              aria-label={`${t("common.search")} (${t("search.shortcut")})`}
               title={t("common.search")}
             >
               <Icon name="search" size={19} />
@@ -104,7 +107,7 @@ export function Header() {
             <Link
               to="/alerts"
               className={`icon-btn alert-btn${isActive("/alerts") ? " active" : ""}`}
-              aria-label={t("nav.alerts")}
+              aria-label={unreadCount > 0 ? `${t("nav.alerts")}, ${unreadCount}` : t("nav.alerts")}
               title={t("nav.alerts")}
             >
               <Icon name="bell" size={19} />
@@ -116,7 +119,11 @@ export function Header() {
             <Link
               to="/watchlist"
               className={`icon-btn watch-btn${isActive("/watchlist") ? " active" : ""}`}
-              aria-label={t("nav.watchlist")}
+              aria-label={
+                watchlist.length > 0
+                  ? `${t("nav.watchlist")}, ${watchlist.length}`
+                  : t("nav.watchlist")
+              }
               title={t("nav.watchlist")}
             >
               <Icon name="star" size={19} />
@@ -126,7 +133,7 @@ export function Header() {
             <button
               className="lang-btn"
               onClick={toggleLocale}
-              aria-label={t("common.language")}
+              aria-label={`${t("common.language")}: ${locale === "en" ? "العربية" : "English"}`}
               title={t("common.language")}
             >
               <Icon name="globe" size={16} />

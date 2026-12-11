@@ -1,11 +1,42 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
+/*
+ * Preload the Latin webfont. The CSS declares it, but the browser only
+ * discovers it after the stylesheet paints; preloading starts the request
+ * with the document and removes the first-paint reflow that otherwise shows
+ * up as layout shift.
+ */
+function preloadFonts() {
+  return {
+    name: "aiwatch-preload-fonts",
+    transformIndexHtml(html: string, ctx: { bundle?: Record<string, unknown> }) {
+      const font = Object.keys(ctx.bundle ?? {}).find((name) =>
+        /inter-latin-.*\.woff2$/.test(name),
+      );
+      if (!font) return html;
+      return [
+        {
+          tag: "link",
+          attrs: {
+            rel: "preload",
+            as: "font",
+            type: "font/woff2",
+            crossorigin: "",
+            href: `./${font}`,
+          },
+          injectTo: "head" as const,
+        },
+      ];
+    },
+  };
+}
+
 // Relative base so the same build works on the web, in a .deb install and
 // inside the Android WebView (file:///android_asset/www/index.html).
 export default defineConfig({
   base: "./",
-  plugins: [react()],
+  plugins: [react(), preloadFonts()],
   build: {
     outDir: "dist",
     assetsDir: "assets",

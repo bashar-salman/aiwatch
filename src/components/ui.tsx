@@ -157,7 +157,7 @@ export function EventItem({
           <time dateTime={event.date}>{fmtDate(event.date, locale)}</time>
           <span className="muted">{fmtRelative(event.date, locale)}</span>
         </div>
-        <h4>{event.title[locale]}</h4>
+        <h3>{event.title[locale]}</h3>
         <p>{event.detail[locale]}</p>
         <div className="event-links">
           {event.entitySlug && (

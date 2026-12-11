@@ -7,7 +7,7 @@ import { resolve } from "node:path";
  * small; this check fails CI if a change ships too much JavaScript or CSS.
  */
 
-const MAX_TOTAL_KB = 220;
+const MAX_TOTAL_KB = 140;
 const distDir = resolve("dist");
 const html = readFileSync(resolve(distDir, "index.html"), "utf8");
 const assetPaths = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map(

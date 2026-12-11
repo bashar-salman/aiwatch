@@ -1,17 +1,39 @@
 /* AIWatch offline shell.
- * Cache-first for same-origin assets, with a network refresh in the
- * background. Live API calls (Hacker News, Hugging Face) always go to the
- * network and are never cached here.
+ * Installs with the app shell and the published JSON snapshot, so a cold
+ * offline start still has data. Same-origin assets are cache-first with a
+ * background refresh; published data is network-first so a fresh snapshot
+ * wins, falling back to the cached copy. Live API calls (Hacker News,
+ * Hugging Face) always go to the network and are never cached here.
  */
-const CACHE = "aiwatch-shell-v2";
-const SHELL = ["./", "./index.html", "./icon.svg", "./manifest.webmanifest"];
+const CACHE = "aiwatch-shell-v3";
+const SHELL = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-maskable-512.png",
+];
+// Generated names are stable, so they can be precached without a manifest.
+const DATA = [
+  "./data/alerts.json",
+  "./data/models.json",
+  "./data/stories.json",
+  "./data/releases.json",
+  "./data/security.json",
+  "./data/measurements.json",
+  "./data/calibration.json",
+  "./data/manifest.json",
+  "./data/status.json",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(SHELL))
-      .catch(() => undefined)
+      // One missing document must not break the whole install.
+      .then((cache) => Promise.allSettled([...SHELL, ...DATA].map((url) => cache.add(url))))
       .then(() => self.skipWaiting()),
   );
 });
@@ -27,6 +49,15 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+function put(request, response) {
+  if (!response || !response.ok) return;
+  const copy = response.clone();
+  caches
+    .open(CACHE)
+    .then((cache) => cache.put(request, copy))
+    .catch(() => undefined);
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -34,20 +65,11 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Published data is network-first: a fresh snapshot matters more than an
-  // instant stale response. The bundled fallback covers a cold offline start.
-  const isData = /\/data\/[^/]+\.json$/.test(url.pathname);
-  if (isData) {
+  if (/\/data\/[^/]+\.json$/.test(url.pathname)) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches
-              .open(CACHE)
-              .then((cache) => cache.put(request, copy))
-              .catch(() => undefined);
-          }
+          put(request, response);
           return response;
         })
         .catch(() => caches.match(request)),
@@ -59,16 +81,14 @@ self.addEventListener("fetch", (event) => {
     caches.match(request).then((cached) => {
       const network = fetch(request)
         .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches
-              .open(CACHE)
-              .then((cache) => cache.put(request, copy))
-              .catch(() => undefined);
-          }
+          put(request, response);
           return response;
         })
-        .catch(() => cached || caches.match("./index.html"));
+        .catch(() => {
+          if (cached) return cached;
+          // A deep link must still land on the app shell when offline.
+          return request.mode === "navigate" ? caches.match("./index.html") : undefined;
+        });
 
       return cached || network;
     }),

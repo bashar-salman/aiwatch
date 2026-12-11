@@ -13,7 +13,7 @@
 
 AIWatch is a bilingual (English / Arabic, full RTL) change-intelligence and local-AI hardware-fit application. It tracks AI models, prices, benchmarks, projects and tools — and turns them into a defensible answer for your exact machine, quantization and workload.
 
-- **Web app** — static Vite build, works offline after first load.
+- **Web app** — static Vite build with an installable PWA shell. The service worker precaches the app and the published snapshot, so a cold offline start still shows data and an explicit offline badge.
 - **Linux** — Debian/Ubuntu `.deb` package with an application-menu entry.
 - **Android** — WebView `.apk` for Android 7.0+.
 - **Docs** — English and Arabic PDF user guides included.
@@ -42,6 +42,7 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 - [How the fit engine works](#how-the-fit-engine-works)
 - [Data and sources](#data-and-sources)
 - [Project structure](#project-structure)
+- [Offline and install](#offline-and-install)
 - [Privacy](#privacy)
 - [Contributing](#contributing)
 - [License](#license)
@@ -159,7 +160,8 @@ npm run data:validate # published JSON schemas and cross-checks
 npm run desktop:test  # Tauri config, icons and version invariants
 npm run e2e           # Playwright smoke and axe checks
 npm run check:bundle  # first-paint bundle budget
-npm run verify        # all of the above except e2e
+npm run lighthouse    # Lighthouse budgets (perf, a11y, best practices, SEO)
+npm run verify        # all of the above except e2e and Lighthouse
 ```
 
 CI runs the same commands on every push and pull request, then builds the Debian package and Android APK. CodeQL and Dependabot run on GitHub.
@@ -420,6 +422,12 @@ aiwatch/
 └── release/             generated packages (git-ignored)
 ```
 
+## Offline and install
+
+The web build registers a service worker that precaches the app shell, the fonts, the installable manifest and the published JSON snapshot. After one visit it opens from cache with no network; a badge in the header shows the snapshot age and switches to **Offline** when the connection drops. The installable manifest (`standalone`, 192/512 icons, a maskable icon and a theme colour) works on desktop browsers and Android. Native packages do not need the worker: the `.deb` ships the same `dist/` and the APK loads it from `android_asset/www`.
+
+Performance is enforced, not claimed: `npm run lighthouse` serves `dist/` with gzip and fails below 95 in performance, accessibility, best practices and SEO. The first-paint budget is checked separately by `npm run check:bundle`.
+
 ## Privacy
 
 AIWatch has no backend and no analytics. Hardware profiles, watchlists, custom sources and preferences are stored only in your browser/WebView local storage. **Settings → Local data** exports JSON, imports a previous export, or clears everything. Clearing site data deletes AIWatch profiles, so export first if you want a backup.
@@ -586,6 +594,12 @@ npm run feeds                                             # RSS وAtom
 - **MCP**: `list_models` و`fit_hardware` و`model_risk` و`latest_alerts` و`list_measurements` و`fit_accuracy` و`data_status` و`list_devices`.
 - **CLI**: `--device` و`--ram` و`--vram` و`--task` و`--context` و`--commercial` و`--json`.
 - **التغذيات**: `feeds/alerts.xml` و`feeds/atom.xml`.
+
+## العمل دون اتصال والتثبيت
+
+يسجّل بناء الويب عامل خدمة يخزّن هيكل التطبيق والخطوط وملف التثبيت ولقطة JSON المنشورة مسبقاً. بعد زيارة واحدة يفتح التطبيق من الذاكرة بلا شبكة، وتعرض شارة في الترويسة عمر اللقطة وتتحول إلى **دون اتصال** عند انقطاع الشبكة. ملف التثبيت (`standalone`، أيقونات 192/512، أيقونة maskable، ولون ثيم) يعمل على متصفحات سطح المكتب وأندرويد. لا تحتاج الحزم الأصلية إلى عامل الخدمة: حزمة `.deb` تحمل نفس `dist/`، وتحمّل APK الملفات من `android_asset/www`.
+
+الأداء مُقاس لا مُدّعى: يشغّل `npm run lighthouse` بناء `dist/` بضغط gzip ويفشل إذا نزل أي من الأداء أو الإتاحة أو أفضل الممارسات أو SEO عن 95. وتُفحص ميزانية الحمولة الأولى منفصلة عبر `npm run check:bundle`.
 
 ## الخصوصية
 
