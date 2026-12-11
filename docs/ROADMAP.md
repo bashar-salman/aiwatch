@@ -229,6 +229,21 @@ Status: complete
 - [x] Regression tests for submission building, URL generation, review and
       range widening; docs and screenshots updated.
 
+## Phase 12 — 2.0.0 release hardening
+
+Status: complete
+
+- [x] Version 2.0.0 in `package.json`, the lockfile, Tauri config, Cargo,
+      citation and changelog; a test keeps them in sync.
+- [x] SHA-256 checksums for every asset, written and verified in CI with the
+      standard `sha256sum -c` format.
+- [x] CycloneDX 1.5 SBOM generated from the lockfile for every release.
+- [x] Runtime license audit in `npm run verify` and the release workflow, plus
+      a NOTICE for the OFL fonts and artwork.
+- [x] Release workflow fails on a tag mismatch, a missing package type, a
+      checksum mismatch or a disallowed dependency license.
+- [x] Documented verification steps per platform in `docs/RELEASING.md`.
+
 ## Success metrics
 
 | Metric | Target |

@@ -286,12 +286,24 @@ Every tagged release is built by GitHub Actions and attached to
 | `AIWatch-<version>.apk` | Android 7.0+ |
 | `AIWatch-User-Guide-EN.pdf` | English guide |
 | `AIWatch-User-Guide-AR.pdf` | Arabic guide |
+| `NOTICE` | Font and asset licenses |
+| `aiwatch-<version>.cdx.json` | CycloneDX 1.5 SBOM |
 | `SHA256SUMS` | Checksums for every asset |
 
+Requirements: Windows 10/11 (x64), Debian/Ubuntu with `libwebkit2gtk` (the
+`.deb` declares its dependencies), Android 7.0+, or any modern browser.
+
 ```bash
-sha256sum -c SHA256SUMS --ignore-missing        # Linux / macOS
-Get-FileHash .\AIWatch_1.1.0_x64_en-US.msi -Algorithm SHA256   # Windows
+# Linux
+sha256sum -c SHA256SUMS --ignore-missing
+# macOS
+shasum -a 256 -c SHA256SUMS
+# Windows PowerShell
+Get-FileHash .\AIWatch_2.0.0_x64_en-US.msi -Algorithm SHA256
 ```
+
+Every release also includes an SBOM so the dependency tree can be audited
+without installing anything.
 
 Windows installers are unsigned, so SmartScreen shows an "Unknown publisher"
 prompt. See [DESKTOP.md](docs/DESKTOP.md). The release process and how to add a

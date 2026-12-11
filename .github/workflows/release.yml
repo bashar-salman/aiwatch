@@ -139,28 +139,35 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check tag matches the shipped version
+        run: node scripts/release/check-tag.mjs "$TAG"
+
+      - name: Audit runtime dependency licenses
+        run: node scripts/release/audit-licenses.mjs
+
       - name: Download release artifacts
         uses: actions/download-artifact@v4
         with:
           path: artifacts
           merge-multiple: true
 
-      - name: Collect packages and guides
+      - name: Collect packages, guides, NOTICE and SBOM
         run: |
+          VERSION="$(node -p "require('./package.json').version")"
           mkdir -p dist-release
           find artifacts -type f \
             \( -name '*.msi' -o -name '*.exe' -o -name '*.deb' -o -name '*.apk' \) \
             -exec cp {} dist-release/ \;
           cp docs/AIWatch-User-Guide-EN.pdf docs/AIWatch-User-Guide-AR.pdf dist-release/
+          cp NOTICE dist-release/
+          node scripts/release/sbom.mjs "dist-release/aiwatch-$VERSION.cdx.json"
           ls -lh dist-release
 
-      - name: Write SHA256SUMS
-        working-directory: dist-release
+      - name: Write and verify checksums
         run: |
-          find . -maxdepth 1 -type f ! -name 'SHA256SUMS' -print0 \
-            | sort -z \
-            | xargs -0 sha256sum > SHA256SUMS
-          cat SHA256SUMS
+          node scripts/release/checksums.mjs dist-release --require .msi,.exe,.deb,.apk
+          node scripts/release/checksums.mjs dist-release --verify
+          cat dist-release/SHA256SUMS
 
       - name: Create or update the release
         run: |

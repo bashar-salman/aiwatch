@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -34,8 +35,12 @@ function preloadFonts() {
 
 // Relative base so the same build works on the web, in a .deb install and
 // inside the Android WebView (file:///android_asset/www/index.html).
+const version = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"))
+  .version as string;
+
 export default defineConfig({
   base: "./",
+  define: { __APP_VERSION__: JSON.stringify(version) },
   plugins: [react(), preloadFonts()],
   build: {
     outDir: "dist",

@@ -5,27 +5,37 @@ a maintainer laptop for publication.
 
 ## Version locations
 
-Bump the version in all three places before tagging:
+`package.json` is the source of truth. Bump it with npm so the lockfile follows,
+then update the rest:
+
+```bash
+npm version 2.0.0 --no-git-tag-version
+```
 
 | File | Field |
 | --- | --- |
-| `package.json` | `version` |
-| `src-tauri/tauri.conf.json` | `version` and `identifier` (identifier stays fixed) |
+| `package.json` | `version` (source of truth) |
+| `package-lock.json` | root `version` and `packages[""].version` |
+| `src-tauri/tauri.conf.json` | `version` |
+| `src-tauri/Cargo.toml` | `[package] version` |
+| `CITATION.cff` | `version` |
 | `CHANGELOG.md` | Move `Unreleased` entries under the new version |
 
-`packaging/deb`, `packaging/android` and the docs scripts read the version from
-`package.json`, so no further edits are needed.
+`packaging/deb`, `packaging/android`, the docs scripts and the SBOM read the
+version from `package.json`. The release workflow refuses a tag whose name does
+not match (`scripts/release/check-tag.mjs`), and the test suite compares every
+file above.
 
 ## Cut a release
 
 ```bash
-# 1. Update the version fields and changelog, then verify.
+# 1. Bump the version fields and changelog, then verify.
 npm run verify
 
 # 2. Commit and tag.
 git add -A
-git commit -m "chore: release v1.2.0"
-git tag v1.2.0
+git commit -m "chore: release v2.0.0"
+git tag v2.0.0
 git push origin main --tags
 ```
 
@@ -36,62 +46,66 @@ The `Release` workflow (`.github/workflows/release.yml`) starts on `v*` tags:
 | Windows | `windows-latest` | `.msi` and NSIS `.exe` |
 | Linux | `ubuntu-latest` | `.deb` |
 | Android | `ubuntu-latest` | `.apk` |
-| Publish | `ubuntu-latest` | `SHA256SUMS` + GitHub Release |
+| Publish | `ubuntu-latest` | SBOM, `SHA256SUMS` and GitHub Release |
 
-The publish job downloads every artifact, writes `SHA256SUMS`, and attaches the
-packages plus both PDF guides to the release. Re-running the workflow uploads
-with `--clobber`, so a failed release can be retried safely.
-
-You can also start it manually:
+You can also start it manually; the tag must still match the version:
 
 ```bash
-gh workflow run release.yml -f tag=v1.2.0
+gh workflow run release.yml -f tag=v2.0.0
 ```
+
+## Release assets
+
+Every release ships exactly these files:
+
+| Asset | Purpose |
+| --- | --- |
+| `AIWatch_<version>_x64_en-US.msi` | Windows 10/11 installer |
+| `AIWatch_<version>_x64-setup.exe` | Windows NSIS installer |
+| `aiwatch_<version>_amd64.deb` | Debian / Ubuntu package |
+| `AIWatch-<version>.apk` | Android 7.0+ package |
+| `AIWatch-User-Guide-EN.pdf`, `AIWatch-User-Guide-AR.pdf` | User guides |
+| `NOTICE` | License notice for bundled fonts and artwork |
+| `aiwatch-<version>.cdx.json` | CycloneDX 1.5 SBOM |
+| `SHA256SUMS` | SHA-256 for every file above |
+
+The publish job fails if a package type is missing, if a checksum does not match,
+or if the runtime license audit finds a non-permissive dependency. Re-running the
+workflow uploads with `--clobber`, so a failed release can be retried safely.
 
 ## Verify a download
 
+`SHA256SUMS` uses the standard `sha256sum` format (hash, two spaces, filename).
+
 ```bash
-# Linux / macOS
+# Linux
 sha256sum -c SHA256SUMS --ignore-missing
 
-# Windows PowerShell
-Get-FileHash .\AIWatch_1.2.0_x64_en-US.msi -Algorithm SHA256
+# macOS (sha256sum is not installed by default)
+shasum -a 256 -c SHA256SUMS
+
+# Windows PowerShell: compute and compare manually
+Get-FileHash .\AIWatch_2.0.0_x64_en-US.msi -Algorithm SHA256
+Get-Content .\SHA256SUMS | Select-String "msi"
+
+# Android: check the hash before installing
+sha256sum AIWatch-2.0.0.apk
 ```
 
-Compare the value with the matching line in `SHA256SUMS`.
+The APK is a debug-signed build, so Android asks you to allow installation from
+an unknown source; it is not distributed through Google Play.
 
-## Signing
+## SBOM
 
-The Windows installers are unsigned. Windows SmartScreen shows an "Unknown
-publisher" prompt; this is expected and does not indicate malware. The signing
-plan and the exact steps to add an Authenticode certificate are in
-[DESKTOP.md](DESKTOP.md).
+`aiwatch-<version>.cdx.json` is CycloneDX 1.5, generated from
+`package-lock.json` by `scripts/release/sbom.mjs`. It lists the exact npm tree
+used to build the web bundle and the desktop packages, with purls, versions and
+licenses. Rust crates are pinned by `src-tauri/Cargo.lock` and are not in this
+document; the Tauri ecosystem ships under MIT or Apache-2.0.
 
-The `.deb` package is not GPG-signed. The APK uses a debug keystore for
-side-loading. Neither is distributed through a store that requires stronger
-signing.
+## License policy
 
-## GitHub Pages
-
-`.github/workflows/pages.yml` builds the web app on every push to `main` and
-deploys `dist/` with the official Pages actions. Set **Settings → Pages → Build
-and deployment → Source** to **GitHub Actions** once, then the site is available
-at:
-
-```text
-https://<owner>.github.io/aiwatch/
-```
-
-The Vite `base` is `./`, so assets resolve under the repository sub-path.
-Routing is hash-based, so no SPA rewrite rule is required.
-
-## Release checklist
-
-- [ ] `npm run verify` and `npm run e2e` pass.
-- [ ] Version is updated in `package.json`, `src-tauri/tauri.conf.json` and `CHANGELOG.md`.
-- [ ] `data/published/` was refreshed and validated.
-- [ ] Tag pushed; all four release jobs are green.
-- [ ] `SHA256SUMS` is attached and matches the uploaded files.
-- [ ] Release notes name the user-visible changes and any data caveats.
-- [ ] Pages deployment points at the same commit.
-- [ ] Repository topics and social preview are current (see [GITHUB.md](GITHUB.md)).
+Runtime npm dependencies must use a permissive license. The allowlist lives in
+`scripts/release/audit-licenses.mjs` and runs in `npm run verify` and in the
+release workflow. Development-only packages are excluded because they are not
+distributed. Bundled fonts are SIL OFL 1.1 and are listed in `NOTICE`.

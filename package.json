@@ -1,7 +1,7 @@
 {
   "name": "aiwatch",
   "private": true,
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "AIWatch — change intelligence and local hardware fit for the AI ecosystem.",
   "author": {
     "name": "Bashar Salman",
@@ -37,7 +37,7 @@
     "e2e": "playwright test",
     "e2e:install": "playwright install chromium",
     "check:bundle": "node scripts/check-bundle.mjs",
-    "verify": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run data:test && npm run data:validate && npm run desktop:test && npm run build && npm run check:bundle",
+    "verify": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run data:test && npm run data:validate && npm run release:audit && npm run desktop:test && npm run build && npm run check:bundle",
     "docs": "bash scripts/build-docs.sh",
     "screenshots": "node scripts/screenshots.mjs",
     "feeds": "node scripts/feeds.mjs",
@@ -56,7 +56,10 @@
     "desktop:test": "node scripts/test-desktop.mjs",
     "lighthouse": "lhci autorun",
     "data:import": "node scripts/data/import-measurements.mjs",
-    "data:review": "node scripts/data/review-measurements.mjs"
+    "data:review": "node scripts/data/review-measurements.mjs",
+    "release:audit": "node scripts/release/audit-licenses.mjs",
+    "release:sbom": "node scripts/release/sbom.mjs",
+    "release:checksums": "node scripts/release/checksums.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

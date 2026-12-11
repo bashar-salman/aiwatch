@@ -77,7 +77,7 @@ unsigned build starts at zero, so the prompt can reappear after each release.
 ### Verifying a download
 
 ```powershell
-Get-FileHash .\AIWatch_1.1.0_x64_en-US.msi -Algorithm SHA256
+Get-FileHash .\AIWatch_2.0.0_x64_en-US.msi -Algorithm SHA256
 ```
 
 Compare the result with the checksum in the release notes (or the workflow run

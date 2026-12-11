@@ -6,6 +6,27 @@ All notable changes to AIWatch are documented here. The format follows
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [2.0.0] - 2026-12-10
+
+First public release: bilingual web app, Linux `.deb`, Android APK and Windows
+desktop installers, a trusted static data layer, MCP/CLI/feed integrations,
+offline-first installation, measured-vs-modelled calibration, coverage
+reporting and an in-app contribution flow. See the sections below.
+
+### Release engineering
+
+- Version 2.0.0 across `package.json`, the lockfile, Tauri, Cargo, citation and
+  the changelog, enforced by a test.
+- SHA-256 checksums in `sha256sum -c` format, written and verified before a
+  release is published.
+- CycloneDX 1.5 SBOM generated from the lockfile and attached to every release.
+- Runtime license audit with an allowlist, plus a `NOTICE` for bundled OFL
+  fonts and original artwork.
+- The release workflow now fails on a tag/version mismatch, a missing package
+  type, a checksum mismatch or a non-permissive runtime dependency.
+
 ### Added
 
 - Repository foundation: roadmap, code of conduct, security policy, citation,

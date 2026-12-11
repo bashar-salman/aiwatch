@@ -1,5 +1,6 @@
 dist
-release
+/release
+NOTICE
 android-build
 node_modules
 coverage
