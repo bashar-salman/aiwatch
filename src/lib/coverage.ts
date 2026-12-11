@@ -1,5 +1,5 @@
 import { devices, hardwarePresets } from "../data/hardware";
-import type { HardwareMeasurement } from "../data/types";
+import type { ArtifactFormat, HardwareMeasurement } from "../data/types";
 import { defaultPreferences, hardwareFromPreset, normalizeDeviceName, runFit } from "./fit";
 import type { CalibrationReport } from "./calibration";
 import { runtimeFactorMap } from "./calibration";
@@ -21,6 +21,7 @@ export interface CoverageCell {
   modelSlug: string;
   modelName: string;
   quant: string;
+  format: ArtifactFormat;
   runtime: string;
   runtimeName: string;
   deviceId: string;
@@ -124,6 +125,7 @@ export function buildCoverage(
         modelSlug: rec.model.slug,
         modelName: rec.model.name,
         quant: rec.artifact.quant,
+        format: rec.artifact.format,
         runtime: rec.runtime.id,
         runtimeName: rec.runtime.name,
         deviceId,

@@ -97,6 +97,14 @@ All notable changes to AIWatch are documented here. The format follows
   `measurement_coverage` MCP tool.
 - Seed measurements expanded from 9 to 25 configurations; mean absolute error
   moves from 84.4% to 33.9% and runtime factors now differ per runtime.
+- Local-only measurement form: validates numbers from a coverage gap and
+  produces a pre-filled GitHub issue plus downloadable JSON. Nothing is
+  uploaded.
+- "Add a measurement" on every coverage gap and a **No measurement** badge when
+  a runtime has no calibration.
+- `npm run data:review` queue and atomic `--verify <id>` for maintainers.
+- Modelled speed bands widen by 1.35× per side when the runtime has no
+  calibration (`modelled~` in the CLI, `speed.rangeWidened` in JSON).
 
 ## [1.1.0] - 2026-12-08
 

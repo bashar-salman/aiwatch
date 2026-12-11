@@ -239,14 +239,16 @@ function main() {
           ? rec.speed.confidence === "A"
             ? "measured"
             : "measured*"
-          : "modelled";
+          : rec.speed.rangeWidened
+            ? "modelled~"
+            : "modelled";
       console.log(
         `${String(index + 1).padEnd(3)}${rec.name.slice(0, 25).padEnd(26)}${rec.verdict.padEnd(14)}${rec.quality.adjusted.toFixed(1).padEnd(9)}${speed.padEnd(14)}${basis.padEnd(10)}${memory}`,
       );
     });
     if (result.measurementCoverage.measured > 0) {
       console.log(
-        "\nmeasured = verified or reviewed community report · modelled = memory/bandwidth model",
+        "\nmeasured = verified or reviewed community report · modelled = memory/bandwidth model · modelled~ = no calibration for that runtime, wider range",
       );
     }
   }

@@ -87,6 +87,23 @@ is all-or-nothing: if one entry fails, the command prints every error and
 through a temporary file and an atomic rename. Importing does not publish;
 run `npm run data:update` afterwards.
 
+#### Review
+
+New reports are never published unverified. Maintainers review the queue:
+
+```bash
+npm run data:review                  # pending reports with their source
+npm run data:review -- --verify <id> # mark verified (confidence A), atomic
+```
+
+An unknown id fails without touching `submissions.json`; verifying twice is
+idempotent. Verification is the only way an entry gains confidence A, and it
+should follow a check of `sourceUrl`.
+
+The in-app form on the Sources page generates the same entry: it validates the
+numbers locally, offers a pre-filled GitHub issue and a downloadable JSON file,
+and never sends anything itself.
+
 #### Coverage
 
 `src/lib/coverage.ts` turns `calibration.json` plus the reviewed measurements

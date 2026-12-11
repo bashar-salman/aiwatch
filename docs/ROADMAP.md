@@ -214,6 +214,21 @@ Status: complete
       84.4% → 33.9%, runtime factors now differ by runtime (0.95–1.08).
 - [x] Tests for import, coverage and MCP; docs and screenshots updated.
 
+## Phase 11 — In-app contribution and documented review
+
+Status: complete
+
+- [x] Local-only measurement form seeded from any coverage gap: validates the
+      numbers, generates a pre-filled GitHub issue and a downloadable JSON file.
+- [x] "Add a measurement" on every gap row and a **No measurement** badge on
+      results whose runtime has no calibration.
+- [x] `npm run data:review` queue plus atomic `--verify <id>`; unknown ids fail
+      without writing.
+- [x] Honest ranges: modelled speed widens by 1.35× on each side when the
+      runtime has no calibration, shown in UI, CLI (`modelled~`) and MCP.
+- [x] Regression tests for submission building, URL generation, review and
+      range widening; docs and screenshots updated.
+
 ## Success metrics
 
 | Metric | Target |

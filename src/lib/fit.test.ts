@@ -195,6 +195,23 @@ describe("community measurements", () => {
     expect(pick(calibrated)?.speed.calibrationFactor).toBe(1.25);
   });
 
+  it("widens the modelled range when the runtime has no calibration", () => {
+    const wide = runFit(defaultHardware(), defaultPreferences());
+    const rec = wide.recommendations[0];
+    expect(rec.speed.rangeWidened).toBe(true);
+
+    const calibrated = runFit(defaultHardware(), defaultPreferences(), [], {
+      runtimeFactors: { [rec.runtime.id]: 1 },
+    });
+    const same = calibrated.recommendations.find(
+      (item) => item.model.slug === rec.model.slug && item.runtime.id === rec.runtime.id,
+    );
+    expect(same?.speed.rangeWidened).toBeUndefined();
+    expect((same?.speed.high ?? 0) - (same?.speed.low ?? 0)).toBeLessThan(
+      rec.speed.high - rec.speed.low,
+    );
+  });
+
   it("clamps an out-of-band runtime factor", () => {
     const base = runFit(defaultHardware(), defaultPreferences());
     const calibrated = runFit(defaultHardware(), defaultPreferences(), [], {
@@ -215,6 +232,7 @@ describe("community measurements", () => {
     expect(rec?.speed.mode).toBe("measured");
     expect(rec?.speed.mid).toBe(200);
     expect(rec?.speed.calibrationFactor).toBeUndefined();
+    expect(rec?.speed.rangeWidened).toBeUndefined();
   });
 
   it("ignores measurements from another operating system or device", () => {

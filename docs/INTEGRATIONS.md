@@ -75,8 +75,9 @@ Each recommendation includes a `speed.mode` of `measured` or `modelled`, and a
 `measurement` object with the source URL, device, context and sample count when
 a reviewed report matched. The top-level `measurementCoverage` reports how many
 recommendations used measurements. A modelled recommendation may include
-`speed.calibrationFactor`, the runtime multiplier that was applied; a measured
-recommendation never has one.
+`speed.calibrationFactor`, the runtime multiplier that was applied, and
+`speed.rangeWidened`, which is `true` when the runtime has no calibration and
+the band is deliberately wider; a measured recommendation never has either.
 
 `fit_accuracy` returns the published accuracy report: the summary (mean absolute
 error, bias, samples, configurations and confidence), the runtime factors, and
@@ -137,7 +138,8 @@ Accuracy: mean error 84.4% · bias 84.4% · 9 samples (A)
 
 `Basis` is `measured` when a reviewed report matched the model, quantization,
 runtime, device and operating system; `measured*` marks a community report that
-has not been independently verified. Everything else is `modelled` and may be
+has not been independently verified. `modelled~` means the runtime has no
+calibration yet, so the range is widened on purpose. Everything else is `modelled` and may be
 scaled by the published runtime factor. The sample accuracy line is illustrative
 until real reports replace the seed entries.
 

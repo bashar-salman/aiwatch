@@ -275,7 +275,9 @@ export function runtimeFactorMap(
 ): Record<string, number> {
   const factors: Record<string, number> = {};
   for (const runtime of report?.runtimes ?? []) {
-    if (runtime.applied && runtime.factor !== 1) factors[runtime.id] = runtime.factor;
+    // An applied factor of exactly 1 is still evidence that the runtime was
+    // measured, so it must suppress range widening.
+    if (runtime.applied) factors[runtime.id] = runtime.factor;
   }
   return factors;
 }

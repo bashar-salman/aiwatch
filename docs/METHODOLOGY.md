@@ -63,6 +63,10 @@ the runtime; it only scales modelled estimates. See below.
   efficiency.
 - A CPU-only path uses a fixed 60 GB/s baseline.
 - The reported range is `0.72×`, `1.0×` and `1.32×` the mid estimate.
+- When the runtime has no calibration (fewer than two samples, or no
+  calibration document at all), the band is widened by `1.35×` on each side
+  (`0.53×`–`1.78×`). A guess without evidence is reported as a wider guess, not
+  as a precise one. Measured speeds are never widened.
 
 ### Community measurements
 
@@ -139,6 +143,16 @@ the exact run command from the engine.
 The report also embeds the accuracy summary and runtime factors **verbatim**
 from `calibration.json`, so the dashboard, CLI and MCP server cannot print a
 different number for the same snapshot.
+
+### Contributing a measurement
+
+The coverage gap list links to an in-app form. It pre-fills the model,
+quantization, runtime, device and OS, validates the reporter's numbers locally,
+and produces two artifacts: a pre-filled GitHub issue and the same entry as
+JSON. The app performs **no upload**; opening the issue or saving the file is
+the reporter's action. A maintainer reviews the source, then runs
+`npm run data:review -- --verify <id>` to mark it verified (confidence A) and
+`npm run data:update` to publish it.
 
 ### Seed data caveat
 

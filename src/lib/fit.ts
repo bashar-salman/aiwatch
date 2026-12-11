@@ -40,6 +40,8 @@ export interface SpeedEstimate {
   measurement?: MeasurementEvidence;
   /** Runtime efficiency multiplier applied to a modelled speed, never a measurement. */
   calibrationFactor?: number;
+  /** True when the runtime has no calibration, so the range is deliberately wider. */
+  rangeWidened?: boolean;
 }
 
 export interface MeasurementEvidence {
@@ -99,6 +101,9 @@ export const METHODOLOGY_VERSION = "fit-1.2";
  */
 export const CALIBRATION_FACTOR_BOUNDS = { min: 0.75, max: 1.25 } as const;
 export const CALIBRATION_MIN_SAMPLES = 2;
+
+/** Without calibration evidence, widen the modelled band by this factor. */
+export const UNCALIBRATED_RANGE_SPREAD = 1.35;
 
 export const defaultHardware = (): HardwareInput => ({
   deviceType: "desktop",
@@ -435,6 +440,16 @@ export function modelledSpeedFor({
   return computeSpeed(model, artifact, runtime, input, preferences, verdict, memory);
 }
 
+function widenRange(speed: SpeedEstimate): SpeedEstimate {
+  if (speed.mode !== "modelled") return speed;
+  return {
+    ...speed,
+    low: +Math.max(0.1, speed.low / UNCALIBRATED_RANGE_SPREAD).toFixed(1),
+    high: +(speed.high * UNCALIBRATED_RANGE_SPREAD).toFixed(1),
+    rangeWidened: true,
+  };
+}
+
 function applyCalibration(speed: SpeedEstimate, factor: number | undefined): SpeedEstimate {
   if (speed.mode !== "modelled" || typeof factor !== "number" || !Number.isFinite(factor)) {
     return speed;
@@ -609,7 +624,10 @@ export function runFit(
       const speed = computeSpeed(model, artifact, runtime, input, prefs, verdict, memory);
       const measured = measuredSpeed(measurements, model, artifact, runtime, input, prefs, speed);
       const calibrated = applyCalibration(speed, options.runtimeFactors?.[runtime.id]);
-      const finalSpeed = measured ?? calibrated;
+      // A runtime with no calibration is an honest guess, not a calibrated
+      // estimate: widen the band instead of pretending to the same precision.
+      const hasCalibration = options.runtimeFactors ? runtime.id in options.runtimeFactors : false;
+      const finalSpeed = measured ?? (hasCalibration ? calibrated : widenRange(calibrated));
       const { score, substituted } = taskScore(model, prefs.task);
       const contextFactor =
         prefs.contextTokens > model.contextWindow * 0.8

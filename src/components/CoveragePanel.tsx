@@ -3,7 +3,9 @@ import { useI18n } from "../i18n";
 import { fmtNum } from "../lib/format";
 import { useSync } from "../lib/sync";
 import { buildCoverage, renderReportMarkdown } from "../lib/coverage";
+import type { SubmissionSeed } from "../lib/measurementSubmission";
 import { Icon } from "./Icon";
+import { MeasurementForm } from "./MeasurementForm";
 import { Badge, ConfidenceBadge } from "./ui";
 
 /*
@@ -15,6 +17,8 @@ export function CoveragePanel() {
   const { t, locale } = useI18n();
   const { published } = useSync();
   const [copied, setCopied] = useState<string | null>(null);
+  const [seed, setSeed] = useState<SubmissionSeed | null>(null);
+  const [command, setCommand] = useState<string | undefined>(undefined);
   const calibration = published?.calibration ?? null;
   const measurements = published?.measurements;
 
@@ -115,14 +119,34 @@ export function CoveragePanel() {
                     </span>
                   </div>
                   <code>{gap.command}</code>
-                  <button
-                    className="btn btn-small btn-ghost"
-                    onClick={() => void copy(gap.command)}
-                    aria-label={t("coverage.copyCommand")}
-                  >
-                    <Icon name={copied === gap.command ? "check" : "copy"} size={14} />
-                    {copied === gap.command ? t("coverage.copied") : t("coverage.copy")}
-                  </button>
+                  <div className="coverage-gap-actions">
+                    <button
+                      className="btn btn-small btn-ghost"
+                      onClick={() => void copy(gap.command)}
+                      aria-label={t("coverage.copyCommand")}
+                    >
+                      <Icon name={copied === gap.command ? "check" : "copy"} size={14} />
+                      {copied === gap.command ? t("coverage.copied") : t("coverage.copy")}
+                    </button>
+                    <button
+                      className="btn btn-small btn-ghost"
+                      onClick={() => {
+                        setSeed({
+                          modelSlug: gap.modelSlug,
+                          deviceId: gap.deviceId === "cpu" ? undefined : gap.deviceId,
+                          gpu: gap.device,
+                          os: gap.os as SubmissionSeed["os"],
+                          runtime: gap.runtime,
+                          quant: gap.quant,
+                          format: gap.format,
+                          contextTokens: 8192,
+                        });
+                        setCommand(gap.command);
+                      }}
+                    >
+                      <Icon name="plus" size={14} /> {t("coverage.addMeasurement")}
+                    </button>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -161,6 +185,7 @@ export function CoveragePanel() {
           {t("coverage.note")}
         </p>
       </div>
+      {seed && <MeasurementForm seed={seed} command={command} onClose={() => setSeed(null)} />}
     </section>
   );
 }

@@ -1111,6 +1111,11 @@ function RecommendationCard({
               {requested && <Badge tone="violet">{t("fit.requested")}</Badge>}
               <VerdictBadge verdict={rec.verdict} />
               <SpeedModeBadge mode={rec.speed.mode} verified={rec.speed.measurement?.verified} />
+              {rec.speed.rangeWidened && (
+                <span className="confidence confidence-C" title={t("fit.rangeWidenedNote")}>
+                  {t("fit.rangeWidened")}
+                </span>
+              )}
             </div>
             <span className="rec-sub">
               {rec.artifact.quant} · {rec.artifact.format} · {rec.runtime.name} ·{" "}
@@ -1208,6 +1213,9 @@ function RecommendationCard({
             <strong>
               {rec.speed.low}–{rec.speed.high} {t("unit.tokPerSec")}
             </strong>
+            {rec.speed.rangeWidened && (
+              <span className="muted rec-range-note">{t("fit.rangeWidenedNote")}</span>
+            )}
           </div>
           <div className="fact">
             <span>{t("fit.ttft")}</span>

@@ -110,6 +110,29 @@ test.describe("AIWatch smoke", () => {
     await expect(security).toHaveAttribute("aria-pressed", "true");
   });
 
+  test("builds a measurement report locally and sends nothing", async ({ page }) => {
+    await page.goto("/#/sources");
+    const sent: string[] = [];
+    page.on("request", (request) => {
+      if (request.url().includes("/issues/new")) sent.push(request.url());
+    });
+
+    await page
+      .getByRole("button", { name: /add a measurement/i })
+      .first()
+      .click();
+    await page.locator(".submission-panel input[type=number]").first().fill("99.5");
+    await page.getByRole("button", { name: /generate report/i }).click();
+
+    const link = page.getByRole("link", { name: /open github issue/i });
+    await expect(link).toHaveAttribute(
+      "href",
+      /^https:\/\/github\.com\/bashar-salman\/aiwatch\/issues\/new\?labels=measurement/,
+    );
+    await expect(page.locator(".submission-result textarea")).toContainText('"tokensPerSec": 99.5');
+    expect(sent).toEqual([]);
+  });
+
   test("keeps the shell and snapshot usable with no network", async ({ page, context }) => {
     await page.goto("/#/");
     await expect(page.locator("main h1").first()).toBeVisible();

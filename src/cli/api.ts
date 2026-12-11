@@ -250,6 +250,7 @@ export function fit(
         mode: item.speed.mode,
         measurement: item.speed.measurement ?? null,
         calibrationFactor: item.speed.calibrationFactor ?? null,
+        rangeWidened: item.speed.rangeWidened ?? false,
       },
       quality: item.quality,
       utility: item.utility,
