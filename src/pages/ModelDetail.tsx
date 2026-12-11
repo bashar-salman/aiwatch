@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { modelBySlug, models } from "../data/models";
 import { useI18n } from "../i18n";
 import { Link, navigate } from "../lib/router";
-import { fmtDate, fmtNum } from "../lib/format";
+import { fmtDate, fmtNum, licenseLabel } from "../lib/format";
 import { artifactsFor } from "../lib/artifacts";
 import { assessModelRisk, RISK_MESSAGE_KEYS } from "../lib/modelRisk";
 import { useStoredState } from "../lib/storage";
@@ -106,7 +106,7 @@ export function ModelDetail({ slug }: { slug: string }) {
                     ? t("models.openWeights")
                     : t("models.proprietary")}
                 </Badge>
-                <Badge tone="blue">{model.license}</Badge>
+                <Badge tone="blue">{licenseLabel(model.license, t)}</Badge>
                 <Badge
                   tone={
                     model.status === "ga" ? "green" : model.status === "preview" ? "amber" : "red"
@@ -214,7 +214,7 @@ export function ModelDetail({ slug }: { slug: string }) {
               <Spec label={t("models.detailLayers")} value={String(model.layers)} />
               <Spec label={t("models.detailKvHeads")} value={String(model.kvHeads)} />
               <Spec label={t("models.detailFormula")} value={model.kvFormula.toUpperCase()} />
-              <Spec label={t("fit.license")} value={model.license} />
+              <Spec label={t("fit.license")} value={licenseLabel(model.license, t)} />
               <Spec
                 label={t("models.commercial")}
                 value={model.commercialUse ? t("common.yes") : t("common.no")}

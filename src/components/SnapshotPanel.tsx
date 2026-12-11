@@ -1,5 +1,5 @@
 import { useI18n } from "../i18n";
-import { fmtRelative } from "../lib/format";
+import { fmtNum, fmtRelative } from "../lib/format";
 import { Link } from "../lib/router";
 import { useSync } from "../lib/sync";
 import { Icon } from "./Icon";
@@ -55,7 +55,7 @@ export function SnapshotPanel({ compact = false }: { compact?: boolean }) {
         {metrics.map((metric) => (
           <div key={metric.key}>
             <span>{t(metric.key)}</span>
-            <strong>{metric.value}</strong>
+            <strong>{fmtNum(metric.value, locale)}</strong>
           </div>
         ))}
       </div>

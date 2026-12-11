@@ -4,7 +4,7 @@ import { modelBySlug } from "../data/models";
 import type { HardwareInput, FitPreferences, Task } from "../data/types";
 import { useI18n } from "../i18n";
 import { Link, useRoute } from "../lib/router";
-import { fmtDate, fmtNum } from "../lib/format";
+import { fmtDate, fmtNum, licenseLabel } from "../lib/format";
 import {
   decodeFit,
   defaultHardware,
@@ -1119,7 +1119,7 @@ function RecommendationCard({
             </div>
             <span className="rec-sub">
               {rec.artifact.quant} · {rec.artifact.format} · {rec.runtime.name} ·{" "}
-              {rec.model.license}
+              {licenseLabel(rec.model.license, t)}
             </span>
             {rec.speed.measurement && (
               <span className="rec-sub rec-measured">
@@ -1235,7 +1235,7 @@ function RecommendationCard({
           </div>
           <div className="fact">
             <span>{t("fit.license")}</span>
-            <strong>{rec.model.license}</strong>
+            <strong>{licenseLabel(rec.model.license, t)}</strong>
           </div>
         </div>
       </div>

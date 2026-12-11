@@ -90,7 +90,11 @@ try {
   };
 
   await capture("en-US", routes);
-  await capture("ar", [{ path: "/", name: "home-ar" }]);
+  await capture("ar", [
+    { path: "/", name: "home-ar" },
+    { path: "/fit", name: "fit-ar" },
+    { path: "/sources", name: "sources-ar", scrollTo: ".coverage-card" },
+  ]);
 
   const preview = path.join(ROOT, "docs", "social-preview.svg");
   if (existsSync(preview)) {

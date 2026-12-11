@@ -3,7 +3,7 @@ import { models } from "../data/models";
 import type { Artifact, ArtifactFormat, Model } from "../data/types";
 import { useI18n } from "../i18n";
 import { artifactsFor } from "../lib/artifacts";
-import { fmtDate, fmtRelative } from "../lib/format";
+import { fmtDate, fmtRelative, licenseLabel } from "../lib/format";
 import { Link } from "../lib/router";
 import { Icon } from "../components/Icon";
 import { ModelsTabs } from "../components/ModelsTabs";
@@ -201,7 +201,9 @@ export function QuantizedModels() {
                     <bdi dir="ltr">{row.q4.sizeGb.toFixed(1)} GB</bdi> · Q4
                   </Badge>
                   <Badge tone="violet">{t("quant.quantCount", { n: row.artifacts.length })}</Badge>
-                  <Badge tone={model.commercialUse ? "default" : "amber"}>{model.license}</Badge>
+                  <Badge tone={model.commercialUse ? "default" : "amber"}>
+                    {licenseLabel(model.license, t)}
+                  </Badge>
                   <Badge tone="blue">
                     <bdi dir="ltr">{Math.round(model.contextWindow / 1024)}K ctx</bdi>
                   </Badge>

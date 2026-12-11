@@ -3,7 +3,7 @@ import { models, modelCategories } from "../data/models";
 import { securityEntries, securityFocusAreas, securityKinds } from "../data/security";
 import type { SecurityFocus, SecurityKind } from "../data/types";
 import { useI18n, type MessageKey } from "../i18n";
-import { fmtCompact, fmtRelative } from "../lib/format";
+import { fmtCompact, fmtRelative, licenseLabel } from "../lib/format";
 import { useLiveNews } from "../lib/live";
 import { Link, useRoute } from "../lib/router";
 import { useSync } from "../lib/sync";
@@ -171,7 +171,7 @@ export function Cyber() {
                   <span>
                     <strong>{model.name}</strong>
                     <small>
-                      {model.paramsTotalB}B · {model.license}
+                      {model.paramsTotalB}B · {licenseLabel(model.license, t)}
                     </small>
                   </span>
                   <Icon name="arrowRight" size={14} />

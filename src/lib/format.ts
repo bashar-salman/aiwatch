@@ -61,6 +61,14 @@ export function fmtRelative(iso: string, locale: Locale): string {
   return locale === "ar" ? `قبل ${years} سنة` : `${years} years ago`;
 }
 
+/** "Proprietary" is a category, not a product name, so it is translated. */
+export function licenseLabel(
+  license: string,
+  translate: (key: "models.proprietary") => string,
+): string {
+  return license === "Proprietary" ? translate("models.proprietary") : license;
+}
+
 export function clamp(n: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, n));
 }

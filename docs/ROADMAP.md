@@ -244,6 +244,22 @@ Status: complete
       checksum mismatch or a disallowed dependency license.
 - [x] Documented verification steps per platform in `docs/RELEASING.md`.
 
+## Phase 13 — Final quality pass
+
+Status: complete
+
+- [x] axe audit on all 14 routes in English and Arabic; no serious or
+      critical violation.
+- [x] Lighthouse accessibility on every route (98–100) with a per-URL
+      assertion matrix.
+- [x] Contrast fix for unavailable-source text and a translated license label.
+- [x] Locale digits in snapshot and data-status counters; Arabic screenshots
+      for every route reviewed.
+- [x] Local `.deb` built, extracted and served; offline boot, calibration and
+      coverage verified inside the packaged build.
+- [x] APK 2.0.0 built, signed and inspected for bundled data and fonts.
+- [x] `docs/KNOWN-ISSUES.md` published with the remaining limitations.
+
 ## Success metrics
 
 | Metric | Target |

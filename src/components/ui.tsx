@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Model, ChangeEvent, Artifact } from "../data/types";
 import { useI18n } from "../i18n";
-import { fmtDate, fmtNum, fmtRelative } from "../lib/format";
+import { fmtDate, fmtNum, fmtRelative, licenseLabel } from "../lib/format";
 import { Link } from "../lib/router";
 import { Icon, type IconName } from "./Icon";
 
@@ -105,7 +105,7 @@ export function ModelCard({ model }: { model: Model }) {
       </div>
 
       <div className="model-card-foot">
-        <span className="license-text">{model.license}</span>
+        <span className="license-text">{licenseLabel(model.license, t)}</span>
         <span className="card-link">
           {isLocal ? t("models.cardFit") : t("common.view")}
           <Icon name="arrowRight" size={14} />

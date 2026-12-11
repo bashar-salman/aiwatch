@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { licenseLabel } from "../lib/format";
 import { models } from "../data/models";
 import { devices } from "../data/hardware";
 import { sources } from "../data/sources";
@@ -158,7 +159,7 @@ export function SearchModal({ open, onClose }: Props) {
                   <span className="search-item-main">
                     <span>{m.name}</span>
                     <span className="search-item-sub">
-                      {m.vendor} · {m.paramsTotalB}B · {m.license}
+                      {m.vendor} · {m.paramsTotalB}B · {licenseLabel(m.license, t)}
                     </span>
                   </span>
                   <Icon name="arrowUpRight" size={14} />

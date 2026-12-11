@@ -27,17 +27,45 @@ test.describe("AIWatch smoke", () => {
     await expect(page.locator("main h1").first()).toBeVisible();
   });
 
-  test("has no serious accessibility violations on the main pages", async ({ page }) => {
-    for (const route of ["/", "/models", "/models/cyber", "/compare", "/fit", "/settings"]) {
-      await page.goto(`/#${route}`);
-      await expect(page.locator("main h1").first()).toBeVisible();
-      const results = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-        .analyze();
-      const blocking = results.violations.filter(
-        (violation) => violation.impact === "critical" || violation.impact === "serious",
-      );
-      expect(blocking, `serious axe violations on ${route}`).toEqual([]);
+  test("has no serious accessibility violations on any route in EN and AR", async ({ page }) => {
+    test.slow();
+    const routes = [
+      "/",
+      "/models",
+      "/models/local",
+      "/models/quantized",
+      "/models/cyber",
+      "/models/qwen-qwen3-8b",
+      "/fit",
+      "/hardware",
+      "/compare",
+      "/watchlist",
+      "/sources",
+      "/alerts",
+      "/about",
+      "/settings",
+    ];
+
+    for (const locale of ["en", "ar"]) {
+      // A hash change does not reload the document, so set the language and
+      // reload once before walking the routes.
+      await page.goto("/#/");
+      await page.evaluate((lang) => localStorage.setItem("aiwatch.v1.lang", lang), locale);
+      await page.reload();
+      for (const route of routes) {
+        await page.goto(`/#${route}`);
+        await expect(page.locator("main h1").first()).toBeVisible();
+        if (locale === "ar") {
+          await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+        }
+        const results = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+          .analyze();
+        const blocking = results.violations.filter(
+          (violation) => violation.impact === "critical" || violation.impact === "serious",
+        );
+        expect(blocking, `serious axe violations on ${locale} ${route}`).toEqual([]);
+      }
     }
   });
 

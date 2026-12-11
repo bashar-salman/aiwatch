@@ -104,9 +104,13 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 | --- | --- |
 | ![Compare](docs/screenshots/compare.png) | ![Arabic home](docs/screenshots/home-ar.png) |
 
-| Measurement coverage |
+| Measurement coverage | Arabic hardware fit |
+| --- | --- |
+| ![Coverage dashboard](docs/screenshots/coverage.png) | ![Arabic fit](docs/screenshots/fit-ar.png) |
+
+| Arabic coverage |
 | --- |
-| ![Coverage dashboard](docs/screenshots/coverage.png) |
+| ![Arabic coverage](docs/screenshots/sources-ar.png) |
 
 Generate them again with `npm run build && npm run screenshots`.
 

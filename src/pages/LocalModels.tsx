@@ -3,7 +3,7 @@ import { models } from "../data/models";
 import type { Model } from "../data/types";
 import { useI18n } from "../i18n";
 import { artifactsFor } from "../lib/artifacts";
-import { fmtDate, fmtRelative } from "../lib/format";
+import { fmtDate, fmtRelative, licenseLabel } from "../lib/format";
 import { Link } from "../lib/router";
 import { Icon } from "../components/Icon";
 import { ModelsTabs } from "../components/ModelsTabs";
@@ -240,7 +240,9 @@ export function LocalModels() {
                   <Badge tone="green">
                     <bdi dir="ltr">{row.q4Size.toFixed(1)} GB</bdi> · Q4_K_M
                   </Badge>
-                  <Badge tone={model.commercialUse ? "default" : "amber"}>{model.license}</Badge>
+                  <Badge tone={model.commercialUse ? "default" : "amber"}>
+                    {licenseLabel(model.license, t)}
+                  </Badge>
                 </div>
 
                 <div className="quant-strip">

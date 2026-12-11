@@ -1,6 +1,6 @@
 import { Icon } from "./Icon";
 import { useI18n } from "../i18n";
-import { fmtRelative } from "../lib/format";
+import { fmtNum, fmtRelative } from "../lib/format";
 import { useSync } from "../lib/sync";
 import { Badge } from "./ui";
 
@@ -86,7 +86,7 @@ export function DataStatusPanel() {
         <div className="data-counts" role="list">
           {countItems.map((item) => (
             <div className="data-count" role="listitem" key={item.key}>
-              <span className="data-count-value">{item.value}</span>
+              <span className="data-count-value">{fmtNum(item.value, locale)}</span>
               <span className="data-count-label">{item.label}</span>
             </div>
           ))}

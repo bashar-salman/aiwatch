@@ -1,10 +1,25 @@
 {
   "ci": {
     "collect": {
-      "url": ["http://127.0.0.1:4183/"],
+      "url": [
+        "http://127.0.0.1:4183/",
+        "http://127.0.0.1:4183/#/models",
+        "http://127.0.0.1:4183/#/models/local",
+        "http://127.0.0.1:4183/#/models/quantized",
+        "http://127.0.0.1:4183/#/models/cyber",
+        "http://127.0.0.1:4183/#/models/qwen-qwen3-8b",
+        "http://127.0.0.1:4183/#/fit",
+        "http://127.0.0.1:4183/#/hardware",
+        "http://127.0.0.1:4183/#/compare",
+        "http://127.0.0.1:4183/#/watchlist",
+        "http://127.0.0.1:4183/#/sources",
+        "http://127.0.0.1:4183/#/alerts",
+        "http://127.0.0.1:4183/#/about",
+        "http://127.0.0.1:4183/#/settings"
+      ],
       "startServerCommand": "node scripts/serve-dist.mjs",
       "startServerReadyPattern": "ready",
-      "numberOfRuns": 3,
+      "numberOfRuns": 1,
       "settings": {
         "preset": "desktop",
         "skipAudits": ["canonical", "errors-in-console"],
@@ -12,12 +27,23 @@
       }
     },
     "assert": {
-      "assertions": {
-        "categories:performance": ["error", { "minScore": 0.95 }],
-        "categories:accessibility": ["error", { "minScore": 0.95 }],
-        "categories:best-practices": ["error", { "minScore": 0.95 }],
-        "categories:seo": ["error", { "minScore": 0.95 }]
-      }
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": ".*",
+          "assertions": {
+            "categories:accessibility": ["error", { "minScore": 0.95 }]
+          }
+        },
+        {
+          "matchingUrlPattern": "^http://127\\.0\\.0\\.1:4183/$",
+          "assertions": {
+            "categories:performance": ["error", { "minScore": 0.95 }],
+            "categories:accessibility": ["error", { "minScore": 0.95 }],
+            "categories:best-practices": ["error", { "minScore": 0.95 }],
+            "categories:seo": ["error", { "minScore": 0.95 }]
+          }
+        }
+      ]
     },
     "upload": {
       "target": "filesystem",

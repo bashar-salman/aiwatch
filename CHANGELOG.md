@@ -15,6 +15,20 @@ desktop installers, a trusted static data layer, MCP/CLI/feed integrations,
 offline-first installation, measured-vs-modelled calibration, coverage
 reporting and an in-app contribution flow. See the sections below.
 
+### Quality
+
+- Accessibility audit extended to all 14 routes in English and Arabic; no
+  serious or critical axe violation remains.
+- Lighthouse now asserts accessibility on every route (per-URL matrix) and
+  keeps the four-category budget on the landing page.
+- Fixed colour contrast for unavailable source chips and translated the
+  "Proprietary" license label.
+- Locale digits in snapshot and data-status counters; Arabic screenshots for
+  every route reviewed.
+- Local `.deb` and APK 2.0.0 built and verified; offline boot, calibration and
+  coverage confirmed in the packaged build.
+- `docs/KNOWN-ISSUES.md` documents the remaining limitations.
+
 ### Release engineering
 
 - Version 2.0.0 across `package.json`, the lockfile, Tauri, Cargo, citation and
