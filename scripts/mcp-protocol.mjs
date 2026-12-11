@@ -104,6 +104,23 @@ export const TOOLS = [
     },
   },
   {
+    name: "fit_accuracy",
+    description:
+      "Report how close modelled speeds are to reviewed measurements (mean error, bias, samples, confidence) and the runtime calibration factors applied to fit estimates.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        modelSlug: { type: "string", description: "Only slices for this model slug." },
+        runtime: {
+          type: "string",
+          description: "Only slices for this runtime, for example ollama.",
+        },
+        limit: { type: "integer", minimum: 1, maximum: 200, default: 50 },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
     name: "data_status",
     description: "Report snapshot freshness, record counts and per-source health.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
@@ -169,7 +186,7 @@ function dataStatus(data) {
   };
 }
 
-function callTool(id, params, { engine, data, measurements = [] }) {
+function callTool(id, params, { engine, data, measurements = [], calibration = null }) {
   const name = params?.name;
   const args = params?.arguments && typeof params.arguments === "object" ? params.arguments : {};
   try {
@@ -198,7 +215,24 @@ function callTool(id, params, { engine, data, measurements = [] }) {
         });
         return ok(
           id,
-          text(engine.fit(hardware, preferences, numberOrUndefined(args.limit), measurements)),
+          text(
+            engine.fit(hardware, preferences, numberOrUndefined(args.limit), measurements, {
+              calibration,
+            }),
+          ),
+        );
+      }
+      case "fit_accuracy": {
+        if (!calibration) throw new Error("calibration data is not available");
+        return ok(
+          id,
+          text(
+            engine.calibrationSummary(calibration, {
+              modelSlug: args.modelSlug,
+              runtime: args.runtime,
+              limit: numberOrUndefined(args.limit),
+            }),
+          ),
         );
       }
       case "list_measurements":

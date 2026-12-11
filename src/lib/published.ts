@@ -1,5 +1,6 @@
 import { bundledAlerts } from "../data/published-fallback";
 import type { HardwareMeasurement } from "../data/types";
+import type { CalibrationReport, CalibrationSlice, RuntimeCalibration } from "./calibration";
 
 /*
  * Client for the static data layer.
@@ -75,10 +76,12 @@ export interface PublishedManifest {
 }
 
 export type PublishedMeasurement = HardwareMeasurement;
+export type PublishedCalibration = CalibrationReport;
 
 export interface PublishedBundle {
   alerts: PublishedAlert[];
   measurements: PublishedMeasurement[];
+  calibration: PublishedCalibration | null;
   status: PublishedStatusDocument;
   manifest: PublishedManifest;
   mode: "live" | "bundled";
@@ -194,6 +197,78 @@ export function parseMeasurementsDocument(
   return { items: value.items.filter(isPublishedMeasurement) };
 }
 
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value);
+}
+
+function isRuntimeCalibration(value: unknown): value is RuntimeCalibration {
+  if (!isRecord(value)) return false;
+  return (
+    isString(value.id) &&
+    isString(value.name) &&
+    isFiniteNumber(value.factor) &&
+    value.factor >= 0.75 &&
+    value.factor <= 1.25 &&
+    typeof value.applied === "boolean" &&
+    isFiniteNumber(value.samples) &&
+    isFiniteNumber(value.meanErrorPct) &&
+    isFiniteNumber(value.biasPct) &&
+    CONFIDENCES.includes(value.confidence as Confidence) &&
+    isFiniteNumber(value.slices)
+  );
+}
+
+function isCalibrationSlice(value: unknown): value is CalibrationSlice {
+  if (!isRecord(value)) return false;
+  return (
+    isString(value.id) &&
+    isString(value.modelSlug) &&
+    isString(value.modelName) &&
+    isString(value.quant) &&
+    isString(value.runtime) &&
+    isString(value.device) &&
+    isString(value.os) &&
+    isFiniteNumber(value.measuredTps) &&
+    isFiniteNumber(value.modelledTps) &&
+    isFiniteNumber(value.errorPct) &&
+    isFiniteNumber(value.ratio) &&
+    isFiniteNumber(value.samples) &&
+    (value.confidence === "A" || value.confidence === "B") &&
+    Array.isArray(value.measurementIds) &&
+    value.measurementIds.every((id) => isString(id))
+  );
+}
+
+export function isPublishedCalibration(value: unknown): value is PublishedCalibration {
+  if (!isRecord(value)) return false;
+  if (value.schemaVersion !== 1 || !isIsoDate(value.generatedAt)) return false;
+  if (!isString(value.methodologyVersion)) return false;
+  if (!isRecord(value.summary)) return false;
+  const summary = value.summary;
+  if (
+    !isFiniteNumber(summary.slices) ||
+    !isFiniteNumber(summary.samples) ||
+    !isFiniteNumber(summary.meanErrorPct) ||
+    !isFiniteNumber(summary.biasPct) ||
+    !isFiniteNumber(summary.maeTps) ||
+    !isFiniteNumber(summary.coveragePct) ||
+    !isFiniteNumber(summary.unresolved) ||
+    !CONFIDENCES.includes(summary.confidence as Confidence)
+  ) {
+    return false;
+  }
+  return (
+    Array.isArray(value.runtimes) &&
+    value.runtimes.every(isRuntimeCalibration) &&
+    Array.isArray(value.slices) &&
+    value.slices.every(isCalibrationSlice)
+  );
+}
+
+export function parseCalibrationDocument(value: unknown): PublishedCalibration | null {
+  return isPublishedCalibration(value) ? value : null;
+}
+
 export function parseStatus(value: unknown): PublishedStatusDocument | null {
   if (!isRecord(value) || value.schemaVersion !== 1 || !isIsoDate(value.generatedAt)) {
     return null;
@@ -237,23 +312,27 @@ export async function fetchPublished(
   signal?: AbortSignal,
 ): Promise<PublishedBundle> {
   const root = new URL(baseUrl || "./", window.location.href);
-  const [alertsRaw, manifestRaw, statusRaw, measurementsRaw] = await Promise.all([
+  const [alertsRaw, manifestRaw, statusRaw, measurementsRaw, calibrationRaw] = await Promise.all([
     fetchJson(root, "alerts", signal),
     fetchJson(root, "manifest", signal),
     fetchJson(root, "status", signal),
-    // Measurements are additive: an older snapshot without them must still work.
+    // Measurements and calibration are additive: an older snapshot without
+    // them must still work.
     fetchJson(root, "measurements", signal).catch(() => null),
+    fetchJson(root, "calibration", signal).catch(() => null),
   ]);
 
   const alerts = parseAlertsDocument(alertsRaw);
   const manifest = parseManifest(manifestRaw);
   const status = parseStatus(statusRaw);
   const measurements = measurementsRaw ? parseMeasurementsDocument(measurementsRaw) : { items: [] };
+  const calibration = calibrationRaw ? parseCalibrationDocument(calibrationRaw) : null;
   if (!alerts || !manifest || !status) throw new Error("Published data failed validation");
 
   return {
     alerts: alerts.items,
     measurements: measurements?.items ?? [],
+    calibration,
     manifest,
     status,
     mode: "live",
@@ -291,6 +370,7 @@ export function bundledBundle(loadedAt = new Date().toISOString()): PublishedBun
   return {
     alerts,
     measurements: [],
+    calibration: null,
     status: {
       schemaVersion: 1,
       generatedAt,

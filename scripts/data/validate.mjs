@@ -13,6 +13,7 @@ export const DOCUMENTS = [
   "releases",
   "security",
   "measurements",
+  "calibration",
   "status",
   "manifest",
 ];
@@ -24,6 +25,7 @@ const SCHEMA_DEFS = {
   releases: "releasesDocument",
   security: "securityDocument",
   measurements: "measurementsDocument",
+  calibration: "calibrationDocument",
   status: "statusDocument",
   manifest: "manifestDocument",
 };
@@ -186,6 +188,48 @@ export function crossValidate(docs, now = Date.now()) {
       errors.push(`${label}: unverified measurement cannot use confidence A`);
     }
   });
+
+  const calibration = docs.calibration;
+  const sliceIds = new Set();
+  let calibrationSamples = 0;
+  calibration.slices.forEach((slice, index) => {
+    const label = `calibration.slices[${index}]`;
+    if (sliceIds.has(slice.id)) errors.push(`${label}: duplicate id ${slice.id}`);
+    sliceIds.add(slice.id);
+    if (slice.samples !== slice.measurementIds.length) {
+      errors.push(`${label}: samples does not match measurementIds`);
+    }
+    for (const id of slice.measurementIds) {
+      if (!measurementIds.has(id)) errors.push(`${label}: unknown measurement ${id}`);
+    }
+    calibrationSamples += slice.samples;
+  });
+  if (calibration.summary.slices !== calibration.slices.length) {
+    errors.push("calibration: summary.slices does not match slices");
+  }
+  if (calibration.summary.samples !== calibrationSamples) {
+    errors.push("calibration: summary.samples does not match slices");
+  }
+  for (const runtime of calibration.runtimes) {
+    const label = `calibration.runtimes.${runtime.id}`;
+    if (runtime.factor < 0.75 || runtime.factor > 1.25) {
+      errors.push(`${label}: factor is outside the safe 0.75–1.25 band`);
+    }
+    if (runtime.applied !== runtime.samples >= 2) {
+      errors.push(`${label}: applied must be true only with at least two samples`);
+    }
+    const runtimeSlices = calibration.slices.filter((slice) => slice.runtime === runtime.id);
+    if (runtime.slices !== runtimeSlices.length) {
+      errors.push(`${label}: slice count does not match`);
+    }
+    const samples = runtimeSlices.reduce((sum, slice) => sum + slice.samples, 0);
+    if (runtime.samples !== samples) errors.push(`${label}: sample count does not match`);
+  }
+  for (const id of new Set(calibration.slices.map((slice) => slice.runtime))) {
+    if (!calibration.runtimes.some((runtime) => runtime.id === id)) {
+      errors.push(`calibration: runtime ${id} is missing from runtimes`);
+    }
+  }
 
   return errors;
 }

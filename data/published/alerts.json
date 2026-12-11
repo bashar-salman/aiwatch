@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T00:48:58.071Z",
+  "generatedAt": "2026-12-11T01:09:19.102Z",
   "items": [
     {
       "id": "security:GHSA-xwg7-7579-vg67",
@@ -168,8 +168,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/aimlapi/Qwen4-35B-A3B-Uncensored-Abliterated-GSQ-RCO-GGUF",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -178,7 +178,7 @@
       "kind": "model",
       "title": "Zyphra/ZAYA1.5-8B-Diffusion",
       "url": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
-      "summary": "text-generation · ♥ 35 · ↓ 13",
+      "summary": "text-generation · ♥ 37 · ↓ 13",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-09T13:01:37.000Z",
@@ -187,8 +187,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -197,7 +197,7 @@
       "kind": "measurement",
       "title": "qwen-qwen3-8b · 51.4 tok/s on GeForce RTX 3060 12GB",
       "url": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
-      "summary": "AWQ 4-bit · vllm · 8192 ctx · community measurement",
+      "summary": "AWQ 4-bit · vllm · 8192 ctx · community measurement · model error +28.8%",
       "sourceId": "community-measurements",
       "sourceName": "Community measurements",
       "publishedAt": "2026-12-09T09:05:00.000Z",
@@ -207,7 +207,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T09:05:00.000Z",
-        "verifiedAt": "2026-12-11T00:48:58.071Z",
+        "verifiedAt": "2026-12-11T01:09:19.102Z",
         "confidence": "B"
       }
     },
@@ -216,7 +216,7 @@
       "kind": "measurement",
       "title": "qwen-qwen3-32b · 41.3 tok/s on GeForce RTX 4090",
       "url": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
-      "summary": "AWQ 4-bit · vllm · 8192 ctx · community measurement",
+      "summary": "AWQ 4-bit · vllm · 8192 ctx · community measurement · model error +111.8%",
       "sourceId": "community-measurements",
       "sourceName": "Community measurements",
       "publishedAt": "2026-12-08T14:50:00.000Z",
@@ -226,7 +226,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-08T14:50:00.000Z",
-        "verifiedAt": "2026-12-11T00:48:58.071Z",
+        "verifiedAt": "2026-12-11T01:09:19.102Z",
         "confidence": "B"
       }
     },
@@ -235,7 +235,7 @@
       "kind": "model",
       "title": "Rhine-AI/basil-1b",
       "url": "https://huggingface.co/Rhine-AI/basil-1b",
-      "summary": "text-generation · ♥ 37 · ↓ 241",
+      "summary": "text-generation · ♥ 38 · ↓ 241",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-08T13:09:16.000Z",
@@ -244,8 +244,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Rhine-AI/basil-1b",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -254,7 +254,7 @@
       "kind": "measurement",
       "title": "qwen-qwen3-8b · 118.2 tok/s on GeForce RTX 4090",
       "url": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
-      "summary": "AWQ 4-bit · vllm · 8192 ctx · community measurement",
+      "summary": "AWQ 4-bit · vllm · 8192 ctx · community measurement · model error +5.7%",
       "sourceId": "community-measurements",
       "sourceName": "Community measurements",
       "publishedAt": "2026-12-08T12:15:00.000Z",
@@ -264,7 +264,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-08T12:15:00.000Z",
-        "verifiedAt": "2026-12-11T00:48:58.071Z",
+        "verifiedAt": "2026-12-11T01:09:19.102Z",
         "confidence": "B"
       }
     },
@@ -282,8 +282,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -292,7 +292,7 @@
       "kind": "measurement",
       "title": "qwen-qwen3-32b · 36.9 tok/s on GeForce RTX 4090",
       "url": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
-      "summary": "Q4_K_M · ollama · 8192 ctx · community measurement",
+      "summary": "Q4_K_M · ollama · 8192 ctx · community measurement · model error +215.4%",
       "sourceId": "community-measurements",
       "sourceName": "Community measurements",
       "publishedAt": "2026-12-08T08:40:00.000Z",
@@ -302,7 +302,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-08T08:40:00.000Z",
-        "verifiedAt": "2026-12-11T00:48:58.071Z",
+        "verifiedAt": "2026-12-11T01:09:19.102Z",
         "confidence": "B"
       }
     },
@@ -320,8 +320,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-Dflash2",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -330,7 +330,7 @@
       "kind": "model",
       "title": "Nanbeige/Nanbeige4.3-3B",
       "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
-      "summary": "text-generation · ♥ 631 · ↓ 2847",
+      "summary": "text-generation · ♥ 635 · ↓ 2847",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-08T01:40:01.000Z",
@@ -339,8 +339,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -349,7 +349,7 @@
       "kind": "model",
       "title": "Nanbeige/Nanbeige4.3-3B-GGUF",
       "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
-      "summary": "text-generation · ♥ 178 · ↓ 29956",
+      "summary": "text-generation · ♥ 179 · ↓ 29956",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-08T01:37:23.000Z",
@@ -358,8 +358,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -377,8 +377,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -387,7 +387,7 @@
       "kind": "measurement",
       "title": "qwen-qwen3-8b · 121.6 tok/s on GeForce RTX 4090",
       "url": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
-      "summary": "Q4_K_M · ollama · 8192 ctx · community measurement",
+      "summary": "Q4_K_M · ollama · 8192 ctx · community measurement · model error +60.2%",
       "sourceId": "community-measurements",
       "sourceName": "Community measurements",
       "publishedAt": "2026-12-07T16:05:00.000Z",
@@ -397,7 +397,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-07T16:05:00.000Z",
-        "verifiedAt": "2026-12-11T00:48:58.071Z",
+        "verifiedAt": "2026-12-11T01:09:19.102Z",
         "confidence": "B"
       }
     },
@@ -406,7 +406,7 @@
       "kind": "measurement",
       "title": "qwen-qwen3-8b · 34.8 tok/s on GeForce RTX 3060 12GB",
       "url": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
-      "summary": "Q4_K_M · ollama · 8192 ctx · community measurement",
+      "summary": "Q4_K_M · ollama · 8192 ctx · community measurement · model error +28.4%",
       "sourceId": "community-measurements",
       "sourceName": "Community measurements",
       "publishedAt": "2026-12-07T11:30:00.000Z",
@@ -416,7 +416,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-07T11:30:00.000Z",
-        "verifiedAt": "2026-12-11T00:48:58.071Z",
+        "verifiedAt": "2026-12-11T01:09:19.102Z",
         "confidence": "B"
       }
     },
@@ -434,8 +434,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Akahsizrr/voltron-1.2-mini",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -444,7 +444,7 @@
       "kind": "measurement",
       "title": "meta-llama-3-1-8b · 47.2 tok/s on GeForce RTX 3060 12GB",
       "url": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
-      "summary": "Q4_K_M · ollama · 4096 ctx · community measurement",
+      "summary": "Q4_K_M · ollama · 4096 ctx · community measurement · model error +60.0%",
       "sourceId": "community-measurements",
       "sourceName": "Community measurements",
       "publishedAt": "2026-12-06T14:45:00.000Z",
@@ -454,7 +454,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-06T14:45:00.000Z",
-        "verifiedAt": "2026-12-11T00:48:58.071Z",
+        "verifiedAt": "2026-12-11T01:09:19.102Z",
         "confidence": "B"
       }
     },
@@ -472,8 +472,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -482,7 +482,7 @@
       "kind": "model",
       "title": "alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF",
       "url": "https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF",
-      "summary": "text-generation · ♥ 301 · ↓ 155527",
+      "summary": "text-generation · ♥ 303 · ↓ 155527",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-06T10:24:09.000Z",
@@ -491,8 +491,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -501,7 +501,7 @@
       "kind": "model",
       "title": "abhisheke203/cadence-9b",
       "url": "https://huggingface.co/abhisheke203/cadence-9b",
-      "summary": "text-generation · ♥ 264 · ↓ 1620",
+      "summary": "text-generation · ♥ 265 · ↓ 1620",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-06T09:46:38.000Z",
@@ -510,8 +510,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/abhisheke203/cadence-9b",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -529,8 +529,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/peonist-ai/halogen-qwen4-35b-a3b-ht4",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -548,8 +548,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/NoMusic/LSLM-1",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -558,7 +558,7 @@
       "kind": "measurement",
       "title": "qwen-qwen3-32b · 38.6 tok/s on GeForce RTX 4090",
       "url": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
-      "summary": "Q4_K_M · llamacpp · 8192 ctx · community measurement",
+      "summary": "Q4_K_M · llamacpp · 8192 ctx · community measurement · model error +194.7%",
       "sourceId": "community-measurements",
       "sourceName": "Community measurements",
       "publishedAt": "2026-12-05T09:10:00.000Z",
@@ -568,7 +568,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-05T09:10:00.000Z",
-        "verifiedAt": "2026-12-11T00:48:58.071Z",
+        "verifiedAt": "2026-12-11T01:09:19.102Z",
         "confidence": "B"
       }
     },
@@ -586,8 +586,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -596,7 +596,7 @@
       "kind": "model",
       "title": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
       "url": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
-      "summary": "text-generation · ♥ 94 · ↓ 10911",
+      "summary": "text-generation · ♥ 95 · ↓ 10911",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-05T06:58:02.000Z",
@@ -605,8 +605,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -615,7 +615,7 @@
       "kind": "model",
       "title": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.7GB",
       "url": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.7GB",
-      "summary": "text-generation · ♥ 114 · ↓ 14069",
+      "summary": "text-generation · ♥ 116 · ↓ 14069",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-05T06:56:16.000Z",
@@ -624,8 +624,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.7GB",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -643,8 +643,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -662,8 +662,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED-GGUF",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -681,8 +681,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/agentionai/Qwen4-35B-A3B-AP-GGUF",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -691,7 +691,7 @@
       "kind": "measurement",
       "title": "qwen-qwen3-8b · 128.4 tok/s on GeForce RTX 4090",
       "url": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
-      "summary": "Q4_K_M · llamacpp · 8192 ctx · community measurement",
+      "summary": "Q4_K_M · llamacpp · 8192 ctx · community measurement · model error +54.3%",
       "sourceId": "community-measurements",
       "sourceName": "Community measurements",
       "publishedAt": "2026-12-04T18:20:00.000Z",
@@ -701,7 +701,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-04T18:20:00.000Z",
-        "verifiedAt": "2026-12-11T00:48:58.071Z",
+        "verifiedAt": "2026-12-11T01:09:19.102Z",
         "confidence": "B"
       }
     },
@@ -719,8 +719,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Gryphe/Qwen4-35B-A3B-StyleTune",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -729,7 +729,7 @@
       "kind": "model",
       "title": "black-forest-labs/flung-8b",
       "url": "https://huggingface.co/black-forest-labs/flung-8b",
-      "summary": "text-generation · ♥ 545 · ↓ 4336",
+      "summary": "text-generation · ♥ 547 · ↓ 4336",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-04T09:17:50.000Z",
@@ -738,8 +738,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/black-forest-labs/flung-8b",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -748,7 +748,7 @@
       "kind": "model",
       "title": "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v2-GGUF",
       "url": "https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v2-GGUF",
-      "summary": "text-generation · ♥ 67 · ↓ 395909",
+      "summary": "text-generation · ♥ 68 · ↓ 395909",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-04T08:28:16.000Z",
@@ -757,8 +757,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v2-GGUF",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -776,8 +776,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-MLX",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -786,7 +786,7 @@
       "kind": "model",
       "title": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
       "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-      "summary": "text-generation · ♥ 1353 · ↓ 325826",
+      "summary": "text-generation · ♥ 1357 · ↓ 325826",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-04T05:56:38.000Z",
@@ -795,8 +795,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -805,7 +805,7 @@
       "kind": "model",
       "title": "strata-engine/Qwen4-35B-A3B-Strata",
       "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
-      "summary": "text-generation · ♥ 839 · ↓ 1325352",
+      "summary": "text-generation · ♥ 842 · ↓ 1325352",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-04T05:44:10.000Z",
@@ -814,8 +814,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -833,8 +833,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -852,8 +852,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/AGofficial/Qwen4-9b-Preview",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -871,8 +871,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -890,8 +890,8 @@
         "sourceId": "github:NVIDIA/garak",
         "sourceName": "GitHub · Garak",
         "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2026-12-11T00:48:26.439Z",
-        "verifiedAt": "2026-12-11T00:48:26.439Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -909,8 +909,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -933,8 +933,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/bartowski/MiniCPM5-15B-A2.5B-GGUF",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -952,8 +952,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/internlm/Sage-Evolve-35B",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -971,8 +971,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -990,8 +990,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -1009,8 +1009,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/RecursiveSI/flint-v1.1",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -1028,8 +1028,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -1047,8 +1047,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -1066,8 +1066,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/PreTrainBench/gemini-4-neon-seed2",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -1085,8 +1085,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/soketlabs/EKA-1",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -1104,8 +1104,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -1123,8 +1123,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -1133,7 +1133,7 @@
       "kind": "model",
       "title": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
       "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-      "summary": "text-generation · ♥ 1155 · ↓ 396599",
+      "summary": "text-generation · ♥ 1158 · ↓ 396599",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-11-26T13:01:01.000Z",
@@ -1142,8 +1142,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -1152,7 +1152,7 @@
       "kind": "model",
       "title": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
       "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-      "summary": "text-generation · ♥ 1595 · ↓ 1342709",
+      "summary": "text-generation · ♥ 1597 · ↓ 1342709",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-11-24T16:32:20.000Z",
@@ -1161,8 +1161,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -1180,8 +1180,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -1199,8 +1199,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Amazon-FMR/Ergo",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -1218,8 +1218,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -1237,8 +1237,8 @@
         "sourceId": "hacker-news",
         "sourceName": "Hacker News",
         "sourceUrl": "https://news.ycombinator.com/item?id=50587783",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "B"
       }
     },
@@ -1256,8 +1256,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -1275,8 +1275,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/code-scan-action-0.2.3",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -1294,8 +1294,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -1304,7 +1304,7 @@
       "kind": "model",
       "title": "openbmb/MiniCPM5-15B-A2.5B-GGUF",
       "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
-      "summary": "text-generation · ♥ 389 · ↓ 167835",
+      "summary": "text-generation · ♥ 392 · ↓ 167835",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-11-18T13:00:12.000Z",
@@ -1318,8 +1318,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -1328,7 +1328,7 @@
       "kind": "model",
       "title": "openbmb/MiniCPM5-15B-A2.5B",
       "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
-      "summary": "text-generation · ♥ 1225 · ↓ 33718",
+      "summary": "text-generation · ♥ 1227 · ↓ 33718",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-11-18T12:49:58.000Z",
@@ -1342,8 +1342,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "A"
       }
     },
@@ -1361,8 +1361,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -1380,8 +1380,8 @@
         "sourceId": "hacker-news",
         "sourceName": "Hacker News",
         "sourceUrl": "https://news.ycombinator.com/item?id=50484682",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "B"
       }
     },
@@ -1399,8 +1399,8 @@
         "sourceId": "hacker-news",
         "sourceName": "Hacker News",
         "sourceUrl": "https://news.ycombinator.com/item?id=50454625",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:09:18.512Z",
+        "verifiedAt": "2026-12-11T01:09:18.512Z",
         "confidence": "B"
       }
     },

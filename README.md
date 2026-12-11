@@ -80,6 +80,7 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 ### Integrations
 - **MCP server** for agents and editors: model search, hardware fit, risk findings, alerts, community measurements and data health over stdio.
 - **Measured fit** — reviewed community reports replace the modelled speed when model, quantization, runtime, device and OS match; every result is badged **Measured** or **Modelled**.
+- **Accuracy loop** — measured-vs-modelled error is published with a confidence level, and runtime factors are auto-calibrated inside a safe 0.75–1.25 band. Measured values are never scaled.
 - **CLI** for hardware-fit queries with text or JSON output.
 - **RSS and Atom feeds** generated from the published alerts on every build.
 - Broader AI supply-chain advisory coverage across runtimes, training libraries, tokenizers, model formats and agent frameworks.
@@ -298,7 +299,7 @@ npm run feeds                                             # RSS + Atom
 
 | Surface | Tools / files |
 | --- | --- |
-| MCP | `list_models`, `fit_hardware`, `model_risk`, `latest_alerts`, `list_measurements`, `data_status`, `list_devices` |
+| MCP | `list_models`, `fit_hardware`, `model_risk`, `latest_alerts`, `list_measurements`, `fit_accuracy`, `data_status`, `list_devices` |
 | CLI | `--device`, `--ram`, `--vram`, `--task`, `--context`, `--commercial`, `--json` |
 | Feeds | [`feeds/alerts.xml`](https://bashar-salman.github.io/aiwatch/feeds/alerts.xml) · [`feeds/atom.xml`](https://bashar-salman.github.io/aiwatch/feeds/atom.xml) |
 
@@ -488,6 +489,7 @@ AIWatch تطبيق ثنائي اللغة (عربي/إنجليزي، بدعم ك�
 ### التكاملات
 - **خادم MCP** للوكلاء والمحررات: بحث النماذج، وملاءمة العتاد، والمخاطر، والتنبيهات، والقياسات المجتمعية، وحالة البيانات عبر stdio.
 - **ملاءمة مقيسة** — تقارير مجتمعية مُراجعة تحل محل السرعة المنمذجة عند تطابق النموذج والتكميم وبيئة التشغيل والجهاز ونظام التشغيل، مع شارة **مقيس** أو **منمذج** على كل نتيجة.
+- **حلقة دقة** — يُنشر الخطأ بين المقيس والمنمذج مع مستوى ثقة، وتُعاير معاملات بيئات التشغيل تلقائياً ضمن نطاق آمن 0.75–1.25. لا يُعاير القياس أبداً.
 - **أداة CLI** لاستعلامات ملاءمة العتاد بإخراج نصي أو JSON.
 - **تغذيتا RSS وAtom** مولّدتان من التنبيهات المنشورة عند كل بناء.
 - تغطية أوسع لتنبيهات سلسلة توريد الذكاء الاصطناعي: بيئات التشغيل ومكتبات التدريب والمكمّمات وصيغ النماذج وأطر الوكلاء.
@@ -581,7 +583,7 @@ node scripts/mcp-server.mjs                               # MCP عبر stdio
 npm run feeds                                             # RSS وAtom
 ```
 
-- **MCP**: `list_models` و`fit_hardware` و`model_risk` و`latest_alerts` و`list_measurements` و`data_status` و`list_devices`.
+- **MCP**: `list_models` و`fit_hardware` و`model_risk` و`latest_alerts` و`list_measurements` و`fit_accuracy` و`data_status` و`list_devices`.
 - **CLI**: `--device` و`--ram` و`--vram` و`--task` و`--context` و`--commercial` و`--json`.
 - **التغذيات**: `feeds/alerts.xml` و`feeds/atom.xml`.
 

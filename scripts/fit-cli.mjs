@@ -14,17 +14,18 @@ const { buildHardware, buildPreferences, fit, listDevices } = await loadTs("src/
   cwd: ROOT,
 });
 
-async function readMeasurements() {
+async function readPublished(name) {
   try {
-    const text = await readFile(path.join(ROOT, "data", "published", "measurements.json"), "utf8");
-    const doc = JSON.parse(text);
-    return Array.isArray(doc.items) ? doc.items : [];
+    const text = await readFile(path.join(ROOT, "data", "published", `${name}.json`), "utf8");
+    return JSON.parse(text);
   } catch {
-    return [];
+    return null;
   }
 }
 
-const measurements = await readMeasurements();
+const measurementDoc = await readPublished("measurements");
+const measurements = Array.isArray(measurementDoc?.items) ? measurementDoc.items : [];
+const calibration = await readPublished("calibration");
 
 const HELP = `AIWatch fit
 
@@ -48,6 +49,7 @@ Options:
   --runtime <id>       auto, llama.cpp, mlx, vllm, ollama, ...
   --limit <n>          Number of recommendations (default 10)
   --json               Print the full JSON result
+  --accuracy           Print the measured-vs-modelled accuracy report
   --list-devices       List preset and GPU ids
   --help               Show this message
 `;
@@ -73,6 +75,37 @@ function printDevices() {
   console.log("  " + gpus.map((device) => device.id).join(", "));
 }
 
+function printAccuracy(report) {
+  if (!report) {
+    console.log("Accuracy: no calibration report published yet.");
+    return;
+  }
+  const { summary, runtimes, slices } = report;
+  if (summary.samples === 0) {
+    console.log("Accuracy: no reviewed measurement can be compared yet.");
+    return;
+  }
+  console.log(`\nAccuracy · ${report.methodologyVersion}`);
+  console.log(
+    `  mean error ${summary.meanErrorPct}% · bias ${summary.biasPct}% · ${summary.samples} samples across ${summary.slices} configurations · confidence ${summary.confidence}`,
+  );
+  for (const runtime of runtimes) {
+    console.log(
+      `  ${runtime.name.padEnd(14)} ${runtime.factor.toFixed(2)}× ${runtime.applied ? "applied" : "not applied"} · ${runtime.samples} samples · bias ${runtime.biasPct}%`,
+    );
+  }
+  if (slices.length > 0) {
+    console.log(
+      `\n  ${"Model".padEnd(28)}${"Quant".padEnd(12)}${"Runtime".padEnd(10)}${"Measured".padEnd(11)}${"Modelled".padEnd(11)}Error`,
+    );
+    for (const slice of slices) {
+      console.log(
+        `  ${slice.modelSlug.slice(0, 27).padEnd(28)}${slice.quant.slice(0, 11).padEnd(12)}${slice.runtime.padEnd(10)}${String(slice.measuredTps).padEnd(11)}${String(slice.modelledTps).padEnd(11)}${slice.errorPct > 0 ? "+" : ""}${slice.errorPct}%`,
+      );
+    }
+  }
+}
+
 function main() {
   const { values } = parseArgs({
     options: {
@@ -92,6 +125,7 @@ function main() {
       runtime: { type: "string" },
       limit: { type: "string" },
       json: { type: "boolean" },
+      accuracy: { type: "boolean" },
       "list-devices": { type: "boolean" },
       help: { type: "boolean" },
     },
@@ -124,7 +158,9 @@ function main() {
     maxDownloadGb: numeric(values["max-download"]),
     runtime: values.runtime,
   });
-  const result = fit(hardware, preferences, numeric(values.limit) ?? 10, measurements);
+  const result = fit(hardware, preferences, numeric(values.limit) ?? 10, measurements, {
+    calibration,
+  });
 
   if (values.json) {
     console.log(JSON.stringify(result, null, 2));
@@ -141,6 +177,11 @@ function main() {
   console.log(
     `Measurements: ${result.measurementCoverage.measured}/${result.measurementCoverage.total} recommendations · ${measurements.length} reviewed reports`,
   );
+  if (result.accuracy?.summary?.samples > 0) {
+    console.log(
+      `Accuracy: mean error ${result.accuracy.summary.meanErrorPct}% · bias ${result.accuracy.summary.biasPct}% · ${result.accuracy.summary.samples} samples (${result.accuracy.summary.confidence})`,
+    );
+  }
   console.log("");
 
   if (result.recommendations.length === 0) {
@@ -168,6 +209,8 @@ function main() {
       );
     }
   }
+
+  if (values.accuracy) printAccuracy(calibration);
 
   console.log(`\nExcluded: ${result.excludedCount}`);
   for (const item of result.excluded.slice(0, 8)) {

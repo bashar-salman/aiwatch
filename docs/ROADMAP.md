@@ -167,6 +167,21 @@ Status: complete
 - [x] Measurement alerts in the RSS/Atom feeds and the alerts page.
 - [x] Tests, docs, schema and bilingual strings.
 
+## Phase 8 — Accuracy loop and auto-calibration
+
+Status: complete
+
+- [x] Per-configuration comparison of measured vs modelled tokens/sec.
+- [x] Accuracy report: mean absolute error, bias, sample count, configurations
+      and confidence in the UI, CLI and MCP.
+- [x] Runtime efficiency factors derived from the median measured/modelled
+      ratio, clamped to 0.75–1.25 and applied only after two samples.
+- [x] Calibration applied to modelled estimates only; measured values are never
+      scaled.
+- [x] Published `calibration.json`, schema and cross-document validation.
+- [x] Measurement alerts include the measured-vs-modelled error.
+- [x] Regression tests, docs, bilingual strings and regenerated feeds.
+
 ## Success metrics
 
 | Metric | Target |

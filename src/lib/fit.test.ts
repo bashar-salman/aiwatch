@@ -183,6 +183,40 @@ describe("community measurements", () => {
     expect(wrongQuant.measurementCoverage.measured).toBe(0);
   });
 
+  it("scales modelled speed with the runtime calibration factor", () => {
+    const base = runFit(defaultHardware(), defaultPreferences());
+    const calibrated = runFit(defaultHardware(), defaultPreferences(), [], {
+      runtimeFactors: { vllm: 1.25 },
+    });
+    const pick = (result: typeof base) =>
+      result.recommendations.find((item) => item.model.slug === "qwen-qwen3-8b");
+
+    expect(pick(calibrated)?.speed.mid).toBeCloseTo((pick(base)?.speed.mid ?? 0) * 1.25, 0);
+    expect(pick(calibrated)?.speed.calibrationFactor).toBe(1.25);
+  });
+
+  it("clamps an out-of-band runtime factor", () => {
+    const base = runFit(defaultHardware(), defaultPreferences());
+    const calibrated = runFit(defaultHardware(), defaultPreferences(), [], {
+      runtimeFactors: { vllm: 5 },
+    });
+    const pick = (result: typeof base) =>
+      result.recommendations.find((item) => item.model.slug === "qwen-qwen3-8b");
+
+    expect(pick(calibrated)?.speed.mid).toBeCloseTo((pick(base)?.speed.mid ?? 0) * 1.25, 0);
+  });
+
+  it("never scales a measured speed", () => {
+    const result = runFit(defaultHardware(), defaultPreferences(), [measurement()], {
+      runtimeFactors: { ollama: 1.25 },
+    });
+    const rec = result.recommendations.find((item) => item.model.slug === "qwen-qwen3-8b");
+
+    expect(rec?.speed.mode).toBe("measured");
+    expect(rec?.speed.mid).toBe(200);
+    expect(rec?.speed.calibrationFactor).toBeUndefined();
+  });
+
   it("ignores measurements from another operating system or device", () => {
     const otherOs = runFit(defaultHardware(), defaultPreferences(), [
       measurement({ os: "windows" }),

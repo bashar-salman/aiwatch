@@ -557,6 +557,17 @@ export const en = {
   "fit.noMeasurements": "No reviewed measurement matches this machine yet.",
   "fit.measurementNote":
     "Speeds marked “Measured” come from reviewed community reports on matching hardware; the rest are modelled.",
+  "fit.accuracyEyebrow": "Calibration loop",
+  "fit.accuracyTitle": "Measured vs modelled accuracy",
+  "fit.accuracyMeanError": "Mean absolute error",
+  "fit.accuracyBias": "Bias",
+  "fit.accuracySamples": "Samples",
+  "fit.accuracySlices": "Configurations",
+  "fit.accuracyFactors": "Runtime factors",
+  "fit.accuracyApplied": "applied",
+  "fit.accuracyNotApplied": "not applied (needs 2+ samples)",
+  "fit.accuracyNote":
+    "Only modelled estimates are calibrated. A reviewed measurement is always shown as measured, never scaled.",
   "fit.methodology": "Methodology",
   "fit.disclaimer": "Estimates are ranges, not guarantees. Test before committing.",
   "fit.stepOf": "Step {a} of {b}",

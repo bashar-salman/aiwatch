@@ -15,6 +15,7 @@ The Model Context Protocol server speaks JSON-RPC 2.0 over stdio and offers:
 | `model_risk` | Explain security, license and weight-format findings for a model |
 | `latest_alerts` | Read published models, stories, releases, security advisories and measurements |
 | `list_measurements` | List reviewed community measurements by model or device |
+| `fit_accuracy` | Report measured-vs-modelled error and runtime calibration factors |
 | `data_status` | Report snapshot freshness, counts and per-source health |
 | `list_devices` | List hardware preset and GPU/CPU ids for `fit_hardware` |
 
@@ -61,6 +62,7 @@ Any MCP client that supports stdio works. Point it at
 {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"model_risk","arguments":{"slug":"qwen-qwen3-32b"}}}
 {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"latest_alerts","arguments":{"kind":"security","limit":10}}}
 {"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"list_measurements","arguments":{"modelSlug":"qwen-qwen3-8b"}}}
+{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"fit_accuracy","arguments":{"runtime":"vllm"}}}
 ```
 
 The tools return text content containing JSON. `fit_hardware` accepts either a
@@ -70,7 +72,15 @@ preset/GPU id (`--list-devices`) or explicit fields such as `ramGb`, `vramGb`,
 Each recommendation includes a `speed.mode` of `measured` or `modelled`, and a
 `measurement` object with the source URL, device, context and sample count when
 a reviewed report matched. The top-level `measurementCoverage` reports how many
-recommendations used measurements.
+recommendations used measurements. A modelled recommendation may include
+`speed.calibrationFactor`, the runtime multiplier that was applied; a measured
+recommendation never has one.
+
+`fit_accuracy` returns the published accuracy report: the summary (mean absolute
+error, bias, samples, configurations and confidence), the runtime factors, and
+the per-configuration slices. `fit_hardware` also includes the compact
+`accuracy` summary so an agent can state how trustworthy the estimates are
+without a second call.
 
 ## CLI
 
@@ -82,6 +92,7 @@ npm run fit -- --device nv_4090 --task coding --limit 5
 npm run fit -- --ram 64 --vram 24 --task reasoning --context 32768
 npm run fit -- --list-devices
 npm run fit -- --json --device p_rtx3060 > fit.json
+npm run fit -- --device nv_4090 --task coding --accuracy
 ```
 
 Useful flags:
@@ -96,14 +107,16 @@ Useful flags:
 | `--commercial` | Require a commercial-use license |
 | `--max-download <gb>`, `--runtime <id>` | Download cap and runtime |
 | `--limit <n>`, `--json` | Result size and machine-readable output |
+| `--accuracy` | Print measured-vs-modelled error and runtime factors |
 
 Example:
 
 ```text
-AIWatch fit · fit-1.1
+AIWatch fit · fit-1.2
 AMD Ryzen 5 5600 · 32 GB RAM · GeForce RTX 4090 ×1 · linux
 Task coding · context 8192 · concurrency 1 · Q/S 0.6
 Measurements: 2/12 recommendations · 9 reviewed reports
+Accuracy: mean error 84.4% · bias 84.4% · 9 samples (A)
 
 #  Model                     Verdict       Quality  tok/s         Basis     Memory
 1  Qwen3-8B                  comfortable   71.3     100.5–135.9   measured  …
@@ -112,7 +125,9 @@ Measurements: 2/12 recommendations · 9 reviewed reports
 
 `Basis` is `measured` when a reviewed report matched the model, quantization,
 runtime, device and operating system; `measured*` marks a community report that
-has not been independently verified. Everything else is `modelled`.
+has not been independently verified. Everything else is `modelled` and may be
+scaled by the published runtime factor. The sample accuracy line is illustrative
+until real reports replace the seed entries.
 
 > Estimates are ranges, not guarantees. The registry ships seed benchmarks;
 > verify important values against the primary sources.

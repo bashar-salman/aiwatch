@@ -14,6 +14,7 @@ import {
 } from "./measurements.mjs";
 import { crossValidate, validateDocument } from "./validate.mjs";
 import { isoNow, isRecent } from "./util.mjs";
+import { loadTs } from "../run-ts.mjs";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const OUT_DIR = join(ROOT, "data", "published");
@@ -55,6 +56,11 @@ async function main() {
     0,
     MAX_ITEMS.measurements,
   );
+  // Accuracy needs the real engine, so it is built from the same TypeScript
+  // module the web app, CLI and MCP server use.
+  const { buildCalibration } = await loadTs("src/lib/calibration.ts", { cwd: ROOT });
+  const calibration = buildCalibration(measurements, { generatedAt });
+
   const previous = {
     models: previousModels,
     stories: previousStories,
@@ -128,7 +134,7 @@ async function main() {
   }
 
   const alerts = buildAlerts({ models, stories, releases, security }, now);
-  const measurementAlerts = buildMeasurementAlerts(measurements, generatedAt);
+  const measurementAlerts = buildMeasurementAlerts(measurements, generatedAt, calibration.slices);
   const allAlerts = [...alerts, ...measurementAlerts]
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
     .slice(0, MAX_ITEMS.alerts);
@@ -172,6 +178,7 @@ async function main() {
     releases: { schemaVersion: SCHEMA_VERSION, generatedAt, items: releases },
     security: { schemaVersion: SCHEMA_VERSION, generatedAt, items: security },
     measurements: { schemaVersion: SCHEMA_VERSION, generatedAt, items: measurements },
+    calibration: { ...calibration, generatedAt },
     status,
     manifest,
   };
@@ -200,6 +207,9 @@ async function main() {
   console.log(`  duration:  ${Date.now() - startedAt} ms`);
   console.log(
     `  counts:    ${counts.alerts} alerts, ${counts.models} models, ${counts.stories} stories, ${counts.releases} releases, ${counts.security} advisories, ${counts.measurements} measurements`,
+  );
+  console.log(
+    `  accuracy:  ${calibration.summary.meanErrorPct}% mean error · ${calibration.summary.samples} samples · confidence ${calibration.summary.confidence}`,
   );
   console.log(`  newest:    ${newest ?? "—"}`);
   for (const source of orderedStatuses) {

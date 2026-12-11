@@ -3,9 +3,11 @@ import {
   bundledBundle,
   fetchPublished,
   isPublishedAlert,
+  isPublishedCalibration,
   isPublishedMeasurement,
   isStale,
   parseAlertsDocument,
+  parseCalibrationDocument,
   parseManifest,
   parseMeasurementsDocument,
   parseStatus,
@@ -77,6 +79,64 @@ describe("published data parsing", () => {
         ?.items,
     ).toHaveLength(1);
   });
+
+  it("parses an accuracy report and rejects an unsafe calibration factor", () => {
+    const report = {
+      schemaVersion: 1,
+      generatedAt: NOW,
+      methodologyVersion: "fit-1.2",
+      summary: {
+        slices: 1,
+        samples: 2,
+        meanErrorPct: 6.2,
+        biasPct: -3.1,
+        maeTps: 4.4,
+        confidence: "C",
+        coveragePct: 100,
+        unresolved: 0,
+      },
+      runtimes: [
+        {
+          id: "vllm",
+          name: "vLLM",
+          factor: 1.08,
+          applied: true,
+          samples: 2,
+          meanErrorPct: 6.2,
+          biasPct: -3.1,
+          confidence: "C",
+          slices: 1,
+        },
+      ],
+      slices: [
+        {
+          id: "slice:qwen-qwen3-8b:awq:vllm:nv_3060:linux",
+          modelSlug: "qwen-qwen3-8b",
+          modelName: "Qwen3-8B",
+          quant: "AWQ 4-bit",
+          runtime: "vllm",
+          deviceId: "nv_3060",
+          device: "GeForce RTX 3060 12GB",
+          os: "linux",
+          measuredTps: 51.4,
+          modelledTps: 48.3,
+          errorPct: 6.4,
+          ratio: 1.064,
+          samples: 2,
+          confidence: "B",
+          measurementIds: ["a", "b"],
+        },
+      ],
+    };
+    expect(isPublishedCalibration(report)).toBe(true);
+    expect(parseCalibrationDocument(report)?.summary.samples).toBe(2);
+    expect(
+      isPublishedCalibration({
+        ...report,
+        runtimes: [{ ...report.runtimes[0], factor: 1.4 }],
+      }),
+    ).toBe(false);
+  });
 });
 
 describe("staleness", () => {
@@ -96,6 +156,7 @@ describe("bundled fallback", () => {
     expect(bundle.alerts[0].provenance.confidence).toBe("C");
     expect(bundle.manifest.counts.alerts).toBe(bundle.alerts.length);
     expect(bundle.status.sources[0].id).toBe("bundled");
+    expect(bundle.calibration).toBeNull();
   });
 });
 
@@ -132,7 +193,7 @@ describe("fetchPublished", () => {
     const fetchMock = mockFetch();
     const bundle = await fetchPublished("./");
 
-    expect(fetchMock).toHaveBeenCalledTimes(4);
+    expect(fetchMock).toHaveBeenCalledTimes(5);
     expect(bundle.mode).toBe("live");
     expect(bundle.stale).toBe(false);
     expect(bundle.alerts.length).toBeGreaterThan(0);

@@ -38,6 +38,8 @@ export interface SpeedEstimate {
   /** How this speed was produced: a community measurement or the model. */
   mode: "measured" | "modelled";
   measurement?: MeasurementEvidence;
+  /** Runtime efficiency multiplier applied to a modelled speed, never a measurement. */
+  calibrationFactor?: number;
 }
 
 export interface MeasurementEvidence {
@@ -88,7 +90,15 @@ export interface FitResult {
   measurementCoverage: { measured: number; total: number };
 }
 
-const METHODOLOGY_VERSION = "fit-1.1";
+export const METHODOLOGY_VERSION = "fit-1.2";
+
+/**
+ * Calibration stays inside a deliberately narrow band. A runtime factor is
+ * only applied after at least two measured configurations agree on it, so one
+ * noisy report cannot move every modelled estimate.
+ */
+export const CALIBRATION_FACTOR_BOUNDS = { min: 0.75, max: 1.25 } as const;
+export const CALIBRATION_MIN_SAMPLES = 2;
 
 export const defaultHardware = (): HardwareInput => ({
   deviceType: "desktop",
@@ -315,7 +325,7 @@ function computeSpeed(
 
 const DEVICE_NOISE = /\b(nvidia|amd|intel|geforce|radeon|graphics|gpu|cpu)\b/g;
 
-function normalizeDeviceName(value: string): string {
+export function normalizeDeviceName(value: string): string {
   return value
     .toLowerCase()
     .replace(DEVICE_NOISE, " ")
@@ -324,7 +334,7 @@ function normalizeDeviceName(value: string): string {
     .trim();
 }
 
-function median(values: number[]): number {
+export function median(values: number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
   const middle = Math.floor(sorted.length / 2);
   return sorted.length % 2 === 0 ? (sorted[middle - 1] + sorted[middle]) / 2 : sorted[middle];
@@ -397,6 +407,46 @@ function measuredSpeed(
       verified,
       samples: matches.length,
     },
+  };
+}
+
+export interface ModelledSpeedQuery {
+  model: Model;
+  artifact: Artifact;
+  runtime: Runtime;
+  input: HardwareInput;
+  preferences: FitPreferences;
+}
+
+/**
+ * The uncalibrated memory/bandwidth estimate for one exact configuration.
+ * Calibration and accuracy reporting both use this, so a factor is never
+ * applied twice and a measured value is never scaled.
+ */
+export function modelledSpeedFor({
+  model,
+  artifact,
+  runtime,
+  input,
+  preferences,
+}: ModelledSpeedQuery): SpeedEstimate {
+  const memory = memoryModel(model, artifact, runtime, input, preferences);
+  const verdict = verdictFor(memory, input);
+  return computeSpeed(model, artifact, runtime, input, preferences, verdict, memory);
+}
+
+function applyCalibration(speed: SpeedEstimate, factor: number | undefined): SpeedEstimate {
+  if (speed.mode !== "modelled" || typeof factor !== "number" || !Number.isFinite(factor)) {
+    return speed;
+  }
+  const clamped = clamp(factor, CALIBRATION_FACTOR_BOUNDS.min, CALIBRATION_FACTOR_BOUNDS.max);
+  if (Math.abs(clamped - 1) < 0.001) return speed;
+  return {
+    ...speed,
+    low: +Math.max(0.1, speed.low * clamped).toFixed(1),
+    mid: +Math.max(0.1, speed.mid * clamped).toFixed(1),
+    high: +Math.max(0.1, speed.high * clamped).toFixed(1),
+    calibrationFactor: +clamped.toFixed(3),
   };
 }
 
@@ -498,10 +548,16 @@ function utilityWeights(qvs: number) {
   return { q: q / sum, s: s / sum, m: m / sum, c: c / sum, l: l / sum };
 }
 
+export interface FitOptions {
+  /** Calibrated runtime efficiency multipliers, applied to modelled speeds only. */
+  runtimeFactors?: Record<string, number>;
+}
+
 export function runFit(
   input: HardwareInput,
   prefs: FitPreferences,
   measurements: HardwareMeasurement[] = [],
+  options: FitOptions = {},
 ): FitResult {
   const recommendations: Recommendation[] = [];
   const excluded: Exclusion[] = [];
@@ -552,7 +608,8 @@ export function runFit(
       }
       const speed = computeSpeed(model, artifact, runtime, input, prefs, verdict, memory);
       const measured = measuredSpeed(measurements, model, artifact, runtime, input, prefs, speed);
-      const finalSpeed = measured ?? speed;
+      const calibrated = applyCalibration(speed, options.runtimeFactors?.[runtime.id]);
+      const finalSpeed = measured ?? calibrated;
       const { score, substituted } = taskScore(model, prefs.task);
       const contextFactor =
         prefs.contextTokens > model.contextWindow * 0.8

@@ -18,6 +18,7 @@ import {
 } from "../lib/fit";
 import { useStoredState } from "../lib/storage";
 import { useSync } from "../lib/sync";
+import { runtimeFactorMap } from "../lib/calibration";
 import { Icon, type IconName } from "../components/Icon";
 import {
   Badge,
@@ -60,6 +61,8 @@ export function Fit() {
   const measurements = useMemo(() => published?.measurements ?? [], [published]);
   const measurementsRef = useRef(measurements);
   measurementsRef.current = measurements;
+  const calibration = published?.calibration ?? null;
+  const runtimeFactors = useMemo(() => runtimeFactorMap(calibration), [calibration]);
   const [input, setInputState] = useState<HardwareInput>(() => defaultHardware());
   const [prefs, setPrefsState] = useState<FitPreferences>(() => defaultPreferences());
   const [result, setResult] = useState<FitResult | null>(null);
@@ -104,7 +107,7 @@ export function Fit() {
 
   const runWith = (nextInput: HardwareInput, nextPrefs: FitPreferences) => {
     if (!validate(nextInput, nextPrefs)) return;
-    const next = runFit(nextInput, nextPrefs, measurements);
+    const next = runFit(nextInput, nextPrefs, measurements, { runtimeFactors });
     setResult(next);
     setDirty(false);
     requestAnimationFrame(() => {
@@ -147,7 +150,9 @@ export function Fit() {
       if (decoded) {
         setInputState(decoded.input);
         setPrefsState(decoded.preferences);
-        setResult(runFit(decoded.input, decoded.preferences, measurementsRef.current));
+        setResult(
+          runFit(decoded.input, decoded.preferences, measurementsRef.current, { runtimeFactors }),
+        );
         setDirty(false);
       }
       return;
@@ -157,7 +162,7 @@ export function Fit() {
       const next = hardwareFromPreset(preset);
       if (next) {
         setInputState(next);
-        setResult(runFit(next, prefs, measurementsRef.current));
+        setResult(runFit(next, prefs, measurementsRef.current, { runtimeFactors }));
         setDirty(false);
       }
       return;
@@ -166,14 +171,14 @@ export function Fit() {
     if (device) {
       const next = applyDevice(device);
       setInputState(next);
-      setResult(runFit(next, prefs, measurementsRef.current));
+      setResult(runFit(next, prefs, measurementsRef.current, { runtimeFactors }));
       setDirty(false);
       return;
     }
     const model = route.query.get("model");
     if (model && modelBySlug(model)) {
       setFocusSlug(model);
-      setResult(runFit(input, prefs, measurementsRef.current));
+      setResult(runFit(input, prefs, measurementsRef.current, { runtimeFactors }));
       setDirty(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -859,6 +864,56 @@ export function Fit() {
             </div>
             {shareMsg && <div className="toast-inline">{shareMsg}</div>}
           </div>
+
+          {calibration && calibration.summary.samples > 0 && (
+            <div className="calibration-card card">
+              <div className="calibration-head">
+                <div>
+                  <div className="eyebrow">{t("fit.accuracyEyebrow")}</div>
+                  <h3>{t("fit.accuracyTitle")}</h3>
+                </div>
+                <ConfidenceBadge level={calibration.summary.confidence} />
+              </div>
+              <div className="calibration-stats">
+                <div>
+                  <strong>{fmtNum(calibration.summary.meanErrorPct, locale, 1)}%</strong>
+                  <span>{t("fit.accuracyMeanError")}</span>
+                </div>
+                <div>
+                  <strong>
+                    {calibration.summary.biasPct > 0 ? "+" : ""}
+                    {fmtNum(calibration.summary.biasPct, locale, 1)}%
+                  </strong>
+                  <span>{t("fit.accuracyBias")}</span>
+                </div>
+                <div>
+                  <strong>{fmtNum(calibration.summary.samples, locale)}</strong>
+                  <span>{t("fit.accuracySamples")}</span>
+                </div>
+                <div>
+                  <strong>{fmtNum(calibration.summary.slices, locale)}</strong>
+                  <span>{t("fit.accuracySlices")}</span>
+                </div>
+              </div>
+              {calibration.runtimes.length > 0 && (
+                <div className="calibration-factors">
+                  <span>{t("fit.accuracyFactors")}</span>
+                  <div className="badge-row">
+                    {calibration.runtimes.map((runtime) => (
+                      <Badge key={runtime.id} tone={runtime.applied ? "blue" : "default"}>
+                        {runtime.name} ×{fmtNum(runtime.factor, locale, 2)}{" "}
+                        {runtime.applied ? t("fit.accuracyApplied") : t("fit.accuracyNotApplied")}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <p className="inline-note">
+                <Icon name="info" size={14} />
+                {t("fit.accuracyNote")}
+              </p>
+            </div>
+          )}
 
           {result.recommendations.length === 0 ? (
             <div className="empty-state card">

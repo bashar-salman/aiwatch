@@ -3,6 +3,8 @@ import { deviceById, devices, hardwarePresets } from "../data/hardware";
 import { artifactsFor } from "../lib/artifacts";
 import { assessModelRisk } from "../lib/modelRisk";
 import { defaultHardware, defaultPreferences, runFit } from "../lib/fit";
+import { runtimeFactorMap as factorsFor } from "../lib/calibration";
+import type { CalibrationReport } from "../lib/calibration";
 import type {
   FitPreferences,
   HardwareInput,
@@ -209,8 +211,11 @@ export function fit(
   preferences: FitPreferences,
   limit = 10,
   measurements: HardwareMeasurement[] = [],
+  options: { calibration?: CalibrationReport | null } = {},
 ) {
-  const result = runFit(hardware, preferences, measurements);
+  const result = runFit(hardware, preferences, measurements, {
+    runtimeFactors: factorsFor(options.calibration),
+  });
   const count = Math.min(Math.max(limit, 1), 25);
   return {
     generatedAt: result.generatedAt,
@@ -218,6 +223,7 @@ export function fit(
     hardware,
     preferences,
     measurementCoverage: result.measurementCoverage,
+    accuracy: accuracyOverview(options.calibration),
     recommendations: result.recommendations.slice(0, count).map((item) => ({
       slug: item.model.slug,
       name: item.model.name,
@@ -242,6 +248,7 @@ export function fit(
         confidence: item.speed.confidence,
         mode: item.speed.mode,
         measurement: item.speed.measurement ?? null,
+        calibrationFactor: item.speed.calibrationFactor ?? null,
       },
       quality: item.quality,
       utility: item.utility,
@@ -287,6 +294,34 @@ export function listMeasurements(
       sourceUrl: item.sourceUrl,
       sourceName: item.sourceName,
     }));
+}
+
+export function runtimeFactorMap(report: CalibrationReport | null | undefined) {
+  return factorsFor(report);
+}
+
+export function accuracyOverview(report: CalibrationReport | null | undefined) {
+  if (!report) return null;
+  return {
+    generatedAt: report.generatedAt,
+    methodologyVersion: report.methodologyVersion,
+    summary: report.summary,
+    runtimes: report.runtimes,
+  };
+}
+
+export function calibrationSummary(
+  report: CalibrationReport | null | undefined,
+  options: { runtime?: string; modelSlug?: string; limit?: number } = {},
+) {
+  const overview = accuracyOverview(report);
+  if (!report || !overview) return null;
+  const limit = Math.min(Math.max(options.limit ?? 50, 1), 200);
+  const slices = report.slices
+    .filter((slice) => !options.runtime || slice.runtime === options.runtime)
+    .filter((slice) => !options.modelSlug || slice.modelSlug === options.modelSlug)
+    .slice(0, limit);
+  return { ...overview, slices };
 }
 
 export function riskFor(slug: string) {

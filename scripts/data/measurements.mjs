@@ -111,29 +111,40 @@ export function normalizeMeasurements(raw, ctx = {}) {
   return [...byKey.values()].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
 }
 
-export function buildMeasurementAlerts(items, generatedAt) {
+export function buildMeasurementAlerts(items, generatedAt, slices = []) {
   const isoDate = iso(generatedAt, new Date().toISOString());
-  return items.map((item) => ({
-    id: `measurement:${item.id}`,
-    kind: "measurement",
-    title: `${item.modelSlug} · ${item.tokensPerSec} tok/s on ${item.gpu}`,
-    url: item.sourceUrl,
-    summary: `${item.quant} · ${item.runtime} · ${item.contextTokens} ctx · ${
-      item.confidence === "A" ? "verified" : "community"
-    } measurement`,
-    sourceId: MEASUREMENT_SOURCE_ID,
-    sourceName: MEASUREMENT_SOURCE_NAME,
-    publishedAt: item.submittedAt,
-    tags: ["measurement", item.modelSlug, item.runtime].slice(0, 12),
-    provenance: {
+  const sliceByMeasurement = new Map();
+  for (const slice of slices) {
+    for (const id of slice.measurementIds ?? []) sliceByMeasurement.set(id, slice);
+  }
+  return items.map((item) => {
+    const slice = sliceByMeasurement.get(item.id);
+    const accuracy =
+      slice && Number.isFinite(slice.errorPct)
+        ? ` · model error ${slice.errorPct > 0 ? "+" : ""}${slice.errorPct.toFixed(1)}%`
+        : "";
+    return {
+      id: `measurement:${item.id}`,
+      kind: "measurement",
+      title: `${item.modelSlug} · ${item.tokensPerSec} tok/s on ${item.gpu}`,
+      url: item.sourceUrl,
+      summary: `${item.quant} · ${item.runtime} · ${item.contextTokens} ctx · ${
+        item.confidence === "A" ? "verified" : "community"
+      } measurement${accuracy}`,
       sourceId: MEASUREMENT_SOURCE_ID,
-      sourceName: item.sourceName,
-      sourceUrl: item.sourceUrl,
-      fetchedAt: item.submittedAt,
-      verifiedAt: isoDate,
-      confidence: item.confidence,
-    },
-  }));
+      sourceName: MEASUREMENT_SOURCE_NAME,
+      publishedAt: item.submittedAt,
+      tags: ["measurement", item.modelSlug, item.runtime].slice(0, 12),
+      provenance: {
+        sourceId: MEASUREMENT_SOURCE_ID,
+        sourceName: item.sourceName,
+        sourceUrl: item.sourceUrl,
+        fetchedAt: item.submittedAt,
+        verifiedAt: isoDate,
+        confidence: item.confidence,
+      },
+    };
+  });
 }
 
 export async function readSubmissions(readFile) {

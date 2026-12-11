@@ -82,3 +82,15 @@ test("buildMeasurementAlerts produces alert records with provenance", () => {
   assert.equal(alert.provenance.confidence, "A");
   assert.equal(alert.provenance.verifiedAt, NOW);
 });
+
+test("buildMeasurementAlerts adds the measured-vs-modelled error when calibrated", () => {
+  const [measurement] = normalizeMeasurements(
+    { items: [base({ id: "verified", verified: true })] },
+    { generatedAt: NOW },
+  );
+  const [alert] = buildMeasurementAlerts([measurement], NOW, [
+    { measurementIds: [measurement.id], errorPct: 12.34 },
+  ]);
+
+  assert.match(alert.summary, /model error \+12\.3%/);
+});

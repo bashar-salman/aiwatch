@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T00:48:58.071Z",
+  "generatedAt": "2026-12-11T01:09:19.102Z",
   "items": [
     {
       "id": "ggml-org/llama.cpp:476962067",
@@ -87,8 +87,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -105,8 +105,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -123,8 +123,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -141,8 +141,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -159,8 +159,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -177,8 +177,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -195,8 +195,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -213,8 +213,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -231,8 +231,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -249,62 +249,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "promptfoo/promptfoo:466995823",
-      "repo": "promptfoo/promptfoo",
-      "label": "promptfoo",
-      "tag": "0.127.0",
-      "name": "0.127.0",
-      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-      "publishedAt": "2026-12-02T22:46:07.000Z",
-      "summary": "0.127.0 (2026-12-02) ⚠ BREAKING CHANGES deps: update proxy-agent and reject FTP-hosted PAC (#12614) deps: Promptfoo requires Node.js ^22.22.2, ^24.15.0 or >=26. Features providers: add portable Bedrock Converse schemas (#11825) (a931683) providers: add portable Gemini config schemas (#11824) (07a2023) providers: expose LiteLLM config schemas (#12613) (018fc35) providers: expose Vertex Responses config schemas (#12643) (44770eb) providers: support config.model for Vertex Responses (#12785) (1b84a3b) providers: support OpenAI on Google Cloud (#11905) (a6c2dff) redteam: add AIUC-1 framework pres…",
-      "provenance": {
-        "sourceId": "github:promptfoo/promptfoo",
-        "sourceName": "GitHub · promptfoo",
-        "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "promptfoo/promptfoo:450425627",
-      "repo": "promptfoo/promptfoo",
-      "label": "promptfoo",
-      "tag": "code-scan-action-0.2.3",
-      "name": "code-scan-action: 0.2.3",
-      "url": "https://github.com/promptfoo/promptfoo/releases/tag/code-scan-action-0.2.3",
-      "publishedAt": "2026-11-18T19:00:08.000Z",
-      "summary": "0.2.3 (2026-11-18) Changes - Full-repository scans use the patched filesystem MCP server 2.3.0 and can share eligible committed text files from the compared revision with the hosted scanner. Working-tree changes and untracked files stay outside that snapshot. Set diffsOnly: true in the scan configuration to share only the Git diff. The action runs the scanner with its bundled Node.js 24 runtime. #12185 - After each scan, the action removes its temporary Promptfoo CLI installation, including when the scan fails. The release workflow attests the executable payload before publishing it to the ac…",
-      "provenance": {
-        "sourceId": "github:promptfoo/promptfoo",
-        "sourceName": "GitHub · promptfoo",
-        "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/code-scan-action-0.2.3",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "promptfoo/promptfoo:450394492",
-      "repo": "promptfoo/promptfoo",
-      "label": "promptfoo",
-      "tag": "0.126.0",
-      "name": "0.126.0",
-      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
-      "publishedAt": "2026-11-18T18:30:50.000Z",
-      "summary": "0.126.0 (2026-11-18) Before upgrading - Derived metrics. Check string formulas in derivedMetrics. Arithmetic, comparisons, ternaries and score names such as count still work. Function calls, property access, assignments and formulas longer than 1,024 characters now stop the evaluation before any test cases run. For example, replace max(a, b) with a > b ? a : b. For more complex logic, use a function in a JavaScript config. Formula syntax · #12125 - Full-repository code scans. Install and run Promptfoo with Node.js 24 or later for full scans. Diff-only scans still work on Node.js 22.22 or late…",
-      "provenance": {
-        "sourceId": "github:promptfoo/promptfoo",
-        "sourceName": "GitHub · promptfoo",
-        "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
-        "fetchedAt": "2026-12-11T00:48:57.551Z",
-        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     },
@@ -321,8 +267,62 @@
         "sourceId": "github:NVIDIA/garak",
         "sourceName": "GitHub · Garak",
         "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2026-12-11T00:48:26.439Z",
-        "verifiedAt": "2026-12-11T00:48:26.439Z",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "promptfoo/promptfoo:466995823",
+      "repo": "promptfoo/promptfoo",
+      "label": "promptfoo",
+      "tag": "0.127.0",
+      "name": "0.127.0",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
+      "publishedAt": "2026-12-02T22:46:07.000Z",
+      "summary": "0.127.0 (2026-12-02) ⚠ BREAKING CHANGES deps: update proxy-agent and reject FTP-hosted PAC (#12614) deps: Promptfoo requires Node.js ^22.22.2, ^24.15.0 or >=26. Features providers: add portable Bedrock Converse schemas (#11825) (a931683) providers: add portable Gemini config schemas (#11824) (07a2023) providers: expose LiteLLM config schemas (#12613) (018fc35) providers: expose Vertex Responses config schemas (#12643) (44770eb) providers: support config.model for Vertex Responses (#12785) (1b84a3b) providers: support OpenAI on Google Cloud (#11905) (a6c2dff) redteam: add AIUC-1 framework pres…",
+      "provenance": {
+        "sourceId": "github:promptfoo/promptfoo",
+        "sourceName": "GitHub · promptfoo",
+        "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "promptfoo/promptfoo:450425627",
+      "repo": "promptfoo/promptfoo",
+      "label": "promptfoo",
+      "tag": "code-scan-action-0.2.3",
+      "name": "code-scan-action: 0.2.3",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/code-scan-action-0.2.3",
+      "publishedAt": "2026-11-18T19:00:08.000Z",
+      "summary": "0.2.3 (2026-11-18) Changes - Full-repository scans use the patched filesystem MCP server 2.3.0 and can share eligible committed text files from the compared revision with the hosted scanner. Working-tree changes and untracked files stay outside that snapshot. Set diffsOnly: true in the scan configuration to share only the Git diff. The action runs the scanner with its bundled Node.js 24 runtime. #12185 - After each scan, the action removes its temporary Promptfoo CLI installation, including when the scan fails. The release workflow attests the executable payload before publishing it to the ac…",
+      "provenance": {
+        "sourceId": "github:promptfoo/promptfoo",
+        "sourceName": "GitHub · promptfoo",
+        "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/code-scan-action-0.2.3",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "promptfoo/promptfoo:450394492",
+      "repo": "promptfoo/promptfoo",
+      "label": "promptfoo",
+      "tag": "0.126.0",
+      "name": "0.126.0",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
+      "publishedAt": "2026-11-18T18:30:50.000Z",
+      "summary": "0.126.0 (2026-11-18) Before upgrading - Derived metrics. Check string formulas in derivedMetrics. Arithmetic, comparisons, ternaries and score names such as count still work. Function calls, property access, assignments and formulas longer than 1,024 characters now stop the evaluation before any test cases run. For example, replace max(a, b) with a > b ? a : b. For more complex logic, use a function in a JavaScript config. Formula syntax · #12125 - Full-repository code scans. Install and run Promptfoo with Node.js 24 or later for full scans. Diff-only scans still work on Node.js 22.22 or late…",
+      "provenance": {
+        "sourceId": "github:promptfoo/promptfoo",
+        "sourceName": "GitHub · promptfoo",
+        "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
+        "fetchedAt": "2026-12-11T01:04:39.964Z",
+        "verifiedAt": "2026-12-11T01:04:39.964Z",
         "confidence": "A"
       }
     }

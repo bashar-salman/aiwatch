@@ -65,6 +65,15 @@ All notable changes to AIWatch are documented here. The format follows
 - A measured/modelled badge in the fit UI, CLI and MCP output, plus a coverage
   summary and a `list_measurements` MCP tool.
 - Measurement entries in the RSS/Atom feeds and the alerts page.
+- Calibration loop: per-configuration measured-vs-modelled error, a published
+  accuracy summary (mean error, bias, samples, confidence) and runtime factors
+  clamped to 0.75–1.25 and applied only after two samples.
+- Accuracy report in the fit UI (EN/AR), an `--accuracy` CLI report and a
+  `fit_accuracy` MCP tool.
+- `calibration.json` with schema and cross-document validation, plus
+  measured-vs-modelled errors in measurement alerts and feeds.
+- Modelled speeds show the applied runtime factor; measured speeds are never
+  scaled.
 
 ## [1.1.0] - 2026-12-08
 

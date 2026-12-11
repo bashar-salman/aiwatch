@@ -29,6 +29,7 @@ fails, a bundled fallback keeps the interface useful and is clearly marked.
 | `data/published/releases.json` | GitHub releases from selected AI projects |
 | `data/published/security.json` | AI-relevant security advisories |
 | `data/published/measurements.json` | Reviewed community hardware measurements |
+| `data/published/calibration.json` | Measured-vs-modelled accuracy and runtime calibration factors |
 | `data/measurements/submissions.json` | Reviewed measurement submissions (source of truth) |
 | `data/schema/published.schema.json` | JSON Schema 2020-12 for every document and record |
 
@@ -65,7 +66,28 @@ source can be checked. The pipeline derives confidence **A** for verified
 entries and **B** otherwise, rejects incomplete records, keeps the newest entry
 for a duplicate configuration and publishes the result as
 `data/published/measurements.json`. The same records generate `measurement`
-alerts and therefore appear in the RSS and Atom feeds.
+alerts and therefore appear in the RSS and Atom feeds, including the measured
+vs modelled error when a calibration slice matches.
+
+### Accuracy and calibration
+
+`data/published/calibration.json` is derived, never hand-edited. The pipeline
+loads the same TypeScript engine as the app (`src/lib/calibration.ts`), compares
+each reviewed measurement with the uncalibrated estimate for the same model,
+quantization, runtime, device and operating system, and publishes:
+
+- `slices` — one aggregate per exact configuration, with the median measured
+  and modelled tokens/sec, signed error, ratio, sample count and measurement ids;
+- `runtimes` — a calibrated factor in the 0.75–1.25 band, applied only when at
+  least two samples exist;
+- `summary` — mean absolute error, bias, mean absolute error in tokens/sec,
+  sample and configuration counts, coverage and confidence (A ≥ 8 samples,
+  B ≥ 3, C otherwise).
+
+The schema enforces unique slices, known measurement ids, matching sample
+counts and the factor bounds. The web app fetches the document with the rest of
+the snapshot; if it is missing, the UI simply hides the accuracy card and the
+engine keeps factor `1`. Nothing is uploaded and no per-user data is involved.
 
 ## Sources
 

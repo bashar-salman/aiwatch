@@ -24,18 +24,20 @@ async function readJson(dir, name) {
 }
 
 const dataDir = path.join(ROOT, "data", "published");
-const [engine, alerts, manifest, status, measurements] = await Promise.all([
+const [engine, alerts, manifest, status, measurements, calibration] = await Promise.all([
   loadTs("src/cli/api.ts", { cwd: ROOT }),
   readJson(dataDir, "alerts.json"),
   readJson(dataDir, "manifest.json"),
   readJson(dataDir, "status.json"),
   readJson(dataDir, "measurements.json"),
+  readJson(dataDir, "calibration.json"),
 ]);
 
 const deps = {
   engine,
   data: { alerts, manifest, status },
   measurements: Array.isArray(measurements?.items) ? measurements.items : [],
+  calibration,
 };
 console.error(`AIWatch MCP ${SERVER_INFO.version} ready on stdio`);
 

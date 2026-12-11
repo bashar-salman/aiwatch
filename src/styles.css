@@ -3492,6 +3492,54 @@ input[type="range"] {
   gap: 6px;
 }
 
+.calibration-card {
+  display: grid;
+  gap: 14px;
+}
+
+.calibration-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.calibration-head h3 {
+  margin: 2px 0 0;
+}
+
+.calibration-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.calibration-stats > div {
+  display: grid;
+  gap: 2px;
+}
+
+.calibration-stats strong {
+  font-size: 1.15rem;
+}
+
+.calibration-stats span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.calibration-factors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.calibration-factors > span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
 .rec-keystats {
   display: flex;
   gap: 20px;

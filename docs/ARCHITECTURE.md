@@ -105,6 +105,13 @@ The UI is not the only consumer of the domain layer:
   `data/measurements/submissions.json` into `data/published/measurements.json`.
   The fit engine, CLI and MCP server all consume the same published records, so
   a measured speed cannot drift between surfaces.
+- **Accuracy and calibration** — `src/lib/calibration.ts` compares each
+  measurement with the uncalibrated engine output, publishes
+  `data/published/calibration.json`, and exposes `runtimeFactorMap`. The data
+  pipeline, web app, CLI and MCP server import that one module, so a runtime
+  factor and an accuracy number are identical everywhere. The pipeline runs it
+  through `scripts/run-ts.mjs`, which keeps the static build free of a second
+  implementation.
 
 See [INTEGRATIONS.md](INTEGRATIONS.md) for client setup and examples.
 

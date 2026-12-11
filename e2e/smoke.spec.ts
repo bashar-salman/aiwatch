@@ -23,6 +23,9 @@ test.describe("AIWatch smoke", () => {
     await page.goto("/#/fit");
     await expect(page.locator("main h1").first()).toBeVisible();
 
+    await page.getByRole("button", { name: /find models for this machine/i }).click();
+    await expect(page.getByText("Measured vs modelled accuracy")).toBeVisible();
+
     await page.goto("/#/alerts");
     await expect(page.locator("main h1").first()).toBeVisible();
   });
@@ -87,6 +90,12 @@ test.describe("AIWatch smoke", () => {
     expect(alerts.items.length).toBeGreaterThan(0);
     expect(alerts.items[0].provenance.sourceUrl).toMatch(/^https?:\/\//);
     expect(alerts.items[0].provenance.verifiedAt).toBeTruthy();
+
+    const calibration = await (await request.get("/data/calibration.json")).json();
+    expect(calibration.summary.samples).toBeGreaterThan(0);
+    expect(
+      calibration.runtimes.every((runtime: { factor: number }) => runtime.factor <= 1.25),
+    ).toBe(true);
   });
 
   test("shows data freshness and filters security alerts", async ({ page }) => {

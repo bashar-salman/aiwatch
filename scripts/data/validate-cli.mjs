@@ -16,4 +16,7 @@ console.log("Published data is valid");
 console.log(
   `  ${result.docs.manifest.counts.alerts} alerts, ${result.docs.manifest.counts.models} models, ${result.docs.manifest.counts.stories} stories, ${result.docs.manifest.counts.releases} releases, ${result.docs.manifest.counts.security} advisories, ${result.docs.manifest.counts.measurements ?? 0} measurements`,
 );
+console.log(
+  `  accuracy: ${result.docs.calibration.summary.samples} samples across ${result.docs.calibration.summary.slices} configurations (${result.docs.calibration.summary.confidence})`,
+);
 console.log(`  generated: ${result.docs.manifest.generatedAt}`);

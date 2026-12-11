@@ -7,14 +7,16 @@ const engine = {
   listDevices: () => ({ presets: [{ id: "nv_4090" }], gpus: [{ id: "nv_4090" }] }),
   buildHardware: (device, overrides) => ({ device, overrides }),
   buildPreferences: (overrides) => ({ task: overrides.task ?? "coding" }),
-  fit: (hardware, preferences, limit, measurements) => ({
+  fit: (hardware, preferences, limit, measurements, options) => ({
     hardware,
     preferences,
     limit,
     measurements,
+    options,
     recommendations: [],
   }),
   listMeasurements: (measurements, options) => ({ measurements, options }),
+  calibrationSummary: (report, options) => ({ report, options }),
   riskFor: (slug) => ({ slug, level: "low", findings: [], safeFormats: true }),
 };
 
@@ -71,8 +73,29 @@ const data = {
   status: { sources: [{ id: "huggingface", ok: true }] },
 };
 
+const calibration = {
+  schemaVersion: 1,
+  generatedAt: "2026-12-09T12:00:00.000Z",
+  methodologyVersion: "fit-1.2",
+  summary: {
+    slices: 1,
+    samples: 1,
+    meanErrorPct: 4.2,
+    biasPct: -2.1,
+    maeTps: 3.4,
+    confidence: "C",
+    coveragePct: 100,
+    unresolved: 0,
+  },
+  runtimes: [],
+  slices: [],
+};
+
 const call = (method, params = {}, id = 1) =>
-  handleMessage({ jsonrpc: "2.0", id, method, params }, { engine, data, measurements });
+  handleMessage(
+    { jsonrpc: "2.0", id, method, params },
+    { engine, data, measurements, calibration },
+  );
 
 test("initialize advertises tools and server info", () => {
   const response = call("initialize");
@@ -90,6 +113,7 @@ test("tools/list returns unique tool names", () => {
   assert.ok(names.includes("fit_hardware"));
   assert.ok(names.includes("latest_alerts"));
   assert.ok(names.includes("list_measurements"));
+  assert.ok(names.includes("fit_accuracy"));
 });
 
 test("notifications are not answered and unknown methods fail", () => {
@@ -127,6 +151,19 @@ test("fit_hardware maps arguments into the engine", () => {
   assert.equal(result.preferences.task, "coding");
   assert.equal(result.limit, 5);
   assert.equal(result.measurements.length, 1);
+  assert.equal(result.options.calibration.methodologyVersion, "fit-1.2");
+});
+
+test("fit_accuracy returns the accuracy report with filters", () => {
+  const response = call("tools/call", {
+    name: "fit_accuracy",
+    arguments: { runtime: "ollama", limit: 10 },
+  });
+  const result = JSON.parse(response.result.content[0].text);
+  assert.equal(result.report.methodologyVersion, "fit-1.2");
+  assert.equal(result.report.summary.meanErrorPct, 4.2);
+  assert.equal(result.options.runtime, "ollama");
+  assert.equal(result.options.limit, 10);
 });
 
 test("list_measurements returns reviewed reports with filters", () => {

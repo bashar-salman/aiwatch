@@ -49,10 +49,13 @@ free.
 bytes_per_token = params_active_B × bits_per_weight / 8
                 + kv_bytes_per_token × min(context, 32768) × 0.5
 
-decode_tps ≈ effective_bandwidth × efficiency / bytes_per_token
+decode_tps ≈ effective_bandwidth × efficiency × calibration_factor / bytes_per_token
 
 ttft_ms ≈ prefill_tokens_per_second⁻¹ × 1000 + 180 + batch × 40
 ```
+
+`calibration_factor` is `1` until the accuracy loop has enough evidence for
+the runtime; it only scales modelled estimates. See below.
 
 - GPU bandwidth uses the sum of card bandwidth with a multi-GPU penalty;
   offloaded layers blend GPU and CPU bandwidth.
@@ -81,6 +84,39 @@ Measurements are volunteered through the GitHub benchmark issue form, reviewed
 by a maintainer and committed to `data/measurements/submissions.json`. There is
 no account, upload endpoint or telemetry. Verified status is set only after the
 source has been checked, and the confidence field is derived from it.
+
+### Accuracy and calibration
+
+Every reviewed measurement is also compared with the uncalibrated estimate for
+the same model, quantization, runtime, device and operating system:
+
+```text
+error_pct = (measured_tps / modelled_tps - 1) × 100
+mean_error_pct = mean(|error_pct|)   # accuracy
+bias_pct = mean(error_pct)           # signed direction
+```
+
+A slice aggregates identical configurations with the median. The published
+accuracy report shows the mean absolute error, the bias, the number of samples,
+the number of configurations and a confidence level:
+
+| Confidence | Minimum samples |
+| --- | --- |
+| **A** | 8 |
+| **B** | 3 |
+| **C** | fewer than 3 |
+
+Runtime factors use the median measured/modelled ratio across slices, clamped
+to **0.75–1.25**. A factor is applied only when the runtime has at least two
+samples; otherwise it stays at `1` and is reported as not applied. Factors are
+computed once in the data pipeline, published in
+`data/published/calibration.json`, and consumed by the web app, CLI and MCP
+server.
+
+The factor multiplies only a modelled range. A matched measurement is always
+shown as measured and is never scaled. TTFT is a prefill estimate and is not
+calibrated. Because factors are derived from the same public snapshot, two
+surfaces cannot disagree about the accuracy of a runtime.
 
 ### Quality and ranking
 
@@ -149,6 +185,8 @@ See [DATA.md](DATA.md) for schemas, retention and the failure policy.
 - CPU and unified-memory throughput are modelled, not measured.
 - The fit engine does not scan the machine; all hardware input is manual.
 - A measurement only applies to the exact model, quantization, runtime, device and operating system, and within a factor of two of its context length.
+- Calibration is a single runtime-level multiplier inside a 0.75–1.25 band; it cannot correct a wrong bandwidth catalog entry or a bad quantization assumption.
+- Accuracy uses the sample seed measurements until real reports replace them, so the first report is a baseline, not a guarantee.
 - Risk findings are metadata heuristics, not a substitute for scanning files.
 
 Corrections with a primary source are welcome — see

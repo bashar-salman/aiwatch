@@ -533,6 +533,17 @@ export const ar: Dict = {
   "fit.noMeasurements": "لا يوجد قياس مُراجع يطابق هذا الجهاز بعد.",
   "fit.measurementNote":
     "السرعات الموسومة «مقيس» مأخوذة من تقارير مجتمعية مُراجعة على عتاد مطابق، والباقي منمذج.",
+  "fit.accuracyEyebrow": "حلقة المعايرة",
+  "fit.accuracyTitle": "دقة المنمذج مقابل المقيس",
+  "fit.accuracyMeanError": "متوسط الخطأ المطلق",
+  "fit.accuracyBias": "الانحياز",
+  "fit.accuracySamples": "العينات",
+  "fit.accuracySlices": "التكوينات",
+  "fit.accuracyFactors": "معاملات بيئات التشغيل",
+  "fit.accuracyApplied": "مُطبّق",
+  "fit.accuracyNotApplied": "غير مُطبّق (يلزم عينتان)",
+  "fit.accuracyNote":
+    "تُعاير التقديرات المنمذجة فقط. القياس المُراجع يظهر دائماً كمقيس ولا يُعاير أبداً.",
   "fit.methodology": "المنهجية",
   "fit.disclaimer": "التقديرات نطاقات وليست ضمانات. اختبر قبل الالتزام.",
   "fit.stepOf": "الخطوة {a} من {b}",
