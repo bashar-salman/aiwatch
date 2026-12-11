@@ -131,4 +131,13 @@ test("the release workflow verifies checksums, SBOM and the tag", async () => {
   assert.match(workflow, /checksums\.mjs dist-release --require \.msi,\.exe,\.deb,\.apk/);
   assert.match(workflow, /checksums\.mjs dist-release --verify/);
   assert.match(workflow, /audit-licenses\.mjs/);
+  assert.match(workflow, /AIWATCH_SIGNING_KEY_PEM/);
+  assert.match(workflow, /sign\.mjs sign dist-release/);
+  assert.match(workflow, /AIWATCH_KEYSTORE_BASE64/);
+});
+
+test("the release public key is committed for verification", async () => {
+  const pem = await readFile(join(ROOT, "docs/keys/aiwatch-release.pub.pem"), "utf8");
+  assert.match(pem, /^-----BEGIN PUBLIC KEY-----/);
+  assert.match(pem, /^-----END PUBLIC KEY-----/m);
 });

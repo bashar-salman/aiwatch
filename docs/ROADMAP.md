@@ -286,6 +286,18 @@ Status: complete
       for card grids and the search shortcut removed from the accessible name.
 - [x] Docs, release notes and checksums regenerated to match the shipped build.
 
+## Phase 16 — Signed releases
+
+Status: complete
+
+- [x] Ed25519 signature over `SHA256SUMS`, verified by `release:verify-signature`
+      and asserted in tests.
+- [x] Public key committed under `docs/keys/` and attached to every release; the
+      private key stays outside the repository.
+- [x] Release workflow refuses to publish without `AIWATCH_SIGNING_KEY_PEM`.
+- [x] Optional production APK signing through environment secrets.
+- [x] Verification steps documented in the guide, release page and RELEASING.
+
 ## Success metrics
 
 | Metric | Target |

@@ -139,9 +139,19 @@ PY
 # ---------------------------------------------------------------------------
 # Align and sign
 # ---------------------------------------------------------------------------
-KEYSTORE="packaging/android/aiwatch-debug.keystore"
-KEY_ALIAS="aiwatch"
-STORE_PASS="aiwatch"
+# A release keystore can be supplied through the environment; without one the
+# build falls back to the public debug key and says so.
+KEYSTORE="${AIWATCH_KEYSTORE:-packaging/android/aiwatch-debug.keystore}"
+KEY_ALIAS="${AIWATCH_KEY_ALIAS:-aiwatch}"
+STORE_PASS="${AIWATCH_KEYSTORE_PASS:-aiwatch}"
+KEY_PASS="${AIWATCH_KEY_PASS:-$STORE_PASS}"
+
+if [[ -n "${AIWATCH_KEYSTORE:-}" ]]; then
+  [[ -f "$KEYSTORE" ]] || { echo "error: AIWATCH_KEYSTORE not found: $KEYSTORE" >&2; exit 1; }
+  echo "→ Signing with the release keystore ($KEY_ALIAS)"
+else
+  echo "→ Signing with the bundled debug key (not for store distribution)"
+fi
 
 if [[ ! -f "$KEYSTORE" ]]; then
   echo "→ Creating debug keystore"
@@ -166,7 +176,7 @@ APK="release/AIWatch-${VERSION}.apk"
   --ks "$KEYSTORE" \
   --ks-key-alias "$KEY_ALIAS" \
   --ks-pass "pass:$STORE_PASS" \
-  --key-pass "pass:$STORE_PASS" \
+  --key-pass "pass:$KEY_PASS" \
   --min-sdk-version "$MIN_SDK" \
   --v4-signing-enabled false \
   --out "$APK" \

@@ -13,7 +13,9 @@ limitations, not defects, and each one names the workaround or the next step.
 - **Windows installers are unsigned.** SmartScreen shows "Unknown publisher".
   Verify the SHA-256 against `SHA256SUMS`; code signing needs a certificate and
   is documented in [RELEASING.md](RELEASING.md).
-- **The APK is debug-signed** and is not published on Google Play. Verify the
+- **The APK is debug-signed unless a release keystore is configured.** Add the
+  `AIWATCH_KEYSTORE_BASE64` family of secrets to sign with a production key; it
+  is not published on Google Play either way. Verify the
   hash before installing; Android asks to allow an unknown source.
 - **No physical Android device is used in local QA.** The APK is built,
   signature-checked and inspected for bundled assets; device smoke tests run

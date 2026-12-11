@@ -23,6 +23,14 @@ reporting and an in-app contribution flow. See the sections below.
   explicit pause control. Memory, speed, verdict and calibration state come
   from the published snapshot and are localised in English and Arabic.
 
+### Signed releases
+
+- `SHA256SUMS` is signed with Ed25519; the public key ships in `docs/keys/` and
+  in every release, and `npm run release:verify-signature` checks it.
+- The Release workflow requires `AIWATCH_SIGNING_KEY_PEM` and fails otherwise.
+- Optional production APK signing via `AIWATCH_KEYSTORE_BASE64`,
+  `AIWATCH_KEY_ALIAS`, `AIWATCH_KEYSTORE_PASS` and `AIWATCH_KEY_PASS`.
+
 ### Security and reliability
 
 - Strict Content Security Policy in the Tauri shell: `default-src 'self'`,

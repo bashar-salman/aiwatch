@@ -61,7 +61,10 @@
     "release:sbom": "node scripts/release/sbom.mjs",
     "release:checksums": "node scripts/release/checksums.mjs",
     "security:audit": "npm audit --omit=dev --audit-level=high",
-    "data:health": "node scripts/data/health.mjs"
+    "data:health": "node scripts/data/health.mjs",
+    "release:keygen": "node scripts/release/sign.mjs generate",
+    "release:sign": "node scripts/release/sign.mjs sign",
+    "release:verify-signature": "node scripts/release/sign.mjs verify"
   },
   "dependencies": {
     "react": "^18.3.1",

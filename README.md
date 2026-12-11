@@ -294,6 +294,8 @@ Every tagged release is built by GitHub Actions and attached to
 | `NOTICE` | Font and asset licenses |
 | `aiwatch-<version>.cdx.json` | CycloneDX 1.5 SBOM |
 | `SHA256SUMS` | Checksums for every asset |
+| `SHA256SUMS.sig` | Ed25519 signature over the checksums |
+| `aiwatch-release.pub.pem` | Public key for the signature |
 
 Requirements: Windows 10/11 (x64), Debian/Ubuntu with `libwebkit2gtk` (the
 `.deb` declares its dependencies), Android 7.0+, or any modern browser.

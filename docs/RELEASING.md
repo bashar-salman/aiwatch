@@ -121,6 +121,54 @@ sha256sum AIWatch-2.0.0.apk
 The APK is a debug-signed build, so Android asks you to allow installation from
 an unknown source; it is not distributed through Google Play.
 
+## Signing
+
+`SHA256SUMS` is signed with an Ed25519 key. The public key ships in
+`docs/keys/aiwatch-release.pub.pem` and in every release; the private key never
+enters the repository.
+
+Generate a key once (it is written to
+`~/.config/aiwatch/release-signing-key.pem`, mode 600):
+
+```bash
+npm run release:keygen
+```
+
+Back the private key up offline, then add its **contents** as the repository
+secret `AIWATCH_SIGNING_KEY_PEM`. The Release workflow refuses to publish
+without it.
+
+Sign and verify a local bundle:
+
+```bash
+npm run release:sign -- release/2.0.0
+npm run release:verify-signature -- release/2.0.0
+```
+
+Anyone can verify a download from a checkout:
+
+```bash
+node scripts/release/sign.mjs verify published/
+```
+
+Rotation: generate a new pair, publish the new public key in the next release,
+and keep the old key listed in `docs/keys/` until no signed release uses it.
+
+### Android signing
+
+Without `AIWATCH_KEYSTORE` the APK uses the bundled debug key, which is fine for
+sideloading but not for store distribution. For a release key, add these
+repository secrets: `AIWATCH_KEYSTORE_BASE64` (the base64 keystore),
+`AIWATCH_KEY_ALIAS`, `AIWATCH_KEYSTORE_PASS` and `AIWATCH_KEY_PASS`. The
+workflow decodes the keystore to a temporary path and the build signs with it.
+
+### Windows signing
+
+Authenticode needs a code-signing certificate. Add `signCommand` under
+`bundle.windows` in `src-tauri/tauri.conf.json` once a certificate is
+available; until then Windows builds are unsigned and rely on the signed
+checksums for integrity.
+
 ## SBOM
 
 `aiwatch-<version>.cdx.json` is CycloneDX 1.5, generated from
