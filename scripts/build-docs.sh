@@ -32,27 +32,31 @@ done
 render_pdf() {
   local html="$1"
   local pdf="$2"
+  local tmp
+  tmp="$(mktemp -d)"
+  trap 'rm -rf "$tmp"' RETURN
   if [[ -n "$PYTHON_BIN" ]]; then
-    "$PYTHON_BIN" -m weasyprint "$html" "$pdf"
-  elif command -v soffice >/dev/null 2>&1; then
-    soffice --headless --convert-to pdf --outdir "$(dirname "$pdf")" "$html" >/dev/null
-  elif command -v libreoffice >/dev/null 2>&1; then
-    libreoffice --headless --convert-to pdf --outdir "$(dirname "$pdf")" "$html" >/dev/null
+    "$PYTHON_BIN" -m weasyprint "$html" "$tmp/out.pdf"
+  elif command -v soffice >/dev/null 2>&1 || command -v libreoffice >/dev/null 2>&1; then
+    local office
+    office="$(command -v soffice || command -v libreoffice)"
+    # A private profile avoids clashing with a running LibreOffice instance.
+    "$office" -env:UserInstallation="file://$tmp/profile" --headless \
+      --convert-to pdf --outdir "$tmp" "$html" >/dev/null 2>&1
+    mv "$tmp/$(basename "${html%.html}").pdf" "$tmp/out.pdf"
   else
     echo "error: install WeasyPrint (pip install weasyprint) or LibreOffice" >&2
     exit 1
   fi
+  [[ -f "$tmp/out.pdf" ]] || { echo "error: renderer produced no PDF for $html" >&2; exit 1; }
+  mv "$tmp/out.pdf" "$pdf"
 }
 
 echo "→ English guide"
-render_pdf docs/user-guide-en.html docs/user-guide-en.pdf
-cp docs/user-guide-en.pdf docs/AIWatch-User-Guide-EN.pdf
-cp docs/user-guide-en.pdf public/docs/AIWatch-User-Guide-EN.pdf
+render_pdf docs/user-guide-en.html public/docs/AIWatch-User-Guide-EN.pdf
 
 echo "→ Arabic guide"
-render_pdf docs/user-guide-ar.html docs/user-guide-ar.pdf
-cp docs/user-guide-ar.pdf docs/AIWatch-User-Guide-AR.pdf
-cp docs/user-guide-ar.pdf public/docs/AIWatch-User-Guide-AR.pdf
+render_pdf docs/user-guide-ar.html public/docs/AIWatch-User-Guide-AR.pdf
 
-echo "✓ PDFs written to docs/ and public/docs/"
-ls -lh docs/AIWatch-User-Guide-EN.pdf docs/AIWatch-User-Guide-AR.pdf
+echo "✓ PDFs written to public/docs/ (the single copy used by the app, the .deb and releases)"
+ls -lh public/docs/AIWatch-User-Guide-EN.pdf public/docs/AIWatch-User-Guide-AR.pdf

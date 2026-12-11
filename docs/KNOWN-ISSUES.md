@@ -7,6 +7,9 @@ limitations, not defects, and each one names the workaround or the next step.
 
 ## Release and packaging
 
+- **Windows installers are built on Windows only.** Tauri cannot cross-compile
+  the MSI/NSIS bundles from Linux, so a Linux checkout has no `.msi` or `.exe`;
+  the Release workflow produces them on `windows-latest`.
 - **Windows installers are unsigned.** SmartScreen shows "Unknown publisher".
   Verify the SHA-256 against `SHA256SUMS`; code signing needs a certificate and
   is documented in [RELEASING.md](RELEASING.md).

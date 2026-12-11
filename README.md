@@ -310,8 +310,9 @@ Get-FileHash .\AIWatch_2.0.0_x64_en-US.msi -Algorithm SHA256
 Every release also includes an SBOM so the dependency tree can be audited
 without installing anything.
 
-Windows installers are unsigned, so SmartScreen shows an "Unknown publisher"
-prompt. See [DESKTOP.md](docs/DESKTOP.md). The release process and how to add a
+Windows installers are compiled by CI on a Windows runner, so they appear on the
+release page rather than in a Linux checkout. They are unsigned, so SmartScreen
+shows an "Unknown publisher" prompt. See [DESKTOP.md](docs/DESKTOP.md). The release process and how to add a
 code-signing certificate are documented in [RELEASING.md](docs/RELEASING.md).
 
 ## Integrations
@@ -348,8 +349,8 @@ JSON-RPC stream:
 
 ## User guides
 
-- [English guide (PDF)](docs/AIWatch-User-Guide-EN.pdf)
-- [Arabic guide (PDF)](docs/AIWatch-User-Guide-AR.pdf)
+- [English guide (PDF)](public/docs/AIWatch-User-Guide-EN.pdf)
+- [Arabic guide (PDF)](public/docs/AIWatch-User-Guide-AR.pdf)
 - HTML sources: [`docs/user-guide-en.html`](docs/user-guide-en.html), [`docs/user-guide-ar.html`](docs/user-guide-ar.html)
 
 ## How the fit engine works

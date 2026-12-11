@@ -158,7 +158,7 @@ jobs:
           find artifacts -type f \
             \( -name '*.msi' -o -name '*.exe' -o -name '*.deb' -o -name '*.apk' \) \
             -exec cp {} dist-release/ \;
-          cp docs/AIWatch-User-Guide-EN.pdf docs/AIWatch-User-Guide-AR.pdf dist-release/
+          cp public/docs/AIWatch-User-Guide-EN.pdf public/docs/AIWatch-User-Guide-AR.pdf dist-release/
           cp NOTICE dist-release/
           node scripts/release/sbom.mjs "dist-release/aiwatch-$VERSION.cdx.json"
           ls -lh dist-release

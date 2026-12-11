@@ -23,6 +23,16 @@ reporting and an in-app contribution flow. See the sections below.
   explicit pause control. Memory, speed, verdict and calibration state come
   from the published snapshot and are localised in English and Arabic.
 
+### Docs and cleanup
+
+- User guides (English and Arabic) updated for 2.0.0: live spotlight, measured
+  vs modelled ranges, coverage dashboard, in-app contribution, offline mode and
+  release verification.
+- One canonical PDF per language in `public/docs/`; the duplicate copies under
+  `docs/` and the old `user-guide-*.pdf` outputs were removed.
+- Removed stale release artifacts, old build directories and duplicate Android
+  round icons; `release/` keeps only the final 2.0.0 bundle.
+
 ### Quality
 
 - Accessibility audit extended to all 14 routes in English and Arabic; no

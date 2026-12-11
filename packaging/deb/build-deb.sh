@@ -38,7 +38,7 @@ install -m 0644 public/icon-512.png "$STAGE/usr/share/icons/hicolor/512x512/apps
 install -m 0644 public/icon-192.png "$STAGE/usr/share/icons/hicolor/192x192/apps/aiwatch.png"
 
 install -m 0644 README.md LICENSE CONTRIBUTING.md NOTICE "$STAGE/usr/share/doc/aiwatch/"
-install -m 0644 docs/AIWatch-User-Guide-EN.pdf docs/AIWatch-User-Guide-AR.pdf "$STAGE/usr/share/doc/aiwatch/"
+install -m 0644 public/docs/AIWatch-User-Guide-EN.pdf public/docs/AIWatch-User-Guide-AR.pdf "$STAGE/usr/share/doc/aiwatch/"
 install -m 0644 packaging/deb/copyright "$STAGE/usr/share/doc/aiwatch/copyright"
 gzip -9n -c packaging/deb/changelog > "$STAGE/usr/share/doc/aiwatch/changelog.Debian.gz"
 chmod 0644 "$STAGE/usr/share/doc/aiwatch/changelog.Debian.gz"

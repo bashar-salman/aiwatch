@@ -71,6 +71,7 @@
     <li><span class="num">13</span> Methodology and confidence</li>
     <li><span class="num">14</span> Troubleshooting</li>
     <li><span class="num">15</span> Credits and contact</li>
+    <li><span class="num">16</span> Release files and verification</li>
   </ul>
 </section>
 
@@ -85,6 +86,15 @@
   <strong>Seed data notice.</strong> The build ships a curated demonstration registry. Model specifications, device bandwidth numbers and benchmark indices are approximations collected for illustration. Verify important values against the primary sources linked on each model page before making a purchase or deployment decision.
 </div>
 
+<h3>1.1 New in 2.0.0</h3>
+<ul>
+  <li><strong>Live fit spotlight</strong> on the home page: the real engine fits four reference machines and rotates through their top recommendation every nine seconds. Hover, focus, a hidden tab, reduced motion or the pause button stops it.</li>
+  <li><strong>Measured vs modelled</strong>: reviewed community reports replace estimates when the model, quantization, runtime, device and OS match. Runtime factors are calibrated inside 0.75–1.25, and a runtime without calibration gets a deliberately wider range.</li>
+  <li><strong>Coverage dashboard</strong> (Sources): every recommended configuration is marked measured, calibrated or no data, with the highest-impact gaps and a copyable run command.</li>
+  <li><strong>Contribute from the app</strong>: fill a gap, validate the numbers locally, then open a pre-filled GitHub issue or download the JSON. Nothing is uploaded.</li>
+  <li><strong>Offline-first</strong>: the web build installs and precaches the app and the snapshot; the header shows the snapshot age or an offline badge.</li>
+</ul>
+
 <h2>2. Installing and launching</h2>
 
 <h3>2.1 Web</h3>
@@ -92,12 +102,14 @@
 <pre>npm install
 npm run build
 npx vite preview --host 127.0.0.1</pre>
+<p>The web build is an installable PWA. After the first visit it opens offline from the service-worker cache, and the header shows how old the snapshot is or an offline badge.</p>
 
 <h3>2.2 Linux (.deb, Debian/Ubuntu)</h3>
 <pre>sudo apt install ./aiwatch_2.0.0_amd64.deb</pre>
 <p>Then launch <strong>AIWatch</strong> from your application menu, or run:</p>
 <pre>aiwatch</pre>
 <p>The launcher starts a small local web server on <code>127.0.0.1:4173</code> and opens your default browser. To stop it, close the terminal window that the launcher opened, or run <code>pkill -f aiwatch-server</code>.</p>
+<p>Verify the download before installing: <code>sha256sum -c SHA256SUMS --ignore-missing</code>, then compare with the downloaded <code>.deb</code>.</p>
 
 <h3>2.3 Android (.apk)</h3>
 <ol>
@@ -211,6 +223,7 @@ npm run package:apk  # build the Android package (requires Android SDK)</pre>
 </ul>
 
 <h2>6. Reading a recommendation</h2>
+<p>A speed marked <strong>Measured</strong> comes from a reviewed community report on the same model, quantization, runtime, device and OS. Everything else is <strong>Modelled</strong>: it may carry a runtime calibration factor, or a wider range when that runtime has no calibration yet. Measured values are never rescaled.</p>
 <p>Each recommendation explains itself. The main blocks are:</p>
 <table>
   <tr><th>Block</th><th>What it means</th></tr>
@@ -269,6 +282,7 @@ npm run package:apk  # build the Android package (requires Android SDK)</pre>
 </div>
 
 <h2>12. Privacy, data and settings</h2>
+<p>Offline mode is a local cache, not a server: the app shell and the published snapshot are stored by the service worker on this device, and the header shows how old the snapshot is. Clearing site data removes the cache; it is rebuilt on the next online visit.</p>
 <p>Everything you enter is stored in your browser's local storage under the prefix <code>aiwatch.v1.</code>. Nothing is uploaded. The only outbound requests are the optional live panels and the sync/alert snapshot described above.</p>
 <table class="kv">
   <tr><td>Saved profiles</td><td>Hardware and workload combinations you name yourself.</td></tr>
@@ -324,6 +338,22 @@ usable = total_device_memory × usable_ratio</pre>
   <li>License: MIT. Model names and trademarks belong to their respective owners and are used nominatively.</li>
 </ul>
 <p>Built with React, TypeScript and Vite. Packaging scripts for <code>.deb</code> and <code>.apk</code> are included in the repository. Thanks to the open-source AI community whose tools and documentation make local inference possible.</p>
+
+<h2>16. Release files and verification</h2>
+<p>Every release ships the same set of files:</p>
+<table>
+  <tr><th>File</th><th>Platform</th></tr>
+  <tr><td><code>AIWatch_2.0.0_x64_en-US.msi</code></td><td>Windows 10/11 (MSI)</td></tr>
+  <tr><td><code>AIWatch_2.0.0_x64-setup.exe</code></td><td>Windows 10/11 (NSIS)</td></tr>
+  <tr><td><code>aiwatch_2.0.0_amd64.deb</code></td><td>Debian / Ubuntu</td></tr>
+  <tr><td><code>AIWatch-2.0.0.apk</code></td><td>Android 7.0+</td></tr>
+  <tr><td><code>NOTICE</code>, <code>aiwatch-2.0.0.cdx.json</code>, <code>SHA256SUMS</code></td><td>Licenses, SBOM and checksums</td></tr>
+</table>
+<p><strong>Windows installers are produced by GitHub Actions on a Windows runner.</strong> The Linux environment used for development cannot compile the Tauri Windows installers, so they are attached to the GitHub Release instead of being committed to the repository.</p>
+<p>Verify a download with the standard format:</p>
+<pre>sha256sum -c SHA256SUMS --ignore-missing   # Linux
+shasum -a 256 -c SHA256SUMS                # macOS</pre>
+<p>On Windows use <code>Get-FileHash</code> and compare it with the matching line. The SBOM lists every npm dependency with its license, so the build can be audited without installing it.</p>
 
 <p class="footer-note">AIWatch 2.0.0 · User Guide · English · © 2026 Bashar Salman · MIT License. Estimates are not guarantees.</p>
 
