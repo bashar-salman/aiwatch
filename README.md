@@ -183,7 +183,7 @@ CI runs the same commands on every push and pull request, then builds the Debian
 
 ## Quick start
 
-Requirements: Node.js 20.19+ and npm 9+.
+Requirements: Node.js 22.19+ and npm 9+.
 
 ```bash
 npm install

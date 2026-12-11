@@ -2,7 +2,7 @@
   "name": "aiwatch",
   "private": true,
   "version": "2.0.0",
-  "description": "AIWatch \u2014 change intelligence and local hardware fit for the AI ecosystem.",
+  "description": "AIWatch — change intelligence and local hardware fit for the AI ecosystem.",
   "author": {
     "name": "Bashar Salman",
     "email": "bashar.a.salman@outlook.com",
@@ -19,7 +19,7 @@
   },
   "homepage": "https://github.com/bashar-salman/aiwatch#readme",
   "engines": {
-    "node": ">=20.19.0",
+    "node": ">=22.19.0",
     "npm": ">=9"
   },
   "scripts": {

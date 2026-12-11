@@ -11,7 +11,7 @@ extra capability is opening external links in the system browser.
 ## Requirements (building on Windows)
 
 - Windows 10 or 11, x64.
-- Node.js 20.19+ and npm 9+.
+- Node.js 22.19+ and npm 9+.
 - Rust stable (`rustup default stable`).
 - Visual Studio 2022 Build Tools with **Desktop development with C++**.
 - WebView2 runtime (included in current Windows 10/11; the installer can

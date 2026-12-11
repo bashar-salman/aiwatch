@@ -23,6 +23,14 @@ reporting and an in-app contribution flow. See the sections below.
   explicit pause control. Memory, speed, verdict and calibration state come
   from the published snapshot and are localised in English and Arabic.
 
+### CI and first-run reliability
+
+- Workflows run on Node 22.19+, matching Lighthouse 13 and @lhci/cli 0.17.
+- Pages enables itself on the first run (`enablement: true`).
+- Android jobs accept SDK licences before installing platform/build tools.
+- The Lighthouse performance floor is 0.85 in CI (bundle budget remains the
+  hard cap); accessibility stays at 0.95+ on every route.
+
 ### Signed releases
 
 - `SHA256SUMS` is signed with Ed25519; the public key ships in `docs/keys/` and
