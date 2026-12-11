@@ -144,6 +144,11 @@ The UI is not the only consumer of the domain layer:
   `data/measurements/submissions.json` into `data/published/measurements.json`.
   The fit engine, CLI and MCP server all consume the same published records, so
   a measured speed cannot drift between surfaces.
+- **Coverage** — `src/lib/coverage.ts` runs the engine over the eight hardware
+  presets and assigns every recommended configuration a status. It embeds the
+  accuracy summary verbatim from the published report, so the UI, CLI and MCP
+  server cannot disagree. It is computed on demand and is not published as a
+  separate document.
 - **Accuracy and calibration** — `src/lib/calibration.ts` compares each
   measurement with the uncalibrated engine output, publishes
   `data/published/calibration.json`, and exposes `runtimeFactorMap`. The data

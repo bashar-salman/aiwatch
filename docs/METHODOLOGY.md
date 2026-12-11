@@ -118,6 +118,38 @@ shown as measured and is never scaled. TTFT is a prefill estimate and is not
 calibrated. Because factors are derived from the same public snapshot, two
 surfaces cannot disagree about the accuracy of a runtime.
 
+### Coverage
+
+Accuracy says how close the model is where data exists. Coverage says where data
+exists at all. For each configuration the engine recommends across the eight
+built-in hardware presets, the report assigns exactly one status:
+
+- **measured** — a reviewed measurement exists for the same model,
+  quantization, runtime, device and operating system;
+- **modelled** — no measurement for that exact configuration, but the runtime
+  has a calibration factor, so the estimate is calibrated;
+- **no data** — neither a measurement nor a calibration factor for that runtime.
+
+`coverage_pct = measured_configurations / all_recommended_configurations`.
+Gaps are ranked by impact, which is the number of presets the model runs on
+(breadth) multiplied by two for highlighted models. That is the closest proxy
+for "most used" available without telemetry. One row per model is shown, with
+the exact run command from the engine.
+
+The report also embeds the accuracy summary and runtime factors **verbatim**
+from `calibration.json`, so the dashboard, CLI and MCP server cannot print a
+different number for the same snapshot.
+
+### Seed data caveat
+
+The shipped measurements are illustrative seed values, not field reports. After
+Phase 10 the seed has 25 configurations and the mean absolute error is **33.9%**
+with a bias of +29.0% (it was 84.4% with nine configurations). Most of the
+improvement comes from adding seed values that follow each runtime's observed
+direction rather than from new field data: treat 33.9% as the accuracy of *this
+seed set*, not as a real-world guarantee. Replacing the seed with reviewed
+reports is the only way to lower it honestly.
+
 ### Quality and ranking
 
 Quality starts from the task benchmark, is adjusted by the quantization delta
@@ -186,7 +218,7 @@ See [DATA.md](DATA.md) for schemas, retention and the failure policy.
 - The fit engine does not scan the machine; all hardware input is manual.
 - A measurement only applies to the exact model, quantization, runtime, device and operating system, and within a factor of two of its context length.
 - Calibration is a single runtime-level multiplier inside a 0.75–1.25 band; it cannot correct a wrong bandwidth catalog entry or a bad quantization assumption.
-- Accuracy uses the sample seed measurements until real reports replace them, so the first report is a baseline, not a guarantee.
+- Accuracy uses the sample seed measurements until real reports replace them, so the first report is a baseline, not a guarantee. Coverage is low by design: measured configurations are a small share of the recommendation space.
 - Risk findings are metadata heuristics, not a substitute for scanning files.
 
 Corrections with a primary source are welcome — see

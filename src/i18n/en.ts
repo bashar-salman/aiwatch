@@ -394,6 +394,27 @@ export const en = {
   "data.confidence": "Confidence {level}",
   "data.note":
     "Every item carries a source URL, fetch time, verification time and confidence. The pipeline keeps only the last 30 days and never uploads personal data.",
+  "coverage.eyebrow": "Measurement coverage",
+  "coverage.title": "How much of the fit is measured",
+  "coverage.subtitle":
+    "Every configuration the engine recommends for the built-in presets, and whether a reviewed report backs it.",
+  "coverage.coverageValue": "{pct}% measured",
+  "coverage.measured": "Measured",
+  "coverage.modelled": "Calibrated model",
+  "coverage.none": "No data",
+  "coverage.configurations": "Configurations",
+  "coverage.accuracyLine": "Mean error {error}% · bias {bias}% · {samples} samples",
+  "coverage.factors": "Runtime factors",
+  "coverage.gapsTitle": "Needs a measurement (highest impact first)",
+  "coverage.gapsNote":
+    "Copy a command, run it locally, then send the result through the GitHub benchmark issue form.",
+  "coverage.copy": "Copy",
+  "coverage.copied": "Copied",
+  "coverage.copyCommand": "Copy command",
+  "coverage.exportJson": "Export JSON",
+  "coverage.exportMarkdown": "Export Markdown",
+  "coverage.note":
+    "Measured coverage uses the reviewed seed reports shipped with the demo. The number is a baseline, not a guarantee.",
   "data.loading": "Loading published data…",
   "status.dataPending": "Data …",
   "status.dataAge": "Data {age}",

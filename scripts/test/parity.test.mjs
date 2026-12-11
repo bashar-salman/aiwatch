@@ -54,6 +54,20 @@ test("the web shell is installable and precaches the snapshot", async () => {
   assert.match(sw, /"\.\/data\/manifest\.json"/);
 });
 
+test("coverage matches calibration.json exactly", async () => {
+  const { buildCoverage } = await loadTs("src/lib/coverage.ts", { cwd: ROOT });
+  const calibration = await readJson("data/published/calibration.json");
+  const measurements = (await readJson("data/published/measurements.json")).items;
+  const report = buildCoverage(calibration, measurements);
+
+  assert.deepEqual(report.accuracy, calibration.summary);
+  assert.deepEqual(report.runtimes, calibration.runtimes);
+  assert.equal(
+    report.summary.measured + report.summary.modelled + report.summary.none,
+    report.summary.cells,
+  );
+});
+
 test("web, CLI and MCP calibrate identically from the published report", async () => {
   const engine = await loadTs("src/cli/api.ts", { cwd: ROOT });
   const { runtimeFactorMap } = await loadTs("src/lib/calibration.ts", { cwd: ROOT });

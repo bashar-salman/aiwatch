@@ -121,6 +121,19 @@ export const TOOLS = [
     },
   },
   {
+    name: "measurement_coverage",
+    description:
+      "Report measurement coverage: measured, modelled and no-data configurations across hardware presets, the highest-impact gaps with a run command, and the accuracy summary. Returns JSON or Markdown.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        format: { type: "string", enum: ["json", "markdown"], default: "json" },
+        limit: { type: "integer", minimum: 1, maximum: 100, default: 20 },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
     name: "data_status",
     description: "Report snapshot freshness, record counts and per-source health.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
@@ -234,6 +247,13 @@ function callTool(id, params, { engine, data, measurements = [], calibration = n
             }),
           ),
         );
+      }
+      case "measurement_coverage": {
+        const limit = numberOrUndefined(args.limit);
+        if (args.format === "markdown") {
+          return ok(id, text(engine.reportMarkdown(calibration, measurements, { limit })));
+        }
+        return ok(id, text(engine.coverageReport(calibration, measurements, { limit })));
       }
       case "list_measurements":
         return ok(

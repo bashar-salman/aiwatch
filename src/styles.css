@@ -3574,6 +3574,71 @@ input[type="range"] {
   font-size: 0.8rem;
 }
 
+.coverage-card {
+  display: grid;
+  gap: 14px;
+}
+
+.coverage-accuracy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.coverage-gaps h4 {
+  margin-block: 4px 8px;
+}
+
+.coverage-gaps ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coverage-gaps li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.coverage-gap-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: baseline;
+  grid-column: 1 / -1;
+}
+
+.coverage-gaps code {
+  overflow-x: auto;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.coverage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .coverage-gaps li {
+    grid-template-columns: 1fr;
+  }
+}
+
 .rec-keystats {
   display: flex;
   gap: 20px;

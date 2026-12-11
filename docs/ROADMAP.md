@@ -199,6 +199,21 @@ Status: complete
       calibrate from one published report.
 - [x] Offline regression test, webfont preload and layout-shift fixes.
 
+## Phase 10 — Measurement coverage and trust
+
+Status: complete
+
+- [x] Coverage dashboard on the Sources page: measured, calibrated and no-data
+      configurations across the built-in presets, ranked by impact.
+- [x] "Needs a measurement" list with a copyable run command per gap.
+- [x] Atomic bulk import (`npm run data:import`) with schema, duplicate and
+      conflict validation; one bad entry rejects the whole batch.
+- [x] JSON and Markdown reports from the CLI (`--coverage`, `--report`) and the
+      `measurement_coverage` MCP tool, plus a download in the UI.
+- [x] Seed expanded from 9 to 25 configurations: mean absolute error
+      84.4% → 33.9%, runtime factors now differ by runtime (0.95–1.08).
+- [x] Tests for import, coverage and MCP; docs and screenshots updated.
+
 ## Success metrics
 
 | Metric | Target |

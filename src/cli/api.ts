@@ -5,6 +5,7 @@ import { assessModelRisk } from "../lib/modelRisk";
 import { defaultHardware, defaultPreferences, runFit } from "../lib/fit";
 import { runtimeFactorMap as factorsFor } from "../lib/calibration";
 import type { CalibrationReport } from "../lib/calibration";
+import { buildCoverage, renderReportMarkdown } from "../lib/coverage";
 import type {
   FitPreferences,
   HardwareInput,
@@ -308,6 +309,22 @@ export function accuracyOverview(report: CalibrationReport | null | undefined) {
     summary: report.summary,
     runtimes: report.runtimes,
   };
+}
+
+export function coverageReport(
+  calibration: CalibrationReport | null | undefined,
+  measurements: HardwareMeasurement[] = [],
+  options: { limit?: number } = {},
+) {
+  return buildCoverage(calibration, measurements, options);
+}
+
+export function reportMarkdown(
+  calibration: CalibrationReport | null | undefined,
+  measurements: HardwareMeasurement[] = [],
+  options: { limit?: number } = {},
+) {
+  return renderReportMarkdown(buildCoverage(calibration, measurements, options));
 }
 
 export function calibrationSummary(

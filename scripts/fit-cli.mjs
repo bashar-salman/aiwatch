@@ -10,9 +10,8 @@ import { fileURLToPath } from "node:url";
 import { loadTs } from "./run-ts.mjs";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const { buildHardware, buildPreferences, fit, listDevices } = await loadTs("src/cli/api.ts", {
-  cwd: ROOT,
-});
+const { buildHardware, buildPreferences, coverageReport, fit, listDevices, reportMarkdown } =
+  await loadTs("src/cli/api.ts", { cwd: ROOT });
 
 async function readPublished(name) {
   try {
@@ -50,6 +49,8 @@ Options:
   --limit <n>          Number of recommendations (default 10)
   --json               Print the full JSON result
   --accuracy           Print the measured-vs-modelled accuracy report
+  --coverage           Print measurement coverage and the biggest gaps
+  --report <format>    Print only the accuracy+coverage report: json or markdown
   --list-devices       List preset and GPU ids
   --help               Show this message
 `;
@@ -106,6 +107,30 @@ function printAccuracy(report) {
   }
 }
 
+function printCoverage(report) {
+  const { summary, accuracy } = report;
+  if (!accuracy) {
+    console.log("Coverage: no calibration report published yet.");
+    return;
+  }
+  console.log(`\nCoverage · ${report.methodologyVersion} · ${summary.presets} presets`);
+  console.log(
+    `  ${summary.cells} configurations · ${summary.measured} measured · ${summary.modelled} modelled · ${summary.none} without data · ${summary.coveragePct}% measured`,
+  );
+  if (report.gaps.length > 0) {
+    console.log(
+      `\n  ${"Model".padEnd(26)}${"Quant".padEnd(12)}${"Device".padEnd(24)}${"Runtime".padEnd(10)}Presets`,
+    );
+    for (const gap of report.gaps.slice(0, 10)) {
+      console.log(
+        `  ${gap.modelSlug.slice(0, 25).padEnd(26)}${gap.quant.slice(0, 11).padEnd(12)}${gap.device.slice(0, 23).padEnd(24)}${gap.runtime.padEnd(10)}${gap.presets}`,
+      );
+      console.log(`    ${gap.command}`);
+    }
+  }
+  console.log("\n  Full report: npm run fit -- --report markdown");
+}
+
 function main() {
   const { values } = parseArgs({
     options: {
@@ -126,6 +151,8 @@ function main() {
       limit: { type: "string" },
       json: { type: "boolean" },
       accuracy: { type: "boolean" },
+      coverage: { type: "boolean" },
+      report: { type: "string" },
       "list-devices": { type: "boolean" },
       help: { type: "boolean" },
     },
@@ -161,6 +188,20 @@ function main() {
   const result = fit(hardware, preferences, numeric(values.limit) ?? 10, measurements, {
     calibration,
   });
+
+  if (values.report) {
+    const format = values.report.toLowerCase();
+    if (format !== "json" && format !== "markdown") {
+      console.error("error: --report expects json or markdown");
+      process.exit(1);
+    }
+    if (format === "json") {
+      console.log(JSON.stringify(coverageReport(calibration, measurements), null, 2));
+    } else {
+      process.stdout.write(reportMarkdown(calibration, measurements));
+    }
+    return;
+  }
 
   if (values.json) {
     console.log(JSON.stringify(result, null, 2));
@@ -210,6 +251,7 @@ function main() {
     }
   }
 
+  if (values.coverage) printCoverage(coverageReport(calibration, measurements));
   if (values.accuracy) printAccuracy(calibration);
 
   console.log(`\nExcluded: ${result.excludedCount}`);

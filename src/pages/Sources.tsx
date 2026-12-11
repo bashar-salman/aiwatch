@@ -7,6 +7,7 @@ import { useStoredState } from "../lib/storage";
 import { fmtCompact, fmtRelative } from "../lib/format";
 import { Icon } from "../components/Icon";
 import { DataStatusPanel } from "../components/DataStatusPanel";
+import { CoveragePanel } from "../components/CoveragePanel";
 import { SnapshotPanel } from "../components/SnapshotPanel";
 import { Badge, PageHeader, SectionHeading } from "../components/ui";
 
@@ -102,6 +103,7 @@ export function Sources() {
 
       <SnapshotPanel />
       <DataStatusPanel />
+      <CoveragePanel />
 
       <section className="section sources-live">
         <div className="home-split">

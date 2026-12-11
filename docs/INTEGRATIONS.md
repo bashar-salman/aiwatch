@@ -16,6 +16,7 @@ The Model Context Protocol server speaks JSON-RPC 2.0 over stdio and offers:
 | `latest_alerts` | Read published models, stories, releases, security advisories and measurements |
 | `list_measurements` | List reviewed community measurements by model or device |
 | `fit_accuracy` | Report measured-vs-modelled error and runtime calibration factors |
+| `measurement_coverage` | Coverage by configuration, highest-impact gaps and the accuracy summary (JSON or Markdown) |
 | `data_status` | Report snapshot freshness, counts and per-source health |
 | `list_devices` | List hardware preset and GPU/CPU ids for `fit_hardware` |
 
@@ -63,6 +64,7 @@ Any MCP client that supports stdio works. Point it at
 {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"latest_alerts","arguments":{"kind":"security","limit":10}}}
 {"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"list_measurements","arguments":{"modelSlug":"qwen-qwen3-8b"}}}
 {"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"fit_accuracy","arguments":{"runtime":"vllm"}}}
+{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"measurement_coverage","arguments":{"format":"markdown","limit":10}}}
 ```
 
 The tools return text content containing JSON. `fit_hardware` accepts either a
@@ -82,6 +84,11 @@ the per-configuration slices. `fit_hardware` also includes the compact
 `accuracy` summary so an agent can state how trustworthy the estimates are
 without a second call.
 
+`measurement_coverage` adds the coverage view: how many recommended
+configurations are measured, calibrated or have no data, the highest-impact
+gaps with a run command, and the accuracy summary. Pass `format: "markdown"`
+to get a report ready to paste into a pull request.
+
 ## CLI
 
 The CLI reuses the real fit engine through esbuild, so its output matches the
@@ -93,6 +100,9 @@ npm run fit -- --ram 64 --vram 24 --task reasoning --context 32768
 npm run fit -- --list-devices
 npm run fit -- --json --device p_rtx3060 > fit.json
 npm run fit -- --device nv_4090 --task coding --accuracy
+npm run fit -- --coverage            # coverage and biggest gaps
+npm run fit -- --report markdown     # portable accuracy+coverage report
+npm run fit -- --report json > report.json
 ```
 
 Useful flags:
@@ -108,6 +118,8 @@ Useful flags:
 | `--max-download <gb>`, `--runtime <id>` | Download cap and runtime |
 | `--limit <n>`, `--json` | Result size and machine-readable output |
 | `--accuracy` | Print measured-vs-modelled error and runtime factors |
+| `--coverage` | Print coverage counts and the highest-impact gaps |
+| `--report <json\|markdown>` | Print only the accuracy+coverage report |
 
 Example:
 

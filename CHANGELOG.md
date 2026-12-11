@@ -88,6 +88,15 @@ All notable changes to AIWatch are documented here. The format follows
   page is eager and layout shifts are reduced (CLS 0.31 → under 0.01).
 - Four accessibility findings: heading order in event cards and accessible
   names for the brand, search shortcut, alert count and language switch.
+- Measurement coverage dashboard on the Sources page: measured, calibrated and
+  no-data configurations, ranked by impact, with a copyable run command and
+  JSON/Markdown export.
+- Atomic bulk import for reviewed measurements (`npm run data:import`) with
+  schema, duplicate and conflict checks; one invalid entry rejects the batch.
+- `--coverage` and `--report json|markdown` in the CLI, and a
+  `measurement_coverage` MCP tool.
+- Seed measurements expanded from 9 to 25 configurations; mean absolute error
+  moves from 84.4% to 33.9% and runtime factors now differ per runtime.
 
 ## [1.1.0] - 2026-12-08
 

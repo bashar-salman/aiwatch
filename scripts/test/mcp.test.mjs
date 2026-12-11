@@ -17,6 +17,8 @@ const engine = {
   }),
   listMeasurements: (measurements, options) => ({ measurements, options }),
   calibrationSummary: (report, options) => ({ report, options }),
+  coverageReport: (report, measurements, options) => ({ report, measurements, options }),
+  reportMarkdown: () => "coverage 1",
   riskFor: (slug) => ({ slug, level: "low", findings: [], safeFormats: true }),
 };
 
@@ -114,6 +116,7 @@ test("tools/list returns unique tool names", () => {
   assert.ok(names.includes("latest_alerts"));
   assert.ok(names.includes("list_measurements"));
   assert.ok(names.includes("fit_accuracy"));
+  assert.ok(names.includes("measurement_coverage"));
 });
 
 test("notifications are not answered and unknown methods fail", () => {
@@ -164,6 +167,22 @@ test("fit_accuracy returns the accuracy report with filters", () => {
   assert.equal(result.report.summary.meanErrorPct, 4.2);
   assert.equal(result.options.runtime, "ollama");
   assert.equal(result.options.limit, 10);
+});
+
+test("measurement_coverage returns JSON or Markdown", () => {
+  const json = call("tools/call", {
+    name: "measurement_coverage",
+    arguments: { limit: 5 },
+  });
+  const decoded = JSON.parse(json.result.content[0].text);
+  assert.equal(decoded.options.limit, 5);
+  assert.equal(decoded.measurements.length, 1);
+
+  const markdown = call("tools/call", {
+    name: "measurement_coverage",
+    arguments: { format: "markdown", limit: 2 },
+  });
+  assert.equal(markdown.result.content[0].text, "coverage 1");
 });
 
 test("list_measurements returns reviewed reports with filters", () => {

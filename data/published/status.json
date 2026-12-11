@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T01:09:19.102Z",
+  "generatedAt": "2026-12-11T04:04:29.086Z",
   "sources": [
     {
       "id": "huggingface",
       "name": "Hugging Face",
       "url": "https://huggingface.co/models",
       "ok": true,
-      "count": 39,
-      "fetchedAt": "2026-12-11T01:09:18.845Z",
-      "durationMs": 326,
+      "count": 38,
+      "fetchedAt": "2026-12-11T04:04:27.824Z",
+      "durationMs": 328,
       "confidence": "A"
     },
     {
@@ -18,28 +18,27 @@
       "url": "https://news.ycombinator.com/",
       "ok": true,
       "count": 3,
-      "fetchedAt": "2026-12-11T01:09:19.004Z",
-      "durationMs": 422,
+      "fetchedAt": "2026-12-11T04:04:28.621Z",
+      "durationMs": 1071,
       "confidence": "B"
     },
     {
       "id": "github-advisories",
       "name": "GitHub Advisories",
       "url": "https://github.com/advisories",
-      "ok": false,
+      "ok": true,
       "count": 14,
-      "fetchedAt": "2026-12-11T01:09:19.102Z",
-      "durationMs": 492,
-      "confidence": "A",
-      "error": "HTTP 403"
+      "fetchedAt": "2026-12-11T04:04:29.086Z",
+      "durationMs": 1487,
+      "confidence": "A"
     },
     {
       "id": "community-measurements",
       "name": "Community measurements",
       "url": "https://github.com/bashar-salman/aiwatch/issues/new",
       "ok": true,
-      "count": 9,
-      "fetchedAt": "2026-12-11T01:09:19.102Z",
+      "count": 25,
+      "fetchedAt": "2026-12-11T04:04:29.086Z",
       "durationMs": 0,
       "confidence": "B"
     },
@@ -47,67 +46,61 @@
       "id": "github:ggml-org/llama.cpp",
       "name": "GitHub · llama.cpp",
       "url": "https://github.com/ggml-org/llama.cpp/releases",
-      "ok": false,
+      "ok": true,
       "count": 4,
-      "fetchedAt": "2026-12-11T01:09:18.827Z",
-      "durationMs": 248,
-      "confidence": "A",
-      "error": "HTTP 403"
+      "fetchedAt": "2026-12-11T04:04:28.080Z",
+      "durationMs": 529,
+      "confidence": "A"
     },
     {
       "id": "github:huggingface/transformers",
       "name": "GitHub · Transformers",
       "url": "https://github.com/huggingface/transformers/releases",
-      "ok": false,
+      "ok": true,
       "count": 4,
-      "fetchedAt": "2026-12-11T01:09:18.809Z",
-      "durationMs": 225,
-      "confidence": "A",
-      "error": "HTTP 403"
+      "fetchedAt": "2026-12-11T04:04:27.989Z",
+      "durationMs": 421,
+      "confidence": "A"
     },
     {
       "id": "github:NVIDIA/garak",
       "name": "GitHub · Garak",
       "url": "https://github.com/NVIDIA/garak/releases",
-      "ok": false,
+      "ok": true,
       "count": 1,
-      "fetchedAt": "2026-12-11T01:09:18.822Z",
-      "durationMs": 237,
-      "confidence": "A",
-      "error": "HTTP 403"
+      "fetchedAt": "2026-12-11T04:04:28.076Z",
+      "durationMs": 520,
+      "confidence": "A"
     },
     {
       "id": "github:ollama/ollama",
       "name": "GitHub · Ollama",
       "url": "https://github.com/ollama/ollama/releases",
-      "ok": false,
+      "ok": true,
       "count": 4,
-      "fetchedAt": "2026-12-11T01:09:18.825Z",
-      "durationMs": 243,
-      "confidence": "A",
-      "error": "HTTP 403"
+      "fetchedAt": "2026-12-11T04:04:28.002Z",
+      "durationMs": 449,
+      "confidence": "A"
     },
     {
       "id": "github:promptfoo/promptfoo",
       "name": "GitHub · promptfoo",
       "url": "https://github.com/promptfoo/promptfoo/releases",
-      "ok": false,
+      "ok": true,
       "count": 3,
-      "fetchedAt": "2026-12-11T01:09:18.778Z",
-      "durationMs": 191,
-      "confidence": "A",
-      "error": "HTTP 403"
+      "fetchedAt": "2026-12-11T04:04:28.063Z",
+      "durationMs": 503,
+      "confidence": "A"
     },
     {
       "id": "github:vllm-project/vllm",
       "name": "GitHub · vLLM",
       "url": "https://github.com/vllm-project/vllm/releases",
-      "ok": false,
+      "ok": true,
       "count": 2,
-      "fetchedAt": "2026-12-11T01:09:18.818Z",
-      "durationMs": 237,
-      "confidence": "A",
-      "error": "HTTP 403"
+      "fetchedAt": "2026-12-11T04:04:28.130Z",
+      "durationMs": 572,
+      "confidence": "A"
     }
   ],
   "freshness": {

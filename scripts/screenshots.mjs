@@ -56,6 +56,7 @@ const routes = [
   { path: "/fit", name: "fit" },
   { path: "/compare?ids=qwen-qwen3-32b,meta-llama-3-3-70b", name: "compare" },
   { path: "/alerts", name: "alerts" },
+  { path: "/sources", name: "coverage", scrollTo: ".coverage-card" },
 ];
 
 let browser;
@@ -70,11 +71,15 @@ try {
       colorScheme: "dark",
       reducedMotion: "reduce",
     });
-    for (const { path: route, name } of pages) {
+    for (const { path: route, name, scrollTo } of pages) {
       const page = await context.newPage();
       await page.goto(`${BASE}/#${route}`, { waitUntil: "networkidle" });
       await page.locator("main h1").first().waitFor({ timeout: 20_000 });
       await page.evaluate("document.fonts.ready");
+      if (scrollTo) {
+        await page.locator(scrollTo).first().scrollIntoViewIfNeeded();
+        await page.mouse.wheel(0, -96);
+      }
       await page.waitForTimeout(400);
       const file = path.join(OUT, `${name}.png`);
       await page.screenshot({ path: file });

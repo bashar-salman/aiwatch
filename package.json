@@ -54,7 +54,8 @@
     "desktop:dev": "tauri dev",
     "desktop:build": "tauri build --bundles msi,nsis",
     "desktop:test": "node scripts/test-desktop.mjs",
-    "lighthouse": "lhci autorun"
+    "lighthouse": "lhci autorun",
+    "data:import": "node scripts/data/import-measurements.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

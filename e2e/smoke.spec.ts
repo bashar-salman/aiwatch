@@ -99,6 +99,10 @@ test.describe("AIWatch smoke", () => {
     await page.goto("/#/sources");
     await expect(page.getByText("Published data", { exact: true })).toBeVisible();
     await expect(page.getByText("Live pipeline", { exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "How much of the fit is measured" }),
+    ).toBeVisible();
+    await expect(page.getByText("Needs a measurement (highest impact first)")).toBeVisible();
 
     await page.goto("/#/alerts");
     const security = page.getByRole("button", { name: /Security/ });

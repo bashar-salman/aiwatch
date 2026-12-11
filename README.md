@@ -82,6 +82,8 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 - **MCP server** for agents and editors: model search, hardware fit, risk findings, alerts, community measurements and data health over stdio.
 - **Measured fit** — reviewed community reports replace the modelled speed when model, quantization, runtime, device and OS match; every result is badged **Measured** or **Modelled**.
 - **Accuracy loop** — measured-vs-modelled error is published with a confidence level, and runtime factors are auto-calibrated inside a safe 0.75–1.25 band. Measured values are never scaled.
+- **Coverage dashboard** — every configuration the engine recommends is marked measured, calibrated or no-data, with the highest-impact gaps, a copyable run command and JSON/Markdown export.
+- **Bulk import** — reviewed measurements merge atomically from one JSON file; one invalid entry rejects the whole batch.
 - **CLI** for hardware-fit queries with text or JSON output.
 - **RSS and Atom feeds** generated from the published alerts on every build.
 - Broader AI supply-chain advisory coverage across runtimes, training libraries, tokenizers, model formats and agent frameworks.
@@ -99,6 +101,10 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 | Compare models | Arabic RTL |
 | --- | --- |
 | ![Compare](docs/screenshots/compare.png) | ![Arabic home](docs/screenshots/home-ar.png) |
+
+| Measurement coverage |
+| --- |
+| ![Coverage dashboard](docs/screenshots/coverage.png) |
 
 Generate them again with `npm run build && npm run screenshots`.
 
@@ -157,6 +163,7 @@ npm test              # Vitest unit and component tests
 npm run test:coverage # coverage for core logic (70%+ thresholds)
 npm run data:test     # offline data pipeline tests
 npm run data:validate # published JSON schemas and cross-checks
+npm run data:import   # merge a reviewed measurement batch atomically
 npm run desktop:test  # Tauri config, icons and version invariants
 npm run e2e           # Playwright smoke and axe checks
 npm run check:bundle  # first-paint bundle budget
@@ -498,6 +505,8 @@ AIWatch تطبيق ثنائي اللغة (عربي/إنجليزي، بدعم ك�
 - **خادم MCP** للوكلاء والمحررات: بحث النماذج، وملاءمة العتاد، والمخاطر، والتنبيهات، والقياسات المجتمعية، وحالة البيانات عبر stdio.
 - **ملاءمة مقيسة** — تقارير مجتمعية مُراجعة تحل محل السرعة المنمذجة عند تطابق النموذج والتكميم وبيئة التشغيل والجهاز ونظام التشغيل، مع شارة **مقيس** أو **منمذج** على كل نتيجة.
 - **حلقة دقة** — يُنشر الخطأ بين المقيس والمنمذج مع مستوى ثقة، وتُعاير معاملات بيئات التشغيل تلقائياً ضمن نطاق آمن 0.75–1.25. لا يُعاير القياس أبداً.
+- **لوحة تغطية** — كل تكوين يوصي به المحرك موسوم مقيساً أو معايراً أو بلا بيانات، مع أعلى الفجوات أثراً وأمر تشغيل جاهز للنسخ وتصدير JSON/Markdown.
+- **استيراد دفعي** — دمج القياسات المُراجعة من ملف JSON واحد بشكل ذرّي؛ إدخال واحد غير صالح يرفض الدفعة كاملة.
 - **أداة CLI** لاستعلامات ملاءمة العتاد بإخراج نصي أو JSON.
 - **تغذيتا RSS وAtom** مولّدتان من التنبيهات المنشورة عند كل بناء.
 - تغطية أوسع لتنبيهات سلسلة توريد الذكاء الاصطناعي: بيئات التشغيل ومكتبات التدريب والمكمّمات وصيغ النماذج وأطر الوكلاء.
