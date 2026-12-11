@@ -79,6 +79,8 @@ export function Models() {
         actions={<span className="sample-pill">{t("common.sampleData")}</span>}
       />
 
+      <h2 className="sr-only">{t("nav.models")}</h2>
+
       <ModelsTabs active="registry" />
 
       <div className="filter-panel card">

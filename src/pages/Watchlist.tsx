@@ -80,6 +80,8 @@ export function Watchlist() {
         }
       />
 
+      <h2 className="sr-only">{t("nav.watchlist")}</h2>
+
       {watchlist.length === 0 ? (
         <div className="empty-state card">
           <Icon name="star" size={34} />

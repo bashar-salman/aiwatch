@@ -91,7 +91,9 @@ export function Header() {
               title={t("common.search")}
             >
               <Icon name="search" size={19} />
-              <kbd className="search-kbd">{t("search.shortcut")}</kbd>
+              <kbd className="search-kbd" aria-hidden="true">
+                {t("search.shortcut")}
+              </kbd>
             </button>
 
             <button

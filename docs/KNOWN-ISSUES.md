@@ -23,12 +23,9 @@ limitations, not defects, and each one names the workaround or the next step.
 
 ## Accessibility
 
-- **Lighthouse heading order is 98, not 100, on five pages** (`/models`,
-  `/alerts`, `/compare`, `/sources`, `/watchlist`). Card titles are `h3` under a
-  page `h1`, so the audit reports a skipped level. This is a Lighthouse best
-  practice, not a WCAG failure: axe reports no serious or critical violation on
-  any route in English or Arabic. The fix is a semantic refactor of card
-  headings, deferred to avoid a late visual change.
+- **Inner-route Lighthouse performance is 79–95**, measured without throttling
+  in the release gate. The asserted budget is the landing page (100).
+  Accessibility is 100 on every route.
 
 ## Data and accuracy
 

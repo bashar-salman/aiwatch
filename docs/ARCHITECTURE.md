@@ -169,6 +169,9 @@ See [INTEGRATIONS.md](INTEGRATIONS.md) for client setup and examples.
   user database.
 - **Minimal Tauri capabilities**: `core:default` and `opener:default` only. The
   desktop shell adds no commands and no network calls.
+- **Content Security Policy**: the desktop shell sets a strict CSP
+  (`default-src 'self'`, `script-src 'self'`, `form-action 'none'`, no inline
+  scripts) and allows only the three public read endpoints plus Tauri IPC.
 - **Keyless public reads**; no user API keys are stored.
 - **Validated data**: every published record is checked against JSON Schema
   2020-12 and cross-document invariants before commit.

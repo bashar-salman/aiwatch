@@ -2,7 +2,7 @@
   "name": "aiwatch",
   "private": true,
   "version": "2.0.0",
-  "description": "AIWatch — change intelligence and local hardware fit for the AI ecosystem.",
+  "description": "AIWatch \u2014 change intelligence and local hardware fit for the AI ecosystem.",
   "author": {
     "name": "Bashar Salman",
     "email": "bashar.a.salman@outlook.com",
@@ -37,7 +37,7 @@
     "e2e": "playwright test",
     "e2e:install": "playwright install chromium",
     "check:bundle": "node scripts/check-bundle.mjs",
-    "verify": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run data:test && npm run data:validate && npm run release:audit && npm run desktop:test && npm run build && npm run check:bundle",
+    "verify": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run data:test && npm run data:validate && npm run release:audit && npm run security:audit && npm run desktop:test && npm run build && npm run check:bundle",
     "docs": "bash scripts/build-docs.sh",
     "screenshots": "node scripts/screenshots.mjs",
     "feeds": "node scripts/feeds.mjs",
@@ -59,7 +59,9 @@
     "data:review": "node scripts/data/review-measurements.mjs",
     "release:audit": "node scripts/release/audit-licenses.mjs",
     "release:sbom": "node scripts/release/sbom.mjs",
-    "release:checksums": "node scripts/release/checksums.mjs"
+    "release:checksums": "node scripts/release/checksums.mjs",
+    "security:audit": "npm audit --omit=dev --audit-level=high",
+    "data:health": "node scripts/data/health.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -68,7 +70,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.10.1",
     "@eslint/js": "^9.39.5",
-    "@lhci/cli": "^0.14.0",
+    "@lhci/cli": "^0.17.0",
     "@playwright/test": "^1.65.2",
     "@tauri-apps/cli": "^2.13.0",
     "@testing-library/dom": "^10.4.2",
@@ -78,7 +80,7 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^5.2.0",
-    "@vitest/coverage-v8": "4.1.11",
+    "@vitest/coverage-v8": "^4.1.12",
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
     "eslint": "^9.39.5",
@@ -90,6 +92,6 @@
     "typescript": "^5.6.3",
     "typescript-eslint": "^8.75.0",
     "vite": "^7.3.8",
-    "vitest": "4.1.11"
+    "vitest": "^4.1.12"
   }
 }

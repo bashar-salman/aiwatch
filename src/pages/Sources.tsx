@@ -101,6 +101,8 @@ export function Sources() {
         actions={<Badge tone="blue">{t("sources.count", { n: all.length })}</Badge>}
       />
 
+      <h2 className="sr-only">{t("nav.sources")}</h2>
+
       <SnapshotPanel />
       <DataStatusPanel />
       <CoveragePanel />

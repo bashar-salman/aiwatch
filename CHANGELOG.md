@@ -23,6 +23,20 @@ reporting and an in-app contribution flow. See the sections below.
   explicit pause control. Memory, speed, verdict and calibration state come
   from the published snapshot and are localised in English and Arabic.
 
+### Security and reliability
+
+- Strict Content Security Policy in the Tauri shell: `default-src 'self'`,
+  `script-src 'self'`, `form-action 'none'`, with only the public read
+  endpoints and Tauri IPC allowed.
+- `npm run security:audit` fails on high-severity production advisories and
+  runs in `verify`; `@lhci/cli` and Vitest were upgraded, clearing all 24 npm
+  advisories (2 test-only moderates included).
+- The scheduled data workflow now reports degraded sources with a failing
+  `npm run data:health` step after committing the snapshot, so a silent GitHub
+  rate limit becomes visible.
+- Lighthouse accessibility is 100 on every route after adding section headings
+  and hiding the keyboard shortcut from the search button's accessible name.
+
 ### Docs and cleanup
 
 - User guides (English and Arabic) updated for 2.0.0: live spotlight, measured

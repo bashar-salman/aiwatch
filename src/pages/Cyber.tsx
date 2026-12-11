@@ -101,6 +101,8 @@ export function Cyber() {
         actions={<Badge tone="green">{t("cyber.count", { n: securityEntries.length })}</Badge>}
       />
 
+      <h2 className="sr-only">{t("nav.models")}</h2>
+
       <ModelsTabs active="cyber" />
 
       <section className="section">

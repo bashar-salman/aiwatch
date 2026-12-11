@@ -26,6 +26,11 @@ assert.equal(cargoVersion, pkg.version, "Cargo.toml version must match package.j
 assert.equal(conf.productName, "AIWatch");
 assert.match(conf.identifier, /^[a-z0-9]+(\.[a-z0-9]+)+$/, "identifier must be reverse-DNS");
 assert.equal(conf.build.frontendDist, "../dist", "desktop shell must load the web build");
+const csp = conf.app.security?.csp;
+assert.ok(typeof csp === "string" && csp.length > 0, "desktop shell must set a CSP");
+assert.match(csp, /default-src 'self'/, "CSP must default to self");
+assert.match(csp, /script-src 'self'/, "CSP must not allow inline scripts");
+assert.match(csp, /form-action 'none'/, "CSP must block form submissions");
 assert.equal(conf.bundle.active, true);
 assert.deepEqual(
   [...conf.bundle.targets].sort(),

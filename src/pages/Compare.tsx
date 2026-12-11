@@ -216,6 +216,8 @@ export function Compare() {
         }
       />
 
+      <h2 className="sr-only">{t("nav.compare")}</h2>
+
       {shareMsg && <div className="toast-inline">{shareMsg}</div>}
 
       <div className="compare-picker card">

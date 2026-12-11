@@ -62,3 +62,7 @@ jobs:
           git add data/published
           git commit -m "data: refresh published snapshot"
           git push
+
+      - name: Report degraded sources
+        if: always()
+        run: npm run data:health

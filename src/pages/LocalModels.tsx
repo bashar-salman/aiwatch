@@ -109,6 +109,8 @@ export function LocalModels() {
         actions={<Badge tone="green">{t("local.count", { n: localModels.length })}</Badge>}
       />
 
+      <h2 className="sr-only">{t("nav.models")}</h2>
+
       <ModelsTabs active="local" />
 
       <div className="model-stat-strip">

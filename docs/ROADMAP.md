@@ -273,6 +273,19 @@ Status: prepared locally; publication pending a repository remote
       the published assets. Blocked: this checkout has no `origin` remote and
       no GitHub credentials; see `docs/RELEASING.md`.
 
+## Phase 15 — Pre-release hardening
+
+Status: complete
+
+- [x] Strict CSP in the Tauri shell, enforced by `desktop:test`.
+- [x] `npm run security:audit` (production dependencies) in `verify` and CI;
+      upgraded `@lhci/cli` and Vitest to clear every npm advisory.
+- [x] Scheduled data refresh now fails visibly when a source degrades, after
+      the snapshot is committed (`npm run data:health`).
+- [x] Lighthouse accessibility is 100 on all 14 routes: section headings added
+      for card grids and the search shortcut removed from the accessible name.
+- [x] Docs, release notes and checksums regenerated to match the shipped build.
+
 ## Success metrics
 
 | Metric | Target |

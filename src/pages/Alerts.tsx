@@ -80,6 +80,8 @@ export function Alerts() {
         }
       />
 
+      <h2 className="sr-only">{t("nav.alerts")}</h2>
+
       <SnapshotPanel />
 
       <section className="section">

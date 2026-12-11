@@ -93,6 +93,8 @@ export function QuantizedModels() {
         actions={<Badge tone="violet">{t("quant.count", { n: rows.length })}</Badge>}
       />
 
+      <h2 className="sr-only">{t("nav.models")}</h2>
+
       <ModelsTabs active="quantized" />
 
       <div className="model-stat-strip">
