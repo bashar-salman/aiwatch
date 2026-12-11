@@ -8,7 +8,7 @@ export const SERVER_INFO = { name: "aiwatch", version: "1.1.0" };
 export const PROTOCOL_VERSION = "2024-11-05";
 
 const TASK_ENUM = ["chat", "coding", "rag", "agents", "reasoning", "multilingual", "vision"];
-const KIND_ENUM = ["model", "story", "release", "security"];
+const KIND_ENUM = ["model", "story", "release", "security", "measurement"];
 
 export const TOOLS = [
   {
@@ -87,6 +87,23 @@ export const TOOLS = [
     },
   },
   {
+    name: "list_measurements",
+    description:
+      "List reviewed community hardware measurements (tokens/sec, TTFT) and their confidence, optionally filtered by model or device.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        modelSlug: { type: "string", description: "Model slug, for example qwen-qwen3-8b." },
+        device: {
+          type: "string",
+          description: "GPU id or part of the GPU name, for example nv_4090.",
+        },
+        limit: { type: "integer", minimum: 1, maximum: 200, default: 50 },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
     name: "data_status",
     description: "Report snapshot freshness, record counts and per-source health.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
@@ -152,7 +169,7 @@ function dataStatus(data) {
   };
 }
 
-function callTool(id, params, { engine, data }) {
+function callTool(id, params, { engine, data, measurements = [] }) {
   const name = params?.name;
   const args = params?.arguments && typeof params.arguments === "object" ? params.arguments : {};
   try {
@@ -179,8 +196,22 @@ function callTool(id, params, { engine, data }) {
           maxDownloadGb: numberOrUndefined(args.maxDownloadGb),
           runtime: args.runtime,
         });
-        return ok(id, text(engine.fit(hardware, preferences, numberOrUndefined(args.limit))));
+        return ok(
+          id,
+          text(engine.fit(hardware, preferences, numberOrUndefined(args.limit), measurements)),
+        );
       }
+      case "list_measurements":
+        return ok(
+          id,
+          text(
+            engine.listMeasurements(measurements, {
+              modelSlug: args.modelSlug,
+              device: args.device,
+              limit: numberOrUndefined(args.limit),
+            }),
+          ),
+        );
       case "model_risk":
         if (!args.slug) throw new Error("slug is required");
         return ok(id, text(engine.riskFor(args.slug)));

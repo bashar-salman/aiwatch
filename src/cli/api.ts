@@ -3,7 +3,13 @@ import { deviceById, devices, hardwarePresets } from "../data/hardware";
 import { artifactsFor } from "../lib/artifacts";
 import { assessModelRisk } from "../lib/modelRisk";
 import { defaultHardware, defaultPreferences, runFit } from "../lib/fit";
-import type { FitPreferences, HardwareInput, Openness, Task } from "../data/types";
+import type {
+  FitPreferences,
+  HardwareInput,
+  HardwareMeasurement,
+  Openness,
+  Task,
+} from "../data/types";
 
 /*
  * Shared read-only API for the CLI and the MCP server. It reuses the same
@@ -198,14 +204,20 @@ export function buildPreferences(overrides: PreferenceOverrides = {}): FitPrefer
   };
 }
 
-export function fit(hardware: HardwareInput, preferences: FitPreferences, limit = 10) {
-  const result = runFit(hardware, preferences);
+export function fit(
+  hardware: HardwareInput,
+  preferences: FitPreferences,
+  limit = 10,
+  measurements: HardwareMeasurement[] = [],
+) {
+  const result = runFit(hardware, preferences, measurements);
   const count = Math.min(Math.max(limit, 1), 25);
   return {
     generatedAt: result.generatedAt,
     methodologyVersion: result.methodologyVersion,
     hardware,
     preferences,
+    measurementCoverage: result.measurementCoverage,
     recommendations: result.recommendations.slice(0, count).map((item) => ({
       slug: item.model.slug,
       name: item.model.name,
@@ -228,6 +240,8 @@ export function fit(hardware: HardwareInput, preferences: FitPreferences, limit 
         high: item.speed.high,
         ttftMs: item.speed.ttftMs,
         confidence: item.speed.confidence,
+        mode: item.speed.mode,
+        measurement: item.speed.measurement ?? null,
       },
       quality: item.quality,
       utility: item.utility,
@@ -241,6 +255,38 @@ export function fit(hardware: HardwareInput, preferences: FitPreferences, limit 
       vars: item.vars,
     })),
   };
+}
+
+export function listMeasurements(
+  measurements: HardwareMeasurement[],
+  options: { modelSlug?: string; device?: string; limit?: number } = {},
+) {
+  const limit = Math.min(Math.max(options.limit ?? 50, 1), 200);
+  return measurements
+    .filter((item) => !options.modelSlug || item.modelSlug === options.modelSlug)
+    .filter(
+      (item) =>
+        !options.device ||
+        item.deviceId === options.device ||
+        item.gpu.toLowerCase().includes(options.device.toLowerCase()),
+    )
+    .slice(0, limit)
+    .map((item) => ({
+      id: item.id,
+      modelSlug: item.modelSlug,
+      device: item.gpu,
+      os: item.os,
+      runtime: item.runtime,
+      quant: item.quant,
+      contextTokens: item.contextTokens,
+      tokensPerSec: item.tokensPerSec,
+      ttftMs: item.ttftMs ?? null,
+      verified: item.verified,
+      confidence: item.confidence,
+      submittedAt: item.submittedAt,
+      sourceUrl: item.sourceUrl,
+      sourceName: item.sourceName,
+    }));
 }
 
 export function riskFor(slug: string) {

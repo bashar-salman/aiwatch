@@ -3476,6 +3476,22 @@ input[type="range"] {
   font-size: 0.75rem;
 }
 
+.rec-measured a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.rec-measured a:hover {
+  text-decoration: underline;
+}
+
+.measurement-coverage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
 .rec-keystats {
   display: flex;
   gap: 20px;

@@ -61,6 +61,27 @@ ttft_ms ≈ prefill_tokens_per_second⁻¹ × 1000 + 180 + batch × 40
 - A CPU-only path uses a fixed 60 GB/s baseline.
 - The reported range is `0.72×`, `1.0×` and `1.32×` the mid estimate.
 
+### Community measurements
+
+A reviewed measurement replaces the modelled range when all of these match:
+
+- the model slug;
+- the quantization tag (`Q4_K_M`, `AWQ 4-bit`, …);
+- the runtime (`llamacpp`, `vllm`, `ollama`, …);
+- the device id or a normalized GPU name, plus the operating system;
+- the context length within a factor of two of the requested context.
+
+Several matching reports are aggregated with the median. A verified report
+gets a tight ±8% band and confidence **A**; a community report that has not
+been independently checked gets ±15% and confidence **B**. When no report
+matches, the result keeps the modelled band and is labelled **Modelled** in the
+UI, CLI and MCP output.
+
+Measurements are volunteered through the GitHub benchmark issue form, reviewed
+by a maintainer and committed to `data/measurements/submissions.json`. There is
+no account, upload endpoint or telemetry. Verified status is set only after the
+source has been checked, and the confidence field is derived from it.
+
 ### Quality and ranking
 
 Quality starts from the task benchmark, is adjusted by the quantization delta
@@ -80,13 +101,14 @@ or memory).
 
 | Label | Meaning |
 | --- | --- |
-| **A** | Measured on the same hardware class and runtime |
-| **B** | Calibrated from a catalogued device or a known runtime |
-| **C** | Modelled from memory and bandwidth only |
+| **A** | Verified measurement on matching hardware, quantization and runtime |
+| **B** | Community measurement, or a modelled estimate on catalogued hardware |
+| **C** | Modelled estimate for hardware that is not in the catalog |
 
-The seed engine emits **B** for catalogued hardware and **C** when a GPU is not
-in the catalog. **A** is reserved for community measurements and is not yet
-produced.
+Each recommendation also carries an explicit `measured` or `modelled` mode, so
+a community measurement is never confused with a modelled estimate. The seed
+dataset ships a few clearly labelled example measurements; replace them with
+reviewed reports as they arrive.
 
 ## Security and risk
 
@@ -123,8 +145,10 @@ See [DATA.md](DATA.md) for schemas, retention and the failure policy.
 ## Limitations
 
 - Seed benchmark scores are illustrative until replaced by sourced measurements.
+- The example measurements shipped in the demo dataset are community-grade (B); confidence A appears only after a maintainer verifies a report.
 - CPU and unified-memory throughput are modelled, not measured.
 - The fit engine does not scan the machine; all hardware input is manual.
+- A measurement only applies to the exact model, quantization, runtime, device and operating system, and within a factor of two of its context length.
 - Risk findings are metadata heuristics, not a substitute for scanning files.
 
 Corrections with a primary source are welcome — see

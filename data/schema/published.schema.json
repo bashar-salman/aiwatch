@@ -143,6 +143,62 @@
         "provenance": { "$ref": "#/$defs/provenance" }
       }
     },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "modelSlug",
+        "gpu",
+        "os",
+        "runtime",
+        "quant",
+        "contextTokens",
+        "tokensPerSec",
+        "submittedAt",
+        "sourceUrl",
+        "sourceName",
+        "verified",
+        "confidence"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "modelSlug": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "deviceId": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "gpu": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "os": { "type": "string", "enum": ["linux", "windows", "macos", "android"] },
+        "runtime": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "quant": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "format": {
+          "type": "string",
+          "enum": ["gguf", "safetensors", "mlx", "awq", "gptq", "fp8"]
+        },
+        "contextTokens": { "type": "integer", "minimum": 512, "maximum": 2000000 },
+        "tokensPerSec": { "type": "number", "minimum": 0.1, "maximum": 10000 },
+        "ttftMs": { "type": "number", "minimum": 1, "maximum": 600000 },
+        "memoryUsedGb": { "type": "number", "minimum": 0, "maximum": 10000 },
+        "submittedAt": { "$ref": "#/$defs/isoDate" },
+        "sourceUrl": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "sourceName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "verified": { "type": "boolean" },
+        "confidence": { "type": "string", "enum": ["A", "B"] },
+        "notes": { "type": "string", "maxLength": 600 }
+      }
+    },
+    "measurementsDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "generatedAt", "items"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "generatedAt": { "$ref": "#/$defs/isoDate" },
+        "items": {
+          "type": "array",
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/measurement" }
+        }
+      }
+    },
     "alert": {
       "type": "object",
       "additionalProperties": false,
@@ -159,7 +215,10 @@
       ],
       "properties": {
         "id": { "type": "string", "minLength": 3, "maxLength": 240 },
-        "kind": { "type": "string", "enum": ["model", "release", "news", "security"] },
+        "kind": {
+          "type": "string",
+          "enum": ["model", "release", "news", "security", "measurement"]
+        },
         "title": { "type": "string", "minLength": 1, "maxLength": 400 },
         "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
         "summary": { "type": "string", "maxLength": 600 },
@@ -178,13 +237,14 @@
     "counts": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["alerts", "models", "stories", "releases", "security"],
+      "required": ["alerts", "models", "stories", "releases", "security", "measurements"],
       "properties": {
         "alerts": { "type": "integer", "minimum": 0 },
         "models": { "type": "integer", "minimum": 0 },
         "stories": { "type": "integer", "minimum": 0 },
         "releases": { "type": "integer", "minimum": 0 },
-        "security": { "type": "integer", "minimum": 0 }
+        "security": { "type": "integer", "minimum": 0 },
+        "measurements": { "type": "integer", "minimum": 0 }
       }
     },
     "sourceStatus": {

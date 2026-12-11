@@ -17,6 +17,7 @@ import {
   type Recommendation,
 } from "../lib/fit";
 import { useStoredState } from "../lib/storage";
+import { useSync } from "../lib/sync";
 import { Icon, type IconName } from "../components/Icon";
 import {
   Badge,
@@ -24,6 +25,7 @@ import {
   MemoryBar,
   PageHeader,
   ScoreBar,
+  SpeedModeBadge,
   VerdictBadge,
 } from "../components/ui";
 
@@ -54,6 +56,10 @@ const CONTEXT_PRESETS = [2048, 4096, 8192, 16384, 32768, 65536, 131072];
 export function Fit() {
   const { t, locale } = useI18n();
   const route = useRoute();
+  const { published } = useSync();
+  const measurements = useMemo(() => published?.measurements ?? [], [published]);
+  const measurementsRef = useRef(measurements);
+  measurementsRef.current = measurements;
   const [input, setInputState] = useState<HardwareInput>(() => defaultHardware());
   const [prefs, setPrefsState] = useState<FitPreferences>(() => defaultPreferences());
   const [result, setResult] = useState<FitResult | null>(null);
@@ -98,7 +104,7 @@ export function Fit() {
 
   const runWith = (nextInput: HardwareInput, nextPrefs: FitPreferences) => {
     if (!validate(nextInput, nextPrefs)) return;
-    const next = runFit(nextInput, nextPrefs);
+    const next = runFit(nextInput, nextPrefs, measurements);
     setResult(next);
     setDirty(false);
     requestAnimationFrame(() => {
@@ -141,7 +147,7 @@ export function Fit() {
       if (decoded) {
         setInputState(decoded.input);
         setPrefsState(decoded.preferences);
-        setResult(runFit(decoded.input, decoded.preferences));
+        setResult(runFit(decoded.input, decoded.preferences, measurementsRef.current));
         setDirty(false);
       }
       return;
@@ -151,7 +157,7 @@ export function Fit() {
       const next = hardwareFromPreset(preset);
       if (next) {
         setInputState(next);
-        setResult(runFit(next, prefs));
+        setResult(runFit(next, prefs, measurementsRef.current));
         setDirty(false);
       }
       return;
@@ -160,14 +166,14 @@ export function Fit() {
     if (device) {
       const next = applyDevice(device);
       setInputState(next);
-      setResult(runFit(next, prefs));
+      setResult(runFit(next, prefs, measurementsRef.current));
       setDirty(false);
       return;
     }
     const model = route.query.get("model");
     if (model && modelBySlug(model)) {
       setFocusSlug(model);
-      setResult(runFit(input, prefs));
+      setResult(runFit(input, prefs, measurementsRef.current));
       setDirty(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -925,6 +931,31 @@ export function Fit() {
               </button>
             </div>
 
+            {result.measurementCoverage.measured > 0 && (
+              <p className="inline-note measurement-coverage">
+                <Icon name="chart" size={14} />
+                {t("fit.measurementCoverage", {
+                  measured: result.measurementCoverage.measured,
+                  total: result.measurementCoverage.total,
+                })}
+                <Link to="/about">{t("fit.howMeasurementsWork")}</Link>
+              </p>
+            )}
+
+            {result.measurementCoverage.total > 0 && result.measurementCoverage.measured === 0 && (
+              <p className="inline-note measurement-coverage">
+                <Icon name="info" size={14} />
+                {t("fit.noMeasurements")}{" "}
+                <a
+                  href="https://github.com/bashar-salman/aiwatch/issues/new?template=hardware_benchmark.yml"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  {t("fit.contributeMeasurement")}
+                </a>
+              </p>
+            )}
+
             {result.notes.length > 0 && (
               <div className="notes-list">
                 {result.notes.map((note) => (
@@ -1024,11 +1055,27 @@ function RecommendationCard({
               </Link>
               {requested && <Badge tone="violet">{t("fit.requested")}</Badge>}
               <VerdictBadge verdict={rec.verdict} />
+              <SpeedModeBadge mode={rec.speed.mode} verified={rec.speed.measurement?.verified} />
             </div>
             <span className="rec-sub">
               {rec.artifact.quant} · {rec.artifact.format} · {rec.runtime.name} ·{" "}
               {rec.model.license}
             </span>
+            {rec.speed.measurement && (
+              <span className="rec-sub rec-measured">
+                {t("fit.measuredOn", {
+                  device: rec.speed.measurement.device,
+                  context: rec.speed.measurement.contextTokens,
+                })}{" "}
+                ·{" "}
+                <a href={rec.speed.measurement.sourceUrl} target="_blank" rel="noreferrer noopener">
+                  {rec.speed.measurement.sourceName}
+                </a>
+                {rec.speed.measurement.samples > 1
+                  ? ` · ${t("fit.measurementSamples", { n: rec.speed.measurement.samples })}`
+                  : ""}
+              </span>
+            )}
           </div>
         </div>
         <div className="rec-keystats">

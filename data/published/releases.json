@@ -1,76 +1,76 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T02:15:00.304Z",
+  "generatedAt": "2026-12-11T00:48:58.071Z",
   "items": [
     {
-      "id": "ggml-org/llama.cpp:474532305",
+      "id": "ggml-org/llama.cpp:476962067",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13084",
-      "name": "b13084",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13084",
-      "publishedAt": "2026-12-09T00:56:00.000Z",
-      "summary": "server: notify download progress for router clients (#33835) server: notify download progress for router clients In router mode, a model instance that downloads files while loading (e.g. a draft-mtp model) reported no progress, so from the outside it looks like nothing happens. Relay the download progress and result to the router so clients can display it via /models/sse. Assisted-by: Qwen 4 35b nits --------- Co-authored-by: Xuan Son Nguyen Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XC…",
+      "tag": "b13146",
+      "name": "b13146",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13146",
+      "publishedAt": "2026-12-10T16:20:36.000Z",
+      "summary": "moe-cache : look up and fill the cache within the graph (#33963) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) - Ubuntu x64 (OpenVINO) - Ubuntu x…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13084",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13146",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:474333287",
+      "id": "ggml-org/llama.cpp:476669095",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13083",
-      "name": "b13083",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13083",
-      "publishedAt": "2026-12-08T21:04:54.000Z",
-      "summary": "ggml-alloc: reuse view parents in place (#34030) The view parent branch of ggmlgallocrallocatenode has been dead since the allocator assigns addresses lazily: the ownership check ran on the view itself, which is never allocated, so every view parent was treated as external. Check the ownership on the view source, require a zero view offset (data pointers are still NULL during the reservation, so comparing them was always true) and take the address of the view source, which holds the allocation. An op that reads a reshaped parent is computed in place again without an explicit inplace call. On …",
+      "tag": "b13145",
+      "name": "b13145",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13145",
+      "publishedAt": "2026-12-10T12:54:18.000Z",
+      "summary": "deepseek41: prompt processing optimization (#33578) deepseek41: prompt processing optimization deepseek41 : fix multi-ubatch SWA masking and rollback margin Assisted-by: Antigravity deepseek41: added support for the DSpark model deepseek41: bug fix for the stale KV for DSpark model cont : add llamamodelnlayerswa deepseek41: added note on the effect of batch-splitting --------- Co-authored-by: ggerganov Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ub…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13083",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13145",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:474315060",
+      "id": "ggml-org/llama.cpp:476641401",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13082",
-      "name": "b13082",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13082",
-      "publishedAt": "2026-12-08T20:47:38.000Z",
-      "summary": "metal : optimize F8E4M3 dequantization (#33999) Assisted-by: Antigravity Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) - Ubuntu x64 (OpenVINO) - …",
+      "tag": "b13144",
+      "name": "b13144",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13144",
+      "publishedAt": "2026-12-10T12:31:25.000Z",
+      "summary": "ggml : BF16 for the DSV4 hcpre and hcpost ops (CPU, CUDA) and CUDA REPEAT (#34062) ggml : BF16 for the DSV4 hcpre and hcpost ops (CPU, CUDA) and CUDA REPEAT CUDA : drop the f32 suffix of the templated dsv4 hcpre and hcpost kernels Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA …",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13082",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13144",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:474283325",
+      "id": "ggml-org/llama.cpp:476513408",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13081",
-      "name": "b13081",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13081",
-      "publishedAt": "2026-12-08T20:18:13.000Z",
-      "summary": "metal : support kvrows for F8E4M3 FLASHATTNEXT (#34025) Assisted-by: Antigravity Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) - Ubuntu x64 (Open…",
+      "tag": "b13141",
+      "name": "b13141",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13141",
+      "publishedAt": "2026-12-10T10:40:32.000Z",
+      "summary": "ggml : use a separate host weight copy for each split (#33256) ggml : use a separate host weight copy for each split ggml : address review findings for per-split host weight copies Assisted-by: Gemini 4 Neon ggml : add co-author trailer Co-authored-by: erdincyasar --------- Co-authored-by: erdincyasar Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ub…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13081",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13141",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
         "confidence": "A"
       }
     },
@@ -87,8 +87,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
         "confidence": "A"
       }
     },
@@ -105,8 +105,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
         "confidence": "A"
       }
     },
@@ -123,8 +123,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
         "confidence": "A"
       }
     },
@@ -141,8 +141,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
         "confidence": "A"
       }
     },
@@ -159,8 +159,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
         "confidence": "A"
       }
     },
@@ -177,8 +177,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
         "confidence": "A"
       }
     },
@@ -195,8 +195,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
         "confidence": "A"
       }
     },
@@ -213,8 +213,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
         "confidence": "A"
       }
     },
@@ -231,8 +231,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
         "confidence": "A"
       }
     },
@@ -249,26 +249,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "NVIDIA/garak:468632214",
-      "repo": "NVIDIA/garak",
-      "label": "Garak",
-      "tag": "v0.18.0",
-      "name": "v0.18.0",
-      "url": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-      "publishedAt": "2026-12-04T03:02:04.000Z",
-      "summary": "What's Changed New features Technique & Intent Expansion This expanded feature represents a significant shift in the default probes run against a target, users should evaluate the new default active probes for application to their context. No probes are removed only deactivated allowing explicit activation of previous probes when appropriate. feat(probes): signal when an IntentProbe is skipped for inactive intents by @WatchTree-19 in https://github.com/NVIDIA/garak/pull/1903 feat(cas): extract probe intents into reusable stubs by @patriciapampanelli in https://github.com/NVIDIA/garak/pull/235…",
-      "provenance": {
-        "sourceId": "github:NVIDIA/garak",
-        "sourceName": "GitHub · Garak",
-        "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
         "confidence": "A"
       }
     },
@@ -285,8 +267,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
         "confidence": "A"
       }
     },
@@ -303,8 +285,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/code-scan-action-0.2.3",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
         "confidence": "A"
       }
     },
@@ -321,8 +303,26 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:57.551Z",
+        "verifiedAt": "2026-12-11T00:48:57.551Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "NVIDIA/garak:468632214",
+      "repo": "NVIDIA/garak",
+      "label": "Garak",
+      "tag": "v0.18.0",
+      "name": "v0.18.0",
+      "url": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
+      "publishedAt": "2026-12-04T03:02:04.000Z",
+      "summary": "What's Changed New features Technique & Intent Expansion This expanded feature represents a significant shift in the default probes run against a target, users should evaluate the new default active probes for application to their context. No probes are removed only deactivated allowing explicit activation of previous probes when appropriate. feat(probes): signal when an IntentProbe is skipped for inactive intents by @WatchTree-19 in https://github.com/NVIDIA/garak/pull/1903 feat(cas): extract probe intents into reusable stubs by @patriciapampanelli in https://github.com/NVIDIA/garak/pull/235…",
+      "provenance": {
+        "sourceId": "github:NVIDIA/garak",
+        "sourceName": "GitHub · Garak",
+        "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
+        "fetchedAt": "2026-12-11T00:48:26.439Z",
+        "verifiedAt": "2026-12-11T00:48:26.439Z",
         "confidence": "A"
       }
     }

@@ -5,6 +5,7 @@ Thank you for taking the time to improve AIWatch. This project is maintained by 
 ## Ways to contribute
 
 - **Data corrections** — model specs, licenses, release dates, device bandwidth, benchmark values.
+- **Hardware measurements** — real tokens/sec and TTFT results from your own machine, through the benchmark issue form.
 - **Source suggestions** — a reliable hub, benchmark, publication, repository or hardware reference.
 - **Fit-engine improvements** — memory, speed, quantization or ranking methodology.
 - **Accessibility and translation** — Arabic wording, RTL layout, keyboard and screen-reader support.
@@ -31,6 +32,7 @@ npm run build
 - Do not invent benchmark values. If a value is unknown, leave it out; the UI shows missing data explicitly.
 - Keep units consistent: GB (decimal, 10^9 bytes), GB/s for bandwidth, tokens for context, USD per 1M tokens for price.
 - Mark seed or estimated values as such. The app labels confidence; do not present estimates as measurements.
+- Measurements must come from your own hardware, include the model, quantization, runtime, OS, context and tokens/sec, and link a reproducible method. A maintainer sets `verified` only after checking the source.
 - Use nominative references to model and vendor names. Do not imply endorsement.
 
 ## Code style

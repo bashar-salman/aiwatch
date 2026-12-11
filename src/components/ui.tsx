@@ -224,6 +224,32 @@ export function ConfidenceBadge({ level }: { level: "A" | "B" | "C" }) {
   );
 }
 
+/** Distinguishes a measured result from a modelled estimate. */
+export function SpeedModeBadge({
+  mode,
+  verified,
+}: {
+  mode: "measured" | "modelled";
+  verified?: boolean;
+}) {
+  const { t } = useI18n();
+  if (mode === "measured") {
+    return (
+      <span
+        className={`confidence confidence-${verified ? "A" : "B"}`}
+        title={t(verified ? "fit.speedMeasuredVerifiedHint" : "fit.speedMeasuredCommunityHint")}
+      >
+        {t(verified ? "fit.speedMeasuredVerified" : "fit.speedMeasuredCommunity")}
+      </span>
+    );
+  }
+  return (
+    <span className="confidence confidence-C" title={t("fit.speedModelledHint")}>
+      {t("fit.speedModelled")}
+    </span>
+  );
+}
+
 export function MemoryBar({
   weights,
   kv,

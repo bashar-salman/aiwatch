@@ -84,6 +84,16 @@ async function documents() {
       durationMs: 30,
       confidence: "A",
     },
+    {
+      id: "community-measurements",
+      name: "Community measurements",
+      url: "https://github.com/bashar-salman/aiwatch/issues",
+      ok: true,
+      count: 0,
+      fetchedAt: CTX.fetchedAt,
+      durationMs: 0,
+      confidence: "B",
+    },
   ];
   const counts = {
     alerts: alerts.length,
@@ -91,6 +101,7 @@ async function documents() {
     stories: stories.length,
     releases: releases.length,
     security: security.length,
+    measurements: 0,
   };
   const manifest = buildManifest({
     generatedAt: CTX.fetchedAt,
@@ -111,6 +122,7 @@ async function documents() {
     stories: { schemaVersion: 1, generatedAt: CTX.fetchedAt, items: stories },
     releases: { schemaVersion: 1, generatedAt: CTX.fetchedAt, items: releases },
     security: { schemaVersion: 1, generatedAt: CTX.fetchedAt, items: security },
+    measurements: { schemaVersion: 1, generatedAt: CTX.fetchedAt, items: [] },
     status,
     manifest,
   };
@@ -151,6 +163,7 @@ test("cross validation catches a future generation timestamp", async () => {
     "stories",
     "releases",
     "security",
+    "measurements",
     "status",
     "manifest",
   ]) {

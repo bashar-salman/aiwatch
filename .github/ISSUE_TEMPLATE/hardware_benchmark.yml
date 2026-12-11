@@ -16,6 +16,23 @@ body:
     validations:
       required: true
   - type: input
+    id: model_slug
+    attributes:
+      label: AIWatch model slug (optional)
+      description: The slug from the model page, for example qwen-qwen3-8b.
+      placeholder: "qwen-qwen3-8b"
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - Windows
+        - macOS
+        - Android
+    validations:
+      required: true
+  - type: input
     id: runtime
     attributes:
       label: Runtime and version
@@ -60,6 +77,12 @@ body:
       description: Prompt, warm-up, repetitions, power mode and anything unusual.
     validations:
       required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source URL (optional)
+      description: A link to a public post, log or repo where the result can be checked.
+      placeholder: "https://github.com/…/discussions/…"
   - type: checkboxes
     id: checks
     attributes:

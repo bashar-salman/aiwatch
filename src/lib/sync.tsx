@@ -24,7 +24,7 @@ import { readJSON, useStoredState } from "./storage";
  * this device. Nothing is uploaded and no key is required.
  */
 
-export type AlertKind = "model" | "news" | "release" | "security";
+export type AlertKind = "model" | "news" | "release" | "security" | "measurement";
 
 export interface SnapshotModel {
   id: string;

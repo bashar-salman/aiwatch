@@ -12,6 +12,7 @@ export const DOCUMENTS = [
   "stories",
   "releases",
   "security",
+  "measurements",
   "status",
   "manifest",
 ];
@@ -22,6 +23,7 @@ const SCHEMA_DEFS = {
   stories: "storiesDocument",
   releases: "releasesDocument",
   security: "securityDocument",
+  measurements: "measurementsDocument",
   status: "statusDocument",
   manifest: "manifestDocument",
 };
@@ -128,6 +130,7 @@ export function crossValidate(docs, now = Date.now()) {
     stories: docs.stories.items.length,
     releases: docs.releases.items.length,
     security: docs.security.items.length,
+    measurements: docs.measurements.items.length,
   };
   for (const [key, count] of Object.entries(expectedCounts)) {
     if (docs.manifest.counts[key] !== count) {
@@ -168,6 +171,20 @@ export function crossValidate(docs, now = Date.now()) {
     }
     if (!isIsoDate(alert.publishedAt)) errors.push(`${label}: publishedAt is not ISO`);
     checkProvenance(errors, label, alert.provenance);
+  });
+
+  const measurementIds = new Set();
+  docs.measurements.items.forEach((item, index) => {
+    const label = `measurements[${index}]`;
+    if (measurementIds.has(item.id)) errors.push(`${label}: duplicate id ${item.id}`);
+    measurementIds.add(item.id);
+    if (!isIsoDate(item.submittedAt)) errors.push(`${label}: submittedAt is not ISO`);
+    if (item.verified && item.confidence !== "A") {
+      errors.push(`${label}: verified measurement must use confidence A`);
+    }
+    if (!item.verified && item.confidence === "A") {
+      errors.push(`${label}: unverified measurement cannot use confidence A`);
+    }
   });
 
   return errors;

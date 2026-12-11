@@ -57,6 +57,14 @@ All notable changes to AIWatch are documented here. The format follows
   tokenization, model-format and agent-framework packages, plus an expanded
   relevance filter.
 - Unit tests for the feed generator and the MCP JSON-RPC dispatch.
+- Reviewed community measurements: a schema, a reviewed submissions file, a
+  normalizer, measurement alerts, and a static GitHub issue form.
+- Measured fit: a report replaces the modelled speed when model, quantization,
+  runtime, device, OS and context match, with confidence A for verified reports
+  and B for community reports.
+- A measured/modelled badge in the fit UI, CLI and MCP output, plus a coverage
+  summary and a `list_measurements` MCP tool.
+- Measurement entries in the RSS/Atom feeds and the alerts page.
 
 ## [1.1.0] - 2026-12-08
 

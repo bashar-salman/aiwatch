@@ -1,4 +1,5 @@
 import { bundledAlerts } from "../data/published-fallback";
+import type { HardwareMeasurement } from "../data/types";
 
 /*
  * Client for the static data layer.
@@ -8,7 +9,7 @@ import { bundledAlerts } from "../data/published-fallback";
  * when the network is unavailable. No account, key or telemetry is involved.
  */
 
-export type PublishedAlertKind = "model" | "release" | "news" | "security";
+export type PublishedAlertKind = "model" | "release" | "news" | "security" | "measurement";
 export type Confidence = "A" | "B" | "C";
 
 export interface PublishedProvenance {
@@ -68,12 +69,16 @@ export interface PublishedManifest {
     stories: number;
     releases: number;
     security: number;
+    measurements?: number;
   };
   sources: { id: string; name: string; ok: boolean; count: number }[];
 }
 
+export type PublishedMeasurement = HardwareMeasurement;
+
 export interface PublishedBundle {
   alerts: PublishedAlert[];
+  measurements: PublishedMeasurement[];
   status: PublishedStatusDocument;
   manifest: PublishedManifest;
   mode: "live" | "bundled";
@@ -81,7 +86,7 @@ export interface PublishedBundle {
   loadedAt: string;
 }
 
-const KINDS: PublishedAlertKind[] = ["model", "release", "news", "security"];
+const KINDS: PublishedAlertKind[] = ["model", "release", "news", "security", "measurement"];
 const CONFIDENCES: Confidence[] = ["A", "B", "C"];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -151,7 +156,42 @@ export function parseManifest(value: unknown): PublishedManifest | null {
   for (const key of ["alerts", "models", "stories", "releases", "security"]) {
     if (typeof counts[key] !== "number" || counts[key] < 0) return null;
   }
+  if (counts.measurements !== undefined) {
+    if (typeof counts.measurements !== "number" || counts.measurements < 0) return null;
+  }
   return value as unknown as PublishedManifest;
+}
+
+export function isPublishedMeasurement(value: unknown): value is PublishedMeasurement {
+  if (!isRecord(value)) return false;
+  return (
+    isString(value.id, 3) &&
+    isString(value.modelSlug, 2) &&
+    isString(value.gpu, 2) &&
+    ["linux", "windows", "macos", "android"].includes(value.os as string) &&
+    isString(value.runtime) &&
+    isString(value.quant) &&
+    typeof value.contextTokens === "number" &&
+    value.contextTokens >= 512 &&
+    typeof value.tokensPerSec === "number" &&
+    value.tokensPerSec > 0 &&
+    isIsoDate(value.submittedAt) &&
+    isHttpUrl(value.sourceUrl) &&
+    isString(value.sourceName) &&
+    typeof value.verified === "boolean" &&
+    (value.confidence === "A" || value.confidence === "B") &&
+    (value.ttftMs === undefined || typeof value.ttftMs === "number")
+  );
+}
+
+export function parseMeasurementsDocument(
+  value: unknown,
+): { items: PublishedMeasurement[] } | null {
+  if (!isRecord(value) || value.schemaVersion !== 1 || !isIsoDate(value.generatedAt)) {
+    return null;
+  }
+  if (!Array.isArray(value.items)) return null;
+  return { items: value.items.filter(isPublishedMeasurement) };
 }
 
 export function parseStatus(value: unknown): PublishedStatusDocument | null {
@@ -197,19 +237,23 @@ export async function fetchPublished(
   signal?: AbortSignal,
 ): Promise<PublishedBundle> {
   const root = new URL(baseUrl || "./", window.location.href);
-  const [alertsRaw, manifestRaw, statusRaw] = await Promise.all([
+  const [alertsRaw, manifestRaw, statusRaw, measurementsRaw] = await Promise.all([
     fetchJson(root, "alerts", signal),
     fetchJson(root, "manifest", signal),
     fetchJson(root, "status", signal),
+    // Measurements are additive: an older snapshot without them must still work.
+    fetchJson(root, "measurements", signal).catch(() => null),
   ]);
 
   const alerts = parseAlertsDocument(alertsRaw);
   const manifest = parseManifest(manifestRaw);
   const status = parseStatus(statusRaw);
+  const measurements = measurementsRaw ? parseMeasurementsDocument(measurementsRaw) : { items: [] };
   if (!alerts || !manifest || !status) throw new Error("Published data failed validation");
 
   return {
     alerts: alerts.items,
+    measurements: measurements?.items ?? [],
     manifest,
     status,
     mode: "live",
@@ -246,6 +290,7 @@ export function bundledBundle(loadedAt = new Date().toISOString()): PublishedBun
 
   return {
     alerts,
+    measurements: [],
     status: {
       schemaVersion: 1,
       generatedAt,

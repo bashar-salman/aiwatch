@@ -400,6 +400,7 @@ export const en = {
   "data.stories": "Stories",
   "data.releases": "Releases",
   "data.security": "Advisories",
+  "data.measurements": "Measurements",
 
   // Alerts
   "alerts.title": "Alerts",
@@ -410,6 +411,7 @@ export const en = {
   "alerts.news": "News",
   "alerts.releases": "Tool releases",
   "alerts.security": "Security",
+  "alerts.measurements": "Measurements",
   "alerts.unreadOnly": "Unread only",
   "alerts.markAllRead": "Mark all read",
   "alerts.markRead": "Mark read",
@@ -420,6 +422,7 @@ export const en = {
   "alerts.kindNews": "New story",
   "alerts.kindRelease": "New release",
   "alerts.kindSecurity": "Security advisory",
+  "alerts.kindMeasurement": "New measurement",
   "alerts.kindRising": "Rising model",
   "alerts.from": "from {source}",
   "alerts.newCount": "{n} new",
@@ -534,8 +537,26 @@ export const en = {
   "fit.copyCommand": "Copy command",
   "fit.copiedCommand": "Command copied",
   "fit.confidenceA": "A · measured on the same hardware",
-  "fit.confidenceB": "B · calibrated from similar hardware",
+  "fit.confidenceB": "B · community measurement or calibrated estimate",
   "fit.confidenceC": "C · modeled from memory and bandwidth",
+  "fit.speedMeasuredVerified": "Measured · verified",
+  "fit.speedMeasuredCommunity": "Measured · community",
+  "fit.speedModelled": "Modelled",
+  "fit.speedMeasuredVerifiedHint":
+    "A maintainer checked the source. The speed comes from a report on matching hardware, quantization and runtime.",
+  "fit.speedMeasuredCommunityHint":
+    "A community report on matching hardware, quantization and runtime. The source has not been independently verified.",
+  "fit.speedModelledHint":
+    "Estimate from the memory and bandwidth model because no matching measurement exists yet.",
+  "fit.measuredOn": "Measured on {device} at {context} tokens",
+  "fit.measurementSamples": "{n} reports aggregated",
+  "fit.measurementCoverage":
+    "{measured} of {total} recommendations use community measurements; the rest are modelled.",
+  "fit.howMeasurementsWork": "How measurements work",
+  "fit.contributeMeasurement": "Contribute a measurement",
+  "fit.noMeasurements": "No reviewed measurement matches this machine yet.",
+  "fit.measurementNote":
+    "Speeds marked “Measured” come from reviewed community reports on matching hardware; the rest are modelled.",
   "fit.methodology": "Methodology",
   "fit.disclaimer": "Estimates are ranges, not guarantees. Test before committing.",
   "fit.stepOf": "Step {a} of {b}",
@@ -566,7 +587,7 @@ export const en = {
   "fit.commercialHelp": "Filters out licenses that forbid commercial use.",
   "fit.languageSupport": "Language fit",
   "fit.estimateNote":
-    "All figures are estimates from the memory and bandwidth models in the methodology.",
+    "Modelled figures come from the memory and bandwidth methodology; measured figures come from reviewed community reports.",
   "fit.recommendationReason":
     "{model} scores {score}/100 for {task} on this machine, with {fit} fit and about {speed} tokens/sec.",
   "fit.offloadNote":

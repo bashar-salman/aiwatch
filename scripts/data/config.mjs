@@ -14,6 +14,7 @@ export const RETENTION_DAYS = {
   stories: 30,
   releases: 30,
   security: 90,
+  measurements: 365,
 };
 
 export const MAX_ITEMS = {
@@ -22,6 +23,7 @@ export const MAX_ITEMS = {
   releases: 24,
   security: 30,
   alerts: 200,
+  measurements: 300,
 };
 
 export const HF_URL =

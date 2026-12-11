@@ -4,6 +4,7 @@
  * Run: npm run fit -- --device nv_4090 --task coding
  */
 import { parseArgs } from "node:util";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadTs } from "./run-ts.mjs";
@@ -12,6 +13,18 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const { buildHardware, buildPreferences, fit, listDevices } = await loadTs("src/cli/api.ts", {
   cwd: ROOT,
 });
+
+async function readMeasurements() {
+  try {
+    const text = await readFile(path.join(ROOT, "data", "published", "measurements.json"), "utf8");
+    const doc = JSON.parse(text);
+    return Array.isArray(doc.items) ? doc.items : [];
+  } catch {
+    return [];
+  }
+}
+
+const measurements = await readMeasurements();
 
 const HELP = `AIWatch fit
 
@@ -111,7 +124,7 @@ function main() {
     maxDownloadGb: numeric(values["max-download"]),
     runtime: values.runtime,
   });
-  const result = fit(hardware, preferences, numeric(values.limit) ?? 10);
+  const result = fit(hardware, preferences, numeric(values.limit) ?? 10, measurements);
 
   if (values.json) {
     console.log(JSON.stringify(result, null, 2));
@@ -125,21 +138,35 @@ function main() {
   console.log(
     `Task ${preferences.task} · context ${preferences.contextTokens} · concurrency ${preferences.concurrency} · Q/S ${preferences.qualityVsSpeed}`,
   );
+  console.log(
+    `Measurements: ${result.measurementCoverage.measured}/${result.measurementCoverage.total} recommendations · ${measurements.length} reviewed reports`,
+  );
   console.log("");
 
   if (result.recommendations.length === 0) {
     console.log("No model fits these constraints.");
   } else {
     console.log(
-      `${"#".padEnd(3)}${"Model".padEnd(26)}${"Verdict".padEnd(14)}${"Quality".padEnd(9)}${"tok/s".padEnd(14)}Memory`,
+      `${"#".padEnd(3)}${"Model".padEnd(26)}${"Verdict".padEnd(14)}${"Quality".padEnd(9)}${"tok/s".padEnd(14)}${"Basis".padEnd(10)}Memory`,
     );
     result.recommendations.forEach((rec, index) => {
       const speed = `${rec.speed.low}–${rec.speed.high}`;
       const memory = `${rec.memoryGb.total}/${rec.memoryGb.available} GB`;
+      const basis =
+        rec.speed.mode === "measured"
+          ? rec.speed.confidence === "A"
+            ? "measured"
+            : "measured*"
+          : "modelled";
       console.log(
-        `${String(index + 1).padEnd(3)}${rec.name.slice(0, 25).padEnd(26)}${rec.verdict.padEnd(14)}${rec.quality.adjusted.toFixed(1).padEnd(9)}${speed.padEnd(14)}${memory}`,
+        `${String(index + 1).padEnd(3)}${rec.name.slice(0, 25).padEnd(26)}${rec.verdict.padEnd(14)}${rec.quality.adjusted.toFixed(1).padEnd(9)}${speed.padEnd(14)}${basis.padEnd(10)}${memory}`,
       );
     });
+    if (result.measurementCoverage.measured > 0) {
+      console.log(
+        "\nmeasured = verified or reviewed community report · modelled = memory/bandwidth model",
+      );
+    }
   }
 
   console.log(`\nExcluded: ${result.excludedCount}`);

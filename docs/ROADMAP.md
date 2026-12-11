@@ -138,19 +138,34 @@ minutes; every release is reproducible and checksummed.
 
 Status: core integrations complete
 
-- [ ] Verified fit score with real-world measurements.
+- [x] Verified fit score with real-world measurements.
 - [x] MCP server so AI agents can query AIWatch.
 - [x] CLI for hardware-fit queries.
 - [x] RSS/Atom feeds generated from `alerts.json`.
 - [x] Model supply-chain and security advisory coverage.
 
-Delivered: `scripts/mcp-server.mjs` exposes six tools over stdio; `npm run fit`
+Delivered: `scripts/mcp-server.mjs` exposes seven tools over stdio; `npm run fit`
 queries the real engine with text or JSON output; `npm run feeds` writes RSS 2.0
-and Atom from the published alerts; and the advisory pipeline now covers a
-broader AI supply chain. The remaining item is a verified, measured fit score.
+and Atom from the published alerts; the advisory pipeline covers a broader AI
+supply chain; and reviewed community measurements are folded into the fit engine
+with a measured/modelled badge in the UI, CLI and MCP output.
 
 Acceptance: agents, scripts and feed readers can consume AIWatch without
-scraping the UI; the web app remains the primary experience.
+scraping the UI; the web app remains the primary experience and every speed
+figure states whether it was measured or modelled.
+
+## Phase 7 — Measured fit and community benchmarks
+
+Status: complete
+
+- [x] Measurement record: device, model, quantization, runtime, tokens/sec, TTFT.
+- [x] Source verification and confidence derived from the review flag.
+- [x] Measurements replace modelled values when model, quant, runtime, device,
+      OS and context match.
+- [x] Measured vs modelled badge in the fit UI, CLI and MCP output.
+- [x] Static contribution path through the GitHub benchmark issue form.
+- [x] Measurement alerts in the RSS/Atom feeds and the alerts page.
+- [x] Tests, docs, schema and bilingual strings.
 
 ## Success metrics
 

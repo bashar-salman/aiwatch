@@ -184,3 +184,28 @@ export interface FitPreferences {
   maxDownloadGb: number;
   runtime: string;
 }
+
+/**
+ * A reviewed community measurement. Sent through the GitHub issue form, then
+ * committed to data/measurements/submissions.json — no account or telemetry.
+ */
+export interface HardwareMeasurement {
+  id: string;
+  modelSlug: string;
+  deviceId?: string;
+  gpu: string;
+  os: "linux" | "windows" | "macos" | "android";
+  runtime: string;
+  quant: string;
+  format?: ArtifactFormat;
+  contextTokens: number;
+  tokensPerSec: number;
+  ttftMs?: number;
+  memoryUsedGb?: number;
+  submittedAt: string;
+  sourceUrl: string;
+  sourceName: string;
+  verified: boolean;
+  confidence: "A" | "B";
+  notes?: string;
+}

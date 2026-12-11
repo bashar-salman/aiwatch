@@ -34,6 +34,7 @@ export function DataStatusPanel() {
     { key: "stories", label: t("data.stories"), value: counts.stories },
     { key: "releases", label: t("data.releases"), value: counts.releases },
     { key: "security", label: t("data.security"), value: counts.security },
+    { key: "measurements", label: t("data.measurements"), value: counts.measurements ?? 0 },
   ];
 
   return (

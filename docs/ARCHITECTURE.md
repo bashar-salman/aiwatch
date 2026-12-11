@@ -39,6 +39,7 @@ published as validated JSON by GitHub Actions.
 | Domain logic | `src/lib` | Fit engine, filters, risk assessment, router, storage, snapshot client |
 | Integrations | `src/cli`, `scripts/mcp-*`, `scripts/feeds.mjs` | MCP server, CLI and RSS/Atom feeds |
 | Data pipeline | `scripts/data` | Fetch, normalize, validate and publish public records |
+| Measurements | `data/measurements`, `scripts/data/measurements.mjs`, `.github/ISSUE_TEMPLATE/hardware_benchmark.yml` | Reviewed community reports and their static contribution path |
 | Delivery | `public`, `packaging`, `src-tauri` | Web assets, `.deb`, `.apk`, Windows MSI/NSIS |
 | Automation | `.github/workflows` | CI, CodeQL, data refresh, Pages, releases |
 
@@ -100,6 +101,10 @@ The UI is not the only consumer of the domain layer:
   dispatch, so it is unit-tested without a subprocess.
 - **Feeds** — `scripts/feeds.mjs` turns `alerts.json` into RSS 2.0 and Atom.
   `predev` and `prebuild` regenerate them, so no generated XML is committed.
+- **Measurements** — `scripts/data/measurements.mjs` normalizes
+  `data/measurements/submissions.json` into `data/published/measurements.json`.
+  The fit engine, CLI and MCP server all consume the same published records, so
+  a measured speed cannot drift between surfaces.
 
 See [INTEGRATIONS.md](INTEGRATIONS.md) for client setup and examples.
 

@@ -3,9 +3,11 @@ import {
   bundledBundle,
   fetchPublished,
   isPublishedAlert,
+  isPublishedMeasurement,
   isStale,
   parseAlertsDocument,
   parseManifest,
+  parseMeasurementsDocument,
   parseStatus,
 } from "./published";
 
@@ -48,6 +50,32 @@ describe("published data parsing", () => {
     expect(parseStatus(bundle.status)).not.toBeNull();
     expect(parseManifest({ ...bundle.manifest, counts: {} })).toBeNull();
     expect(parseStatus({ ...bundle.status, sources: [{}] })).toBeNull();
+  });
+
+  it("parses measurements and rejects records without a source", () => {
+    const measurement = {
+      id: "m:qwen-qwen3-8b:nv_4090:q4-k-m:llamacpp",
+      modelSlug: "qwen-qwen3-8b",
+      deviceId: "nv_4090",
+      gpu: "GeForce RTX 4090",
+      os: "linux",
+      runtime: "llamacpp",
+      quant: "Q4_K_M",
+      contextTokens: 8192,
+      tokensPerSec: 128.4,
+      submittedAt: NOW,
+      sourceUrl: "https://example.test/report",
+      sourceName: "Community report",
+      verified: true,
+      confidence: "A",
+    };
+    expect(isPublishedMeasurement(measurement)).toBe(true);
+    expect(isPublishedMeasurement({ ...measurement, sourceUrl: "not-a-url" })).toBe(false);
+    expect(isPublishedMeasurement({ ...measurement, confidence: "C" })).toBe(false);
+    expect(
+      parseMeasurementsDocument({ schemaVersion: 1, generatedAt: NOW, items: [measurement] })
+        ?.items,
+    ).toHaveLength(1);
   });
 });
 
@@ -104,7 +132,7 @@ describe("fetchPublished", () => {
     const fetchMock = mockFetch();
     const bundle = await fetchPublished("./");
 
-    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
     expect(bundle.mode).toBe("live");
     expect(bundle.stale).toBe(false);
     expect(bundle.alerts.length).toBeGreaterThan(0);

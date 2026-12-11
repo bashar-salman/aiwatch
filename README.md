@@ -78,7 +78,8 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 - Light, dark and system themes; keyboard search (`Ctrl/Cmd + K`); skip link; reduced-motion support; print stylesheet.
 
 ### Integrations
-- **MCP server** for agents and editors: model search, hardware fit, risk findings, alerts and data health over stdio.
+- **MCP server** for agents and editors: model search, hardware fit, risk findings, alerts, community measurements and data health over stdio.
+- **Measured fit** — reviewed community reports replace the modelled speed when model, quantization, runtime, device and OS match; every result is badged **Measured** or **Modelled**.
 - **CLI** for hardware-fit queries with text or JSON output.
 - **RSS and Atom feeds** generated from the published alerts on every build.
 - Broader AI supply-chain advisory coverage across runtimes, training libraries, tokenizers, model formats and agent frameworks.
@@ -297,7 +298,7 @@ npm run feeds                                             # RSS + Atom
 
 | Surface | Tools / files |
 | --- | --- |
-| MCP | `list_models`, `fit_hardware`, `model_risk`, `latest_alerts`, `data_status`, `list_devices` |
+| MCP | `list_models`, `fit_hardware`, `model_risk`, `latest_alerts`, `list_measurements`, `data_status`, `list_devices` |
 | CLI | `--device`, `--ram`, `--vram`, `--task`, `--context`, `--commercial`, `--json` |
 | Feeds | [`feeds/alerts.xml`](https://bashar-salman.github.io/aiwatch/feeds/alerts.xml) · [`feeds/atom.xml`](https://bashar-salman.github.io/aiwatch/feeds/atom.xml) |
 
@@ -485,7 +486,8 @@ AIWatch تطبيق ثنائي اللغة (عربي/إنجليزي، بدعم ك�
 - مظاهر فاتح وداكن والنظام، وبحث بلوحة المفاتيح (`Ctrl/Cmd + K`)، ودعم تقليل الحركة، وتنسيقات طباعة.
 
 ### التكاملات
-- **خادم MCP** للوكلاء والمحررات: بحث النماذج، وملاءمة العتاد، والمخاطر، والتنبيهات، وحالة البيانات عبر stdio.
+- **خادم MCP** للوكلاء والمحررات: بحث النماذج، وملاءمة العتاد، والمخاطر، والتنبيهات، والقياسات المجتمعية، وحالة البيانات عبر stdio.
+- **ملاءمة مقيسة** — تقارير مجتمعية مُراجعة تحل محل السرعة المنمذجة عند تطابق النموذج والتكميم وبيئة التشغيل والجهاز ونظام التشغيل، مع شارة **مقيس** أو **منمذج** على كل نتيجة.
 - **أداة CLI** لاستعلامات ملاءمة العتاد بإخراج نصي أو JSON.
 - **تغذيتا RSS وAtom** مولّدتان من التنبيهات المنشورة عند كل بناء.
 - تغطية أوسع لتنبيهات سلسلة توريد الذكاء الاصطناعي: بيئات التشغيل ومكتبات التدريب والمكمّمات وصيغ النماذج وأطر الوكلاء.
@@ -579,7 +581,7 @@ node scripts/mcp-server.mjs                               # MCP عبر stdio
 npm run feeds                                             # RSS وAtom
 ```
 
-- **MCP**: `list_models` و`fit_hardware` و`model_risk` و`latest_alerts` و`data_status` و`list_devices`.
+- **MCP**: `list_models` و`fit_hardware` و`model_risk` و`latest_alerts` و`list_measurements` و`data_status` و`list_devices`.
 - **CLI**: `--device` و`--ram` و`--vram` و`--task` و`--context` و`--commercial` و`--json`.
 - **التغذيات**: `feeds/alerts.xml` و`feeds/atom.xml`.
 

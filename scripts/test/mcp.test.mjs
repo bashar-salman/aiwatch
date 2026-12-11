@@ -7,9 +7,35 @@ const engine = {
   listDevices: () => ({ presets: [{ id: "nv_4090" }], gpus: [{ id: "nv_4090" }] }),
   buildHardware: (device, overrides) => ({ device, overrides }),
   buildPreferences: (overrides) => ({ task: overrides.task ?? "coding" }),
-  fit: (hardware, preferences, limit) => ({ hardware, preferences, limit, recommendations: [] }),
+  fit: (hardware, preferences, limit, measurements) => ({
+    hardware,
+    preferences,
+    limit,
+    measurements,
+    recommendations: [],
+  }),
+  listMeasurements: (measurements, options) => ({ measurements, options }),
   riskFor: (slug) => ({ slug, level: "low", findings: [], safeFormats: true }),
 };
+
+const measurements = [
+  {
+    id: "m:qwen-qwen3-8b:nv_4090:q4-k-m:llamacpp",
+    modelSlug: "qwen-qwen3-8b",
+    deviceId: "nv_4090",
+    gpu: "GeForce RTX 4090",
+    os: "linux",
+    runtime: "llamacpp",
+    quant: "Q4_K_M",
+    contextTokens: 8192,
+    tokensPerSec: 128.4,
+    submittedAt: "2026-12-04T18:20:00.000Z",
+    sourceUrl: "https://example.test/measurement",
+    sourceName: "Community report",
+    verified: true,
+    confidence: "A",
+  },
+];
 
 const data = {
   alerts: {
@@ -46,7 +72,7 @@ const data = {
 };
 
 const call = (method, params = {}, id = 1) =>
-  handleMessage({ jsonrpc: "2.0", id, method, params }, { engine, data });
+  handleMessage({ jsonrpc: "2.0", id, method, params }, { engine, data, measurements });
 
 test("initialize advertises tools and server info", () => {
   const response = call("initialize");
@@ -63,6 +89,7 @@ test("tools/list returns unique tool names", () => {
   assert.equal(new Set(names).size, names.length);
   assert.ok(names.includes("fit_hardware"));
   assert.ok(names.includes("latest_alerts"));
+  assert.ok(names.includes("list_measurements"));
 });
 
 test("notifications are not answered and unknown methods fail", () => {
@@ -99,6 +126,17 @@ test("fit_hardware maps arguments into the engine", () => {
   assert.equal(result.hardware.overrides.unified, false);
   assert.equal(result.preferences.task, "coding");
   assert.equal(result.limit, 5);
+  assert.equal(result.measurements.length, 1);
+});
+
+test("list_measurements returns reviewed reports with filters", () => {
+  const response = call("tools/call", {
+    name: "list_measurements",
+    arguments: { modelSlug: "qwen-qwen3-8b", limit: 5 },
+  });
+  const result = JSON.parse(response.result.content[0].text);
+  assert.equal(result.measurements[0].id, "m:qwen-qwen3-8b:nv_4090:q4-k-m:llamacpp");
+  assert.equal(result.options.limit, 5);
 });
 
 test("model_risk reports a missing slug as a tool error", () => {

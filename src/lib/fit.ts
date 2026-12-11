@@ -1,7 +1,15 @@
 import { artifactsFor } from "./artifacts";
 import { models } from "../data/models";
 import { deviceById, hardwarePresets, runtimeById, runtimes } from "../data/hardware";
-import type { Artifact, HardwareInput, FitPreferences, Model, Runtime, Task } from "../data/types";
+import type {
+  Artifact,
+  FitPreferences,
+  HardwareInput,
+  HardwareMeasurement,
+  Model,
+  Runtime,
+  Task,
+} from "../data/types";
 import type { MessageKey } from "../i18n/en";
 import { clamp } from "./format";
 
@@ -27,6 +35,21 @@ export interface SpeedEstimate {
   high: number;
   ttftMs: number;
   confidence: Confidence;
+  /** How this speed was produced: a community measurement or the model. */
+  mode: "measured" | "modelled";
+  measurement?: MeasurementEvidence;
+}
+
+export interface MeasurementEvidence {
+  id: string;
+  device: string;
+  sourceName: string;
+  sourceUrl: string;
+  submittedAt: string;
+  contextTokens: number;
+  verified: boolean;
+  /** Number of measurements aggregated into this estimate. */
+  samples: number;
 }
 
 export interface Recommendation {
@@ -62,9 +85,10 @@ export interface FitResult {
   excluded: Exclusion[];
   methodologyVersion: string;
   notes: MessageKey[];
+  measurementCoverage: { measured: number; total: number };
 }
 
-const METHODOLOGY_VERSION = "fit-1.0";
+const METHODOLOGY_VERSION = "fit-1.1";
 
 export const defaultHardware = (): HardwareInput => ({
   deviceType: "desktop",
@@ -285,6 +309,94 @@ function computeSpeed(
     high: +Math.max(0.5, mid * 1.32).toFixed(1),
     ttftMs,
     confidence,
+    mode: "modelled",
+  };
+}
+
+const DEVICE_NOISE = /\b(nvidia|amd|intel|geforce|radeon|graphics|gpu|cpu)\b/g;
+
+function normalizeDeviceName(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(DEVICE_NOISE, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function median(values: number[]): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 0 ? (sorted[middle - 1] + sorted[middle]) / 2 : sorted[middle];
+}
+
+function measurementMatchesDevice(measurement: HardwareMeasurement, input: HardwareInput): boolean {
+  if (measurement.os !== input.os) return false;
+  const gpus = input.gpus.filter((gpu) => gpu.vramGb > 0);
+  if (gpus.length === 0) {
+    return /cpu/i.test(measurement.gpu) || (measurement.deviceId?.startsWith("cpu_") ?? false);
+  }
+  return gpus.some((gpu) => {
+    if (measurement.deviceId && measurement.deviceId === gpu.id) return true;
+    const a = normalizeDeviceName(measurement.gpu);
+    const b = normalizeDeviceName(gpu.name);
+    if (!a || !b) return false;
+    return a === b || a.includes(b) || b.includes(a);
+  });
+}
+
+/**
+ * Overlay reviewed measurements on the modelled estimate.
+ *
+ * A measurement only applies when the model, quantization, runtime, device and
+ * operating system match and the context is within a factor of two. Verified
+ * reports get a tight ±8% band and confidence A; community reports get ±15%
+ * and confidence B, so the UI can still separate measured from modelled.
+ */
+function measuredSpeed(
+  measurements: HardwareMeasurement[],
+  model: Model,
+  artifact: Artifact,
+  runtime: Runtime,
+  input: HardwareInput,
+  prefs: FitPreferences,
+  fallback: SpeedEstimate,
+): SpeedEstimate | null {
+  const matches = measurements.filter((measurement) => {
+    if (measurement.modelSlug !== model.slug) return false;
+    if (measurement.runtime !== runtime.id) return false;
+    if (measurement.quant.toLowerCase() !== artifact.quant.toLowerCase()) return false;
+    const ratio = measurement.contextTokens / prefs.contextTokens;
+    if (ratio < 0.5 || ratio > 2) return false;
+    return measurementMatchesDevice(measurement, input);
+  });
+  if (matches.length === 0) return null;
+
+  const verified = matches.every((measurement) => measurement.verified);
+  const spread = verified ? 0.08 : 0.15;
+  const mid = median(matches.map((measurement) => measurement.tokensPerSec));
+  const ttfts = matches
+    .map((measurement) => measurement.ttftMs)
+    .filter((value): value is number => typeof value === "number" && value > 0);
+  const newest = matches.reduce((a, b) => (a.submittedAt >= b.submittedAt ? a : b));
+
+  return {
+    low: +Math.max(0.1, mid * (1 - spread)).toFixed(1),
+    mid: +mid.toFixed(1),
+    high: +(mid * (1 + spread)).toFixed(1),
+    ttftMs: ttfts.length > 0 ? Math.round(median(ttfts)) : fallback.ttftMs,
+    confidence: verified ? "A" : "B",
+    mode: "measured",
+    measurement: {
+      id: newest.id,
+      device: newest.gpu,
+      sourceName: newest.sourceName,
+      sourceUrl: newest.sourceUrl,
+      submittedAt: newest.submittedAt,
+      contextTokens: Math.round(median(matches.map((measurement) => measurement.contextTokens))),
+      verified,
+      samples: matches.length,
+    },
   };
 }
 
@@ -386,7 +498,11 @@ function utilityWeights(qvs: number) {
   return { q: q / sum, s: s / sum, m: m / sum, c: c / sum, l: l / sum };
 }
 
-export function runFit(input: HardwareInput, prefs: FitPreferences): FitResult {
+export function runFit(
+  input: HardwareInput,
+  prefs: FitPreferences,
+  measurements: HardwareMeasurement[] = [],
+): FitResult {
   const recommendations: Recommendation[] = [];
   const excluded: Exclusion[] = [];
   const weights = utilityWeights(prefs.qualityVsSpeed);
@@ -435,6 +551,8 @@ export function runFit(input: HardwareInput, prefs: FitPreferences): FitResult {
         continue;
       }
       const speed = computeSpeed(model, artifact, runtime, input, prefs, verdict, memory);
+      const measured = measuredSpeed(measurements, model, artifact, runtime, input, prefs, speed);
+      const finalSpeed = measured ?? speed;
       const { score, substituted } = taskScore(model, prefs.task);
       const contextFactor =
         prefs.contextTokens > model.contextWindow * 0.8
@@ -444,7 +562,7 @@ export function runFit(input: HardwareInput, prefs: FitPreferences): FitResult {
             : 1;
       const adjusted = +(score * (1 + artifact.qualityDeltaPct / 100) * contextFactor).toFixed(2);
       const q = clamp(adjusted / 100, 0, 1);
-      const s = clamp(speed.mid / 80, 0, 1);
+      const s = clamp(finalSpeed.mid / 80, 0, 1);
       const m = clamp(memory.headroomGb / Math.max(memory.availableGb, 1), 0, 1);
       const c = clamp(Math.log2(Math.max(model.contextWindow, 2048) / 2048) / Math.log2(64), 0, 1);
       const l = 1;
@@ -456,7 +574,7 @@ export function runFit(input: HardwareInput, prefs: FitPreferences): FitResult {
         runtime,
         verdict,
         memory,
-        speed,
+        speed: finalSpeed,
         quality: {
           taskScore: score,
           quantDeltaPct: artifact.qualityDeltaPct,
@@ -503,6 +621,8 @@ export function runFit(input: HardwareInput, prefs: FitPreferences): FitResult {
   if (gpus.length === 0) notes.push("fit.noGpuNote");
   if (diversified.some((r) => r.verdict === "offload")) notes.push("fit.offloadNote");
   if (unified) notes.push("fit.unifiedHelp");
+  const measuredCount = diversified.filter((r) => r.speed.mode === "measured").length;
+  if (measuredCount > 0) notes.push("fit.measurementNote");
 
   const excludedTrimmed = excluded.slice(0, 10);
 
@@ -515,6 +635,7 @@ export function runFit(input: HardwareInput, prefs: FitPreferences): FitResult {
     excluded: excludedTrimmed,
     methodologyVersion: METHODOLOGY_VERSION,
     notes,
+    measurementCoverage: { measured: measuredCount, total: diversified.length },
   };
 }
 

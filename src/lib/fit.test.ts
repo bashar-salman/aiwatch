@@ -8,6 +8,7 @@ import {
   hardwareSummaryParts,
   runFit,
 } from "./fit";
+import type { HardwareMeasurement } from "../data/types";
 
 describe("runFit", () => {
   it("returns ranked recommendations for a typical desktop", () => {
@@ -119,5 +120,78 @@ describe("hardware helpers", () => {
     const summary = hardwareSummaryParts(defaultHardware());
     expect(summary.gpuLabel).toContain("RTX 3060");
     expect(summary.ramGb).toBe(32);
+  });
+});
+
+describe("community measurements", () => {
+  function measurement(overrides: Partial<HardwareMeasurement> = {}): HardwareMeasurement {
+    return {
+      id: "m:qwen-qwen3-8b:nv_3060:q4-k-m:ollama",
+      modelSlug: "qwen-qwen3-8b",
+      deviceId: "nv_3060",
+      gpu: "GeForce RTX 3060 12GB",
+      os: "linux",
+      runtime: "ollama",
+      quant: "Q4_K_M",
+      contextTokens: 8192,
+      tokensPerSec: 200,
+      ttftMs: 150,
+      submittedAt: "2026-12-09T10:00:00.000Z",
+      sourceUrl: "https://example.test/report",
+      sourceName: "Community report",
+      verified: true,
+      confidence: "A",
+      ...overrides,
+    };
+  }
+
+  it("replaces the modelled speed when model, quant, runtime and device match", () => {
+    const result = runFit(defaultHardware(), defaultPreferences(), [measurement()]);
+    const rec = result.recommendations.find((item) => item.model.slug === "qwen-qwen3-8b");
+
+    expect(rec?.speed.mode).toBe("measured");
+    expect(rec?.speed.mid).toBe(200);
+    expect(rec?.speed.confidence).toBe("A");
+    expect(rec?.speed.measurement?.sourceName).toBe("Community report");
+    expect(rec?.speed.low).toBeGreaterThan(180);
+    expect(result.measurementCoverage.measured).toBeGreaterThan(0);
+  });
+
+  it("uses confidence B and a wider band for unverified reports", () => {
+    const result = runFit(defaultHardware(), defaultPreferences(), [
+      measurement({ verified: false, confidence: "B" }),
+    ]);
+    const rec = result.recommendations.find((item) => item.model.slug === "qwen-qwen3-8b");
+
+    expect(rec?.speed.mode).toBe("measured");
+    expect(rec?.speed.confidence).toBe("B");
+    expect(rec?.speed.low).toBeLessThan(180);
+  });
+
+  it("ignores measurements with a different quantization or runtime", () => {
+    const wrongQuant = runFit(defaultHardware(), defaultPreferences(), [
+      measurement({ quant: "Q4_0" }),
+    ]);
+    const wrongRuntime = runFit(defaultHardware(), defaultPreferences(), [
+      measurement({ runtime: "nonexistent" }),
+    ]);
+    const bySlug = (result: typeof wrongQuant) =>
+      result.recommendations.find((item) => item.model.slug === "qwen-qwen3-8b");
+
+    expect(bySlug(wrongQuant)?.speed.mode).toBe("modelled");
+    expect(bySlug(wrongRuntime)?.speed.mode).toBe("modelled");
+    expect(wrongQuant.measurementCoverage.measured).toBe(0);
+  });
+
+  it("ignores measurements from another operating system or device", () => {
+    const otherOs = runFit(defaultHardware(), defaultPreferences(), [
+      measurement({ os: "windows" }),
+    ]);
+    const otherDevice = runFit(defaultHardware(), defaultPreferences(), [
+      measurement({ deviceId: "nv_4090", gpu: "GeForce RTX 4090" }),
+    ]);
+
+    expect(otherOs.measurementCoverage.measured).toBe(0);
+    expect(otherDevice.measurementCoverage.measured).toBe(0);
   });
 });

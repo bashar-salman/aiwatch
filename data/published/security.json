@@ -1,72 +1,72 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T02:15:00.304Z",
+  "generatedAt": "2026-12-11T00:48:58.071Z",
   "items": [
     {
-      "id": "GHSA-2cjj-h43h-m6xj",
-      "title": "dcap-qvl: Unauthenticated CRL handling in the JavaScript verifier allows DCAP certificate-revocation bypass",
-      "url": "https://github.com/advisories/GHSA-2cjj-h43h-m6xj",
-      "publishedAt": "2026-12-08T21:19:00.000Z",
+      "id": "GHSA-xwg7-7579-vg67",
+      "title": "Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata",
+      "url": "https://github.com/advisories/GHSA-xwg7-7579-vg67",
+      "publishedAt": "2026-12-11T00:36:09.000Z",
       "severity": "high",
-      "packages": ["@phala/dcap-qvl"],
-      "summary": "Summary The pure-JavaScript @phala/dcap-qvl verifier does not authenticate the CRLs supplied in DCAP collateral. It decodes each CRL and scans revokedCertificates, but it never verifies the CRL signature, never validates the CRL issuer or uses the pckcrlissuerchain the fetcher already returns, and never enforces thisUpdate/nextUpdate. It also fails open on malformed CRLs. A consumer that lets attacker-influenced collateral reach verify() therefore lets the attacker choose the revocation result: a well-formed CRL signed by any key is accepted, and the accept/reject outcome flips solely on whet…",
+      "packages": ["braintrust"],
+      "summary": "Impact An implementation bug in Braintrust-maintained LiteLLM instrumentation caused most keyword arguments passed directly to instrumented LiteLLM calls to be included in Braintrust span metadata. This could include provider credentials and cloud secrets such as: - apikey - authorization and API-key headers - Azure authentication tokens - AWS access keys, secret keys, and session tokens - Google Vertex AI credentials - other provider-specific credential arguments This was not the result of a supply chain attack or a compromise of the braintrust PyPI package, build, publishing process, LiteLL…",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-2cjj-h43h-m6xj",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "sourceUrl": "https://github.com/advisories/GHSA-xwg7-7579-vg67",
+        "fetchedAt": "2026-12-11T00:48:26.439Z",
+        "verifiedAt": "2026-12-11T00:48:26.439Z",
         "confidence": "A"
       }
     },
     {
-      "id": "GHSA-fpxw-qr53-pxfp",
-      "title": "LLM Council: verify() transmits committed credential files (.env, .npmrc, .yarnrc) to third-party LLM providers",
-      "url": "https://github.com/advisories/GHSA-fpxw-qr53-pxfp",
-      "publishedAt": "2026-12-07T22:40:50.000Z",
-      "severity": "medium",
-      "packages": ["llm-council-core"],
-      "summary": "Impact llm-council-core's verify() assembles a prompt from file contents read out of a git snapshot and sends it to the configured third-party LLM provider(s) (OpenRouter, Anthropic, OpenAI, …). Two independent defects caused committed credential files to be included in that prompt, and therefore transmitted off-machine (CWE-200). 1. targetpaths=None bypassed all filtering (#543). The text/garbage filters ran only when a caller passed an explicit targetpaths. With targetpaths omitted — the default at both runverification() and the MCP verify tool — the pipeline ran git diff-tree --name-only a…",
+      "id": "GHSA-h8xp-g5cq-35xw",
+      "title": "Braintrust: Claude Agent SDK instrumentation may record API keys in Braintrust trace metadata",
+      "url": "https://github.com/advisories/GHSA-h8xp-g5cq-35xw",
+      "publishedAt": "2026-12-11T00:35:49.000Z",
+      "severity": "high",
+      "packages": ["braintrust"],
+      "summary": "Impact An implementation bug in Braintrust-maintained Claude Agent SDK instrumentation caused API keys passed directly through query({ options: { apiKey } }) to be included in Braintrust span metadata. This was not the result of a supply chain attack or a compromise of the npm package, build, or publishing process. The affected API keys were transmitted to Braintrust and stored in customer traces, where users with access to the affected project may have been able to view them. The affected behavior was present when wrapClaudeAgentSDK() was first released in braintrust version 0.4.0 on October…",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-fpxw-qr53-pxfp",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "sourceUrl": "https://github.com/advisories/GHSA-h8xp-g5cq-35xw",
+        "fetchedAt": "2026-12-11T00:48:26.439Z",
+        "verifiedAt": "2026-12-11T00:48:26.439Z",
         "confidence": "A"
       }
     },
     {
-      "id": "GHSA-jjv7-h974-mjch",
-      "title": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
-      "url": "https://github.com/advisories/GHSA-jjv7-h974-mjch",
-      "publishedAt": "2026-12-04T23:01:14.000Z",
-      "severity": "high",
-      "packages": ["istio.io/istio"],
-      "summary": "Summary A URI SAN is a context-specific, primitive GeneralName with tag number 6 (identifier octet 0x86). ExtractIDsFromSAN (san.go) matched on the tag number alone, ignoring the ASN.1 class and the constructed bit, and an unmapped tag fell through to a DNS identity. So an entry in another class with tag 6 (application-class 0x46), a constructed 0xa6, or a spiffe:// value carried in a dNSName/rfc822Name slot was returned as an identity. Go crypto/x509 and the TLS layer surface only the single legitimate URI, so TLS verification and the signer's own authorization check never see the extra entr…",
+      "id": "GHSA-45f2-5q3r-xgg6",
+      "title": "ZITADEL: Unauthenticated account takeover via passkey enrollment on Login V1 and Login V2",
+      "url": "https://github.com/advisories/GHSA-45f2-5q3r-xgg6",
+      "publishedAt": "2026-12-09T19:50:49.000Z",
+      "severity": "critical",
+      "packages": ["github.com/zitadel/zitadel"],
+      "summary": "Summary ZITADEL’s hosted login UIs allowed an unauthenticated attacker who knows only a victim’s login name to register an attacker-controlled passkey (or other authenticator) on the victim’s account, then complete login as that user. Enrollment was accepted on an identify-only login session/request—after the username was submitted, but before any password or other primary factor was verified. Impact An attacker who knows a valid login name can take over the corresponding account without knowing the password, using an existing passkey, completing MFA, or interacting with the victim. This affe…",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-jjv7-h974-mjch",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "sourceUrl": "https://github.com/advisories/GHSA-45f2-5q3r-xgg6",
+        "fetchedAt": "2026-12-11T00:48:26.439Z",
+        "verifiedAt": "2026-12-11T00:48:26.439Z",
         "confidence": "A"
       }
     },
     {
-      "id": "GHSA-vwc3-94w5-r373",
-      "title": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
-      "url": "https://github.com/advisories/GHSA-vwc3-94w5-r373",
-      "publishedAt": "2026-12-04T22:54:05.000Z",
-      "severity": "high",
-      "packages": ["istio.io/istio"],
-      "summary": "Summary When Kubernetes Gateway API support is disabled (PILOTENABLEGATEWAYAPI=false), istiod can be made to panic with a nil pointer dereference through either of two paths: 1. adding the gateway.networking.k8s.io/gateway-name label to an injected workload pod (panic while generating the pod's inbound listeners), or 2. creating an Istio Gateway (networking.istio.io) whose TLS credentialName/credentialNames (or a kubernetes-gateway:// caCertCredentialName) references a Secret in another namespace (panic while merging gateway servers for the gateway proxy). Both can be triggered with namespace…",
+      "id": "GHSA-738m-7888-jfv8",
+      "title": "ZITADEL: Unauthenticated Account Pre-Hijacking via Forged External Identity Provider Callback in Login V1",
+      "url": "https://github.com/advisories/GHSA-738m-7888-jfv8",
+      "publishedAt": "2026-12-09T19:50:36.000Z",
+      "severity": "critical",
+      "packages": ["github.com/zitadel/zitadel"],
+      "summary": "Summary ZITADEL’s hosted Login V1 UI allowed an unauthenticated attacker to create a user account bound to an arbitrary external identity provider (IdP) identity without completing authentication at that IdP. By submitting forged identity fields to the “external account not found” registration endpoint, an attacker could pre-create an account for a victim’s public external user ID (for example a GitHub numeric user id). The victim’s later genuine “Sign in with …” then logged into that pre-created account. Impact An attacker who can reach a Login V1 authentication flow can: - Create a user acc…",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-vwc3-94w5-r373",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "sourceUrl": "https://github.com/advisories/GHSA-738m-7888-jfv8",
+        "fetchedAt": "2026-12-11T00:48:26.439Z",
+        "verifiedAt": "2026-12-11T00:48:26.439Z",
         "confidence": "A"
       }
     },
@@ -82,8 +82,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-vvpg-rrww-wpmh",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:26.439Z",
+        "verifiedAt": "2026-12-11T00:48:26.439Z",
         "confidence": "A"
       }
     },
@@ -99,8 +99,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-8397-8qf6-f2gm",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:26.439Z",
+        "verifiedAt": "2026-12-11T00:48:26.439Z",
         "confidence": "A"
       }
     },
@@ -116,8 +116,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-gq5q-89c7-vhvx",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:26.439Z",
+        "verifiedAt": "2026-12-11T00:48:26.439Z",
         "confidence": "A"
       }
     },
@@ -133,8 +133,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-h3rc-j82p-2c3h",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:26.439Z",
+        "verifiedAt": "2026-12-11T00:48:26.439Z",
         "confidence": "A"
       }
     },
@@ -150,8 +150,93 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-6757-hggm-hp2w",
-        "fetchedAt": "2026-12-09T02:14:58.567Z",
-        "verifiedAt": "2026-12-09T02:14:58.567Z",
+        "fetchedAt": "2026-12-11T00:48:26.439Z",
+        "verifiedAt": "2026-12-11T00:48:26.439Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-m65p-9j7q-6w33",
+      "title": "MLflow vulnerable to arbitrary file read on unauthenticated servers via prompt model version source",
+      "url": "https://github.com/advisories/GHSA-m65p-9j7q-6w33",
+      "publishedAt": "2026-10-27T21:26:56.000Z",
+      "severity": "high",
+      "packages": ["mlflow"],
+      "summary": "Summary On MLflow tracking servers running without authentication, which is the default for mlflow server, a remote attacker can read arbitrary files from the server’s filesystem by creating a model version tagged as a prompt whose source is a schemeless local path. The fix for CVE-2026-2614 in 3.10.0 added a prompt-specific branch to the CreateModelVersion handler that rejects file:// URIs and absolute paths but runs path validation only when the source carries a URL scheme. A schemeless value such as ../../etc, a plain relative name, ., a percent-encoded path, or a Windows drive-letter path…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-m65p-9j7q-6w33",
+        "fetchedAt": "2026-12-11T00:48:26.439Z",
+        "verifiedAt": "2026-12-11T00:48:26.439Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-j7qq-vr8c-xvw3",
+      "title": "MLflow CrewAI autologging records LLM provider API keys in logged trace spans",
+      "url": "https://github.com/advisories/GHSA-j7qq-vr8c-xvw3",
+      "publishedAt": "2026-10-27T21:26:39.000Z",
+      "severity": "medium",
+      "packages": ["mlflow"],
+      "summary": "Summary mlflow.crewai.autolog() leaks CrewAI LLM provider API keys into MLflow trace telemetry. When a CrewAI Agent is instrumented with MLflow autologging, MLflow serializes the agent's dict and converts its fields to strings. The llm field contains the CrewAI LLM object, whose string representation includes its apikey in plaintext. As a result, an application that calls mlflow.crewai.autolog() can unintentionally send its LLM provider API key to the MLflow trace backend or configured OTLP destination. The application does not need to explicitly log the credential or place it in a span attri…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-j7qq-vr8c-xvw3",
+        "fetchedAt": "2026-12-11T00:48:26.439Z",
+        "verifiedAt": "2026-12-11T00:48:26.439Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-26p8-2jq9-3vq9",
+      "title": "MLflow vulnerable to remote code execution on unauthenticated servers via third-party scorer deserialization importing caller-placed artifact modules",
+      "url": "https://github.com/advisories/GHSA-26p8-2jq9-3vq9",
+      "publishedAt": "2026-10-27T21:26:32.000Z",
+      "severity": "critical",
+      "packages": ["mlflow"],
+      "summary": "Summary MLflow 3.12.0 introduced registration and deserialization support for third-party scorers in OSS MLflow. During scorer deserialization, the server accepts a request-controlled Python module path beneath one of four allowed package prefixes, imports that module, obtains a request-controlled class, and instantiates it synchronously. An HTTP caller can combine this behavior with MLflow's built-in experiment, run, and artifact-upload endpoints: 1. Create an experiment whose local artifact location points to a writable allowed scorer package. 2. Create a run, causing MLflow to allocate / /…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-26p8-2jq9-3vq9",
+        "fetchedAt": "2026-12-11T00:48:26.439Z",
+        "verifiedAt": "2026-12-11T00:48:26.439Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-2wqp-q3c6-ccj5",
+      "title": "MLflow: SSRF on unauthenticated MLflow servers via third-party scorer kwargs in the scorer invoke, register, and GenAI evaluate endpoints",
+      "url": "https://github.com/advisories/GHSA-2wqp-q3c6-ccj5",
+      "publishedAt": "2026-10-23T22:07:26.000Z",
+      "severity": "medium",
+      "packages": ["mlflow"],
+      "summary": "Summary MLflow's tracking server exposes POST /ajax-api/3.0/mlflow/scorer/invoke with no authentication, and the handler reflectively instantiates an attacker-named class from attacker-supplied JSON with unconstrained constructor kwargs. With the optional trulens + trulens-providers-litellm packages installed, an unauthenticated attacker can force the server to make an outbound HTTP request to an arbitrary host of their choosing, carrying attacker-controlled headers (SSRF). Details Scorer.modelvalidatejson() reflects a class name from a JSON payload behind an import-path allowlist that never …",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-2wqp-q3c6-ccj5",
+        "fetchedAt": "2026-12-11T00:48:26.439Z",
+        "verifiedAt": "2026-12-11T00:48:26.439Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-wqmh-qccw-pqwf",
+      "title": "MLflow FileStore trace IDs allow path traversal and arbitrary file writes",
+      "url": "https://github.com/advisories/GHSA-wqmh-qccw-pqwf",
+      "publishedAt": "2026-10-20T00:31:59.000Z",
+      "severity": "high",
+      "packages": ["mlflow"],
+      "summary": "MLflow 3.17.1 and earlier contains a path traversal vulnerability in the FileStore tracking backend that allows unauthenticated attackers to control filesystem paths by submitting a crafted trace ID containing traversal sequences to the POST /api/3.0/mlflow/traces endpoint. Attackers can exploit FileStore.starttrace() to write traceinfo.yaml, requestmetadata, and tag files with attacker-controlled metadata outside the intended experiment trace directory, subject to the server process's filesystem permissions. FileStore is the default tracking backend before MLflow 3.7.0 and opt-in thereafter …",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-wqmh-qccw-pqwf",
+        "fetchedAt": "2026-12-11T00:48:26.439Z",
+        "verifiedAt": "2026-12-11T00:48:26.439Z",
         "confidence": "A"
       }
     }
