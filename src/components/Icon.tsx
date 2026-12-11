@@ -48,7 +48,9 @@ export type IconName =
   | "monitor"
   | "phone"
   | "server"
-  | "wifiOff";
+  | "wifiOff"
+  | "pause"
+  | "play";
 
 const paths: Record<IconName, string> = {
   logo: "M12 2.2 3.2 7v10L12 21.8 20.8 17V7L12 2.2Zm0 3.1 6.1 3.4v6.6L12 18.7l-6.1-3.4V8.7L12 5.3Zm-1.1 3.2v3.4H7.5v2.2h3.4v3.4h2.2v-3.4h3.4v-2.2h-3.4V8.5h-2.2Z",
@@ -112,6 +114,8 @@ const paths: Record<IconName, string> = {
   monitor: "M3 4h18v12H3V4Zm2 2v8h14V6H5Zm3 12h8v2H8v-2Z",
   phone: "M7 2h10v20H7V2Zm2 2v15h6V4H9Zm2 16h2v1h-2v-1Z",
   server: "M4 3h16v7H4V3Zm2 2v3h3V5H6Zm5 0v3h7V5h-7ZM4 14h16v7H4v-7Zm2 2v3h3v-3H6Zm5 0v3h7v-3h-7Z",
+  pause: "M8 5h3v14H8V5Zm5 0h3v14h-3V5Z",
+  play: "M8 5v14l11-7L8 5Z",
   wifiOff:
     "M3.3 2 2 3.3l3.1 3.1c-1.7.9-3.2 2.1-4.4 3.5l1.5 1.5a12.4 12.4 0 0 1 4.4-3.3l2 2A9.4 9.4 0 0 0 6.4 12L7.9 13.5a7.2 7.2 0 0 1 3.2-2.5l1.9 1.9A5 5 0 0 0 10 15l2 2 2-2 5.7 5.7 1.3-1.3L3.3 2Zm6.4 11.6a2.5 2.5 0 0 0-1.7 4.2L12 22l4-4.2a2.5 2.5 0 0 0-1.7-4.2 2.5 2.5 0 0 0-2.3 1.2 2.5 2.5 0 0 0-2.3-1.2Z",
 };

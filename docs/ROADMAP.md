@@ -260,6 +260,19 @@ Status: complete
 - [x] APK 2.0.0 built, signed and inspected for bundled data and fonts.
 - [x] `docs/KNOWN-ISSUES.md` published with the remaining limitations.
 
+## Phase 14 — Public release 2.0.0
+
+Status: prepared locally; publication pending a repository remote
+
+- [x] Final `verify`, `e2e` and Lighthouse pass on 2.0.0.
+- [x] Local release bundle built and verified: `.deb`, APK, both guides,
+      NOTICE, SBOM and `SHA256SUMS` (6 assets).
+- [x] Release page `docs/releases/2.0.0.md` with requirements and verification.
+- [x] Annotated tag `v2.0.0` created and matched to `package.json`.
+- [ ] Push the branch and tag to GitHub, run the Release workflow and verify
+      the published assets. Blocked: this checkout has no `origin` remote and
+      no GitHub credentials; see `docs/RELEASING.md`.
+
 ## Success metrics
 
 | Metric | Target |

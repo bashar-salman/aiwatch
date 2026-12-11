@@ -81,6 +81,13 @@ export const en = {
   "common.launchpad": "Launchpad",
 
   // Home
+  "home.spotlightKicker": "Live fit spotlight",
+  "home.spotlightLabel": "Rotating examples of models that fit real hardware",
+  "home.spotlightPrev": "Previous example",
+  "home.spotlightNext": "Next example",
+  "home.spotlightPause": "Pause rotation",
+  "home.spotlightPlay": "Resume rotation",
+  "home.spotlightCta": "Open this fit",
   "home.heroTitle": "Know what changed. Know what fits your machine.",
   "home.heroSubtitle":
     "AIWatch tracks AI models, prices and projects — and turns them into a defensible answer for your exact hardware, quantization and task.",

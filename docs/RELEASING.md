@@ -73,6 +73,32 @@ The publish job fails if a package type is missing, if a checksum does not match
 or if the runtime license audit finds a non-permissive dependency. Re-running the
 workflow uploads with `--clobber`, so a failed release can be retried safely.
 
+## Publication status: 2.0.0
+
+The 2.0.0 release is prepared locally:
+
+- version `2.0.0` in every file, annotated tag `v2.0.0`;
+- a verified bundle in `release/2.0.0/` (`.deb`, APK, both guides, NOTICE,
+  SBOM and `SHA256SUMS`, six assets);
+- the release page in [`releases/2.0.0.md`](releases/2.0.0.md).
+
+Publication is blocked on this checkout: it has no `origin` remote and no
+GitHub credentials. To finish from a connected clone:
+
+```bash
+git remote add origin git@github.com:bashar-salman/aiwatch.git
+git push -u origin main
+git push origin v2.0.0
+```
+
+Then watch the Release workflow and verify the published assets:
+
+```bash
+gh run watch --exit-status
+gh release download v2.0.0 --dir published
+cd published && sha256sum -c SHA256SUMS
+```
+
 ## Verify a download
 
 `SHA256SUMS` uses the standard `sha256sum` format (hash, two spaces, filename).

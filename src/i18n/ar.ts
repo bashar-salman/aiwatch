@@ -80,6 +80,13 @@ export const ar: Dict = {
   "common.new": "جديد",
   "common.launchpad": "منصة الانطلاق",
 
+  "home.spotlightKicker": "أضواء الملاءمة الحيّة",
+  "home.spotlightLabel": "أمثلة متغيرة لنماذج تناسب عتاداً حقيقياً",
+  "home.spotlightPrev": "المثال السابق",
+  "home.spotlightNext": "المثال التالي",
+  "home.spotlightPause": "إيقاف التبديل",
+  "home.spotlightPlay": "استئناف التبديل",
+  "home.spotlightCta": "افتح هذه الملاءمة",
   "home.heroTitle": "اعرف ما تغيّر. اعرف ما يناسب جهازك.",
   "home.heroSubtitle":
     "يتتبع AIWatch النماذج والأسعار والمشاريع في منظومة الذكاء الاصطناعي، ويحوّلها إلى إجابة قابلة للدفاع عنها لعتادك وتكميمك ومهمتك بالضبط.",

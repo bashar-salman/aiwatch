@@ -15,6 +15,14 @@ desktop installers, a trusted static data layer, MCP/CLI/feed integrations,
 offline-first installation, measured-vs-modelled calibration, coverage
 reporting and an in-app contribution flow. See the sections below.
 
+### Changed
+
+- The home hero card is no longer hard-coded. It runs the real fit engine over
+  four hardware presets, rotates through the top recommendation for each every
+  nine seconds, and pauses on hover, focus, a hidden tab, reduced motion or the
+  explicit pause control. Memory, speed, verdict and calibration state come
+  from the published snapshot and are localised in English and Arabic.
+
 ### Quality
 
 - Accessibility audit extended to all 14 routes in English and Arabic; no

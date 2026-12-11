@@ -8,7 +8,8 @@ import { Link } from "../lib/router";
 import { fmtNum, fmtRelative } from "../lib/format";
 import { useLiveNews } from "../lib/live";
 import { Icon, type IconName } from "../components/Icon";
-import { Badge, EventItem, MemoryBar, ModelCard, SectionHeading } from "../components/ui";
+import { EventItem, ModelCard, SectionHeading } from "../components/ui";
+import { HeroSpotlight } from "../components/HeroSpotlight";
 
 const quickActions: {
   to: string;
@@ -114,57 +115,7 @@ export function Home() {
             </div>
           </div>
 
-          <aside className="hero-card" aria-label={t("fit.title")}>
-            <div className="hero-card-head">
-              <span className="hero-card-kicker">
-                <Icon name="memory" size={15} /> {t("fit.memory")}
-              </span>
-              <Badge tone="green">{t("fit.comfortable")}</Badge>
-            </div>
-            <div className="hero-card-model">
-              <span className="mini-avatar">14B</span>
-              <div>
-                <strong>Qwen2.5-Coder-14B</strong>
-                <span>Q4_K_M · llama.cpp · 16k</span>
-              </div>
-              <div className="hero-card-speed">
-                <strong>9.5</strong>
-                <span>{t("unit.tokPerSec")}</span>
-              </div>
-            </div>
-            <MemoryBar
-              weights={8.9}
-              kv={3.2}
-              workspace={0.8}
-              overhead={0.5}
-              fragmentation={1.1}
-              usable={15.5}
-              total={14.5}
-            />
-            <div className="hero-card-legend">
-              <span>
-                <i className="dot seg-weights" />
-                {t("fit.weights")} 8.9
-              </span>
-              <span>
-                <i className="dot seg-kv" />
-                {t("fit.kvCache")} 3.2
-              </span>
-              <span>
-                <i className="dot seg-workspace" />
-                {t("fit.workspace")} 0.8
-              </span>
-              <span>
-                <i className="dot seg-overhead" />
-                {t("fit.overhead")} 0.5
-              </span>
-            </div>
-            <div className="hero-card-foot">
-              <span>{t("fit.usable")} 15.5 GB</span>
-              <span className="mono">RTX 4090 · 24 GB</span>
-            </div>
-            <div className="hero-card-tag">{t("common.estimated")} · C</div>
-          </aside>
+          <HeroSpotlight />
         </div>
       </section>
 

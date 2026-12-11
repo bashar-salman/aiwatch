@@ -8,6 +8,19 @@ test.describe("AIWatch smoke", () => {
     await expect(page.locator("main h1").first()).toBeVisible();
   });
 
+  test("rotates the hardware spotlight from real fit data", async ({ page }) => {
+    await page.goto("/#/");
+    const name = page.locator(".hero-card-model .hero-model-link");
+    await expect(name).toBeVisible();
+    const first = await name.innerText();
+    await page.getByRole("button", { name: /next example/i }).click();
+    await expect(name).not.toHaveText(first);
+    await expect(page.getByRole("link", { name: /open this fit/i })).toHaveAttribute(
+      "href",
+      /#\/fit\?preset=/,
+    );
+  });
+
   test("switches between English and Arabic", async ({ page }) => {
     await page.goto("/#/");
     const html = page.locator("html");
