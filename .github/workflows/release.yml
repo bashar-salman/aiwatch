@@ -207,12 +207,21 @@ jobs:
 
       - name: Create or update the release
         run: |
+          VERSION="${TAG#v}"
+          NOTES="docs/releases/${VERSION}.md"
+          NOTE_ARGS=(--generate-notes)
+          if [ -f "$NOTES" ]; then
+            NOTE_ARGS=(--notes-file "$NOTES")
+          fi
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist-release/* --clobber
+            if [ -f "$NOTES" ]; then
+              gh release edit "$TAG" --notes-file "$NOTES"
+            fi
           else
             gh release create "$TAG" dist-release/* \
               --title "AIWatch $TAG" \
-              --generate-notes
+              "${NOTE_ARGS[@]}"
           fi
 
       - name: Upload release bundle as a workflow artifact
