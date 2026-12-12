@@ -142,7 +142,7 @@ The application has fourteen routes:
 | [Architecture](docs/ARCHITECTURE.md) | Layers, data flow, state, security posture |
 | [Data layer](docs/DATA.md) | Sources, schemas, provenance, retention, failure policy |
 | [Methodology](docs/METHODOLOGY.md) | Memory, speed, ranking, confidence and risk rules |
-| [Release notes 2.0.1](docs/releases/2.0.1.md) | What shipped, downloads, requirements and verification |
+| [Release notes 2.0.2](docs/releases/2.0.2.md) | What shipped, downloads, requirements and verification |
 | [Releasing](docs/RELEASING.md) | Versioning, tag workflow, checksums and signing |
 | [Desktop](docs/DESKTOP.md) | Tauri shell, SmartScreen and Windows installers |
 | [GitHub setup](docs/GITHUB.md) | Topics, Pages, Discussions and social preview |

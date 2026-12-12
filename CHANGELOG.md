@@ -6,6 +6,10 @@ All notable changes to AIWatch are documented here. The format follows
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [2.0.2] - 2026-12-12
+
 ### Added
 
 - Live update ticker on the home page: the newest AIWatch alerts rotate every
