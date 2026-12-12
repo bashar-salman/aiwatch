@@ -1,21 +1,80 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T04:04:29.086Z",
+  "generatedAt": "2026-12-12T02:05:24.861Z",
   "items": [
+    {
+      "id": "GHSA-4pxc-9x5p-39fc",
+      "title": "CircleCI MCP Server: Path Traversal / Arbitrary File Write",
+      "url": "https://github.com/advisories/GHSA-4pxc-9x5p-39fc",
+      "publishedAt": "2026-12-11T22:23:03.000Z",
+      "severity": "high",
+      "packages": [
+        "@circleci/mcp-server-circleci"
+      ],
+      "summary": "Impact The getbuildfailurelogs and downloadusageapidata tools accept an outputDir parameter that is passed directly to fs.mkdirSync() and fs.writeFileSync() without path validation, allowing arbitrary directory creation and file writes anywhere the MCP server process has filesystem access. The findunderusedresourceclasses tool has the same gap on the read side via csvFilePath. Additionally, jobId, startDate, and endDate parameters are interpolated directly into output filenames without sanitization, allowing a caller to escape the output directory via filename components. Any user running mcp…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-4pxc-9x5p-39fc",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-6vhf-4wcm-2r83",
+      "title": "Gortex: Symlink Following in Indexer File-Walk Allows Out-of-Repo Content Disclosure via searchtext",
+      "url": "https://github.com/advisories/GHSA-6vhf-4wcm-2r83",
+      "publishedAt": "2026-12-11T22:22:43.000Z",
+      "severity": "medium",
+      "packages": [
+        "github.com/zzet/gortex"
+      ],
+      "summary": "Summary An improper link resolution flaw in gortex's repository indexer allows a symlinked file entry pointing outside the indexed repository root to be silently walked, content-indexed, and later served verbatim — including to a fully out-of-root target — by the searchtext MCP tool's live re-read sink, which never applies the project's own guardSymlinkWithinRepo confinement check. Product zzet/gortex — https://github.com/zzet/gortex Tested Version Commit b5a63e25c0719c8ce935e59abf85618e2b4b1e64 (git describe: v0.62.0-35-gb5a63e25), the repository HEAD at audit time. Confirmed still present a…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-6vhf-4wcm-2r83",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-5j8x-q7q6-58j5",
+      "title": "OpenLore: Path Traversal in OpenLore Spec-Generation Writer via Unsanitized LLM-Derived domain Field",
+      "url": "https://github.com/advisories/GHSA-5j8x-q7q6-58j5",
+      "publishedAt": "2026-12-11T22:19:34.000Z",
+      "severity": "medium",
+      "packages": [
+        "openlore"
+      ],
+      "summary": "Summary: An attacker who controls the content of a repository analyzed by openlore generate can cause the OpenSpec spec-generation pipeline to write attacker-influenced Markdown to an arbitrary filesystem path outside the target project, because the domain value returned by the Stage-3 LLM extraction call is used verbatim to build a spec's output path with no traversal sanitization and no confinement check before fs.writeFile. Product OpenLore (clay-good/OpenLore), npm package openlore, spec-generation pipeline (openlore generate / the OpenSpec-format generator + writer). Not the deterministi…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-5j8x-q7q6-58j5",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
+        "confidence": "A"
+      }
+    },
     {
       "id": "GHSA-xwg7-7579-vg67",
       "title": "Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata",
       "url": "https://github.com/advisories/GHSA-xwg7-7579-vg67",
       "publishedAt": "2026-12-11T00:36:09.000Z",
       "severity": "high",
-      "packages": ["braintrust"],
+      "packages": [
+        "braintrust"
+      ],
       "summary": "Impact An implementation bug in Braintrust-maintained LiteLLM instrumentation caused most keyword arguments passed directly to instrumented LiteLLM calls to be included in Braintrust span metadata. This could include provider credentials and cloud secrets such as: - apikey - authorization and API-key headers - Azure authentication tokens - AWS access keys, secret keys, and session tokens - Google Vertex AI credentials - other provider-specific credential arguments This was not the result of a supply chain attack or a compromise of the braintrust PyPI package, build, publishing process, LiteLL…",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-xwg7-7579-vg67",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -25,48 +84,16 @@
       "url": "https://github.com/advisories/GHSA-h8xp-g5cq-35xw",
       "publishedAt": "2026-12-11T00:35:49.000Z",
       "severity": "high",
-      "packages": ["braintrust"],
+      "packages": [
+        "braintrust"
+      ],
       "summary": "Impact An implementation bug in Braintrust-maintained Claude Agent SDK instrumentation caused API keys passed directly through query({ options: { apiKey } }) to be included in Braintrust span metadata. This was not the result of a supply chain attack or a compromise of the npm package, build, or publishing process. The affected API keys were transmitted to Braintrust and stored in customer traces, where users with access to the affected project may have been able to view them. The affected behavior was present when wrapClaudeAgentSDK() was first released in braintrust version 0.4.0 on October…",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-h8xp-g5cq-35xw",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "GHSA-45f2-5q3r-xgg6",
-      "title": "ZITADEL: Unauthenticated account takeover via passkey enrollment on Login V1 and Login V2",
-      "url": "https://github.com/advisories/GHSA-45f2-5q3r-xgg6",
-      "publishedAt": "2026-12-09T19:50:49.000Z",
-      "severity": "critical",
-      "packages": ["github.com/zitadel/zitadel"],
-      "summary": "Summary ZITADEL’s hosted login UIs allowed an unauthenticated attacker who knows only a victim’s login name to register an attacker-controlled passkey (or other authenticator) on the victim’s account, then complete login as that user. Enrollment was accepted on an identify-only login session/request—after the username was submitted, but before any password or other primary factor was verified. Impact An attacker who knows a valid login name can take over the corresponding account without knowing the password, using an existing passkey, completing MFA, or interacting with the victim. This affe…",
-      "provenance": {
-        "sourceId": "github-advisories",
-        "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-45f2-5q3r-xgg6",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "GHSA-738m-7888-jfv8",
-      "title": "ZITADEL: Unauthenticated Account Pre-Hijacking via Forged External Identity Provider Callback in Login V1",
-      "url": "https://github.com/advisories/GHSA-738m-7888-jfv8",
-      "publishedAt": "2026-12-09T19:50:36.000Z",
-      "severity": "critical",
-      "packages": ["github.com/zitadel/zitadel"],
-      "summary": "Summary ZITADEL’s hosted Login V1 UI allowed an unauthenticated attacker to create a user account bound to an arbitrary external identity provider (IdP) identity without completing authentication at that IdP. By submitting forged identity fields to the “external account not found” registration endpoint, an attacker could pre-create an account for a victim’s public external user ID (for example a GitHub numeric user id). The victim’s later genuine “Sign in with …” then logged into that pre-created account. Impact An attacker who can reach a Login V1 authentication flow can: - Create a user acc…",
-      "provenance": {
-        "sourceId": "github-advisories",
-        "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-738m-7888-jfv8",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -76,14 +103,16 @@
       "url": "https://github.com/advisories/GHSA-vvpg-rrww-wpmh",
       "publishedAt": "2026-10-28T21:15:49.000Z",
       "severity": "low",
-      "packages": ["vllm"],
+      "packages": [
+        "vllm"
+      ],
       "summary": "Summary The OpenAI-compatible server registers Starlette CORSMiddleware with allowedorigins defaulting to [\"\"], and performs no authentication unless --api-key (or VLLMAPIKEY) is configured. A web page on any origin can send requests to a vLLM server that the victim's browser can reach (for example localhost or an internal/VPN address) and read the responses. The default allowcredentials=False blocks cookie-bearing cross-origin requests; because vLLM authenticates with a bearer header rather than cookies, the wildcard still permits untokenized access to an unauthenticated server and read acce…",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-vvpg-rrww-wpmh",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -93,14 +122,16 @@
       "url": "https://github.com/advisories/GHSA-8397-8qf6-f2gm",
       "publishedAt": "2026-10-28T21:15:41.000Z",
       "severity": "medium",
-      "packages": ["vllm"],
+      "packages": [
+        "vllm"
+      ],
       "summary": "Summary The Phi-4 multimodal audio encoder (phi4mmaudio.py / phi4mmutils.py) runs its conformer attention in eager mode by default: the official HF config of microsoft/Phi-4-multimodal-instruct does not set useptscaleddotproductattention, so the default False applies (phi4mmaudio.py:166, :876; phi4mmutils.py:1669). The eager path fully materializes the attention probability matrix of shape [nchunks, 16, 500, 500] per layer — and then stores it on the module: self.attn = attn (phi4mmutils.py:1802, a torch.jit.Attribute declared at :1693), keeping a live reference for every one of the 24 encode…",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-8397-8qf6-f2gm",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -110,14 +141,16 @@
       "url": "https://github.com/advisories/GHSA-gq5q-89c7-vhvx",
       "publishedAt": "2026-10-28T21:15:35.000Z",
       "severity": "medium",
-      "packages": ["vllm"],
+      "packages": [
+        "vllm"
+      ],
       "summary": "Summary Any vLLM deployment serving a model of the DeepSeek-OCR family — deepseek-ai/DeepSeek-OCR, deepseek-ai/DeepSeek-OCR-2, or baidu/Unlimited-OCR (whose UnlimitedOCRForCausalLM subclasses DeepseekOCRForCausalLM) — can be killed by a single unauthenticated chat request carrying an ordinary, schema-valid PNG image, under completely default server configuration. The image model's input validation contains a guard inherited from the upstream DeepSeek-OCR reference implementation: In the original research code this was an empty-batch shortcut; in vLLM's serving architecture pixelvalues is the …",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-gq5q-89c7-vhvx",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -127,14 +160,16 @@
       "url": "https://github.com/advisories/GHSA-h3rc-j82p-2c3h",
       "publishedAt": "2026-10-28T21:15:29.000Z",
       "severity": "high",
-      "packages": ["vllm"],
+      "packages": [
+        "vllm"
+      ],
       "summary": "Summary In vLLM 0.30.0, ImageMediaIO passes attacker-controlled image bytes to Pillow's format autodetection without restricting the accepted formats; the request's MIME label does not constrain decoder selection. An EPS payload labeled image/png reached the host's Ghostscript executable. On a host with Ghostscript affected by CVE-2024-29510, this exposes the known Ghostscript sandbox escape through vLLM's image-loading path and can execute commands with the vLLM process's privileges. A bounded marker-command payload executed through the PyPI wheel's actual ImageMediaIO.loadbase64() implement…",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-h3rc-j82p-2c3h",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -144,14 +179,16 @@
       "url": "https://github.com/advisories/GHSA-6757-hggm-hp2w",
       "publishedAt": "2026-10-28T21:15:15.000Z",
       "severity": "high",
-      "packages": ["vllm"],
+      "packages": [
+        "vllm"
+      ],
       "summary": "Affected - Ecosystem / package: pip / vllm - Affected versions: vLLM < 0.32.0. Summary When --mm-processor-cache-type shm is enabled, vLLM's multimodal SHM cache represents a cached item with an address and monotonicid pair and treats that pair as authority to dereference shared memory in the worker. A public scale-out request can supply its own multimodal features.kwargsdata, so an authenticated caller can forge an inner SHM carrier that points at attacker-controlled bytes already staged in the ring buffer. The worker then reaches pickle.loads() while deserializing the forged object. This is…",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-6757-hggm-hp2w",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -161,14 +198,16 @@
       "url": "https://github.com/advisories/GHSA-m65p-9j7q-6w33",
       "publishedAt": "2026-10-27T21:26:56.000Z",
       "severity": "high",
-      "packages": ["mlflow"],
+      "packages": [
+        "mlflow"
+      ],
       "summary": "Summary On MLflow tracking servers running without authentication, which is the default for mlflow server, a remote attacker can read arbitrary files from the server’s filesystem by creating a model version tagged as a prompt whose source is a schemeless local path. The fix for CVE-2026-2614 in 3.10.0 added a prompt-specific branch to the CreateModelVersion handler that rejects file:// URIs and absolute paths but runs path validation only when the source carries a URL scheme. A schemeless value such as ../../etc, a plain relative name, ., a percent-encoded path, or a Windows drive-letter path…",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-m65p-9j7q-6w33",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -178,14 +217,16 @@
       "url": "https://github.com/advisories/GHSA-j7qq-vr8c-xvw3",
       "publishedAt": "2026-10-27T21:26:39.000Z",
       "severity": "medium",
-      "packages": ["mlflow"],
+      "packages": [
+        "mlflow"
+      ],
       "summary": "Summary mlflow.crewai.autolog() leaks CrewAI LLM provider API keys into MLflow trace telemetry. When a CrewAI Agent is instrumented with MLflow autologging, MLflow serializes the agent's dict and converts its fields to strings. The llm field contains the CrewAI LLM object, whose string representation includes its apikey in plaintext. As a result, an application that calls mlflow.crewai.autolog() can unintentionally send its LLM provider API key to the MLflow trace backend or configured OTLP destination. The application does not need to explicitly log the credential or place it in a span attri…",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-j7qq-vr8c-xvw3",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -195,14 +236,16 @@
       "url": "https://github.com/advisories/GHSA-26p8-2jq9-3vq9",
       "publishedAt": "2026-10-27T21:26:32.000Z",
       "severity": "critical",
-      "packages": ["mlflow"],
+      "packages": [
+        "mlflow"
+      ],
       "summary": "Summary MLflow 3.12.0 introduced registration and deserialization support for third-party scorers in OSS MLflow. During scorer deserialization, the server accepts a request-controlled Python module path beneath one of four allowed package prefixes, imports that module, obtains a request-controlled class, and instantiates it synchronously. An HTTP caller can combine this behavior with MLflow's built-in experiment, run, and artifact-upload endpoints: 1. Create an experiment whose local artifact location points to a writable allowed scorer package. 2. Create a run, causing MLflow to allocate / /…",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-26p8-2jq9-3vq9",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -212,14 +255,16 @@
       "url": "https://github.com/advisories/GHSA-2wqp-q3c6-ccj5",
       "publishedAt": "2026-10-23T22:07:26.000Z",
       "severity": "medium",
-      "packages": ["mlflow"],
+      "packages": [
+        "mlflow"
+      ],
       "summary": "Summary MLflow's tracking server exposes POST /ajax-api/3.0/mlflow/scorer/invoke with no authentication, and the handler reflectively instantiates an attacker-named class from attacker-supplied JSON with unconstrained constructor kwargs. With the optional trulens + trulens-providers-litellm packages installed, an unauthenticated attacker can force the server to make an outbound HTTP request to an arbitrary host of their choosing, carrying attacker-controlled headers (SSRF). Details Scorer.modelvalidatejson() reflects a class name from a JSON payload behind an import-path allowlist that never …",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-2wqp-q3c6-ccj5",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -229,14 +274,16 @@
       "url": "https://github.com/advisories/GHSA-wqmh-qccw-pqwf",
       "publishedAt": "2026-10-20T00:31:59.000Z",
       "severity": "high",
-      "packages": ["mlflow"],
+      "packages": [
+        "mlflow"
+      ],
       "summary": "MLflow 3.17.1 and earlier contains a path traversal vulnerability in the FileStore tracking backend that allows unauthenticated attackers to control filesystem paths by submitting a crafted trace ID containing traversal sequences to the POST /api/3.0/mlflow/traces endpoint. Attackers can exploit FileStore.starttrace() to write traceinfo.yaml, requestmetadata, and tag files with attacker-controlled metadata outside the intended experiment trace directory, subject to the server process's filesystem permissions. FileStore is the default tracking backend before MLflow 3.7.0 and opt-in thereafter …",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-wqmh-qccw-pqwf",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     }

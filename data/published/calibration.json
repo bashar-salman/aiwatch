@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T04:04:29.086Z",
+  "generatedAt": "2026-12-12T02:05:24.861Z",
   "methodologyVersion": "fit-1.2",
   "summary": {
     "slices": 25,
@@ -63,7 +63,9 @@
       "ratio": 0.939,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:cisco-foundation-sec-8b:nv_4070:q4-k-m:ollama"]
+      "measurementIds": [
+        "m:cisco-foundation-sec-8b:nv_4070:q4-k-m:ollama"
+      ]
     },
     {
       "id": "cisco-foundation-sec-8b|AWQ 4-bit|vllm|nv_a6000|linux",
@@ -80,7 +82,9 @@
       "ratio": 1.08,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:cisco-foundation-sec-8b:nv_a6000:awq-4-bit:vllm"]
+      "measurementIds": [
+        "m:cisco-foundation-sec-8b:nv_a6000:awq-4-bit:vllm"
+      ]
     },
     {
       "id": "google-gemma-3-12b|Q4_K_M|llamacpp|amd_7900xtx|linux",
@@ -97,7 +101,9 @@
       "ratio": 0.969,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:google-gemma-3-12b:amd_7900xtx:q4-k-m:llamacpp"]
+      "measurementIds": [
+        "m:google-gemma-3-12b:amd_7900xtx:q4-k-m:llamacpp"
+      ]
     },
     {
       "id": "google-gemma-3-12b|Q4_K_M|ollama|cpu|linux",
@@ -114,7 +120,9 @@
       "ratio": 0.95,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:google-gemma-3-12b:cpu_ddr5:q4-k-m:ollama"]
+      "measurementIds": [
+        "m:google-gemma-3-12b:cpu_ddr5:q4-k-m:ollama"
+      ]
     },
     {
       "id": "meta-llama-3-1-8b|Q4_K_M|llamacpp|nv_3060|linux",
@@ -131,7 +139,9 @@
       "ratio": 0.963,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:meta-llama-3-1-8b:nv_3060:q4-k-m:llamacpp"]
+      "measurementIds": [
+        "m:meta-llama-3-1-8b:nv_3060:q4-k-m:llamacpp"
+      ]
     },
     {
       "id": "meta-llama-3-1-8b|Q8_0|llamacpp|nv_4090|windows",
@@ -148,7 +158,9 @@
       "ratio": 1.03,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:meta-llama-3-1-8b:nv_4090:q8-0:llamacpp"]
+      "measurementIds": [
+        "m:meta-llama-3-1-8b:nv_4090:q8-0:llamacpp"
+      ]
     },
     {
       "id": "meta-llama-3-1-8b|Q4_K_M|ollama|apple_m2pro_32|macos",
@@ -165,7 +177,9 @@
       "ratio": 0.936,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:meta-llama-3-1-8b:apple_m2pro_32:q4-k-m:ollama"]
+      "measurementIds": [
+        "m:meta-llama-3-1-8b:apple_m2pro_32:q4-k-m:ollama"
+      ]
     },
     {
       "id": "meta-llama-3-1-8b|Q4_K_M|ollama|nv_3060|windows",
@@ -182,7 +196,9 @@
       "ratio": 1.6,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:meta-llama-3-1-8b:nv_3060:q4-k-m:ollama"]
+      "measurementIds": [
+        "m:meta-llama-3-1-8b:nv_3060:q4-k-m:ollama"
+      ]
     },
     {
       "id": "meta-llama-3-1-8b|Q4_K_M|ollama|nv_4090|linux",
@@ -199,7 +215,9 @@
       "ratio": 0.959,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:meta-llama-3-1-8b:nv_4090:q4-k-m:ollama"]
+      "measurementIds": [
+        "m:meta-llama-3-1-8b:nv_4090:q4-k-m:ollama"
+      ]
     },
     {
       "id": "qwen-qwen3-30b-a3b|Q4_K_M|ollama|nv_4090|linux",
@@ -216,7 +234,9 @@
       "ratio": 0.944,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:qwen-qwen3-30b-a3b:nv_4090:q4-k-m:ollama"]
+      "measurementIds": [
+        "m:qwen-qwen3-30b-a3b:nv_4090:q4-k-m:ollama"
+      ]
     },
     {
       "id": "qwen-qwen3-32b|Q4_K_M|llamacpp|nv_4090|linux",
@@ -233,7 +253,9 @@
       "ratio": 2.947,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:qwen-qwen3-32b:nv_4090:q4-k-m:llamacpp"]
+      "measurementIds": [
+        "m:qwen-qwen3-32b:nv_4090:q4-k-m:llamacpp"
+      ]
     },
     {
       "id": "qwen-qwen3-32b|Q4_K_M|llamacpp|nv_5090|linux",
@@ -250,7 +272,9 @@
       "ratio": 0.969,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:qwen-qwen3-32b:nv_5090:q4-k-m:llamacpp"]
+      "measurementIds": [
+        "m:qwen-qwen3-32b:nv_5090:q4-k-m:llamacpp"
+      ]
     },
     {
       "id": "qwen-qwen3-32b|Q4_K_M|ollama|nv_3090|windows",
@@ -267,7 +291,9 @@
       "ratio": 0.932,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:qwen-qwen3-32b:nv_3090:q4-k-m:ollama"]
+      "measurementIds": [
+        "m:qwen-qwen3-32b:nv_3090:q4-k-m:ollama"
+      ]
     },
     {
       "id": "qwen-qwen3-32b|Q4_K_M|ollama|nv_4090|linux",
@@ -284,7 +310,9 @@
       "ratio": 3.154,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:qwen-qwen3-32b:nv_4090:q4-k-m:ollama"]
+      "measurementIds": [
+        "m:qwen-qwen3-32b:nv_4090:q4-k-m:ollama"
+      ]
     },
     {
       "id": "qwen-qwen3-32b|AWQ 4-bit|vllm|nv_4090|linux",
@@ -301,7 +329,9 @@
       "ratio": 2.118,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:qwen-qwen3-32b:nv_4090:awq-4-bit:vllm"]
+      "measurementIds": [
+        "m:qwen-qwen3-32b:nv_4090:awq-4-bit:vllm"
+      ]
     },
     {
       "id": "qwen-qwen3-32b|AWQ 4-bit|vllm|nv_a6000|linux",
@@ -318,7 +348,9 @@
       "ratio": 1.079,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:qwen-qwen3-32b:nv_a6000:awq-4-bit:vllm"]
+      "measurementIds": [
+        "m:qwen-qwen3-32b:nv_a6000:awq-4-bit:vllm"
+      ]
     },
     {
       "id": "qwen-qwen3-8b|Q4_K_M|llamacpp|nv_3060|linux",
@@ -335,7 +367,9 @@
       "ratio": 0.956,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:qwen-qwen3-8b:nv_3060:q4-k-m:llamacpp"]
+      "measurementIds": [
+        "m:qwen-qwen3-8b:nv_3060:q4-k-m:llamacpp"
+      ]
     },
     {
       "id": "qwen-qwen3-8b|Q4_K_M|llamacpp|nv_4090|linux",
@@ -352,7 +386,9 @@
       "ratio": 1.543,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:qwen-qwen3-8b:nv_4090:q4-k-m:llamacpp"]
+      "measurementIds": [
+        "m:qwen-qwen3-8b:nv_4090:q4-k-m:llamacpp"
+      ]
     },
     {
       "id": "qwen-qwen3-8b|Q4_K_M|ollama|apple_m3max_48|macos",
@@ -369,7 +405,9 @@
       "ratio": 0.943,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:qwen-qwen3-8b:apple_m3max_48:q4-k-m:ollama"]
+      "measurementIds": [
+        "m:qwen-qwen3-8b:apple_m3max_48:q4-k-m:ollama"
+      ]
     },
     {
       "id": "qwen-qwen3-8b|Q4_K_M|ollama|cpu|windows",
@@ -386,7 +424,9 @@
       "ratio": 0.935,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:qwen-qwen3-8b:cpu_ddr5:q4-k-m:ollama"]
+      "measurementIds": [
+        "m:qwen-qwen3-8b:cpu_ddr5:q4-k-m:ollama"
+      ]
     },
     {
       "id": "qwen-qwen3-8b|Q4_K_M|ollama|nv_3060|linux",
@@ -403,7 +443,9 @@
       "ratio": 1.284,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:qwen-qwen3-8b:nv_3060:q4-k-m:ollama"]
+      "measurementIds": [
+        "m:qwen-qwen3-8b:nv_3060:q4-k-m:ollama"
+      ]
     },
     {
       "id": "qwen-qwen3-8b|Q4_K_M|ollama|nv_4090|linux",
@@ -420,7 +462,9 @@
       "ratio": 1.602,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:qwen-qwen3-8b:nv_4090:q4-k-m:ollama"]
+      "measurementIds": [
+        "m:qwen-qwen3-8b:nv_4090:q4-k-m:ollama"
+      ]
     },
     {
       "id": "qwen-qwen3-8b|AWQ 4-bit|vllm|nv_3060|linux",
@@ -437,7 +481,9 @@
       "ratio": 1.288,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:qwen-qwen3-8b:nv_3060:awq-4-bit:vllm"]
+      "measurementIds": [
+        "m:qwen-qwen3-8b:nv_3060:awq-4-bit:vllm"
+      ]
     },
     {
       "id": "qwen-qwen3-8b|AWQ 4-bit|vllm|nv_4090|linux",
@@ -454,7 +500,9 @@
       "ratio": 1.057,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:qwen-qwen3-8b:nv_4090:awq-4-bit:vllm"]
+      "measurementIds": [
+        "m:qwen-qwen3-8b:nv_4090:awq-4-bit:vllm"
+      ]
     },
     {
       "id": "qwen-qwen3-8b|AWQ 4-bit|vllm|nv_5090|linux",
@@ -471,7 +519,9 @@
       "ratio": 1.08,
       "samples": 1,
       "confidence": "B",
-      "measurementIds": ["m:qwen-qwen3-8b:nv_5090:awq-4-bit:vllm"]
+      "measurementIds": [
+        "m:qwen-qwen3-8b:nv_5090:awq-4-bit:vllm"
+      ]
     }
   ]
 }

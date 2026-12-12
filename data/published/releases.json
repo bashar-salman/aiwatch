@@ -1,7 +1,61 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T04:04:29.086Z",
+  "generatedAt": "2026-12-12T02:05:24.861Z",
   "items": [
+    {
+      "id": "ggml-org/llama.cpp:477775202",
+      "repo": "ggml-org/llama.cpp",
+      "label": "llama.cpp",
+      "tag": "b13171",
+      "name": "b13171",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13171",
+      "publishedAt": "2026-12-11T06:49:18.000Z",
+      "summary": "vulkan : support LIGHTNINGINDEXER on devices without fp16 (#33937) vulkan : support LIGHTNINGINDEXER on devices without fp16 Assisted-by: Claude Opus 5.5 vulkan : compute the exact lightning indexer shared memory size Assisted-by: Claude Opus 5.5 vulkan : use FLOAT16 and FLOATTYPEV4 in the lightning indexer shader Assisted-by: Claude Opus 5.5 vulkan : use a 1D ktile in the lightning indexer shader Same layout and size as ktile[BK][KSTRIDE], but indexing the 2D array made the kernel 2-3x slower on RADV (Radeon 890M and RX 580, f16 and f32 variants, all K types). --------- Co-authored-by: Nabee…",
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13171",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "ggml-org/llama.cpp:477736629",
+      "repo": "ggml-org/llama.cpp",
+      "label": "llama.cpp",
+      "tag": "b13170",
+      "name": "b13170",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13170",
+      "publishedAt": "2026-12-11T05:58:04.000Z",
+      "summary": "rpc : do not run custom ops on the server (#34302) The op params of a custom op are client pointers: a function and its userdata, or the id string of an internal op. The server called the backend supportsop on them, and the CPU backend read the id string of ggmlinternaltopkrows (qwen4exp) at a client address: the server crashed in test-llama-archs --rpc. The server now reports custom ops as unsupported and refuses them in GRAPHCOMPUTE; the client reports them as unsupported without a request, and the scheduler runs them on another backend. Website: - Attestations: - macOS/iOS: - macOS Apple S…",
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13170",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "ggml-org/llama.cpp:477714990",
+      "repo": "ggml-org/llama.cpp",
+      "label": "llama.cpp",
+      "tag": "b13159",
+      "name": "b13159",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13159",
+      "publishedAt": "2026-12-11T05:25:54.000Z",
+      "summary": "ggml-cpu : add RVV dot products for F16 and F8E4M3 (#33440) Assisted-by: Antigravity Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) - Ubuntu x64 (…",
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13159",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
+        "confidence": "A"
+      }
+    },
     {
       "id": "ggml-org/llama.cpp:476962067",
       "repo": "ggml-org/llama.cpp",
@@ -15,62 +69,8 @@
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
         "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13146",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "ggml-org/llama.cpp:476669095",
-      "repo": "ggml-org/llama.cpp",
-      "label": "llama.cpp",
-      "tag": "b13145",
-      "name": "b13145",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13145",
-      "publishedAt": "2026-12-10T12:54:18.000Z",
-      "summary": "deepseek41: prompt processing optimization (#33578) deepseek41: prompt processing optimization deepseek41 : fix multi-ubatch SWA masking and rollback margin Assisted-by: Antigravity deepseek41: added support for the DSpark model deepseek41: bug fix for the stale KV for DSpark model cont : add llamamodelnlayerswa deepseek41: added note on the effect of batch-splitting --------- Co-authored-by: ggerganov Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ub…",
-      "provenance": {
-        "sourceId": "github:ggml-org/llama.cpp",
-        "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13145",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "ggml-org/llama.cpp:476641401",
-      "repo": "ggml-org/llama.cpp",
-      "label": "llama.cpp",
-      "tag": "b13144",
-      "name": "b13144",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13144",
-      "publishedAt": "2026-12-10T12:31:25.000Z",
-      "summary": "ggml : BF16 for the DSV4 hcpre and hcpost ops (CPU, CUDA) and CUDA REPEAT (#34062) ggml : BF16 for the DSV4 hcpre and hcpost ops (CPU, CUDA) and CUDA REPEAT CUDA : drop the f32 suffix of the templated dsv4 hcpre and hcpost kernels Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA …",
-      "provenance": {
-        "sourceId": "github:ggml-org/llama.cpp",
-        "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13144",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "ggml-org/llama.cpp:476513408",
-      "repo": "ggml-org/llama.cpp",
-      "label": "llama.cpp",
-      "tag": "b13141",
-      "name": "b13141",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13141",
-      "publishedAt": "2026-12-10T10:40:32.000Z",
-      "summary": "ggml : use a separate host weight copy for each split (#33256) ggml : use a separate host weight copy for each split ggml : address review findings for per-split host weight copies Assisted-by: Gemini 4 Neon ggml : add co-author trailer Co-authored-by: erdincyasar --------- Co-authored-by: erdincyasar Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - macOS Intel (x64) - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ub…",
-      "provenance": {
-        "sourceId": "github:ggml-org/llama.cpp",
-        "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13141",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -87,8 +87,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -105,8 +105,26 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "ollama/ollama:469980850",
+      "repo": "ollama/ollama",
+      "label": "Ollama",
+      "tag": "v0.40.22",
+      "name": "v0.40.22",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
+      "publishedAt": "2026-12-05T16:41:42.000Z",
+      "summary": "Conversation paging Ollama's MLX runtime now pages inactive conversations to disk and restores them when you come back. Returning to a long chat after the model was unloaded, another model was used, or Ollama restarted, picks up from the last saved checkpoint instead of reprocessing the prompt. Paging is automatic and bounded: unused conversations expire after 24 hours and can use up to 10% of the filesystem, while Ollama keeps at least 5% of the disk free. To change the size, expiration, or location, or to turn paging off, see the FAQ. DeepSeek V4.1 Flash DeepSeek's deepseek-v4.1-flash is no…",
+      "provenance": {
+        "sourceId": "github:ollama/ollama",
+        "sourceName": "GitHub · Ollama",
+        "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -123,8 +141,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -141,8 +159,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -159,26 +177,26 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ollama/ollama:456227993",
-      "repo": "ollama/ollama",
-      "label": "Ollama",
-      "tag": "v0.40.18",
-      "name": "v0.40.18",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
-      "publishedAt": "2026-11-24T04:18:13.000Z",
-      "summary": "What's Changed mlx: fuse Inkling residual mixing on Metal by @dhiltgen in https://github.com/ollama/ollama/pull/19808 mlxrunner: share tensor helpers and model setup across architectures by @jaingaurav in https://github.com/ollama/ollama/pull/19805 llama.cpp: version bump b12651 + remove jetpack5 support by @pdevine in https://github.com/ollama/ollama/pull/19865 inkling2: faster Metal decode, prefill and draft rounds by @dhiltgen in https://github.com/ollama/ollama/pull/19843 Full Changelog: https://github.com/ollama/ollama/compare/v0.40.17...v0.40.18-rc0",
+      "id": "huggingface/transformers:478423417",
+      "repo": "huggingface/transformers",
+      "label": "Transformers",
+      "tag": "v5.27.1",
+      "name": "Patch release v5.27.1",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
+      "publishedAt": "2026-12-11T15:38:15.000Z",
+      "summary": "Patch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: - Keep the Inkling 2 Loop message gates' downproj out of quantization (#51740) by @qgallouedec - Move Inkling 2's relative bias and dynamic conv into named functions (#51374) by @kashif - Pass positionids to the attention masks of gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM and BioGPT (#51756) by @qgallouedec - Fix Trainer leaking gradients across epochs with IterableDataset and gradient accumulation (#51449) by @Kaif10",
       "provenance": {
-        "sourceId": "github:ollama/ollama",
-        "sourceName": "GitHub · Ollama",
-        "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.18",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "sourceId": "github:huggingface/transformers",
+        "sourceName": "GitHub · Transformers",
+        "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -195,8 +213,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -213,8 +231,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -231,26 +249,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "huggingface/transformers:465143078",
-      "repo": "huggingface/transformers",
-      "label": "Transformers",
-      "tag": "v5.25.0",
-      "name": "Release v5.25.0",
-      "url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
-      "publishedAt": "2026-12-01T18:05:19.000Z",
-      "summary": "Release v5.25.0 New Model additions Ergo Amazon Ergo is a frontier open-weights model for software engineering and agentic workflows. Ergo is designed to tackle complex, long-running tasks while being fast and cost efficient. Ergo is a 1.1 trillion parameter mixture-of-experts model with 55 billion active parameters and a 1M-token context window. Links: Documentation | Model weights | Official Post Add new model Ergo (#51575) by @jfc4050 in #51575 Kolibri11 Kolibri 1.1 is Aleph Alpha's successor to Kolibri 1. It is a causal language model that keeps the mixture-of-experts layers and sliding-w…",
-      "provenance": {
-        "sourceId": "github:huggingface/transformers",
-        "sourceName": "GitHub · Transformers",
-        "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -267,8 +267,8 @@
         "sourceId": "github:NVIDIA/garak",
         "sourceName": "GitHub · Garak",
         "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -285,8 +285,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -303,8 +303,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/code-scan-action-0.2.3",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     },
@@ -321,8 +321,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
-        "fetchedAt": "2026-12-11T04:04:27.490Z",
-        "verifiedAt": "2026-12-11T04:04:27.490Z",
+        "fetchedAt": "2026-12-12T02:05:23.551Z",
+        "verifiedAt": "2026-12-12T02:05:23.551Z",
         "confidence": "A"
       }
     }
