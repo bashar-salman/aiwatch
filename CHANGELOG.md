@@ -6,7 +6,27 @@ All notable changes to AIWatch are documented here. The format follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- Desktop sidebar navigation grouped into Explore, Signals and Workspace, with
+  live counters, the snapshot age, a refresh button and the founder credit.
+  Mobile keeps the drawer, now grouped the same way.
+- Agents directory: 17 documented coding, browser, computer-use and security
+  agents with deployment, capabilities, licence and source link.
+- Tools directory: 19 local runtimes, retrieval platforms, front-ends, serving
+  infrastructure and MLOps tools.
+- Projects observatory: 20 open-source repositories behind inference, agents,
+  RAG, MCP and AI security. No invented star counts.
+- Newsroom page that merges the published snapshot headlines with the live
+  feed, with search and source filters.
+- Security page now lists security agents alongside the security models and
+  tools directories.
+- The command palette and footer link to the new sections.
+
+### Fixed
+
+- Model detail, hardware and compare tables are keyboard focusable now that the
+  sidebar makes the content column narrower.
 
 ## [2.0.3] - 2026-12-12
 

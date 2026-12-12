@@ -269,7 +269,12 @@ export function Compare() {
       </div>
 
       {chosen.length >= 2 ? (
-        <div className="table-wrap card compare-table-wrap">
+        <div
+          className="table-wrap card compare-table-wrap"
+          tabIndex={0}
+          role="region"
+          aria-label={t("compare.title")}
+        >
           <table className="data-table compare-table">
             <thead>
               <tr>

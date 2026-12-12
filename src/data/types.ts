@@ -67,6 +67,59 @@ export interface Model {
   highlight?: boolean;
 }
 
+export type AgentCategory =
+  "coding" | "research" | "browser" | "computer" | "multi-agent" | "security";
+
+export type AgentDeployment = "local" | "cloud" | "hybrid";
+
+export type AgentCapability =
+  "planning" | "memory" | "tools" | "browser" | "computer" | "multi-agent";
+
+export interface AgentEntry {
+  id: string;
+  name: string;
+  vendor: string;
+  category: AgentCategory;
+  deployment: AgentDeployment;
+  openSource: boolean;
+  license: string;
+  url: string;
+  capabilities: AgentCapability[];
+  description: LocalizedText;
+  highlight?: boolean;
+}
+
+export type ToolCategory =
+  "local-ai" | "rag" | "frontend" | "infrastructure" | "mlops" | "security";
+
+export interface ToolEntry {
+  id: string;
+  name: string;
+  vendor: string;
+  category: ToolCategory;
+  openSource: boolean;
+  license: string;
+  url: string;
+  description: LocalizedText;
+  tags: string[];
+  highlight?: boolean;
+}
+
+export type ProjectCategory = "agents" | "inference" | "rag" | "mcp" | "security" | "mlops";
+
+export interface ProjectEntry {
+  id: string;
+  name: string;
+  repo: string;
+  vendor: string;
+  category: ProjectCategory;
+  openSource: boolean;
+  license: string;
+  url: string;
+  description: LocalizedText;
+  highlight?: boolean;
+}
+
 export interface Device {
   id: string;
   vendor: "NVIDIA" | "AMD" | "Apple" | "Intel" | "CPU";

@@ -14,6 +14,12 @@ const QuantizedModels = lazy(() =>
   import("./pages/QuantizedModels").then((module) => ({ default: module.QuantizedModels })),
 );
 const Cyber = lazy(() => import("./pages/Cyber").then((module) => ({ default: module.Cyber })));
+const Agents = lazy(() => import("./pages/Agents").then((module) => ({ default: module.Agents })));
+const Tools = lazy(() => import("./pages/Tools").then((module) => ({ default: module.Tools })));
+const Projects = lazy(() =>
+  import("./pages/Projects").then((module) => ({ default: module.Projects })),
+);
+const News = lazy(() => import("./pages/News").then((module) => ({ default: module.News })));
 const ModelDetail = lazy(() =>
   import("./pages/ModelDetail").then((module) => ({ default: module.ModelDetail })),
 );
@@ -45,6 +51,10 @@ function renderRoute(path: string) {
   if (path === "/models/local") return <LocalModels />;
   if (path === "/models/quantized") return <QuantizedModels />;
   if (path === "/models/cyber") return <Cyber />;
+  if (path === "/agents") return <Agents />;
+  if (path === "/tools") return <Tools />;
+  if (path === "/projects") return <Projects />;
+  if (path === "/news") return <News />;
   if (path.startsWith("/models/")) {
     return <ModelDetail slug={decodeURIComponent(path.slice("/models/".length))} />;
   }

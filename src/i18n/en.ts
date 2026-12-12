@@ -16,6 +16,52 @@ export const en = {
   "nav.settings": "Settings",
   "nav.menu": "Menu",
   "nav.close": "Close menu",
+  "nav.sidebar": "Sections",
+  "nav.group.explore": "Explore",
+  "nav.group.signals": "Signals",
+  "nav.group.workspace": "Workspace",
+  "nav.cyber": "AI Security",
+  "nav.agents": "Agents",
+  "nav.tools": "Tools",
+  "nav.projects": "Projects",
+  "nav.news": "Newsroom",
+
+  // Directories
+  "directory.open": "Open source page",
+  "directory.openSource": "Open source",
+  "directory.proprietary": "Proprietary",
+  "directory.all": "All",
+  "directory.empty": "Nothing matches this filter yet.",
+
+  "agents.eyebrow": "Agents observatory",
+  "agents.title": "Autonomous systems, mapped.",
+  "agents.subtitle":
+    "Coding, research, browser and computer-use agents, described by what they actually ship: planning, memory, tools and deployment.",
+  "agents.search": "Search agents, vendors, capabilities…",
+  "agents.count": "{n} agents",
+
+  "tools.eyebrow": "AI tools directory",
+  "tools.title": "The stack around the model.",
+  "tools.subtitle":
+    "Local runtimes, retrieval platforms, chat front-ends, serving infrastructure and MLOps. Licences and links, not marketing.",
+  "tools.search": "Search tools, vendors, categories…",
+  "tools.count": "{n} tools",
+
+  "projects.eyebrow": "Open source observatory",
+  "projects.title": "The projects defining AI.",
+  "projects.subtitle":
+    "A curated registry of the repositories behind local inference, agents, retrieval, MCP and AI security. No invented star counts.",
+  "projects.search": "Search repositories, vendors, categories…",
+  "projects.count": "{n} projects",
+
+  "news.eyebrow": "News intelligence hub",
+  "news.title": "Signals, not noise.",
+  "news.subtitle":
+    "Headlines from the tracked sources and the live snapshot, newest first. Every item links to its origin.",
+  "news.search": "Search headlines, sources…",
+  "news.count": "{n} stories",
+  "news.sources": "Sources",
+  "news.empty": "No headlines yet. Refresh to pull the latest snapshot.",
 
   // Common
   "common.search": "Search",
@@ -363,6 +409,9 @@ export const en = {
   "cyber.safetyRemoteDesc": "Enable trust_remote_code only after reviewing the repository code.",
   "cyber.safetyScan": "Scan before you run",
   "cyber.safetyScanDesc": "Check files and prompts with tools such as Garak or promptfoo.",
+  "cyber.agents": "Security agents",
+  "cyber.agentsSubtitle":
+    "Authorised red-team and assessment agents. They assist a human operator; they do not scan anything on their own.",
   "cyber.models": "Security models",
   "cyber.modelsSubtitle":
     "Open-weight models tuned for defensive security and authorised red-team work.",

@@ -1241,7 +1241,7 @@ function RecommendationCard({
       </div>
 
       <div className="rec-command">
-        <code>{rec.command}</code>
+        <code tabIndex={0}>{rec.command}</code>
         <button className="btn btn-small btn-ghost" onClick={copy}>
           <Icon name={copied ? "check" : "copy"} size={14} />
           {copied ? t("common.copied") : t("fit.copyCommand")}

@@ -118,7 +118,7 @@ export function CoveragePanel() {
                       {gap.quant} · {gap.device} · {gap.runtimeName}
                     </span>
                   </div>
-                  <code>{gap.command}</code>
+                  <code tabIndex={0}>{gap.command}</code>
                   <div className="coverage-gap-actions">
                     <button
                       className="btn btn-small btn-ghost"

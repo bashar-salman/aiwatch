@@ -246,7 +246,12 @@ export function ModelDetail({ slug }: { slug: string }) {
                 title={t("models.detailArtifacts")}
                 subtitle={t("models.detailEstimate")}
               />
-              <div className="table-wrap">
+              <div
+                className="table-wrap"
+                tabIndex={0}
+                role="region"
+                aria-label={t("models.detailArtifacts")}
+              >
                 <table className="data-table">
                   <thead>
                     <tr>

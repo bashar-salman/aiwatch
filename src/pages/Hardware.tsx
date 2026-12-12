@@ -102,7 +102,12 @@ export function Hardware() {
         </div>
       </div>
 
-      <div className="table-wrap card hardware-table-wrap">
+      <div
+        className="table-wrap card hardware-table-wrap"
+        tabIndex={0}
+        role="region"
+        aria-label={t("hardware.catalog")}
+      >
         <table className="data-table hardware-table">
           <thead>
             <tr>

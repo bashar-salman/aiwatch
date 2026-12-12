@@ -17,6 +17,52 @@ export const ar: Dict = {
   "nav.settings": "الإعدادات",
   "nav.menu": "القائمة",
   "nav.close": "إغلاق القائمة",
+  "nav.sidebar": "الأقسام",
+  "nav.group.explore": "استكشاف",
+  "nav.group.signals": "الإشارات",
+  "nav.group.workspace": "مساحة العمل",
+  "nav.cyber": "أمن الذكاء الاصطناعي",
+  "nav.agents": "الوكلاء",
+  "nav.tools": "الأدوات",
+  "nav.projects": "المشاريع",
+  "nav.news": "غرفة الأخبار",
+
+  // Directories
+  "directory.open": "فتح الصفحة المصدر",
+  "directory.openSource": "مفتوح المصدر",
+  "directory.proprietary": "مغلق المصدر",
+  "directory.all": "الكل",
+  "directory.empty": "لا نتائج مطابقة لهذا التصفية بعد.",
+
+  "agents.eyebrow": "مرصد الوكلاء",
+  "agents.title": "أنظمة مستقلة، مرسومة بوضوح.",
+  "agents.subtitle":
+    "وكلاء البرمجة والبحث والمتصفح واستخدام الحاسوب، موصوفون بما يقدّمونه فعلاً: التخطيط والذاكرة والأدوات وطريقة التشغيل.",
+  "agents.search": "ابحث في الوكلاء أو المزوّدين أو القدرات…",
+  "agents.count": "{n} وكيلاً",
+
+  "tools.eyebrow": "دليل الأدوات",
+  "tools.title": "المنظومة حول النموذج.",
+  "tools.subtitle":
+    "بيئات تشغيل محلية ومنصات استرجاع وواجهات دردشة وبنية خدمة وأدوات تشغيل. تراخيص وروابط، لا شعارات تسويقية.",
+  "tools.search": "ابحث في الأدوات أو المزوّدين أو الفئات…",
+  "tools.count": "{n} أداة",
+
+  "projects.eyebrow": "مرصد المصادر المفتوحة",
+  "projects.title": "المشاريع التي تصنع الذكاء الاصطناعي.",
+  "projects.subtitle":
+    "سجل مُنسَّق للمستودعات التي تقف خلف الاستدلال المحلي والوكلاء والاسترجاع وMCP وأمن الذكاء الاصطناعي. بلا أرقام نجوم مُلفَّقة.",
+  "projects.search": "ابحث في المستودعات أو المزوّدين أو الفئات…",
+  "projects.count": "{n} مشروعاً",
+
+  "news.eyebrow": "مركز الأخبار",
+  "news.title": "إشارات، لا ضجيج.",
+  "news.subtitle":
+    "عناوين من المصادر المتابعة واللقطة الحيّة، الأحدث أولاً. كل عنوان يربط إلى مصدره.",
+  "news.search": "ابحث في العناوين أو المصادر…",
+  "news.count": "{n} خبراً",
+  "news.sources": "المصادر",
+  "news.empty": "لا عناوين بعد. حدّث البيانات لجلب أحدث لقطة.",
 
   "common.search": "بحث",
   "common.filter": "تصفية",
@@ -347,6 +393,9 @@ export const ar: Dict = {
   "cyber.safetyRemoteDesc": "لا تفعّل trust_remote_code إلا بعد مراجعة كود المستودع.",
   "cyber.safetyScan": "افحص قبل التشغيل",
   "cyber.safetyScanDesc": "افحص الملفات والأوامر بأدوات مثل Garak أو promptfoo.",
+  "cyber.agents": "وكلاء الأمن",
+  "cyber.agentsSubtitle":
+    "وكلاء فريق أحمر وتقييم بترخيص صريح. يساعدون مشغّلاً بشرياً ولا يفحصون أي هدف من تلقاء أنفسهم.",
   "cyber.models": "نماذج الأمن",
   "cyber.modelsSubtitle":
     "نماذج مفتوحة الأوزان مضبوطة للأمن الدفاعي وأعمال الفريق الأحمر المصرّح بها.",

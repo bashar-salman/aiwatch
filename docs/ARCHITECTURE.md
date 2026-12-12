@@ -191,8 +191,11 @@ See [INTEGRATIONS.md](INTEGRATIONS.md) for client setup and examples.
 - New model, device or security entry: edit `src/data/*` and run `npm run verify`.
 - New runtime source: add a fetcher, normalizer, schema and tests under
   `scripts/data/` (see [DATA.md](DATA.md)).
-- New page: add a route in `src/lib/router.tsx`, a page in `src/pages/`, and
-  translation keys in both dictionaries.
+- New page: add a route in `src/App.tsx`, a page in `src/pages/`, and
+  translation keys in both dictionaries. Add it to `NAV_GROUPS` in
+  `src/components/Layout.tsx` so the sidebar and drawer stay in sync.
+- New directory entry (agent, tool, project): edit the matching file in
+  `src/data/` — the shared `Directory` component renders search and filters.
 
 See [METHODOLOGY.md](METHODOLOGY.md) for the fit and risk models, and
 [RELEASING.md](RELEASING.md) for the release process.

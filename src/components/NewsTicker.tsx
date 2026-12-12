@@ -35,9 +35,10 @@ export function NewsTicker() {
     () =>
       [...alerts]
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-        .filter(
-          (item, position, all) => all.findIndex((other) => other.id === item.id) === position,
-        )
+        .filter((item, position, all) => {
+          const key = item.url || item.id;
+          return all.findIndex((other) => (other.url || other.id) === key) === position;
+        })
         .slice(0, MAX_ITEMS),
     [alerts],
   );

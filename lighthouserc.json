@@ -8,6 +8,10 @@
         "http://127.0.0.1:4183/#/models/quantized",
         "http://127.0.0.1:4183/#/models/cyber",
         "http://127.0.0.1:4183/#/models/qwen-qwen3-8b",
+        "http://127.0.0.1:4183/#/agents",
+        "http://127.0.0.1:4183/#/tools",
+        "http://127.0.0.1:4183/#/projects",
+        "http://127.0.0.1:4183/#/news",
         "http://127.0.0.1:4183/#/fit",
         "http://127.0.0.1:4183/#/hardware",
         "http://127.0.0.1:4183/#/compare",
@@ -31,16 +35,41 @@
         {
           "matchingUrlPattern": ".*",
           "assertions": {
-            "categories:accessibility": ["error", { "minScore": 0.95 }]
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ]
           }
         },
         {
           "matchingUrlPattern": "^http://127\\.0\\.0\\.1:4183/$",
           "assertions": {
-            "categories:performance": ["error", { "minScore": 0.85 }],
-            "categories:accessibility": ["error", { "minScore": 0.95 }],
-            "categories:best-practices": ["error", { "minScore": 0.95 }],
-            "categories:seo": ["error", { "minScore": 0.95 }]
+            "categories:performance": [
+              "error",
+              {
+                "minScore": 0.85
+              }
+            ],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "categories:best-practices": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ],
+            "categories:seo": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ]
           }
         }
       ]

@@ -28,9 +28,9 @@ test.describe("AIWatch smoke", () => {
     // Hover first so the timed rotation cannot change the item mid-assertion.
     await ticker.hover();
     const title = ticker.locator(".news-ticker-title");
-    const first = await title.innerText();
+    const first = await title.getAttribute("href");
     await ticker.getByRole("button", { name: /next update/i }).click();
-    await expect(title).not.toHaveText(first);
+    await expect(title).not.toHaveAttribute("href", first ?? "");
 
     await ticker.getByRole("button", { name: /pause ticker/i }).click();
     await expect(ticker.getByRole("button", { name: /resume ticker/i })).toHaveAttribute(
@@ -45,6 +45,29 @@ test.describe("AIWatch smoke", () => {
     const before = await html.getAttribute("dir");
     await page.locator("header .lang-btn").first().click();
     await expect(html).not.toHaveAttribute("dir", before ?? "ltr");
+  });
+
+  test("navigates from the sidebar and shows the founder credit", async ({ page }) => {
+    await page.goto("/#/");
+    const sidebar = page.locator(".side-nav");
+    await expect(sidebar).toBeVisible();
+    await expect(sidebar.getByRole("link", { name: /Bashar Salman/ })).toBeVisible();
+    await sidebar.getByRole("link", { name: "Agents" }).click();
+    await expect(page.locator("main h1").first()).toContainText(/autonomous/i);
+    await expect(sidebar.getByRole("link", { name: "Agents" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  });
+
+  test("filters the agents directory", async ({ page }) => {
+    await page.goto("/#/agents");
+    await expect(page.locator(".directory-card").first()).toBeVisible();
+    const before = await page.locator(".directory-card").count();
+    await page.getByRole("button", { name: /^Security\b/ }).click();
+    const after = await page.locator(".directory-card").count();
+    expect(after).toBeGreaterThan(0);
+    expect(after).toBeLessThan(before);
   });
 
   test("opens the fit and alerts pages", async ({ page }) => {
@@ -67,6 +90,10 @@ test.describe("AIWatch smoke", () => {
       "/models/quantized",
       "/models/cyber",
       "/models/qwen-qwen3-8b",
+      "/agents",
+      "/tools",
+      "/projects",
+      "/news",
       "/fit",
       "/hardware",
       "/compare",
@@ -206,13 +233,13 @@ test.describe("AIWatch smoke", () => {
     // A reload with the worker in control populates the runtime cache for the
     // module graph the dev server serves.
     await page.reload();
-    await expect(page.getByText(/Data \d|Data …|البيانات/).first()).toBeVisible();
+    await expect(page.locator(".conn-status:visible").first()).toHaveText(/Data|البيانات/);
 
     await context.setOffline(true);
     try {
       await page.reload();
       await expect(page.locator("main h1").first()).toBeVisible();
-      await expect(page.getByText(/Offline|دون اتصال/).first()).toBeVisible();
+      await expect(page.locator(".conn-status:visible").first()).toHaveText(/Offline|دون اتصال/);
     } finally {
       await context.setOffline(false);
     }

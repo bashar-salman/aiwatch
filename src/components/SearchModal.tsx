@@ -11,6 +11,10 @@ import { Icon } from "./Icon";
 
 const PAGES = [
   { to: "/models", key: "nav.models", icon: "models" },
+  { to: "/agents", key: "nav.agents", icon: "sparkles" },
+  { to: "/tools", key: "nav.tools", icon: "sliders" },
+  { to: "/projects", key: "nav.projects", icon: "layers" },
+  { to: "/news", key: "nav.news", icon: "book" },
   { to: "/models/cyber", key: "cyber.title", icon: "shield" },
   { to: "/fit", key: "nav.fit", icon: "zap" },
   { to: "/hardware", key: "nav.hardware", icon: "cpu" },

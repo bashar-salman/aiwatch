@@ -53,6 +53,10 @@ const routes = [
   { path: "/", name: "home" },
   { path: "/models", name: "models" },
   { path: "/models/cyber", name: "security" },
+  { path: "/agents", name: "agents" },
+  { path: "/tools", name: "tools" },
+  { path: "/projects", name: "projects" },
+  { path: "/news", name: "news" },
   { path: "/fit", name: "fit" },
   { path: "/compare?ids=qwen-qwen3-32b,meta-llama-3-3-70b", name: "compare" },
   { path: "/alerts", name: "alerts" },
@@ -92,6 +96,7 @@ try {
   await capture("en-US", routes);
   await capture("ar", [
     { path: "/", name: "home-ar" },
+    { path: "/agents", name: "agents-ar" },
     { path: "/fit", name: "fit-ar" },
     { path: "/sources", name: "sources-ar", scrollTo: ".coverage-card" },
   ]);

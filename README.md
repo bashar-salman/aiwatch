@@ -56,13 +56,18 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 - Category filter for General, Coding, Cybersecurity, Reasoning, Agents, RAG, Multilingual, Vision and Math, with live counts.
 - Local releases view with Q4_K_M sizes, other quantization sizes, runtime tags, artifact counts and real Ollama / Hugging Face quick-start commands.
 - Quantized view comparing GGUF, MLX, AWQ, GPTQ and FP8 artifacts by size and quality delta.
-- AI security directory with 27 curated tools, platforms, frameworks, benchmarks and domain models, filterable by type and focus, plus a security-focused live news panel.
+- AI security page with curated security models and tools, the security agents directory, a type/focus filter and a security-focused live news panel.
 - Model detail pages with KV-cache formula, quantized artifacts, quality deltas, primary sources and copy-ready commands.
 - Watchlist with a chronological change feed (releases, price moves, benchmark updates, deprecations, projects).
 - Curated **Sources** map covering model hubs, code, benchmarks, news, hardware and security — plus custom sources stored locally.
 - Live panels: latest AI stories from the Hacker News Algolia API and trending text-generation models from the Hugging Face API. No API key.
 - Global **Sync** action that refreshes a live snapshot from Hugging Face, Hacker News and GitHub releases (llama.cpp, vLLM, Ollama, Transformers, Garak, promptfoo), with per-source status.
 - **Alerts** tab that diffs each sync against the previous snapshot and flags new models, stories and tool releases, with unread counts, filters and read state.
+- **Sidebar navigation** grouped into Explore, Signals and Workspace, with unread and watchlist counters, the snapshot age, a refresh button and the founder credit. Mobile keeps a grouped drawer.
+- **Agents** directory: coding, browser, computer-use, multi-agent and security agents described by planning, memory, tooling and deployment.
+- **Tools** directory: local runtimes, retrieval platforms, chat front-ends, serving infrastructure and MLOps.
+- **Projects** observatory: the open-source repositories behind inference, agents, RAG, MCP and AI security, without invented star counts.
+- **Newsroom** page that merges the published snapshot headlines with the live feed, with search and per-source filters.
 
 ### Hardware fit (manual input)
 - Enter CPU, cores, RAM, GPU(s), VRAM, memory bandwidth, unified memory, OS and free storage by hand. Nothing is scanned.
@@ -95,28 +100,33 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 | Home | Model registry |
 | --- | --- |
 | ![Home](docs/screenshots/home.png) | ![Models](docs/screenshots/models.png) |
+| ![Agents](docs/screenshots/agents.png) | ![Tools](docs/screenshots/tools.png) |
+
+| Projects | Newsroom |
+| --- | --- |
+| ![Projects](docs/screenshots/projects.png) | ![Newsroom](docs/screenshots/news.png) |
 
 | Security directory | Hardware fit |
 | --- | --- |
 | ![AI security](docs/screenshots/security.png) | ![Hardware fit](docs/screenshots/fit.png) |
 
-| Compare models | Arabic RTL |
+| Compare models | Measurement coverage |
 | --- | --- |
-| ![Compare](docs/screenshots/compare.png) | ![Arabic home](docs/screenshots/home-ar.png) |
+| ![Compare](docs/screenshots/compare.png) | ![Coverage dashboard](docs/screenshots/coverage.png) |
 
-| Measurement coverage | Arabic hardware fit |
+| Arabic home | Arabic agents |
 | --- | --- |
-| ![Coverage dashboard](docs/screenshots/coverage.png) | ![Arabic fit](docs/screenshots/fit-ar.png) |
+| ![Arabic home](docs/screenshots/home-ar.png) | ![Arabic agents](docs/screenshots/agents-ar.png) |
 
-| Arabic coverage |
-| --- |
-| ![Arabic coverage](docs/screenshots/sources-ar.png) |
+| Arabic hardware fit | Arabic coverage |
+| --- | --- |
+| ![Arabic fit](docs/screenshots/fit-ar.png) | ![Arabic coverage](docs/screenshots/sources-ar.png) |
 
 Generate them again with `npm run build && npm run screenshots`.
 
 ## Screens
 
-The application has fourteen routes:
+The application has eighteen routes:
 
 | Route | Purpose |
 | --- | --- |
@@ -124,8 +134,12 @@ The application has fourteen routes:
 | `/models` | Filterable model registry with category filter |
 | `/models/local` | Open-weight releases that run locally, with sizes and commands |
 | `/models/quantized` | Quantized artifacts by format, size and quality delta |
-| `/models/cyber` | AI security tools, platforms, frameworks, benchmarks and models |
+| `/models/cyber` | AI security models, tools and agents |
 | `/models/:slug` | Model detail and artifacts |
+| `/agents` | Coding, browser, computer-use, multi-agent and security agents |
+| `/tools` | Local runtimes, retrieval, front-ends, serving and MLOps |
+| `/projects` | Open-source projects behind inference, agents, RAG, MCP and AI security |
+| `/news` | Newsroom merging published headlines and the live snapshot |
 | `/fit` | Manual hardware-fit workflow and report |
 | `/hardware` | Device catalog and presets |
 | `/compare` | Side-by-side comparison of 2–4 models |
@@ -424,10 +438,10 @@ aiwatch/
 ├── src/
 │   ├── cli/            shared CLI + MCP API over the fit engine
 │   ├── components/      UI shell, icons, search, data status, shared components
-│   ├── data/            models, security, hardware, sources, events, types
+│   ├── data/            models, agents, tools, projects, security, hardware, sources, types
 │   ├── i18n/            English and Arabic dictionaries
 │   ├── lib/             fit engine, router, storage, published data, sync
-│   ├── pages/           fourteen routes
+│   ├── pages/           eighteen routes
 │   ├── App.tsx
 │   ├── main.tsx
 │   └── styles.css       design system, RTL, responsive, print

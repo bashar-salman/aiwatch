@@ -271,7 +271,9 @@ export function LocalModels() {
                 </div>
 
                 <div className="local-card-foot">
-                  <code className="command-inline">{command}</code>
+                  <code className="command-inline" tabIndex={0}>
+                    {command}
+                  </code>
                   <Link to={`/models/${model.slug}`} className="text-link">
                     {t("local.viewModel")} <Icon name="arrowRight" size={13} />
                   </Link>

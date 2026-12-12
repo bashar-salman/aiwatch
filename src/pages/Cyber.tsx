@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { models, modelCategories } from "../data/models";
+import { agentCapabilityLabels, agentDeploymentLabels, agents } from "../data/agents";
 import { securityEntries, securityFocusAreas, securityKinds } from "../data/security";
 import type { SecurityFocus, SecurityKind } from "../data/types";
 import { useI18n, type MessageKey } from "../i18n";
@@ -26,6 +27,8 @@ const SEVERITY_LABEL: Record<string, MessageKey> = {
   low: "cyber.severity.low",
   unknown: "cyber.severity.unknown",
 };
+
+const securityAgents = agents.filter((agent) => agent.category === "security");
 
 const SAFETY_KEYS = [
   ["cyber.safetyFormats", "cyber.safetyFormatsDesc"],
@@ -399,6 +402,42 @@ export function Cyber() {
               <h3>{t(title)}</h3>
               <p>{t(detail)}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <SectionHeading
+          title={t("cyber.agents")}
+          subtitle={t("cyber.agentsSubtitle")}
+          action={
+            <Link to="/agents" className="btn btn-small btn-ghost">
+              {t("common.viewAll")} <Icon name="arrowRight" size={14} />
+            </Link>
+          }
+        />
+        <div className="safety-grid">
+          {securityAgents.map((agent) => (
+            <a
+              className="safety-card card"
+              key={agent.id}
+              href={agent.url}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              <span className="safety-icon">
+                <Icon name="sparkles" size={16} />
+              </span>
+              <h3>{agent.name}</h3>
+              <p>{agent.description[locale]}</p>
+              <span className="news-meta">
+                <span>{agent.vendor}</span>
+                <span>{agentDeploymentLabels[agent.deployment][locale]}</span>
+                {agent.capabilities.slice(0, 2).map((capability) => (
+                  <span key={capability}>{agentCapabilityLabels[capability][locale]}</span>
+                ))}
+              </span>
+            </a>
           ))}
         </div>
       </section>

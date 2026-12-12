@@ -12,16 +12,45 @@ interface NavItem {
   to: string;
   key: Parameters<ReturnType<typeof useI18n>["t"]>[0];
   icon: IconName;
+  exact?: boolean;
 }
 
-const NAV: NavItem[] = [
-  { to: "/", key: "nav.home", icon: "home" },
-  { to: "/models", key: "nav.models", icon: "models" },
-  { to: "/fit", key: "nav.fit", icon: "zap" },
-  { to: "/hardware", key: "nav.hardware", icon: "cpu" },
-  { to: "/compare", key: "nav.compare", icon: "compare" },
-  { to: "/sources", key: "nav.sources", icon: "globe" },
-  { to: "/alerts", key: "nav.alerts", icon: "bell" },
+interface NavGroup {
+  key: Parameters<ReturnType<typeof useI18n>["t"]>[0];
+  items: NavItem[];
+}
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    key: "nav.group.explore",
+    items: [
+      { to: "/", key: "nav.home", icon: "home", exact: true },
+      { to: "/models", key: "nav.models", icon: "models", exact: true },
+      { to: "/models/cyber", key: "nav.cyber", icon: "shield" },
+      { to: "/agents", key: "nav.agents", icon: "sparkles" },
+      { to: "/tools", key: "nav.tools", icon: "sliders" },
+      { to: "/projects", key: "nav.projects", icon: "layers" },
+      { to: "/news", key: "nav.news", icon: "book" },
+    ],
+  },
+  {
+    key: "nav.group.signals",
+    items: [
+      { to: "/alerts", key: "nav.alerts", icon: "bell" },
+      { to: "/watchlist", key: "nav.watchlist", icon: "star" },
+      { to: "/compare", key: "nav.compare", icon: "compare" },
+      { to: "/sources", key: "nav.sources", icon: "globe" },
+    ],
+  },
+  {
+    key: "nav.group.workspace",
+    items: [
+      { to: "/fit", key: "nav.fit", icon: "zap" },
+      { to: "/hardware", key: "nav.hardware", icon: "cpu" },
+      { to: "/settings", key: "nav.settings", icon: "settings" },
+      { to: "/about", key: "nav.about", icon: "info" },
+    ],
+  },
 ];
 
 export function Header() {
@@ -54,8 +83,20 @@ export function Header() {
     return () => window.clearTimeout(timer);
   }, [notice, dismissNotice]);
 
-  const isActive = (to: string) =>
-    to === "/" ? route.path === "/" : route.path === to || route.path.startsWith(to + "/");
+  const isActive = (item: NavItem) => {
+    const to = item.to;
+    if (to === "/") return route.path === "/";
+    if (to === "/models")
+      return route.path === "/models" || /^\/models\/(?!cyber)[^/]+$/.test(route.path);
+    if (item.exact) return route.path === to;
+    return route.path === to || route.path.startsWith(to + "/");
+  };
+
+  const badgeFor = (to: string) => {
+    if (to === "/alerts" && unreadCount > 0) return unreadCount > 99 ? "99+" : unreadCount;
+    if (to === "/watchlist" && watchlist.length > 0) return watchlist.length;
+    return null;
+  };
 
   return (
     <>
@@ -74,18 +115,13 @@ export function Header() {
             </span>
           </Link>
 
-          <nav className="desktop-nav" aria-label={t("nav.menu")}>
-            {NAV.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={`nav-link${isActive(item.to) ? " active" : ""}`}
-                aria-current={isActive(item.to) ? "page" : undefined}
-              >
-                {t(item.key)}
-              </Link>
-            ))}
-          </nav>
+          <Link to="/about" className="founder-pill" title={t("about.founderRole")}>
+            <span className="founder-avatar">BS</span>
+            <span className="founder-pill-text">
+              <strong>{t("about.founder")}</strong>
+              <small>{t("about.founderRole")}</small>
+            </span>
+          </Link>
 
           <div className="header-actions">
             <ConnectionStatus />
@@ -93,7 +129,7 @@ export function Header() {
             <button
               className="icon-btn search-trigger"
               onClick={() => setSearchOpen(true)}
-              aria-label={`${t("common.search")} (${t("search.shortcut")})`}
+              aria-label={`${t("common.search")} — ${t("search.shortcut")}`}
               title={t("common.search")}
             >
               <Icon name="search" size={19} />
@@ -114,9 +150,13 @@ export function Header() {
 
             <Link
               to="/alerts"
-              className={`icon-btn alert-btn${isActive("/alerts") ? " active" : ""}`}
-              aria-label={unreadCount > 0 ? `${t("nav.alerts")}, ${unreadCount}` : t("nav.alerts")}
-              title={t("nav.alerts")}
+              className={`icon-btn alert-btn${isActive({ to: "/alerts", key: "nav.alerts", icon: "bell" }) ? " active" : ""}`}
+              aria-label={
+                unreadCount > 0
+                  ? `${t("nav.alerts")}, ${unreadCount > 99 ? "99+" : unreadCount}`
+                  : t("nav.alerts")
+              }
+              title={unreadCount > 0 ? `${t("nav.alerts")}, ${unreadCount}` : t("nav.alerts")}
             >
               <Icon name="bell" size={19} />
               {unreadCount > 0 && (
@@ -126,7 +166,7 @@ export function Header() {
 
             <Link
               to="/watchlist"
-              className={`icon-btn watch-btn${isActive("/watchlist") ? " active" : ""}`}
+              className={`icon-btn watch-btn${isActive({ to: "/watchlist", key: "nav.watchlist", icon: "star" }) ? " active" : ""}`}
               aria-label={
                 watchlist.length > 0
                   ? `${t("nav.watchlist")}, ${watchlist.length}`
@@ -149,7 +189,7 @@ export function Header() {
             </button>
 
             <button
-              className="icon-btn"
+              className="icon-btn theme-btn"
               onClick={() => setTheme(resolved === "dark" ? "light" : "dark")}
               aria-label={t("common.theme")}
               title={t("common.theme")}
@@ -170,12 +210,29 @@ export function Header() {
       </header>
 
       {notice && (
-        <div className="app-toast" role="status" aria-live="polite">
-          <Icon name="bell" size={16} />
-          <span>{t("notify.toast", { n: notice.count })}</span>
-          <Link to="/alerts" className="text-link" onClick={dismissNotice}>
-            {t("notify.view")}
-          </Link>
+        <div
+          className={`app-toast${notice.kind === "error" ? " app-toast-error" : ""}`}
+          role="status"
+          aria-live="polite"
+        >
+          <Icon
+            name={
+              notice.kind === "new" ? "bell" : notice.kind === "error" ? "alert" : "checkCircle"
+            }
+            size={16}
+          />
+          <span>
+            {notice.kind === "new"
+              ? t("notify.toast", { n: notice.count })
+              : notice.kind === "error"
+                ? t("notify.syncFailed")
+                : t("notify.upToDate")}
+          </span>
+          {notice.kind === "new" && (
+            <Link to="/alerts" className="text-link" onClick={dismissNotice}>
+              {t("notify.view")}
+            </Link>
+          )}
           <button className="icon-btn small" onClick={dismissNotice} aria-label={t("common.close")}>
             <Icon name="close" size={14} />
           </button>
@@ -200,33 +257,33 @@ export function Header() {
                 <Icon name="close" size={20} />
               </button>
             </div>
+            <div className="drawer-user">
+              <span className="founder-avatar">BS</span>
+              <span>
+                <strong>{t("about.founder")}</strong>
+                <small>{t("about.founderRole")}</small>
+              </span>
+            </div>
             <nav className="drawer-nav" aria-label={t("nav.menu")}>
-              {NAV.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={`drawer-link${isActive(item.to) ? " active" : ""}`}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <Icon name={item.icon} size={18} />
-                  {t(item.key)}
-                  {item.to === "/alerts" && unreadCount > 0 && (
-                    <span className="drawer-count">{unreadCount > 99 ? "99+" : unreadCount}</span>
-                  )}
-                </Link>
+              {NAV_GROUPS.map((group) => (
+                <div key={group.key} className="drawer-group">
+                  <p className="side-group-label">{t(group.key)}</p>
+                  {group.items.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      className={`drawer-link${isActive(item) ? " active" : ""}`}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <Icon name={item.icon} size={18} />
+                      {t(item.key)}
+                      {badgeFor(item.to) !== null && (
+                        <span className="drawer-count">{badgeFor(item.to)}</span>
+                      )}
+                    </Link>
+                  ))}
+                </div>
               ))}
-              <Link to="/watchlist" className="drawer-link" onClick={() => setMenuOpen(false)}>
-                <Icon name="star" size={18} />
-                {t("nav.watchlist")}
-              </Link>
-              <Link to="/about" className="drawer-link" onClick={() => setMenuOpen(false)}>
-                <Icon name="info" size={18} />
-                {t("nav.about")}
-              </Link>
-              <Link to="/settings" className="drawer-link" onClick={() => setMenuOpen(false)}>
-                <Icon name="settings" size={18} />
-                {t("nav.settings")}
-              </Link>
             </nav>
             <div className="drawer-foot">
               <button
@@ -258,6 +315,76 @@ export function Header() {
   );
 }
 
+function Sidebar() {
+  const { t } = useI18n();
+  const route = useRoute();
+  const { unreadCount, syncing, sync } = useSync();
+  const [watchlist] = useStoredState<string[]>("watchlist", []);
+
+  const isActive = (item: NavItem) => {
+    const to = item.to;
+    if (to === "/") return route.path === "/";
+    if (to === "/models")
+      return route.path === "/models" || /^\/models\/(?!cyber)[^/]+$/.test(route.path);
+    if (item.exact) return route.path === to;
+    return route.path === to || route.path.startsWith(to + "/");
+  };
+
+  const badgeFor = (to: string) => {
+    if (to === "/alerts" && unreadCount > 0) return unreadCount > 99 ? "99+" : unreadCount;
+    if (to === "/watchlist" && watchlist.length > 0) return watchlist.length;
+    return null;
+  };
+
+  return (
+    <aside className="side-nav" aria-label={t("nav.sidebar")}>
+      <nav className="side-scroll" aria-label={t("nav.menu")} tabIndex={0}>
+        {NAV_GROUPS.map((group) => (
+          <div key={group.key} className="side-group">
+            <p className="side-group-label">{t(group.key)}</p>
+            {group.items.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`side-link${isActive(item) ? " active" : ""}`}
+                aria-current={isActive(item) ? "page" : undefined}
+              >
+                <Icon name={item.icon} size={17} />
+                <span>{t(item.key)}</span>
+                {badgeFor(item.to) !== null && (
+                  <span className="side-count">{badgeFor(item.to)}</span>
+                )}
+              </Link>
+            ))}
+          </div>
+        ))}
+      </nav>
+
+      <div className="side-foot">
+        <div className="side-status">
+          <ConnectionStatus />
+          <button
+            className="side-refresh"
+            onClick={() => void sync()}
+            disabled={syncing}
+            title={syncing ? t("sync.syncing") : t("sync.now")}
+          >
+            <Icon name="refresh" size={14} className={syncing ? "spin" : undefined} />
+            {syncing ? t("sync.syncing") : t("sync.now")}
+          </button>
+        </div>
+        <Link to="/about" className="side-founder">
+          <span className="founder-avatar">BS</span>
+          <span>
+            <strong>{t("about.founder")}</strong>
+            <small>{t("about.founderRole")}</small>
+          </span>
+        </Link>
+      </div>
+    </aside>
+  );
+}
+
 export function Footer() {
   const { t, locale } = useI18n();
   const year = new Date().getFullYear();
@@ -285,11 +412,15 @@ export function Footer() {
         </div>
 
         <div className="footer-col">
-          <h3>{t("footer.product")}</h3>
+          <h2>{t("footer.product")}</h2>
           <Link to="/models">{t("nav.models")}</Link>
           <Link to="/models/local">{t("modelsTab.local")}</Link>
           <Link to="/models/quantized">{t("modelsTab.quantized")}</Link>
-          <Link to="/models/cyber">{t("modelsTab.cyber")}</Link>
+          <Link to="/models/cyber">{t("nav.cyber")}</Link>
+          <Link to="/agents">{t("nav.agents")}</Link>
+          <Link to="/tools">{t("nav.tools")}</Link>
+          <Link to="/projects">{t("nav.projects")}</Link>
+          <Link to="/news">{t("nav.news")}</Link>
           <Link to="/fit">{t("nav.fit")}</Link>
           <Link to="/hardware">{t("nav.hardware")}</Link>
           <Link to="/compare">{t("nav.compare")}</Link>
@@ -298,7 +429,7 @@ export function Footer() {
         </div>
 
         <div className="footer-col">
-          <h3>{t("footer.resources")}</h3>
+          <h2>{t("footer.resources")}</h2>
           <Link to="/sources">{t("footer.sources")}</Link>
           <Link to="/about">{t("footer.methodology")}</Link>
           <a href={`${docsBase}AIWatch-User-Guide-EN.pdf`} target="_blank" rel="noreferrer">
@@ -311,7 +442,7 @@ export function Footer() {
         </div>
 
         <div className="footer-col">
-          <h3>{t("footer.legal")}</h3>
+          <h2>{t("footer.legal")}</h2>
           <a href="https://opensource.org/license/mit" target="_blank" rel="noreferrer">
             MIT License
           </a>
@@ -340,9 +471,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="app-shell">
       <Header />
-      <main id="main" className="site-main">
-        {children}
-      </main>
+      <div className="shell-body">
+        <Sidebar />
+        <main id="main" className="site-main">
+          {children}
+        </main>
+      </div>
       <Footer />
     </div>
   );
