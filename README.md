@@ -6,7 +6,7 @@
 [![Desktop](https://github.com/bashar-salman/aiwatch/actions/workflows/desktop.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/desktop.yml)
 [![Pages](https://github.com/bashar-salman/aiwatch/actions/workflows/pages.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.1.0-informational.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/github/v/release/bashar-salman/aiwatch?display_name=tag&sort=semver)](https://github.com/bashar-salman/aiwatch/releases/latest)
 [![Platforms](https://img.shields.io/badge/platforms-web%20%C2%B7%20windows%20%C2%B7%20linux%20%C2%B7%20android-2ea44f.svg)](#packaging)
 
 **Know what changed. Know what fits.**
