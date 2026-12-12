@@ -47,8 +47,16 @@ export function HeroSpotlight() {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReduceMotion(media.matches);
     update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
+    const legacy = media as MediaQueryList & {
+      addListener?: (listener: () => void) => void;
+      removeListener?: (listener: () => void) => void;
+    };
+    if (media.addEventListener) media.addEventListener("change", update);
+    else legacy.addListener?.(update);
+    return () => {
+      if (media.removeEventListener) media.removeEventListener("change", update);
+      else legacy.removeListener?.(update);
+    };
   }, []);
 
   const paused = userPaused || hoverPaused || hidden || reduceMotion;

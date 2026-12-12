@@ -179,7 +179,7 @@ export function Compare() {
       ...rows.map((row) => [row.label, ...chosen.map((m) => row.format(row.value(m) ?? 0, m))]),
     ];
     const csv = lines
-      .map((line) => line.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(","))
+      .map((line) => line.map((cell) => `"${String(cell).split('"').join('""')}"`).join(","))
       .join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);

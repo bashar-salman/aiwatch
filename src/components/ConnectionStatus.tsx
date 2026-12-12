@@ -28,12 +28,27 @@ function useOnline(): boolean {
 function ageLabel(iso: string, locale: "en" | "ar"): string | null {
   const time = Date.parse(iso);
   if (!Number.isFinite(time)) return null;
-  const hours = Math.round((Date.now() - time) / 3_600_000);
-  const format = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
-  if (hours < 1)
-    return format.format(-Math.max(1, Math.round((Date.now() - time) / 60_000)), "minute");
-  if (hours < 48) return format.format(-hours, "hour");
-  return format.format(-Math.round(hours / 24), "day");
+  const diff = Date.now() - time;
+  const minutes = Math.max(1, Math.round(diff / 60_000));
+  const hours = Math.round(diff / 3_600_000);
+  const days = Math.round(diff / 86_400_000);
+
+  const value = minutes < 60 ? -minutes : hours < 48 ? -hours : -days;
+  const unit = minutes < 60 ? "minute" : hours < 48 ? "hour" : "day";
+
+  try {
+    if (typeof Intl !== "undefined" && typeof Intl.RelativeTimeFormat === "function") {
+      return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(value, unit);
+    }
+  } catch {
+    /* older WebView: fall through to the plain form */
+  }
+
+  const n = Math.abs(value);
+  if (locale === "ar") {
+    return unit === "day" ? `قبل ${n} يوم` : unit === "hour" ? `قبل ${n} ساعة` : `قبل ${n} دقيقة`;
+  }
+  return unit === "day" ? `${n}d ago` : unit === "hour" ? `${n}h ago` : `${n}m ago`;
 }
 
 export function ConnectionStatus() {

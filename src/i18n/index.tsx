@@ -49,7 +49,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       let text: string = dict[key] ?? en[key] ?? key;
       if (vars) {
         for (const [k, v] of Object.entries(vars)) {
-          text = text.replaceAll(`{${k}}`, String(v));
+          text = text.split(`{${k}}`).join(String(v));
         }
       }
       return text;

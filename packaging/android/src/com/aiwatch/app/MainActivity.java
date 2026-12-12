@@ -13,23 +13,32 @@ import android.view.ViewGroup;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.ProgressBar;
 
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+
 /**
  * AIWatch Android shell.
  *
- * The complete application is bundled under assets/www and loaded from
- * file:///android_asset/www/index.html. The WebView keeps its own history so
- * the system back button follows the app's hash router. Any http(s), mailto
- * or tel link opens outside the app; everything else stays inside.
+ * The application is bundled under assets/www. It is served through a private
+ * https origin (appassets.androidplatform.net) instead of file://, because
+ * WebView blocks ES modules and fetch() on file:// origins. Every request to
+ * that host is answered from the asset bundle; other links open outside.
  */
 public class MainActivity extends Activity {
 
-    private static final String START_URL = "file:///android_asset/www/index.html";
+    private static final String HOST = "appassets.androidplatform.net";
+    private static final String START_URL = "https://" + HOST + "/index.html";
     private static final String BACKGROUND = "#070b14";
 
     private WebView webView;
@@ -60,7 +69,7 @@ public class MainActivity extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
-        settings.setAllowFileAccess(true);
+        settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
@@ -86,6 +95,13 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                Uri uri = request.getUrl();
+                if (uri == null || !HOST.equals(uri.getHost())) return null;
+                return assetResponse(uri.getPath());
+            }
+
+            @Override
             public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
                 progress.setVisibility(View.VISIBLE);
             }
@@ -106,8 +122,10 @@ public class MainActivity extends Activity {
             @SuppressWarnings("deprecation")
             @Override
             public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
-                progress.setVisibility(View.GONE);
-                showLoadError();
+                if (failingUrl == null || failingUrl.equals(START_URL)) {
+                    progress.setVisibility(View.GONE);
+                    showLoadError();
+                }
             }
         });
 
@@ -118,11 +136,74 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Serve a bundled file for the private origin. */
+    private WebResourceResponse assetResponse(String rawPath) {
+        String path = rawPath == null ? "/index.html" : rawPath;
+        if (path.isEmpty() || path.equals("/")) path = "/index.html";
+        if (path.contains("..")) return notFound();
+
+        String asset = "www" + path;
+        try {
+            InputStream stream = getAssets().open(asset);
+            String mime = mimeFor(asset);
+            Map<String, String> headers = new HashMap<>();
+            headers.put("Cache-Control", "no-cache");
+            headers.put("X-Content-Type-Options", "nosniff");
+            return new WebResourceResponse(
+                    mime,
+                    isText(mime) ? "UTF-8" : null,
+                    200,
+                    "OK",
+                    headers,
+                    stream);
+        } catch (IOException missing) {
+            return notFound();
+        }
+    }
+
+    private WebResourceResponse notFound() {
+        return new WebResourceResponse(
+                "text/plain",
+                "UTF-8",
+                404,
+                "Not Found",
+                new HashMap<String, String>(),
+                new ByteArrayInputStream(new byte[0]));
+    }
+
+    private static String mimeFor(String path) {
+        String name = path.toLowerCase(Locale.ROOT);
+        if (name.endsWith(".html")) return "text/html";
+        if (name.endsWith(".js") || name.endsWith(".mjs")) return "text/javascript";
+        if (name.endsWith(".css")) return "text/css";
+        if (name.endsWith(".json")) return "application/json";
+        if (name.endsWith(".webmanifest")) return "application/manifest+json";
+        if (name.endsWith(".svg")) return "image/svg+xml";
+        if (name.endsWith(".png")) return "image/png";
+        if (name.endsWith(".ico")) return "image/x-icon";
+        if (name.endsWith(".woff2")) return "font/woff2";
+        if (name.endsWith(".xml")) return "application/xml";
+        if (name.endsWith(".pdf")) return "application/pdf";
+        if (name.endsWith(".txt")) return "text/plain";
+        return "application/octet-stream";
+    }
+
+    private static boolean isText(String mime) {
+        return mime.startsWith("text/")
+                || mime.equals("application/json")
+                || mime.equals("application/manifest+json")
+                || mime.equals("application/xml")
+                || mime.equals("image/svg+xml")
+                || mime.equals("text/javascript");
+    }
+
     /** @return true when the URL was handed to another application. */
     private boolean openExternally(Uri uri) {
         if (uri == null) return true;
         String scheme = uri.getScheme();
         if (scheme == null) return true;
+
+        if ("https".equals(scheme) && HOST.equals(uri.getHost())) return false;
 
         switch (scheme) {
             case "file":
@@ -187,8 +268,8 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onResume() {
-        super.onResume();
         if (webView != null) webView.onResume();
+        super.onResume();
     }
 
     @Override

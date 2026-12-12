@@ -720,14 +720,14 @@ export function encodeFit(input: HardwareInput, prefs: FitPreferences): string {
   const bytes = new TextEncoder().encode(payload);
   let binary = "";
   bytes.forEach((b) => (binary += String.fromCharCode(b)));
-  return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+  return btoa(binary).split("+").join("-").split("/").join("_").split("=").join("");
 }
 
 export function decodeFit(
   value: string,
 ): { input: HardwareInput; preferences: FitPreferences } | null {
   try {
-    const normalized = value.replaceAll("-", "+").replaceAll("_", "/");
+    const normalized = value.split("-").join("+").split("_").join("/");
     const binary = atob(normalized);
     const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
     const json = JSON.parse(new TextDecoder().decode(bytes));

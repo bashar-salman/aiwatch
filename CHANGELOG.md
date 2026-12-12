@@ -23,6 +23,16 @@ reporting and an in-app contribution flow. See the sections below.
   explicit pause control. Memory, speed, verdict and calibration state come
   from the published snapshot and are localised in English and Arabic.
 
+### Android startup fix
+
+- The APK no longer loads from `file://`. WebView blocks ES modules and fetch
+  there, which produced a black screen. Assets are served from a private
+  `https://appassets.androidplatform.net` origin through an asset interceptor.
+- Add a boot guard that replaces a blank screen with a readable, bilingual
+  error message when a script fails or React does not mount.
+- Guard `Intl.RelativeTimeFormat` and legacy `matchMedia` listeners, and remove
+  `String.replaceAll` from runtime paths for older WebViews.
+
 ### CI and first-run reliability
 
 - Workflows run on Node 22.19+, matching Lighthouse 13 and @lhci/cli 0.17.

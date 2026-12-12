@@ -74,6 +74,14 @@ The header renders `ConnectionStatus`, which reads `navigator.onLine` and the
 snapshot's `generatedAt`. It always occupies the same width, so data arriving or
 a connection change never moves the layout.
 
+The Android shell does not load `file:///android_asset/www/index.html`: WebView
+blocks ES modules and `fetch()` on `file://` origins, which showed up as a black
+screen. `MainActivity` serves the same `assets/www` bundle through a private
+`https://appassets.androidplatform.net` origin with a `shouldInterceptRequest`
+handler, so modules, JSON fetch, fonts and the router behave exactly as on the
+web. `script-src`/CSP tests are desktop-only; Android relies on the asset loader
+and `setAllowFileAccess(false)`.
+
 `public/manifest.webmanifest` is installable (`standalone`, 192/512 PNG icons,
 a maskable icon, theme and background colours). The worker is registered only
 for `http(s)`, so the Tauri shell and the Android `file://` WebView are
