@@ -4,7 +4,8 @@
  *
  * Requires a production build (`npm run build`). Starts `vite preview` on a
  * spare port, captures the main routes in English and Arabic, then rasterizes
- * docs/social-preview.svg to docs/social-preview.png.
+ * docs/social-preview.svg to public/social-preview.png so link previews can
+ * fetch it from the deployed site.
  *
  * Usage: npm run screenshots
  */
@@ -105,8 +106,8 @@ try {
   if (existsSync(preview)) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 640 } });
     await page.goto(pathToFileURL(preview).href);
-    await page.screenshot({ path: path.join(ROOT, "docs", "social-preview.png") });
-    console.log("✓ docs/social-preview.png");
+    await page.screenshot({ path: path.join(ROOT, "public", "social-preview.png") });
+    console.log("✓ public/social-preview.png");
     await page.close();
   }
 } finally {

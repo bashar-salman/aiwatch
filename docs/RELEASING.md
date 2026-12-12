@@ -222,6 +222,21 @@ or company name instead of the SignPath certificate: it needs an Azure
 subscription, identity validation and `azure/trusted-signing-action`; the
 workflow change is limited to replacing the two SignPath steps.
 
+### Build provenance
+
+Every asset in a GitHub Release also gets a signed SLSA provenance attestation
+created by `actions/attest-build-provenance`. Verify that a downloaded file was
+built by this repository's workflow:
+
+```bash
+gh attestation verify aiwatch_2.1.0_amd64.deb --repo bashar-salman/aiwatch
+```
+
+A successful check prints the workflow, the commit and the runner that produced
+the file. The attestation is independent of the Ed25519 signature over
+`SHA256SUMS`: the signature proves the checksum file, the attestation proves how
+each binary was built.
+
 ## SBOM
 
 `aiwatch-<version>.cdx.json` is CycloneDX 1.5, generated from

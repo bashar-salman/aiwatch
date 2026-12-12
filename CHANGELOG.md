@@ -6,6 +6,16 @@ All notable changes to AIWatch are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Open Graph, Twitter card, canonical URL and `SoftwareApplication` structured
+  data, so shared links show a real title, description and preview image.
+- `robots.txt` and `sitemap.xml`, served from the deployed site.
+- OpenSSF Scorecard workflow and README badge.
+- SLSA build-provenance attestations for every release asset
+  (`gh attestation verify`).
+- `FUNDING.yml` and `CODEOWNERS`.
+
 ### Changed
 
 - Documented Windows 11 Smart App Control: why unsigned installers can be

@@ -30,10 +30,10 @@ GitHub allows up to 20 topics. The list above is the intended set:
 ## Social preview
 
 GitHub uses a 1280×640 image for link previews. The generated asset is
-`docs/social-preview.png`; its editable source is `docs/social-preview.svg`.
+`public/social-preview.png`; its editable source is `docs/social-preview.svg`.
 
 1. Open **Settings → General → Social preview**.
-2. Upload `docs/social-preview.png`.
+2. Upload `public/social-preview.png`.
 3. Confirm the preview with a link to the repository.
 
 Regenerate the image after branding changes:

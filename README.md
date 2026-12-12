@@ -3,6 +3,7 @@
 [![CI](https://github.com/bashar-salman/aiwatch/actions/workflows/ci.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/bashar-salman/aiwatch/actions/workflows/codeql.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/codeql.yml)
 [![Data refresh](https://github.com/bashar-salman/aiwatch/actions/workflows/data.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/data.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/bashar-salman/aiwatch/badge)](https://securityscorecards.dev/viewer/?uri=github.com/bashar-salman/aiwatch)
 [![Desktop](https://github.com/bashar-salman/aiwatch/actions/workflows/desktop.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/desktop.yml)
 [![Pages](https://github.com/bashar-salman/aiwatch/actions/workflows/pages.yml/badge.svg)](https://github.com/bashar-salman/aiwatch/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
