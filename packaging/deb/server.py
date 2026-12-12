@@ -34,6 +34,17 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802 (stdlib naming)
         parsed = urlparse(self.path)
+        if parsed.path == "/__aiwatch":
+            # Identity probe for the launcher. It lets a second launch reuse the
+            # running server, so the origin (and localStorage) stays stable.
+            body = b'{"app":"aiwatch","scheme":1}'
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         path = unquote(parsed.path)
         target = self.translate_path(path)
         if not os.path.exists(target) or os.path.isdir(target):

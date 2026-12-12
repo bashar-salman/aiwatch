@@ -46,7 +46,7 @@
   <h1>Know what changed.<br/>Know what fits.</h1>
   <p class="sub">A bilingual guide to AIWatch: tracking AI models, prices and projects, and finding which local models actually run well on your exact hardware.</p>
   <div class="meta">
-    <p><strong>Version 2.1.0</strong> · English edition</p>
+    <p><strong>Version 2.1.1</strong> · English edition</p>
     <p>Founder &amp; Lead Developer: <strong>Bashar Salman</strong><br/>
     Contact: <a href="mailto:bashar.a.salman@outlook.com">bashar.a.salman@outlook.com</a></p>
     <p>Released under the MIT License.</p>
@@ -86,7 +86,7 @@
   <strong>Seed data notice.</strong> The build ships a curated demonstration registry. Model specifications, device bandwidth numbers and benchmark indices are approximations collected for illustration. Verify important values against the primary sources linked on each model page before making a purchase or deployment decision.
 </div>
 
-<h3>1.1 New in 2.1.0</h3>
+<h3>1.1 New in 2.1.1</h3>
 <ul>
   <li><strong>Live fit spotlight</strong> on the home page: the real engine fits four reference machines and rotates through their top recommendation every nine seconds. Hover, focus, a hidden tab, reduced motion or the pause button stops it.</li>
   <li><strong>Measured vs modelled</strong>: reviewed community reports replace estimates when the model, quantization, runtime, device and OS match. Runtime factors are calibrated inside 0.75–1.25, and a runtime without calibration gets a deliberately wider range.</li>
@@ -107,7 +107,7 @@ npx vite preview --host 127.0.0.1</pre>
 <p>The web build is an installable PWA. After the first visit it opens offline from the service-worker cache, and the header shows how old the snapshot is or an offline badge.</p>
 
 <h3>2.2 Linux (.deb, Debian/Ubuntu)</h3>
-<pre>sudo apt install ./aiwatch_2.1.0_amd64.deb</pre>
+<pre>sudo apt install ./aiwatch_2.1.1_amd64.deb</pre>
 <p>Then launch <strong>AIWatch</strong> from your application menu, or run:</p>
 <pre>aiwatch</pre>
 <p>The launcher starts a small local web server on <code>127.0.0.1:4173</code> and opens AIWatch in its own window through a Chromium-based browser (Brave, Chrome, Chromium or Edge). Closing that window stops the server. Without one of those browsers it falls back to the default browser.</p>
@@ -115,7 +115,7 @@ npx vite preview --host 127.0.0.1</pre>
 
 <h3>2.3 Android (.apk)</h3>
 <ol>
-  <li>Copy <code>AIWatch-2.1.0.apk</code> to the device, or install over USB with <code>adb install AIWatch-2.1.0.apk</code>.</li>
+  <li>Copy <code>AIWatch-2.1.1.apk</code> to the device, or install over USB with <code>adb install AIWatch-2.1.1.apk</code>.</li>
   <li>When prompted, allow installation from your file manager or browser.</li>
   <li>Open <strong>AIWatch</strong>. The app works offline; live panels need a connection.</li>
 </ol>
@@ -345,11 +345,11 @@ usable = total_device_memory × usable_ratio</pre>
 <p>Every release ships the same set of files:</p>
 <table>
   <tr><th>File</th><th>Platform</th></tr>
-  <tr><td><code>AIWatch_2.1.0_x64_en-US.msi</code></td><td>Windows 10/11 (MSI)</td></tr>
-  <tr><td><code>AIWatch_2.1.0_x64-setup.exe</code></td><td>Windows 10/11 (NSIS)</td></tr>
-  <tr><td><code>aiwatch_2.1.0_amd64.deb</code></td><td>Debian / Ubuntu</td></tr>
-  <tr><td><code>AIWatch-2.1.0.apk</code></td><td>Android 7.0+</td></tr>
-  <tr><td><code>NOTICE</code>, <code>aiwatch-2.1.0.cdx.json</code>, <code>SHA256SUMS</code></td><td>Licenses, SBOM and checksums</td></tr>
+  <tr><td><code>AIWatch_2.1.1_x64_en-US.msi</code></td><td>Windows 10/11 (MSI)</td></tr>
+  <tr><td><code>AIWatch_2.1.1_x64-setup.exe</code></td><td>Windows 10/11 (NSIS)</td></tr>
+  <tr><td><code>aiwatch_2.1.1_amd64.deb</code></td><td>Debian / Ubuntu</td></tr>
+  <tr><td><code>AIWatch-2.1.1.apk</code></td><td>Android 7.0+</td></tr>
+  <tr><td><code>NOTICE</code>, <code>aiwatch-2.1.1.cdx.json</code>, <code>SHA256SUMS</code></td><td>Licenses, SBOM and checksums</td></tr>
 </table>
 <p><strong>Windows installers are produced by GitHub Actions on a Windows runner.</strong> The Linux environment used for development cannot compile the Tauri Windows installers, so they are attached to the GitHub Release instead of being committed to the repository.</p>
 <p>Verify a download with the standard format:</p>
@@ -357,7 +357,7 @@ usable = total_device_memory × usable_ratio</pre>
 shasum -a 256 -c SHA256SUMS                # macOS</pre>
 <p>On Windows use <code>Get-FileHash</code> and compare it with the matching line. The SBOM lists every npm dependency with its license, so the build can be audited without installing it.</p>
 
-<p class="footer-note">AIWatch 2.1.0 · User Guide · English · © 2026 Bashar Salman · MIT License. Estimates are not guarantees.</p>
+<p class="footer-note">AIWatch 2.1.1 · User Guide · English · © 2026 Bashar Salman · MIT License. Estimates are not guarantees.</p>
 
 </body>
 </html>

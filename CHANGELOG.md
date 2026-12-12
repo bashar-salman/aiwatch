@@ -6,6 +6,10 @@ All notable changes to AIWatch are documented here. The format follows
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [2.1.1] - 2026-12-13
+
 ### Added
 
 - Real URLs: `/agents`, `/models/<slug>` and the other sections replace the
@@ -18,6 +22,15 @@ All notable changes to AIWatch are documented here. The format follows
 - SLSA build-provenance attestations for every release asset
   (`gh attestation verify`).
 - `FUNDING.yml` and `CODEOWNERS`.
+
+### Fixed
+
+- The desktop launcher keeps a stable origin: it reuses a running server on
+  port 4173 through a `/__aiwatch` health probe instead of starting another
+  port. Read state, watchlist, theme and language survive restarts.
+- A fresh install treats the shared historical snapshot as read, so the app no
+  longer greets new users with a false "100 unread" badge. Only items found
+  after that baseline count as unread.
 
 ### Changed
 

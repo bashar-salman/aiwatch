@@ -60,6 +60,27 @@ test.describe("AIWatch smoke", () => {
     );
   });
 
+  test("treats the historical snapshot as read on a fresh install", async ({ page }) => {
+    await page.goto("/alerts");
+    await expect(page.locator("main h1").first()).toBeVisible();
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() => {
+            const raw = localStorage.getItem("aiwatch.v1.liveAlerts");
+            return raw ? (JSON.parse(raw) as { read: boolean }[]).length : 0;
+          }),
+        { timeout: 15_000 },
+      )
+      .toBeGreaterThan(0);
+    const unread = await page.evaluate(() => {
+      const alerts = JSON.parse(localStorage.getItem("aiwatch.v1.liveAlerts") || "[]");
+      return alerts.filter((alert: { read: boolean }) => !alert.read).length;
+    });
+    expect(unread).toBe(0);
+    await expect(page.locator(".alert-count")).toHaveCount(0);
+  });
+
   test("opens real paths and migrates old hash links", async ({ page }) => {
     await page.goto("/agents");
     await expect(page.locator("main h1").first()).toContainText(/autonomous/i);

@@ -16,7 +16,11 @@ without tabs, an address bar or a browser menu, using an isolated profile under
 `~/.local/share/aiwatch/browser`. Brave, Chrome, Chromium, Edge and Vivaldi are
 detected automatically; without them the default browser opens instead.
 Closing the window stops the local server, so no background process is left
-behind.
+behind. The server always answers on the same origin (`127.0.0.1:4173`): a
+second launch reuses the running instance through its `/__aiwatch` health probe
+instead of moving to the next free port. That matters because browser storage is
+scoped to host and port — a new port would silently reset read state, the
+watchlist and the theme.
 
 ## Requirements (building on Windows)
 

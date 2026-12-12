@@ -392,9 +392,14 @@ function toSyncAlert(alert: PublishedAlert): SyncAlert {
 }
 
 function mergeAlerts(current: SyncAlert[], incoming: SyncAlert[]): SyncAlert[] {
+  // The first load is a baseline, not news: the shared snapshot already spans
+  // days of history, so marking it unread would greet every install (and every
+  // new browser origin) with a false "100 new" badge. Only items discovered
+  // after the baseline stay unread.
+  const baseline = current.length === 0;
   const byId = new Map(current.map((alert) => [alert.id, alert]));
   for (const alert of incoming) {
-    if (!byId.has(alert.id)) byId.set(alert.id, alert);
+    if (!byId.has(alert.id)) byId.set(alert.id, baseline ? { ...alert, read: true } : alert);
   }
   return [...byId.values()]
     .sort((a, b) => parseTime(b.createdAt) - parseTime(a.createdAt))
