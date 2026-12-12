@@ -1,6 +1,6 @@
 # Known issues
 
-Last reviewed: 2026-12-10 · AIWatch 2.0.0
+Last reviewed: 2026-12-12 · AIWatch 2.0.1
 
 No known blocker prevents publishing this release. The items below are
 limitations, not defects, and each one names the workaround or the next step.

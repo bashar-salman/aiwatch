@@ -8,6 +8,18 @@ All notable changes to AIWatch are documented here. The format follows
 
 Nothing yet.
 
+## [2.0.1] - 2026-12-12
+
+### Fixed
+
+- Android APK opened to a black screen. WebView blocks ES modules and fetch on
+  `file://`; the shell now serves `assets/www` from a private
+  `https://appassets.androidplatform.net` origin and keeps file access off.
+- Added a bilingual boot guard that shows a readable error instead of a blank
+  screen, and removed runtime reliance on `String.replaceAll`,
+  `Intl.RelativeTimeFormat` and `matchMedia.addEventListener` for older
+  WebViews.
+
 ## [2.0.0] - 2026-12-10
 
 First public release: bilingual web app, Linux `.deb`, Android APK and Windows
