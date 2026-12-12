@@ -2,6 +2,12 @@ import { useRef, useState } from "react";
 import { useI18n } from "../i18n";
 import { useTheme, type Theme } from "../lib/theme";
 import { STORAGE_PREFIX, clearAllLocalData } from "../lib/storage";
+import {
+  notificationsEnabled,
+  notificationsSupported,
+  requestNotificationPermission,
+  setNotificationsEnabled,
+} from "../lib/alertNotifications";
 import { Icon } from "../components/Icon";
 import { Badge, PageHeader, SectionHeading } from "../components/ui";
 
@@ -43,7 +49,28 @@ export function Settings() {
   const { theme, setTheme } = useTheme();
   const [confirmReset, setConfirmReset] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [notify, setNotify] = useState(() => notificationsEnabled());
+  const [notifyMessage, setNotifyMessage] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  const toggleNotify = async () => {
+    if (notify) {
+      setNotificationsEnabled(false);
+      setNotify(false);
+      setNotifyMessage(t("notify.off"));
+      return;
+    }
+    const permission = await requestNotificationPermission();
+    if (permission === "granted") {
+      setNotificationsEnabled(true);
+      setNotify(true);
+      setNotifyMessage(t("notify.on"));
+    } else if (permission === "denied") {
+      setNotifyMessage(t("notify.blocked"));
+    } else if (permission === "unsupported") {
+      setNotifyMessage(t("notify.unsupported"));
+    }
+  };
 
   const flash = (text: string) => {
     setMessage(text);
@@ -142,6 +169,30 @@ export function Settings() {
             </button>
           ))}
         </div>
+      </section>
+
+      <section className="section card settings-card">
+        <SectionHeading title={t("notify.title")} subtitle={t("notify.desc")} />
+        {notificationsSupported() ? (
+          <>
+            <label className="toggle-row">
+              <input
+                type="checkbox"
+                checked={notify}
+                onChange={() => void toggleNotify()}
+                aria-describedby="notify-note"
+              />
+              <span>{t("notify.toggle")}</span>
+            </label>
+            <p id="notify-note" className="inline-note">
+              <Icon name="info" size={14} /> {notifyMessage ?? t("notify.hint")}
+            </p>
+          </>
+        ) : (
+          <p className="inline-note">
+            <Icon name="info" size={14} /> {t("notify.unsupported")}
+          </p>
+        )}
       </section>
 
       <section className="section card settings-card">

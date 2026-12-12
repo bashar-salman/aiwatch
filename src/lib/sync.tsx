@@ -15,6 +15,7 @@ import {
   type PublishedBundle,
 } from "./published";
 import { readJSON, useStoredState } from "./storage";
+import { announceNewAlerts } from "./alertNotifications";
 
 /*
  * Live source snapshot and alert engine.
@@ -92,6 +93,8 @@ interface SyncContextValue {
   partial: boolean;
   published: PublishedBundle | null;
   publishedLoading: boolean;
+  notice: { count: number; titles: string[] } | null;
+  dismissNotice: () => void;
   publishedError: boolean;
   sync: () => Promise<void>;
   markRead: (id: string) => void;
@@ -408,6 +411,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   const [partial, setPartial] = useState(false);
   const [published, setPublished] = useState<PublishedBundle | null>(null);
   const [publishedLoading, setPublishedLoading] = useState(true);
+  const [notice, setNotice] = useState<{ count: number; titles: string[] } | null>(null);
   const [publishedError, setPublishedError] = useState(false);
   const running = useRef(false);
   const autoStarted = useRef(false);
@@ -482,6 +486,8 @@ export function SyncProvider({ children }: { children: ReactNode }) {
     const discovered = buildAlerts(next, previous);
     if (discovered.length > 0) {
       setAlerts((current) => mergeAlerts(current, discovered));
+      const announced = announceNewAlerts(discovered);
+      if (announced.count > 0) setNotice(announced);
     }
     setSnapshot(next);
     setPartial(!allOk);
@@ -553,6 +559,8 @@ export function SyncProvider({ children }: { children: ReactNode }) {
 
   const unreadCount = useMemo(() => alerts.filter((alert) => !alert.read).length, [alerts]);
 
+  const dismissNotice = useCallback(() => setNotice(null), []);
+
   const value = useMemo<SyncContextValue>(
     () => ({
       snapshot,
@@ -564,6 +572,8 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       published,
       publishedLoading,
       publishedError,
+      notice,
+      dismissNotice,
       sync,
       markRead,
       markAllRead,
@@ -579,6 +589,8 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       published,
       publishedLoading,
       publishedError,
+      notice,
+      dismissNotice,
       sync,
       markRead,
       markAllRead,

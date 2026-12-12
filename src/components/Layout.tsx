@@ -31,7 +31,7 @@ export function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [watchlist] = useStoredState<string[]>("watchlist", []);
-  const { unreadCount, syncing, sync } = useSync();
+  const { unreadCount, syncing, sync, notice, dismissNotice } = useSync();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -47,6 +47,12 @@ export function Header() {
   useEffect(() => {
     setMenuOpen(false);
   }, [route.full]);
+
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(dismissNotice, 9000);
+    return () => window.clearTimeout(timer);
+  }, [notice, dismissNotice]);
 
   const isActive = (to: string) =>
     to === "/" ? route.path === "/" : route.path === to || route.path.startsWith(to + "/");
@@ -162,6 +168,19 @@ export function Header() {
           </div>
         </div>
       </header>
+
+      {notice && (
+        <div className="app-toast" role="status" aria-live="polite">
+          <Icon name="bell" size={16} />
+          <span>{t("notify.toast", { n: notice.count })}</span>
+          <Link to="/alerts" className="text-link" onClick={dismissNotice}>
+            {t("notify.view")}
+          </Link>
+          <button className="icon-btn small" onClick={dismissNotice} aria-label={t("common.close")}>
+            <Icon name="close" size={14} />
+          </button>
+        </div>
+      )}
 
       {menuOpen && (
         <div className="drawer-overlay" role="dialog" aria-modal="true" aria-label={t("nav.menu")}>

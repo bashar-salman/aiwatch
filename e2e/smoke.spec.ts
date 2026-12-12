@@ -21,6 +21,22 @@ test.describe("AIWatch smoke", () => {
     );
   });
 
+  test("rotates the live update ticker", async ({ page }) => {
+    await page.goto("/#/");
+    const ticker = page.locator(".news-ticker");
+    await expect(ticker).toBeVisible();
+    const title = ticker.locator(".news-ticker-title");
+    const first = await title.innerText();
+    await ticker.getByRole("button", { name: /next update/i }).click();
+    await expect(title).not.toHaveText(first);
+
+    await ticker.getByRole("button", { name: /pause ticker/i }).click();
+    await expect(ticker.getByRole("button", { name: /resume ticker/i })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
+
   test("switches between English and Arabic", async ({ page }) => {
     await page.goto("/#/");
     const html = page.locator("html");

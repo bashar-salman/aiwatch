@@ -81,6 +81,25 @@ export const en = {
   "common.launchpad": "Launchpad",
 
   // Home
+  "notify.title": "Notifications",
+  "notify.desc":
+    "Get a local notification when a refresh finds new updates. Nothing leaves this device and there is no push server.",
+  "notify.toggle": "Notify me about new updates",
+  "notify.hint": "Off by default. Turning this on asks your browser for permission once.",
+  "notify.on": "Enabled. The next refresh that finds something new will notify you.",
+  "notify.off": "Disabled.",
+  "notify.blocked":
+    "Your browser blocked notifications. Allow them in the site settings, then try again.",
+  "notify.unsupported":
+    "System notifications are not available in this app. The counter and the home ticker still show new updates.",
+  "notify.toast": "{n} new updates",
+  "notify.view": "View",
+  "ticker.label": "Live updates",
+  "ticker.prev": "Previous update",
+  "ticker.next": "Next update",
+  "ticker.pause": "Pause ticker",
+  "ticker.play": "Resume ticker",
+  "ticker.all": "All alerts",
   "home.spotlightKicker": "Live fit spotlight",
   "home.spotlightLabel": "Rotating examples of models that fit real hardware",
   "home.spotlightPrev": "Previous example",

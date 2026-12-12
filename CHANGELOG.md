@@ -6,7 +6,14 @@ All notable changes to AIWatch are documented here. The format follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- Live update ticker on the home page: the newest AIWatch alerts rotate every
+  6.5 seconds with kind, source time, previous/next and a pause control. It
+  pauses on hover, focus, hidden tab or reduced motion, and stays on one line.
+- Optional local notifications: an in-app toast whenever a refresh discovers new
+  updates, plus a browser notification when the user enables it in Settings.
+  No push server, no account; the first run only records a baseline.
 
 ## [2.0.1] - 2026-12-12
 
