@@ -164,33 +164,63 @@ workflow decodes the keystore to a temporary path and the build signs with it.
 
 ### Windows signing
 
-Authenticode needs a code-signing certificate. Today the Windows builds are
-unsigned, so SmartScreen shows an unknown publisher and Windows 11 **Smart App
-Control** can block the NSIS installer's generated `uninstall.exe` with no
-per-app bypass. See [DESKTOP.md](DESKTOP.md#smart-app-control-windows-11) for
-the user-facing options.
+Windows builds are signed with **SignPath Foundation**, which signs open-source
+projects for free. The workflow signs the MSI and the NSIS setup after they are
+built, then publishes the signed files; nothing is signed on a maintainer
+machine.
 
-Ways to obtain signing, cheapest first:
+One-time setup:
 
-| Route | Cost | Notes |
-| --- | --- | --- |
-| [SignPath Foundation](https://signpath.org/) | Free for OSS | Hosted signing, GitHub integration; signs the installer and the uninstaller it generates |
-| Azure Trusted Signing | Low monthly | Microsoft-managed certificate, callable from GitHub Actions |
-| OV / EV certificate | Paid, annual | Hardware token or cloud HSM; EV gives reputation fastest |
+1. Apply at <https://signpath.org/> with the repository URL. SignPath requires a
+   public repository, an OSI-approved licence (AIWatch is MIT) and builds from
+   GitHub Actions.
+2. Install the SignPath GitHub App on `bashar-salman/aiwatch`.
+3. In SignPath, create a project and an artifact configuration that accepts the
+   `signpath-input` artifact (it contains the `.msi` and the NSIS `.exe`), then
+   a signing policy for releases. Note the organization id and the three slugs.
+4. Add repository settings:
 
-Once a certificate exists, point Tauri at a signing script:
+   | Kind | Name | Value |
+   | --- | --- | --- |
+   | Variable | `SIGNPATH_ENABLED` | `true` |
+   | Secret | `SIGNPATH_API_TOKEN` | token from SignPath |
+   | Variable | `SIGNPATH_ORGANIZATION_ID` | organization UUID |
+   | Variable | `SIGNPATH_PROJECT_SLUG` | project slug |
+   | Variable | `SIGNPATH_SIGNING_POLICY_SLUG` | e.g. `release-signing` |
+   | Variable | `SIGNPATH_ARTIFACT_CONFIGURATION_SLUG` | artifact configuration slug |
 
-1. Store the certificate and password as repository secrets (never in the
-   repo). SignPath uses its own GitHub App, so no secret is needed.
-2. Set `bundle.windows.signCommand` in `src-tauri/tauri.conf.json` to a script
-   that receives the file to sign (`signtool sign /fd sha256 /tr <timestamp>
-   /td sha256 ...`).
-3. Confirm the generated `uninstall.exe` is signed too, then rebuild and check
-   `Get-AuthenticodeSignature` on both the installer and the uninstaller.
+Until `SIGNPATH_ENABLED` is `true`, the workflow keeps uploading unsigned
+installers, so releases never depend on signing being configured.
 
-Even with a new certificate, Smart App Control can keep blocking a publisher
-without reputation; Microsoft Store or MSIX packaging avoids that, and the PWA
-needs no installer at all.
+How a release signs:
+
+1. `windows` builds the MSI and NSIS setup.
+2. They are uploaded as the temporary `signpath-input` artifact (no `aiwatch-`
+   prefix, so the publish job ignores it).
+3. `SignPath/github-action-submit-signing-request` waits for the signing
+   request to finish and downloads the signed files.
+4. The signed files are uploaded as `aiwatch-windows-msi` and
+   `aiwatch-windows-nsis`, which is what the publish job packages.
+
+Verify a download on Windows:
+
+```powershell
+Get-AuthenticodeSignature .\AIWatch_2.1.0_x64_en-US.msi | Format-List Status, SignerCertificate
+```
+
+`Status` must be `Valid` and the signer must be the certificate SignPath used
+for the project.
+
+**MSI versus NSIS under Smart App Control.** The MSI uninstalls through
+`msiexec`, which Windows already trusts. The NSIS setup generates
+`uninstall.exe` at install time, so that helper cannot be pre-signed; Smart App
+Control can block it even when the setup itself is signed. Recommend the MSI to
+users who keep Smart App Control on.
+
+Azure Trusted Signing is the alternative when the publisher must be a personal
+or company name instead of the SignPath certificate: it needs an Azure
+subscription, identity validation and `azure/trusted-signing-action`; the
+workflow change is limited to replacing the two SignPath steps.
 
 ## SBOM
 

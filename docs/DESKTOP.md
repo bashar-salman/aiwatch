@@ -124,8 +124,14 @@ Safer options, in order:
    install, then verify the download first (below). Re-enabling later needs a
    Windows reset.
 
-Code signing is the only fix that works with Smart App Control on. The signing
-plan is in [RELEASING.md](RELEASING.md).
+Code signing is the only fix that works with Smart App Control on. Windows
+releases are wired to SignPath Foundation; once `SIGNPATH_ENABLED` is set the
+MSI and NSIS setup ship signed (see [RELEASING.md](RELEASING.md)).
+
+Prefer the **MSI** when Smart App Control is on: it uninstalls through
+`msiexec`, which Windows trusts. The NSIS setup creates `uninstall.exe` during
+installation, so that helper cannot be signed ahead of time and Smart App
+Control can still block it.
 
 ### Removing the warning
 

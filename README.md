@@ -260,9 +260,10 @@ See [`packaging/android/README.md`](packaging/android/README.md) for details.
 ### Windows
 
 The desktop app is a Tauri 2 shell around the same web build. CI produces an
-MSI and an NSIS installer on `windows-latest`; the installers are unsigned, so
+MSI and an NSIS installer on `windows-latest`. Releases are wired to SignPath
+Foundation signing; until `SIGNPATH_ENABLED` is set they are unsigned, so
 Windows SmartScreen shows an "Unknown publisher" prompt and Windows 11 Smart App
-Control may block the installer outright. Read
+Control may block the installer outright (prefer the MSI on such machines). Read
 [`docs/DESKTOP.md`](docs/DESKTOP.md) before installing: it explains both
 prompts, the PWA alternative, checksum verification and the signing plan.
 

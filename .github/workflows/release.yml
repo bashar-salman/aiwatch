@@ -21,6 +21,9 @@ jobs:
   windows:
     name: Windows MSI and NSIS
     runs-on: windows-latest
+    permissions:
+      contents: read
+      actions: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -48,7 +51,52 @@ jobs:
       - name: Build MSI and NSIS installers
         run: npm run desktop:build
 
+      # SignPath needs the unsigned build as a GitHub Actions artifact before
+      # it can sign it. The temporary artifact is named without the
+      # `aiwatch-` prefix so the publish job never picks it up.
+      - name: Upload unsigned installers for SignPath
+        id: upload-unsigned
+        if: vars.SIGNPATH_ENABLED == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: signpath-input
+          path: |
+            src-tauri/target/release/bundle/msi/*.msi
+            src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
+
+      - name: Sign installers with SignPath
+        if: vars.SIGNPATH_ENABLED == 'true'
+        uses: SignPath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIGURATION_SLUG }}
+          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload signed MSI
+        if: vars.SIGNPATH_ENABLED == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: aiwatch-windows-msi
+          path: signed/**/*.msi
+          if-no-files-found: error
+
+      - name: Upload signed NSIS installer
+        if: vars.SIGNPATH_ENABLED == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: aiwatch-windows-nsis
+          path: signed/**/*.exe
+          if-no-files-found: error
+
       - name: Upload MSI
+        if: vars.SIGNPATH_ENABLED != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: aiwatch-windows-msi
@@ -56,6 +104,7 @@ jobs:
           if-no-files-found: error
 
       - name: Upload NSIS installer
+        if: vars.SIGNPATH_ENABLED != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: aiwatch-windows-nsis
@@ -165,6 +214,7 @@ jobs:
       - name: Download release artifacts
         uses: actions/download-artifact@v4
         with:
+          pattern: aiwatch-*
           path: artifacts
           merge-multiple: true
 

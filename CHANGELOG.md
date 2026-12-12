@@ -11,6 +11,9 @@ All notable changes to AIWatch are documented here. The format follows
 - Documented Windows 11 Smart App Control: why unsigned installers can be
   blocked, that disabling it is irreversible, the PWA alternative, and the
   signing routes that fix it (DESKTOP.md, RELEASING.md, README).
+- The release workflow can now sign the Windows MSI and NSIS setup through
+  SignPath Foundation. It stays on unsigned builds until `SIGNPATH_ENABLED` is
+  set, so releases do not depend on signing being configured.
 
 ## [2.1.0] - 2026-12-12
 
