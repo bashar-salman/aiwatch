@@ -33,11 +33,17 @@ createServer((req, res) => {
     return;
   }
   if (!existsSync(file) || statSync(file).isDirectory()) {
-    if (extname(path)) {
+    // Directory routes (/agents) and trailing slashes serve their own shell,
+    // mirroring GitHub Pages; unknown extensionless paths fall back to the SPA.
+    const shell = join(file, "index.html");
+    if (existsSync(shell)) {
+      file = shell;
+    } else if (extname(path)) {
       res.writeHead(404).end();
       return;
+    } else {
+      file = join(ROOT, "index.html");
     }
-    file = join(ROOT, "index.html");
   }
 
   const ext = extname(file);

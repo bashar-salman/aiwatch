@@ -354,7 +354,7 @@ export async function fetchPublished(
       /* offline or the remote snapshot is unavailable */
     }
   }
-  const local = new URL("data/", new URL(baseUrl || "./", window.location.href));
+  const local = new URL("data/", new URL(baseUrl || "./", window.location.origin));
   return fetchSnapshot(local, signal);
 }
 

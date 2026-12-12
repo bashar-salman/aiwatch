@@ -78,7 +78,7 @@ try {
     });
     for (const { path: route, name, scrollTo } of pages) {
       const page = await context.newPage();
-      await page.goto(`${BASE}/#${route}`, { waitUntil: "networkidle" });
+      await page.goto(`${BASE}${route}`, { waitUntil: "networkidle" });
       await page.locator("main h1").first().waitFor({ timeout: 20_000 });
       await page.evaluate("document.fonts.ready");
       if (scrollTo) {

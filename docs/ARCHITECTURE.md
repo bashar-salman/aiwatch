@@ -74,6 +74,16 @@ The header renders `ConnectionStatus`, which reads `navigator.onLine` and the
 snapshot's `generatedAt`. It always occupies the same width, so data arriving or
 a connection change never moves the layout.
 
+Routes are real paths (`/agents`, `/models/<slug>`), not hash fragments, so a
+link can be indexed, shared and opened directly. `src/lib/router.tsx` reads
+`window.location.pathname` relative to Vite's base, and old `#/path` bookmarks
+are rewritten once on boot. The website build sets `VITE_BASE=/aiwatch/` and
+`VITE_SITE_URL`, and `scripts/build-routes.mjs` writes one shell per route with
+its own title, description and canonical URL, plus `404.html` and a sitemap.
+Packaged builds keep Vite's relative base and answer deep links from their own
+origin root: the Debian server falls back to `index.html`, and `MainActivity`
+serves the shell for extensionless paths.
+
 The Android shell does not load `file:///android_asset/www/index.html`: WebView
 blocks ES modules and `fetch()` on `file://` origins, which showed up as a black
 screen. `MainActivity` serves the same `assets/www` bundle through a private
@@ -191,9 +201,10 @@ See [INTEGRATIONS.md](INTEGRATIONS.md) for client setup and examples.
 - New model, device or security entry: edit `src/data/*` and run `npm run verify`.
 - New runtime source: add a fetcher, normalizer, schema and tests under
   `scripts/data/` (see [DATA.md](DATA.md)).
-- New page: add a route in `src/App.tsx`, a page in `src/pages/`, and
-  translation keys in both dictionaries. Add it to `NAV_GROUPS` in
-  `src/components/Layout.tsx` so the sidebar and drawer stay in sync.
+- New page: add a route in `src/App.tsx`, a page in `src/pages/`, translation
+  keys in both dictionaries, an entry in `NAV_GROUPS`
+  (`src/components/Layout.tsx`) and a title/description in
+  `scripts/build-routes.mjs` so the static shell and sitemap include it.
 - New directory entry (agent, tool, project): edit the matching file in
   `src/data/` — the shared `Directory` component renders search and filters.
 

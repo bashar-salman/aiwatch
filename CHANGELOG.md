@@ -8,6 +8,9 @@ All notable changes to AIWatch are documented here. The format follows
 
 ### Added
 
+- Real URLs: `/agents`, `/models/<slug>` and the other sections replace the
+  `#/` fragments, with a static shell, title, description, canonical URL,
+  `404.html` and sitemap entry per route. Old `#/` links redirect on boot.
 - Open Graph, Twitter card, canonical URL and `SoftwareApplication` structured
   data, so shared links show a real title, description and preview image.
 - `robots.txt` and `sitemap.xml`, served from the deployed site.

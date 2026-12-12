@@ -5,7 +5,7 @@
  * wins, falling back to the cached copy. Live API calls (Hacker News,
  * Hugging Face) always go to the network and are never cached here.
  */
-const CACHE = "aiwatch-shell-v5";
+const CACHE = "aiwatch-shell-v6";
 const SHELL = [
   "./",
   "./index.html",

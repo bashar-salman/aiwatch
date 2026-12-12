@@ -3,7 +3,7 @@ import { devices, deviceById, runtimes } from "../data/hardware";
 import { modelBySlug } from "../data/models";
 import type { HardwareInput, FitPreferences, Task } from "../data/types";
 import { useI18n } from "../i18n";
-import { Link, useRoute } from "../lib/router";
+import { Link, absoluteUrl, useRoute } from "../lib/router";
 import { fmtDate, fmtNum, licenseLabel } from "../lib/format";
 import {
   decodeFit,
@@ -292,8 +292,7 @@ export function Fit() {
 
   const share = async () => {
     const encoded = encodeFit(input, prefs);
-    const base = window.location.href.split("#")[0];
-    const url = `${base}#/fit?hw=${encoded}`;
+    const url = absoluteUrl(`/fit?hw=${encoded}`);
     try {
       await navigator.clipboard.writeText(url);
       setShareMsg(t("fit.shareCopied"));

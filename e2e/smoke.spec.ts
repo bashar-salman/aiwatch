@@ -3,13 +3,13 @@ import AxeBuilder from "@axe-core/playwright";
 
 test.describe("AIWatch smoke", () => {
   test("loads the home page", async ({ page }) => {
-    await page.goto("/#/");
+    await page.goto("/");
     await expect(page).toHaveTitle(/AIWatch/i);
     await expect(page.locator("main h1").first()).toBeVisible();
   });
 
   test("rotates the hardware spotlight from real fit data", async ({ page }) => {
-    await page.goto("/#/");
+    await page.goto("/");
     const name = page.locator(".hero-card-model .hero-model-link");
     await expect(name).toBeVisible();
     const first = await name.innerText();
@@ -17,12 +17,12 @@ test.describe("AIWatch smoke", () => {
     await expect(name).not.toHaveText(first);
     await expect(page.getByRole("link", { name: /open this fit/i })).toHaveAttribute(
       "href",
-      /#\/fit\?preset=/,
+      /\/fit\?preset=/,
     );
   });
 
   test("rotates the live update ticker", async ({ page }) => {
-    await page.goto("/#/");
+    await page.goto("/");
     const ticker = page.locator(".news-ticker");
     await expect(ticker).toBeVisible();
     // Hover first so the timed rotation cannot change the item mid-assertion.
@@ -40,7 +40,7 @@ test.describe("AIWatch smoke", () => {
   });
 
   test("switches between English and Arabic", async ({ page }) => {
-    await page.goto("/#/");
+    await page.goto("/");
     const html = page.locator("html");
     const before = await html.getAttribute("dir");
     await page.locator("header .lang-btn").first().click();
@@ -48,7 +48,7 @@ test.describe("AIWatch smoke", () => {
   });
 
   test("navigates from the sidebar and shows the founder credit", async ({ page }) => {
-    await page.goto("/#/");
+    await page.goto("/");
     const sidebar = page.locator(".side-nav");
     await expect(sidebar).toBeVisible();
     await expect(sidebar.getByRole("link", { name: /Bashar Salman/ })).toBeVisible();
@@ -60,8 +60,22 @@ test.describe("AIWatch smoke", () => {
     );
   });
 
+  test("opens real paths and migrates old hash links", async ({ page }) => {
+    await page.goto("/agents");
+    await expect(page.locator("main h1").first()).toContainText(/autonomous/i);
+    expect(new URL(page.url()).pathname).toBe("/agents");
+
+    // Links shared by the hash-routing releases still land on the right page.
+    await page.goto("/#/fit?preset=p_rtx3060");
+    await expect(page.locator("main h1").first()).toBeVisible();
+    const migrated = new URL(page.url());
+    expect(migrated.pathname).toBe("/fit");
+    expect(migrated.hash).toBe("");
+    expect(migrated.search).toBe("?preset=p_rtx3060");
+  });
+
   test("filters the agents directory", async ({ page }) => {
-    await page.goto("/#/agents");
+    await page.goto("/agents");
     await expect(page.locator(".directory-card").first()).toBeVisible();
     const before = await page.locator(".directory-card").count();
     await page.getByRole("button", { name: /^Security\b/ }).click();
@@ -71,17 +85,20 @@ test.describe("AIWatch smoke", () => {
   });
 
   test("opens the fit and alerts pages", async ({ page }) => {
-    await page.goto("/#/fit");
+    await page.goto("/fit");
     await expect(page.locator("main h1").first()).toBeVisible();
 
     await page.getByRole("button", { name: /find models for this machine/i }).click();
     await expect(page.getByText("Measured vs modelled accuracy")).toBeVisible();
 
-    await page.goto("/#/alerts");
+    await page.goto("/alerts");
     await expect(page.locator("main h1").first()).toBeVisible();
   });
 
   test("has no serious accessibility violations on any route in EN and AR", async ({ page }) => {
+    // Full document loads for 18 routes in two locales plus axe runs exceed the
+    // default timeout now that every route is a real URL.
+    test.setTimeout(240_000);
     test.slow();
     const routes = [
       "/",
@@ -107,11 +124,11 @@ test.describe("AIWatch smoke", () => {
     for (const locale of ["en", "ar"]) {
       // A hash change does not reload the document, so set the language and
       // reload once before walking the routes.
-      await page.goto("/#/");
+      await page.goto("/");
       await page.evaluate((lang) => localStorage.setItem("aiwatch.v1.lang", lang), locale);
       await page.reload();
       for (const route of routes) {
-        await page.goto(`/#${route}`);
+        await page.goto(route);
         await expect(page.locator("main h1").first()).toBeVisible();
         if (locale === "ar") {
           await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
@@ -128,7 +145,7 @@ test.describe("AIWatch smoke", () => {
   });
 
   test("searches models, security tools and pages", async ({ page }) => {
-    await page.goto("/#/");
+    await page.goto("/");
     await page
       .getByRole("button", { name: /Search/ })
       .first()
@@ -143,7 +160,7 @@ test.describe("AIWatch smoke", () => {
   });
 
   test("persists a saved model filter across reloads", async ({ page }) => {
-    await page.goto("/#/models");
+    await page.goto("/models");
     await page.getByPlaceholder("Search by name, vendor, family or tag…").fill("qwen");
     await page.getByRole("button", { name: "Save filter" }).click();
     const preset = page.getByRole("button", { name: "qwen", exact: true });
@@ -157,7 +174,7 @@ test.describe("AIWatch smoke", () => {
   });
 
   test("toggles difference-only comparison", async ({ page }) => {
-    await page.goto("/#/compare?ids=qwen-qwen3-32b,meta-llama-3-3-70b");
+    await page.goto("/compare?ids=qwen-qwen3-32b,meta-llama-3-3-70b");
     await expect(page.locator("table.compare-table")).toBeVisible();
     const toggle = page.getByRole("button", { name: "Only differences" });
     await toggle.click();
@@ -182,7 +199,7 @@ test.describe("AIWatch smoke", () => {
   });
 
   test("shows data freshness and filters security alerts", async ({ page }) => {
-    await page.goto("/#/sources");
+    await page.goto("/sources");
     await expect(page.getByText("Published data", { exact: true })).toBeVisible();
     await expect(page.getByText("Live pipeline", { exact: true })).toBeVisible();
     await expect(
@@ -190,14 +207,14 @@ test.describe("AIWatch smoke", () => {
     ).toBeVisible();
     await expect(page.getByText("Needs a measurement (highest impact first)")).toBeVisible();
 
-    await page.goto("/#/alerts");
+    await page.goto("/alerts");
     const security = page.getByRole("button", { name: /Security/ });
     await security.click();
     await expect(security).toHaveAttribute("aria-pressed", "true");
   });
 
   test("builds a measurement report locally and sends nothing", async ({ page }) => {
-    await page.goto("/#/sources");
+    await page.goto("/sources");
     const sent: string[] = [];
     page.on("request", (request) => {
       if (request.url().includes("/issues/new")) sent.push(request.url());
@@ -220,7 +237,7 @@ test.describe("AIWatch smoke", () => {
   });
 
   test("keeps the shell and snapshot usable with no network", async ({ page, context }) => {
-    await page.goto("/#/");
+    await page.goto("/");
     await expect(page.locator("main h1").first()).toBeVisible();
 
     const controlled = () =>

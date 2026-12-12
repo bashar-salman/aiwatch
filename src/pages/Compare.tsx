@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { models, modelBySlug } from "../data/models";
 import { useI18n } from "../i18n";
-import { useRoute } from "../lib/router";
+import { absoluteUrl, useRoute } from "../lib/router";
 import { fmtNum } from "../lib/format";
 import { Icon } from "../components/Icon";
 import { Badge, PageHeader } from "../components/ui";
@@ -161,8 +161,7 @@ export function Compare() {
   };
 
   const share = async () => {
-    const base = window.location.href.split("#")[0];
-    const url = `${base}#/compare?ids=${selected.join(",")}`;
+    const url = absoluteUrl(`/compare?ids=${selected.join(",")}`);
     try {
       await navigator.clipboard.writeText(url);
       setShareMsg(t("common.copied"));

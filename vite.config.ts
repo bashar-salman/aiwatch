@@ -3,6 +3,23 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 /*
+ * Path routing needs absolute asset URLs on the website (the app is served
+ * from /aiwatch/), while the packaged builds keep relative URLs. The public
+ * host sets VITE_BASE; everything else keeps "./". A <base> element keeps
+ * deep links such as /agents working in the packages, where the origin root
+ * serves the bundle.
+ */
+function injectBaseTag(base: string) {
+  return {
+    name: "aiwatch-base-tag",
+    transformIndexHtml(html: string) {
+      if (/<base\s/i.test(html)) return html;
+      return html.replace(/<head>/i, `<head>\n    <base href="${base}" />`);
+    },
+  };
+}
+
+/*
  * Preload the Latin webfont. The CSS declares it, but the browser only
  * discovers it after the stylesheet paints; preloading starts the request
  * with the document and removes the first-paint reflow that otherwise shows
@@ -38,10 +55,12 @@ function preloadFonts() {
 const version = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"))
   .version as string;
 
+const base = process.env.VITE_BASE || "./";
+
 export default defineConfig({
-  base: "./",
+  base,
   define: { __APP_VERSION__: JSON.stringify(version) },
-  plugins: [react(), preloadFonts()],
+  plugins: [react(), preloadFonts(), injectBaseTag(base === "./" ? "/" : base)],
   build: {
     outDir: "dist",
     assetsDir: "assets",

@@ -157,6 +157,21 @@ public class MainActivity extends Activity {
                     headers,
                     stream);
         } catch (IOException missing) {
+            // Deep links such as /agents are rendered by the client router.
+            // Serve the shell for extensionless paths so a reload still boots.
+            if (!path.contains(".")) {
+                try {
+                    return new WebResourceResponse(
+                            "text/html",
+                            "UTF-8",
+                            200,
+                            "OK",
+                            new HashMap<String, String>(),
+                            getAssets().open("www/index.html"));
+                } catch (IOException ignored) {
+                    // fall through to 404
+                }
+            }
             return notFound();
         }
     }
