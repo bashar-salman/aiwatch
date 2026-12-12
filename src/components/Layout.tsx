@@ -460,7 +460,7 @@ export function Footer() {
         </span>
         <span>{t("footer.rights")}</span>
         <button className="footer-lang" onClick={() => navigate("/settings")}>
-          {locale === "ar" ? "العربية" : "English"} · v1.1.0
+          {locale === "ar" ? "العربية" : "English"} · v{__APP_VERSION__}
         </button>
       </div>
     </footer>

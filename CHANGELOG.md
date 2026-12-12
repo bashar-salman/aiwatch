@@ -6,6 +6,10 @@ All notable changes to AIWatch are documented here. The format follows
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [2.1.0] - 2026-12-12
+
 ### Added
 
 - Desktop sidebar navigation grouped into Explore, Signals and Workspace, with
@@ -27,6 +31,9 @@ All notable changes to AIWatch are documented here. The format follows
 
 - Model detail, hardware and compare tables are keyboard focusable now that the
   sidebar makes the content column narrower.
+- The Debian package opens AIWatch in a standalone window (Chromium app mode)
+  instead of a browser tab, and stops its local server when that window closes
+  so no background processes accumulate.
 
 ## [2.0.3] - 2026-12-12
 

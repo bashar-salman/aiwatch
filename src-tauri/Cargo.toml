@@ -1,6 +1,6 @@
 [package]
 name = "aiwatch"
-version = "2.0.3"
+version = "2.1.0"
 description = "AI change intelligence and local hardware-fit"
 authors = ["Bashar Salman <bashar.a.salman@outlook.com>"]
 edition = "2021"

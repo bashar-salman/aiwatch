@@ -1,4 +1,4 @@
-# Desktop app (Windows)
+# Desktop app
 
 AIWatch ships a [Tauri 2](https://v2.tauri.app/) shell around the same web
 build used by the browser, the Debian package and the Android APK. Tauri uses
@@ -7,6 +7,16 @@ installer stays small and the UI is identical on every platform.
 
 The shell adds no network calls, no telemetry and no Tauri commands. Its only
 extra capability is opening external links in the system browser.
+
+## Linux package
+
+The Debian package does not embed a browser engine. Its launcher starts a
+loopback server and opens the app in **Chromium app mode**: a standalone window
+without tabs, an address bar or a browser menu, using an isolated profile under
+`~/.local/share/aiwatch/browser`. Brave, Chrome, Chromium, Edge and Vivaldi are
+detected automatically; without them the default browser opens instead.
+Closing the window stops the local server, so no background process is left
+behind.
 
 ## Requirements (building on Windows)
 

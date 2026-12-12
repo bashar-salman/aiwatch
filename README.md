@@ -156,7 +156,7 @@ The application has eighteen routes:
 | [Architecture](docs/ARCHITECTURE.md) | Layers, data flow, state, security posture |
 | [Data layer](docs/DATA.md) | Sources, schemas, provenance, retention, failure policy |
 | [Methodology](docs/METHODOLOGY.md) | Memory, speed, ranking, confidence and risk rules |
-| [Release notes 2.0.3](docs/releases/2.0.3.md) | What shipped, downloads, requirements and verification |
+| [Release notes 2.1.0](docs/releases/2.1.0.md) | What shipped, downloads, requirements and verification |
 | [Releasing](docs/RELEASING.md) | Versioning, tag workflow, checksums and signing |
 | [Desktop](docs/DESKTOP.md) | Tauri shell, SmartScreen and Windows installers |
 | [GitHub setup](docs/GITHUB.md) | Topics, Pages, Discussions and social preview |
@@ -281,7 +281,7 @@ sudo apt install ./release/aiwatch_1.1.0_amd64.deb
 aiwatch
 ```
 
-The package installs the static app under `/usr/lib/aiwatch`, a small Python server, a launcher at `/usr/bin/aiwatch`, a desktop entry and icons. The launcher serves the app on `127.0.0.1:4173` and opens the default browser.
+The package installs the static app under `/usr/lib/aiwatch`, a small Python server, a launcher at `/usr/bin/aiwatch`, a desktop entry and icons. The launcher serves the app on `127.0.0.1:4173` and opens a standalone window through a Chromium-based browser (Brave, Chrome, Chromium or Edge), falling back to the default browser when none is installed. Closing the window stops the local server.
 
 ### Android
 
@@ -584,7 +584,7 @@ sudo apt install ./release/aiwatch_1.1.0_amd64.deb
 aiwatch
 ```
 
-تثبّت الحزمة التطبيق في `/usr/lib/aiwatch`، وخادماً صغيراً بـ Python، ومشغّلاً في `/usr/bin/aiwatch`، ومدخلاً في قائمة التطبيقات. يشغّل المشغّل التطبيق على `127.0.0.1:4173` ويفتح المتصفح الافتراضي.
+تثبّت الحزمة التطبيق في `/usr/lib/aiwatch`، وخادماً صغيراً بـ Python، ومشغّلاً في `/usr/bin/aiwatch`، ومدخلاً في قائمة التطبيقات. يشغّل المشغّل التطبيق على `127.0.0.1:4173` ويفتحه في نافذة مستقلة عبر متصفح مبني على Chromium (Brave أو Chrome أو Chromium أو Edge)، ويعود إلى المتصفح الافتراضي عند غيابها. إغلاق النافذة يوقف الخادم المحلي.
 
 ### أندرويد
 

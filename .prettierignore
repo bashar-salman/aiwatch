@@ -12,3 +12,4 @@ packaging
 package-lock.json
 *.md
 CITATION.cff
+data/published
