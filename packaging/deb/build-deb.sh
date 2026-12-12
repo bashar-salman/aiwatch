@@ -18,7 +18,7 @@ STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
 echo "→ Building web app"
-npm run build
+VITE_REMOTE_DATA="https://bashar-salman.github.io/aiwatch/data/" npm run build
 
 echo "→ Staging package"
 mkdir -p \

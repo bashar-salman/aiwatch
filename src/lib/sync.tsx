@@ -93,7 +93,7 @@ interface SyncContextValue {
   partial: boolean;
   published: PublishedBundle | null;
   publishedLoading: boolean;
-  notice: { count: number; titles: string[] } | null;
+  notice: { kind: "new" | "none" | "error"; count: number; titles: string[] } | null;
   dismissNotice: () => void;
   publishedError: boolean;
   sync: () => Promise<void>;
@@ -411,10 +411,46 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   const [partial, setPartial] = useState(false);
   const [published, setPublished] = useState<PublishedBundle | null>(null);
   const [publishedLoading, setPublishedLoading] = useState(true);
-  const [notice, setNotice] = useState<{ count: number; titles: string[] } | null>(null);
+  const [notice, setNotice] = useState<{
+    kind: "new" | "none" | "error";
+    count: number;
+    titles: string[];
+  } | null>(null);
   const [publishedError, setPublishedError] = useState(false);
   const running = useRef(false);
   const autoStarted = useRef(false);
+
+  // Load the shared static snapshot first. It is smaller and faster than the
+  // per-device live sync, and it is the same for every user.
+  const loadPublished = useCallback(async () => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 9000);
+    setPublishedLoading(true);
+    try {
+      const bundle = await fetchPublished(import.meta.env.BASE_URL, controller.signal);
+      if (controller.signal.aborted) return;
+      setPublished(bundle);
+      setPublishedError(false);
+      if (bundle.alerts.length > 0) {
+        setAlerts((current) => mergeAlerts(current, bundle.alerts.map(toSyncAlert)));
+      }
+    } catch {
+      if (controller.signal.aborted) return;
+      const bundle = bundledBundle();
+      setPublished(bundle);
+      setPublishedError(true);
+      if (bundle.alerts.length > 0) {
+        setAlerts((current) => mergeAlerts(current, bundle.alerts.map(toSyncAlert)));
+      }
+    } finally {
+      window.clearTimeout(timer);
+      if (!controller.signal.aborted) setPublishedLoading(false);
+    }
+  }, [setAlerts]);
+
+  useEffect(() => {
+    void loadPublished();
+  }, [loadPublished]);
 
   const sync = useCallback(async () => {
     if (running.current) return;
@@ -422,6 +458,10 @@ export function SyncProvider({ children }: { children: ReactNode }) {
     setSyncing(true);
     setError(false);
     setPartial(false);
+
+    // Refresh the shared snapshot too, so the data-age badge is meaningful on
+    // packaged builds that fetch the published files.
+    await loadPublished();
 
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 20_000);
@@ -470,6 +510,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       setError(true);
       setSyncing(false);
       running.current = false;
+      setNotice({ kind: "error", count: 0, titles: [] });
       return;
     }
 
@@ -486,14 +527,20 @@ export function SyncProvider({ children }: { children: ReactNode }) {
     const discovered = buildAlerts(next, previous);
     if (discovered.length > 0) {
       setAlerts((current) => mergeAlerts(current, discovered));
-      const announced = announceNewAlerts(discovered);
-      if (announced.count > 0) setNotice(announced);
+      announceNewAlerts(discovered);
+      setNotice({
+        kind: "new",
+        count: discovered.length,
+        titles: discovered.slice(0, 3).map((item) => item.title),
+      });
+    } else {
+      setNotice({ kind: "none", count: 0, titles: [] });
     }
     setSnapshot(next);
     setPartial(!allOk);
     setSyncing(false);
     running.current = false;
-  }, [setAlerts, setSnapshot]);
+  }, [loadPublished, setAlerts, setSnapshot]);
 
   useEffect(() => {
     if (autoStarted.current) return;
@@ -504,41 +551,6 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       void sync();
     }
   }, [sync]);
-
-  // Load the shared static snapshot first. It is smaller and faster than the
-  // per-device live sync, and it is the same for every user.
-  useEffect(() => {
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 9000);
-    setPublishedLoading(true);
-
-    fetchPublished(import.meta.env.BASE_URL, controller.signal)
-      .then((bundle) => {
-        if (controller.signal.aborted) return;
-        setPublished(bundle);
-        setPublishedError(false);
-        if (bundle.alerts.length > 0) {
-          setAlerts((current) => mergeAlerts(current, bundle.alerts.map(toSyncAlert)));
-        }
-      })
-      .catch(() => {
-        if (controller.signal.aborted) return;
-        const bundle = bundledBundle();
-        setPublished(bundle);
-        setPublishedError(true);
-        if (bundle.alerts.length > 0) {
-          setAlerts((current) => mergeAlerts(current, bundle.alerts.map(toSyncAlert)));
-        }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setPublishedLoading(false);
-      });
-
-    return () => {
-      window.clearTimeout(timer);
-      controller.abort();
-    };
-  }, [setAlerts]);
 
   const markRead = useCallback(
     (id: string) => {

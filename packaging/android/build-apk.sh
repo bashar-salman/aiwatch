@@ -93,7 +93,7 @@ TARGET_SDK=34
 # Build the web app and stage the Android project
 # ---------------------------------------------------------------------------
 echo "→ Building web app"
-npm run build
+VITE_REMOTE_DATA="https://bashar-salman.github.io/aiwatch/data/" npm run build
 
 BUILD_DIR="$ROOT/android-build"
 rm -rf "$BUILD_DIR"

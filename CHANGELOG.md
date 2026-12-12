@@ -8,6 +8,17 @@ All notable changes to AIWatch are documented here. The format follows
 
 Nothing yet.
 
+## [2.0.3] - 2026-12-12
+
+### Fixed
+
+- Packaged builds (`.deb`, APK) now fetch the published snapshot from the
+  project site when online and fall back to the bundled copy offline, so data
+  no longer freezes at the build date.
+- The refresh button reloads that snapshot and always reports the result: new
+  updates, "up to date", or a failure message.
+- Android startup fix from 2.0.1 and the live ticker from 2.0.2 are included.
+
 ## [2.0.2] - 2026-12-12
 
 ### Added

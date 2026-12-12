@@ -2259,6 +2259,10 @@ kbd {
   }
 }
 
+.app-toast-error {
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
 .news-ticker {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

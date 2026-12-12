@@ -25,6 +25,8 @@ test.describe("AIWatch smoke", () => {
     await page.goto("/#/");
     const ticker = page.locator(".news-ticker");
     await expect(ticker).toBeVisible();
+    // Hover first so the timed rotation cannot change the item mid-assertion.
+    await ticker.hover();
     const title = ticker.locator(".news-ticker-title");
     const first = await title.innerText();
     await ticker.getByRole("button", { name: /next update/i }).click();

@@ -292,7 +292,7 @@ export function parseStatus(value: unknown): PublishedStatusDocument | null {
 }
 
 async function fetchJson(root: URL, name: string, signal?: AbortSignal): Promise<unknown> {
-  const response = await fetch(new URL(`data/${name}.json`, root), {
+  const response = await fetch(new URL(`${name}.json`, root), {
     signal,
     headers: { Accept: "application/json" },
     cache: "no-cache",
@@ -307,11 +307,7 @@ export function isStale(generatedAt: string, staleAfterHours: number, now = Date
   return now - time > staleAfterHours * 3_600_000;
 }
 
-export async function fetchPublished(
-  baseUrl: string,
-  signal?: AbortSignal,
-): Promise<PublishedBundle> {
-  const root = new URL(baseUrl || "./", window.location.href);
+async function fetchSnapshot(root: URL, signal?: AbortSignal): Promise<PublishedBundle> {
   const [alertsRaw, manifestRaw, statusRaw, measurementsRaw, calibrationRaw] = await Promise.all([
     fetchJson(root, "alerts", signal),
     fetchJson(root, "manifest", signal),
@@ -339,6 +335,27 @@ export async function fetchPublished(
     stale: isStale(manifest.generatedAt, manifest.staleAfterHours),
     loadedAt: new Date().toISOString(),
   };
+}
+
+/**
+ * Packaged builds can point at the published snapshot so a desktop or Android
+ * install sees fresh data between app releases. Falls back to the bundled
+ * copy when offline. Web builds keep using their own origin.
+ */
+export async function fetchPublished(
+  baseUrl: string,
+  signal?: AbortSignal,
+): Promise<PublishedBundle> {
+  const remote = (import.meta.env.VITE_REMOTE_DATA as string | undefined)?.trim();
+  if (remote) {
+    try {
+      return await fetchSnapshot(new URL(remote, window.location.href), signal);
+    } catch {
+      /* offline or the remote snapshot is unavailable */
+    }
+  }
+  const local = new URL("data/", new URL(baseUrl || "./", window.location.href));
+  return fetchSnapshot(local, signal);
 }
 
 export function bundledBundle(loadedAt = new Date().toISOString()): PublishedBundle {

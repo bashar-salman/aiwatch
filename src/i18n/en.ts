@@ -92,6 +92,8 @@ export const en = {
     "Your browser blocked notifications. Allow them in the site settings, then try again.",
   "notify.unsupported":
     "System notifications are not available in this app. The counter and the home ticker still show new updates.",
+  "notify.upToDate": "Up to date — no new changes.",
+  "notify.syncFailed": "Couldn't refresh right now. Showing the saved snapshot.",
   "notify.toast": "{n} new updates",
   "notify.view": "View",
   "ticker.label": "Live updates",
