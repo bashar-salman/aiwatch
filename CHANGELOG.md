@@ -6,7 +6,11 @@ All notable changes to AIWatch are documented here. The format follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- Documented Windows 11 Smart App Control: why unsigned installers can be
+  blocked, that disabling it is irreversible, the PWA alternative, and the
+  signing routes that fix it (DESKTOP.md, RELEASING.md, README).
 
 ## [2.1.0] - 2026-12-12
 

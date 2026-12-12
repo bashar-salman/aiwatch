@@ -164,10 +164,33 @@ workflow decodes the keystore to a temporary path and the build signs with it.
 
 ### Windows signing
 
-Authenticode needs a code-signing certificate. Add `signCommand` under
-`bundle.windows` in `src-tauri/tauri.conf.json` once a certificate is
-available; until then Windows builds are unsigned and rely on the signed
-checksums for integrity.
+Authenticode needs a code-signing certificate. Today the Windows builds are
+unsigned, so SmartScreen shows an unknown publisher and Windows 11 **Smart App
+Control** can block the NSIS installer's generated `uninstall.exe` with no
+per-app bypass. See [DESKTOP.md](DESKTOP.md#smart-app-control-windows-11) for
+the user-facing options.
+
+Ways to obtain signing, cheapest first:
+
+| Route | Cost | Notes |
+| --- | --- | --- |
+| [SignPath Foundation](https://signpath.org/) | Free for OSS | Hosted signing, GitHub integration; signs the installer and the uninstaller it generates |
+| Azure Trusted Signing | Low monthly | Microsoft-managed certificate, callable from GitHub Actions |
+| OV / EV certificate | Paid, annual | Hardware token or cloud HSM; EV gives reputation fastest |
+
+Once a certificate exists, point Tauri at a signing script:
+
+1. Store the certificate and password as repository secrets (never in the
+   repo). SignPath uses its own GitHub App, so no secret is needed.
+2. Set `bundle.windows.signCommand` in `src-tauri/tauri.conf.json` to a script
+   that receives the file to sign (`signtool sign /fd sha256 /tr <timestamp>
+   /td sha256 ...`).
+3. Confirm the generated `uninstall.exe` is signed too, then rebuild and check
+   `Get-AuthenticodeSignature` on both the installer and the uninstaller.
+
+Even with a new certificate, Smart App Control can keep blocking a publisher
+without reputation; Microsoft Store or MSIX packaging avoids that, and the PWA
+needs no installer at all.
 
 ## SBOM
 

@@ -93,6 +93,40 @@ Get-FileHash .\AIWatch_2.0.0_x64_en-US.msi -Algorithm SHA256
 Compare the result with the checksum in the release notes (or the workflow run
 summary). A mismatch means the file was altered — delete it.
 
+## Smart App Control (Windows 11)
+
+Smart App Control is stricter than SmartScreen and has no **Run anyway** button.
+On machines where it is on, the NSIS installer can stop while Windows blocks
+`%LOCALAPPDATA%\AIWatch\uninstall.exe`:
+
+> Smart App Control blocked an app that may be unsafe
+> We blocked ...\AIWatch\uninstall.exe because we could not verify its publisher.
+
+The blocked file is the uninstaller that the installer unpacks, not a separate
+download. It is blocked because the build is unsigned, **not** because Windows
+found malware. The firewall has nothing to do with it.
+
+Smart App Control only allows apps with a trusted publisher signature (and, for
+new publishers, some download reputation). It cannot be bypassed per app.
+
+Turning it off is allowed but **irreversible**: Windows documents that
+re-enabling it requires resetting or reinstalling Windows. Do not disable it
+just to install one app if you rely on it.
+
+Safer options, in order:
+
+1. **Use the PWA instead of the installer.** Open
+   <https://bashar-salman.github.io/aiwatch> in Edge or Chrome and choose
+   *Install AIWatch*. It runs in its own window with the same offline cache and
+   needs no installer or uninstaller, so Smart App Control never sees it.
+2. **Use another machine or the Android/Linux package** for the native build.
+3. **Keep Smart App Control off only if you accept the trade-off.** If you do,
+   install, then verify the download first (below). Re-enabling later needs a
+   Windows reset.
+
+Code signing is the only fix that works with Smart App Control on. The signing
+plan is in [RELEASING.md](RELEASING.md).
+
 ### Removing the warning
 
 Signing is the only real fix. An OV or EV code-signing certificate (or a

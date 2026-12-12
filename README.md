@@ -261,9 +261,10 @@ See [`packaging/android/README.md`](packaging/android/README.md) for details.
 
 The desktop app is a Tauri 2 shell around the same web build. CI produces an
 MSI and an NSIS installer on `windows-latest`; the installers are unsigned, so
-Windows SmartScreen shows an "Unknown publisher" prompt. Read
-[`docs/DESKTOP.md`](docs/DESKTOP.md) before installing: it explains the prompt,
-checksum verification and the code-signing plan.
+Windows SmartScreen shows an "Unknown publisher" prompt and Windows 11 Smart App
+Control may block the installer outright. Read
+[`docs/DESKTOP.md`](docs/DESKTOP.md) before installing: it explains both
+prompts, the PWA alternative, checksum verification and the signing plan.
 
 ```powershell
 npm ci
@@ -328,8 +329,10 @@ without installing anything.
 
 Windows installers are compiled by CI on a Windows runner, so they appear on the
 release page rather than in a Linux checkout. They are unsigned, so SmartScreen
-shows an "Unknown publisher" prompt. See [DESKTOP.md](docs/DESKTOP.md). The release process and how to add a
-code-signing certificate are documented in [RELEASING.md](docs/RELEASING.md).
+shows an "Unknown publisher" prompt and Smart App Control may block them. See
+[DESKTOP.md](docs/DESKTOP.md) for the PWA alternative, verification steps and
+the signing plan; the release process and how to add a certificate are in
+[RELEASING.md](docs/RELEASING.md).
 
 ## Integrations
 
