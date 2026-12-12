@@ -8,7 +8,7 @@ All notable changes to AIWatch are documented here. The format follows
 
 Nothing yet.
 
-## [2.1.1] - 2026-12-13
+## [2.1.2] - 2026-12-13
 
 ### Added
 
@@ -31,6 +31,8 @@ Nothing yet.
 - A fresh install treats the shared historical snapshot as read, so the app no
   longer greets new users with a false "100 unread" badge. Only items found
   after that baseline count as unread.
+- The alerts results bar no longer says "{n} new" for read alerts: it reports
+  "{n} updates", so a fully read list cannot look like unread news.
 
 ### Changed
 

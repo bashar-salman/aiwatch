@@ -546,7 +546,7 @@ export const en = {
   "alerts.kindMeasurement": "New measurement",
   "alerts.kindRising": "Rising model",
   "alerts.from": "from {source}",
-  "alerts.newCount": "{n} new",
+  "alerts.newCount": "{n} updates",
   "alerts.syncHint": "Alerts compare each sync with the previous snapshot stored on this device.",
   "alerts.filters": "Alert filters",
   "alerts.open": "Open",

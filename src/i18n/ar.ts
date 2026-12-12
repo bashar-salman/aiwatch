@@ -524,7 +524,7 @@ export const ar: Dict = {
   "alerts.kindMeasurement": "قياس جديد",
   "alerts.kindRising": "نموذج صاعد",
   "alerts.from": "من {source}",
-  "alerts.newCount": "{n} جديد",
+  "alerts.newCount": "{n} تحديث",
   "alerts.syncHint": "تقارن التنبيهات كل مزامنة باللقطة السابقة المخزّنة على هذا الجهاز.",
   "alerts.filters": "تصفية التنبيهات",
   "alerts.open": "فتح",
