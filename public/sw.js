@@ -5,7 +5,7 @@
  * wins, falling back to the cached copy. Live API calls (Hacker News,
  * Hugging Face) always go to the network and are never cached here.
  */
-const CACHE = "aiwatch-shell-v4";
+const CACHE = "aiwatch-shell-v5";
 const SHELL = [
   "./",
   "./index.html",
@@ -64,6 +64,20 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Navigations are network-first so a reinstalled build is visible on the next
+  // reload; the cached shell still covers a cold offline start.
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          put(request, response);
+          return response;
+        })
+        .catch(() => caches.match(request).then((hit) => hit || caches.match("./index.html"))),
+    );
+    return;
+  }
 
   if (/\/data\/[^/]+\.json$/.test(url.pathname)) {
     event.respondWith(

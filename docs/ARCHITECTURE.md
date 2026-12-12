@@ -64,8 +64,8 @@ precache list:
 - **Install** fetches the shell, the icons, the manifest and the nine published
   JSON documents. Each request is independent, so one missing document cannot
   break the install.
-- **Navigation** is cache-first with a background refresh; a deep link that is
-  not cached falls back to `index.html`.
+- **Navigation** is network-first, so a reinstalled build shows up on the next
+  reload, with the cached shell as the offline fallback.
 - **Published data** is network-first, so a fresh snapshot wins and the cached
   copy covers a cold offline start.
 - **Third-party APIs** are never cached; live panels stay network-only.
