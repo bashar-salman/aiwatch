@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T02:05:24.861Z",
+  "generatedAt": "2026-12-12T14:50:39.017Z",
   "generator": "aiwatch-data/1.0.0",
   "retentionDays": 30,
   "staleAfterHours": 24,
   "counts": {
-    "alerts": 100,
-    "models": 40,
+    "alerts": 99,
+    "models": 39,
     "stories": 2,
     "releases": 18,
     "security": 15,
@@ -17,7 +17,7 @@
       "id": "huggingface",
       "name": "Hugging Face",
       "ok": true,
-      "count": 40
+      "count": 39
     },
     {
       "id": "hacker-news",
