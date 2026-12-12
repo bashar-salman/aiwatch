@@ -7,9 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 concurrency:
   group: data-refresh
@@ -19,6 +17,10 @@ jobs:
   refresh:
     name: Fetch, validate and publish static data
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
