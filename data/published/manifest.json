@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T14:50:39.017Z",
+  "generatedAt": "2026-12-13T07:35:54.936Z",
   "generator": "aiwatch-data/1.0.0",
   "retentionDays": 30,
   "staleAfterHours": 24,
   "counts": {
     "alerts": 99,
-    "models": 39,
+    "models": 38,
     "stories": 2,
-    "releases": 18,
+    "releases": 19,
     "security": 15,
     "measurements": 25
   },
@@ -17,7 +17,7 @@
       "id": "huggingface",
       "name": "Hugging Face",
       "ok": true,
-      "count": 39
+      "count": 38
     },
     {
       "id": "hacker-news",
@@ -65,7 +65,7 @@
       "id": "github:promptfoo/promptfoo",
       "name": "GitHub · promptfoo",
       "ok": true,
-      "count": 3
+      "count": 4
     },
     {
       "id": "github:vllm-project/vllm",
