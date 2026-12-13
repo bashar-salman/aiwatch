@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T16:00:32.270Z",
+  "generatedAt": "2026-12-13T16:09:59.276Z",
   "items": [
     {
       "id": "QUASAR-QAT/Qwen4-35B-A3B-GGUF",
@@ -17,8 +17,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -34,8 +34,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -51,8 +51,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-17.1GB",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -68,8 +68,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/aimlapi/Qwen4-35B-A3B-Uncensored-Abliterated-GSQ-RCO-GGUF",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -87,8 +87,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -108,8 +108,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Rhine-AI/basil-1b",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -125,8 +125,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -142,8 +142,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -159,8 +159,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-Dflash2",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -178,8 +178,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -195,8 +195,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -217,8 +217,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Akahsizrr/voltron-1.2-mini",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -234,8 +234,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-GSQ-RCO-GGUF",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -251,8 +251,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -268,8 +268,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/abhisheke203/cadence-9b",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -287,8 +287,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/nex-agi/Nex-N3-266B-Base",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -306,8 +306,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/NoMusic/LSLM-1",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -325,8 +325,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -342,8 +342,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -359,8 +359,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.7GB",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -376,8 +376,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Kujirachan/Qwen4-35B-A3B-CHiPS-Abliterated-GGUF",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -393,8 +393,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Gryphe/Qwen4-35B-A3B-StyleTune",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -412,8 +412,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/black-forest-labs/flung-8b",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -429,8 +429,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -438,7 +438,7 @@
       "id": "orcarouter/Qwen4-35B-A3B-abliterated-MLX",
       "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-MLX",
       "createdAt": "2026-12-04T08:02:42.000Z",
-      "likes": 326,
+      "likes": 328,
       "downloads": 0,
       "pipeline": "text-generation",
       "tags": [
@@ -448,8 +448,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-MLX",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -457,7 +457,7 @@
       "id": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
       "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
       "createdAt": "2026-12-04T05:56:38.000Z",
-      "likes": 1588,
+      "likes": 1589,
       "downloads": 428154,
       "pipeline": "text-generation",
       "tags": [
@@ -467,8 +467,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -484,8 +484,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -501,8 +501,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/internlm/Sage-Evolve-35B",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -518,8 +518,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/RecursiveSI/flint-v1.1",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -535,8 +535,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/OpenUncensored/Ergo-Uncensored",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -552,8 +552,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -569,8 +569,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -588,8 +588,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -605,8 +605,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Amazon-FMR/Ergo",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -622,8 +622,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -643,8 +643,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -664,8 +664,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     },
@@ -681,8 +681,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/tencent/Hy4-flash",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "A"
       }
     }

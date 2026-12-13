@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T16:00:32.270Z",
+  "generatedAt": "2026-12-13T16:09:59.276Z",
   "items": [
     {
       "id": "50587783",
@@ -15,8 +15,8 @@
         "sourceId": "hacker-news",
         "sourceName": "Hacker News",
         "sourceUrl": "https://news.ycombinator.com/item?id=50587783",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "B"
       }
     },
@@ -25,7 +25,7 @@
       "title": "HKUDS/Game-Anything — Game-Anything: Play Games. Learn Anything",
       "url": "https://github.com/HKUDS/Game-Anything",
       "host": "GitHub Explore",
-      "points": 6916,
+      "points": 6921,
       "comments": 0,
       "author": "HKUDS",
       "createdAt": "2026-12-13T09:29:44.000Z",
@@ -33,8 +33,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/HKUDS/Game-Anything",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "B"
       }
     },
@@ -43,7 +43,7 @@
       "title": "51bodila/all-uncensored-ai — Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
       "url": "https://github.com/51bodila/all-uncensored-ai",
       "host": "GitHub Explore",
-      "points": 6097,
+      "points": 6103,
       "comments": 0,
       "author": "51bodila",
       "createdAt": "2026-12-10T23:26:39.000Z",
@@ -51,8 +51,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/51bodila/all-uncensored-ai",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "B"
       }
     },
@@ -69,8 +69,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/liebridunin1973/meshmuse",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "B"
       }
     },
@@ -87,8 +87,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/EL4CTEO/rust-blender-mcp",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "B"
       }
     },
@@ -97,7 +97,7 @@
       "title": "erkamyaman/sleepytoken — Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects.",
       "url": "https://github.com/erkamyaman/sleepytoken",
       "host": "GitHub Explore",
-      "points": 1166,
+      "points": 1172,
       "comments": 0,
       "author": "erkamyaman",
       "createdAt": "2026-12-12T18:58:31.000Z",
@@ -105,8 +105,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/erkamyaman/sleepytoken",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "B"
       }
     },
@@ -115,7 +115,7 @@
       "title": "NVlabs/nanolize — Nanolize any repository into a nano one. Half the code, and preserve all (selected) behaviors. Discord: https://discord.com/invite/dfVuTAB4GD",
       "url": "https://github.com/NVlabs/nanolize",
       "host": "GitHub Explore",
-      "points": 1049,
+      "points": 1051,
       "comments": 0,
       "author": "NVlabs",
       "createdAt": "2026-12-11T21:28:39.000Z",
@@ -123,26 +123,134 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/NVlabs/nanolize",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "B"
       }
     },
     {
-      "id": "gh:ddalcu/mlx-serve",
-      "title": "ddalcu/mlx-serve — Native LLM inference server for Apple Silicon. OpenAI + Anthropic API compatible. No Python. Zig backend, Swift frontend macOS app with chat, music, voice, video generation.",
-      "url": "https://github.com/ddalcu/mlx-serve",
+      "id": "gh:simplexai-labs/linger",
+      "title": "simplexai-labs/linger — Linger is An Open-Source Personal Agent That Runs Fully on Your PC. We aim to break Big Tech’s grip on AI by bringing powerful local AI to everyday computers through efficient model–harness co-design…",
+      "url": "https://github.com/simplexai-labs/linger",
       "host": "GitHub Topics",
-      "points": 2862,
+      "points": 6799,
       "comments": 0,
-      "author": "ddalcu",
-      "createdAt": "2026-12-13T15:56:52.000Z",
+      "author": "simplexai-labs",
+      "createdAt": "2026-12-13T16:07:58.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/ddalcu/mlx-serve",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "sourceUrl": "https://github.com/simplexai-labs/linger",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:ThinkOffApp/tensorfold-android",
+      "title": "ThinkOffApp/tensorfold-android — Offline voice and text chat on Android: Qwen4-35B-A3B runs fully on the phone's GPU (Vulkan) with TensorFold. App AGPL-3.0, engine Apache 2.0.",
+      "url": "https://github.com/ThinkOffApp/tensorfold-android",
+      "host": "GitHub Topics",
+      "points": 130,
+      "comments": 0,
+      "author": "ThinkOffApp",
+      "createdAt": "2026-12-13T16:06:12.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/ThinkOffApp/tensorfold-android",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:seanyourhighness/L0xRE-Runtime",
+      "title": "seanyourhighness/L0xRE-Runtime — Run Inkling and Qwen4 locally on NVIDIA RTX 30, 40 and 50 series GPUs. Linux and Windows installers, 512K and 1M context profiles, vision and an OpenAI-compatible API.",
+      "url": "https://github.com/seanyourhighness/L0xRE-Runtime",
+      "host": "GitHub Topics",
+      "points": 50,
+      "comments": 0,
+      "author": "seanyourhighness",
+      "createdAt": "2026-12-13T16:05:15.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/seanyourhighness/L0xRE-Runtime",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:siddsachar/row-bot",
+      "title": "siddsachar/row-bot — Row-Bot: a local-first AI assistant that gets real work done. It remembers what matters, works in your files, code, designs, browser and apps, runs workflows and agents, and tells you when something …",
+      "url": "https://github.com/siddsachar/row-bot",
+      "host": "GitHub Topics",
+      "points": 1702,
+      "comments": 0,
+      "author": "siddsachar",
+      "createdAt": "2026-12-13T16:04:28.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/siddsachar/row-bot",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:joyzhang14-14/STBLarge",
+      "title": "joyzhang14-14/STBLarge — Advanced SSD-streaming inference engine tuned for running high-precision models on small RAM",
+      "url": "https://github.com/joyzhang14-14/STBLarge",
+      "host": "GitHub Topics",
+      "points": 53,
+      "comments": 0,
+      "author": "joyzhang14-14",
+      "createdAt": "2026-12-13T16:03:54.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/joyzhang14-14/STBLarge",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:RustingStudio/RustingStrata",
+      "title": "RustingStudio/RustingStrata — Pure-Rust LLM inference engine for GGUF (Qwen, DeepSeek, GLM, Hy4, Flint). Runs models bigger than your VRAM on CUDA and Vulkan, with MTP drafts and an OpenAI/Anthropic server. 12 GB RTX 3060 vs llam…",
+      "url": "https://github.com/RustingStudio/RustingStrata",
+      "host": "GitHub Topics",
+      "points": 983,
+      "comments": 0,
+      "author": "RustingStudio",
+      "createdAt": "2026-12-13T16:03:22.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/RustingStudio/RustingStrata",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:ModelCloud/GPTQModel",
+      "title": "ModelCloud/GPTQModel — LLM model quantization (compression) toolkit with HW acceleration support for Nvidia CUDA, AMD ROCm, Intel XPU, Tenstorrent, Huawei Ascent NPU, and Intel/AMD/Apple CPU via HF, vLLM, and SGLang.",
+      "url": "https://github.com/ModelCloud/GPTQModel",
+      "host": "GitHub Topics",
+      "points": 1308,
+      "comments": 0,
+      "author": "ModelCloud",
+      "createdAt": "2026-12-13T16:03:56.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/ModelCloud/GPTQModel",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "B"
       }
     },
@@ -159,26 +267,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
         "sourceUrl": "https://github.com/ohdearquant/lattice",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:gpillon/ignis",
-      "title": "gpillon/ignis — An inference engine for NVIDIA RTX card card family, built for a coding agent and its subagents, and a companion that listens, reads and draws: Qwen4-A3B (prerelease), Qwen3.8 27B and 125B Flash-Next…",
-      "url": "https://github.com/gpillon/ignis",
-      "host": "GitHub Topics",
-      "points": 81,
-      "comments": 0,
-      "author": "gpillon",
-      "createdAt": "2026-12-13T15:38:40.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/gpillon/ignis",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "B"
       }
     },
@@ -195,62 +285,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
         "sourceUrl": "https://github.com/Joakimpalm-Zen/xyntetik-runner",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:mlx-node/mlx-node",
-      "title": "mlx-node/mlx-node",
-      "url": "https://github.com/mlx-node/mlx-node",
-      "host": "GitHub Topics",
-      "points": 175,
-      "comments": 0,
-      "author": "mlx-node",
-      "createdAt": "2026-12-13T15:32:43.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/mlx-node/mlx-node",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:madebyzan/knovum",
-      "title": "madebyzan/knovum — A local-first AI knowledge workspace that turns scattered notes, PDFs and recordings into connected knowledge, cited answers and finished work.",
-      "url": "https://github.com/madebyzan/knovum",
-      "host": "GitHub Topics",
-      "points": 205,
-      "comments": 0,
-      "author": "madebyzan",
-      "createdAt": "2026-12-13T15:56:28.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/madebyzan/knovum",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:ModelCloud/GPTQModel",
-      "title": "ModelCloud/GPTQModel — LLM model quantization (compression) toolkit with HW acceleration support for Nvidia CUDA, AMD ROCm, Intel XPU, Tenstorrent, Huawei Ascent NPU, and Intel/AMD/Apple CPU via HF, vLLM, and SGLang.",
-      "url": "https://github.com/ModelCloud/GPTQModel",
-      "host": "GitHub Topics",
-      "points": 1308,
-      "comments": 0,
-      "author": "ModelCloud",
-      "createdAt": "2026-12-13T15:57:23.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/ModelCloud/GPTQModel",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "B"
       }
     },
@@ -267,8 +303,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
         "sourceUrl": "https://github.com/Scorp1o117/plinth",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "B"
       }
     },
@@ -277,7 +313,7 @@
       "title": "jaedync/crucible-strix-halo — Run high-intelligence-per-bit EXL3 and FP8 models (Qwen4-35B-A3B, Qwen3.8-Flash-Next) on AMD Strix Halo (Ryzen AI Max+ 395, gfx1151). Custom ROCm/HIP kernels, exact speculative decoding, tiered memor…",
       "url": "https://github.com/jaedync/crucible-strix-halo",
       "host": "GitHub Topics",
-      "points": 79,
+      "points": 80,
       "comments": 0,
       "author": "jaedync",
       "createdAt": "2026-12-13T15:16:34.000Z",
@@ -285,134 +321,116 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
         "sourceUrl": "https://github.com/jaedync/crucible-strix-halo",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "B"
       }
     },
     {
-      "id": "gh:whitecircle/halo",
-      "title": "whitecircle/halo — Halo is an open-source framework built by White Circle for training large language and multimodal models",
-      "url": "https://github.com/whitecircle/halo",
-      "host": "GitHub Topics",
-      "points": 2701,
-      "comments": 0,
-      "author": "whitecircle",
-      "createdAt": "2026-12-13T14:48:17.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/whitecircle/halo",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:https://github.com/almadhlom/python-automation/issues/792",
-      "title": "almadhlom/python-automation#792 — Daily Coding",
-      "url": "https://github.com/almadhlom/python-automation/issues/792",
+      "id": "gh:https://github.com/agnogad/ohmyrust/issues/44",
+      "title": "agnogad/ohmyrust#44 — deps: add --fail-on-duplicates and --fail-on-openssl CI exit flags",
+      "url": "https://github.com/agnogad/ohmyrust/issues/44",
       "host": "Good First Issue",
       "points": 0,
       "comments": 0,
-      "author": "almadhlom",
-      "createdAt": "2026-12-13T16:00:19.000Z",
+      "author": "agnogad",
+      "createdAt": "2026-12-13T16:08:55.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/almadhlom/python-automation/issues/792",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "sourceUrl": "https://github.com/agnogad/ohmyrust/issues/44",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "B"
       }
     },
     {
-      "id": "gh:https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/297",
-      "title": "ML4SCI/DeepLense-AI-Scientist#297 — reportsrscientist.py writes the report in the locale encoding, so it crashes on Windows when the report contains →",
-      "url": "https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/297",
+      "id": "gh:https://github.com/agnogad/ohmyrust/issues/42",
+      "title": "agnogad/ohmyrust#42 — waive: add --list and --remove sub-options for .ohmyrust/project.json",
+      "url": "https://github.com/agnogad/ohmyrust/issues/42",
+      "host": "Good First Issue",
+      "points": 0,
+      "comments": 0,
+      "author": "agnogad",
+      "createdAt": "2026-12-13T16:08:55.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "Good First Issue",
+        "sourceUrl": "https://github.com/agnogad/ohmyrust/issues/42",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:https://github.com/neomjs/neo/issues/24152",
+      "title": "neomjs/neo#24152 — Add WAI-ARIA tree semantics and TreeModel keyboard navigation",
+      "url": "https://github.com/neomjs/neo/issues/24152",
       "host": "Good First Issue",
       "points": 0,
       "comments": 2,
-      "author": "aatmaj28",
-      "createdAt": "2026-12-13T16:00:13.000Z",
+      "author": "neo-gemini-maryam",
+      "createdAt": "2026-12-13T16:08:26.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/297",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "sourceUrl": "https://github.com/neomjs/neo/issues/24152",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "B"
       }
     },
     {
-      "id": "gh:https://github.com/nastaso/cloudcertprep/issues/430",
-      "title": "nastaso/cloudcertprep#430 — content(aif-c01): explain the wrong options in aif-q340",
-      "url": "https://github.com/nastaso/cloudcertprep/issues/430",
-      "host": "Good First Issue",
-      "points": 0,
-      "comments": 1,
-      "author": "nastaso",
-      "createdAt": "2026-12-13T15:59:53.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/nastaso/cloudcertprep/issues/430",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:https://github.com/nastaso/cloudcertprep/issues/412",
-      "title": "nastaso/cloudcertprep#412 — content(aif-c01): explain the wrong options in aif-q339",
-      "url": "https://github.com/nastaso/cloudcertprep/issues/412",
-      "host": "Good First Issue",
-      "points": 0,
-      "comments": 1,
-      "author": "nastaso",
-      "createdAt": "2026-12-13T15:59:52.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/nastaso/cloudcertprep/issues/412",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:https://github.com/nastaso/cloudcertprep/issues/431",
-      "title": "nastaso/cloudcertprep#431 — content(aif-c01): explain the wrong options in aif-q344",
-      "url": "https://github.com/nastaso/cloudcertprep/issues/431",
-      "host": "Good First Issue",
-      "points": 0,
-      "comments": 1,
-      "author": "nastaso",
-      "createdAt": "2026-12-13T15:59:52.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/nastaso/cloudcertprep/issues/431",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:https://github.com/nastaso/cloudcertprep/issues/388",
-      "title": "nastaso/cloudcertprep#388 — content(aif-c01): explain the wrong options in aif-q202",
-      "url": "https://github.com/nastaso/cloudcertprep/issues/388",
+      "id": "gh:https://github.com/ZedingZhang/ya-agent/issues/135",
+      "title": "ZedingZhang/ya-agent#135 — Reject explicitly interrupted non-streaming API-key completions before using partial replies",
+      "url": "https://github.com/ZedingZhang/ya-agent/issues/135",
       "host": "Good First Issue",
       "points": 0,
       "comments": 0,
-      "author": "nastaso",
-      "createdAt": "2026-12-13T15:59:51.000Z",
+      "author": "ZedingZhang",
+      "createdAt": "2026-12-13T16:08:24.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/nastaso/cloudcertprep/issues/388",
-        "fetchedAt": "2026-12-13T16:00:23.922Z",
-        "verifiedAt": "2026-12-13T16:00:23.922Z",
+        "sourceUrl": "https://github.com/ZedingZhang/ya-agent/issues/135",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:https://github.com/topoteretes/cognee/issues/7149",
+      "title": "topoteretes/cognee#7149 — [Docs]: Update supported local models seems old/outdated",
+      "url": "https://github.com/topoteretes/cognee/issues/7149",
+      "host": "Good First Issue",
+      "points": 0,
+      "comments": 2,
+      "author": "abilliontokens",
+      "createdAt": "2026-12-13T16:08:22.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "Good First Issue",
+        "sourceUrl": "https://github.com/topoteretes/cognee/issues/7149",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:https://github.com/agnogad/ohmyrust/issues/53",
+      "title": "agnogad/ohmyrust#53 — fix: support --fix-overflow-checks to re-enable overflow-checks in Cargo.toml profiles",
+      "url": "https://github.com/agnogad/ohmyrust/issues/53",
+      "host": "Good First Issue",
+      "points": 0,
+      "comments": 0,
+      "author": "agnogad",
+      "createdAt": "2026-12-13T16:05:42.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "Good First Issue",
+        "sourceUrl": "https://github.com/agnogad/ohmyrust/issues/53",
+        "fetchedAt": "2026-12-13T16:09:57.940Z",
+        "verifiedAt": "2026-12-13T16:09:57.940Z",
         "confidence": "B"
       }
     }
