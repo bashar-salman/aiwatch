@@ -138,6 +138,16 @@ engine keeps factor `1`. Nothing is uploaded and no per-user data is involved.
 - GitHub releases — llama.cpp, vLLM, Ollama, Transformers, Garak and promptfoo.
 - GitHub Security Advisories — targeted AI packages plus a broad recent feed,
   filtered to AI-relevant records.
+- **GitHub discovery** — GitHub has no RSS or API for `github.com/explore` or
+  `github.com/topics`, so the pipeline queries the official search API instead:
+  repositories created in the last 14 days under `topic:llm`, repositories
+  pushed recently under `topic:local-llm` and `topic:quantization`, and
+  beginner-friendly issues carrying `label:"good first issue"`. Issues are
+  filtered locally for AI keywords because GitHub does not accept topic
+  qualifiers on issue search. Items keep their origin as the story host
+  (`GitHub Explore`, `GitHub Topics`, `Good First Issue`) and share the
+  `github-discovery` source id. `goodfirstissue.dev` is listed as a curated
+  source; its data is the same GitHub label.
 
 Sources are public and need no user key. The workflow uses the repository
 `GITHUB_TOKEN` to avoid anonymous rate limits.

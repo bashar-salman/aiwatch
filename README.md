@@ -19,6 +19,7 @@ AIWatch is a bilingual (English / Arabic, full RTL) change-intelligence and loca
 - **Android** — WebView `.apk` for Android 7.0+.
 - **Docs** — English and Arabic PDF user guides included.
 - **Privacy** — no account, no telemetry; hardware profiles stay in local storage.
+- **Theme** — dark green by default; a saved light/system choice wins.
 
 Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bashar.a.salman@outlook.com)
 
@@ -64,10 +65,12 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 - Live panels: latest AI stories from the Hacker News Algolia API and trending text-generation models from the Hugging Face API. No API key.
 - Global **Sync** action that refreshes a live snapshot from Hugging Face, Hacker News and GitHub releases (llama.cpp, vLLM, Ollama, Transformers, Garak, promptfoo), with per-source status.
 - **Alerts** tab that diffs each sync against the previous snapshot and flags new models, stories and tool releases, with unread counts, filters and read state.
+- **GitHub discovery** in the Newsroom and alerts: new AI repositories from Explore and Topics, plus beginner-friendly issues from the good-first-issue label, fetched with GitHub's search API (Explore and Topics have no feed).
+- **Low-VRAM techniques** category in Projects: Unsloth, PolyStrata and Strata, explaining dynamic quantisation, expert offload into system RAM and speculative decoding.
 - **Sidebar navigation** grouped into Explore, Signals and Workspace, with unread and watchlist counters, the snapshot age, a refresh button and the founder credit. Mobile keeps a grouped drawer.
 - **Agents** directory: coding, browser, computer-use, multi-agent and security agents described by planning, memory, tooling and deployment.
 - **Tools** directory: local runtimes, retrieval platforms, chat front-ends, serving infrastructure and MLOps.
-- **Projects** observatory: the open-source repositories behind inference, agents, RAG, MCP and AI security, without invented star counts.
+- **Projects** observatory: the open-source repositories behind inference, agents, low-VRAM techniques, RAG, MCP and AI security, without invented star counts.
 - **Newsroom** page that merges the published snapshot headlines with the live feed, with search and per-source filters.
 
 ### Hardware fit (manual input)
@@ -107,6 +110,10 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 | --- | --- |
 | ![Projects](docs/screenshots/projects.png) | ![Newsroom](docs/screenshots/news.png) |
 
+| Alerts |
+| --- |
+| ![Alerts](docs/screenshots/alerts.png) |
+
 | Security directory | Hardware fit |
 | --- | --- |
 | ![AI security](docs/screenshots/security.png) | ![Hardware fit](docs/screenshots/fit.png) |
@@ -139,7 +146,7 @@ The application has eighteen routes:
 | `/models/:slug` | Model detail and artifacts |
 | `/agents` | Coding, browser, computer-use, multi-agent and security agents |
 | `/tools` | Local runtimes, retrieval, front-ends, serving and MLOps |
-| `/projects` | Open-source projects behind inference, agents, RAG, MCP and AI security |
+| `/projects` | Open-source projects behind inference, low-VRAM techniques, agents, RAG, MCP and AI security |
 | `/news` | Newsroom merging published headlines and the live snapshot |
 | `/fit` | Manual hardware-fit workflow and report |
 | `/hardware` | Device catalog and presets |
@@ -157,7 +164,7 @@ The application has eighteen routes:
 | [Architecture](docs/ARCHITECTURE.md) | Layers, data flow, state, security posture |
 | [Data layer](docs/DATA.md) | Sources, schemas, provenance, retention, failure policy |
 | [Methodology](docs/METHODOLOGY.md) | Memory, speed, ranking, confidence and risk rules |
-| [Release notes 2.1.3](docs/releases/2.1.3.md) | What shipped, downloads, requirements and verification |
+| [Release notes 2.2.0](docs/releases/2.2.0.md) | What shipped, downloads, requirements and verification |
 | [Releasing](docs/RELEASING.md) | Versioning, tag workflow, checksums and signing |
 | [Desktop](docs/DESKTOP.md) | Tauri shell, SmartScreen and Windows installers |
 | [GitHub setup](docs/GITHUB.md) | Topics, Pages, Discussions and social preview |

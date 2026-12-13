@@ -10,6 +10,8 @@ import {
 } from "./config.mjs";
 import {
   normalizeAdvisories,
+  normalizeDiscovery,
+  normalizeGoodFirstIssues,
   normalizeModels,
   normalizeReleases,
   normalizeStories,
@@ -132,6 +134,84 @@ export async function fetchReleases(ctx) {
   };
 }
 
+/*
+ * GitHub has no feed for Explore or Topics, so discovery uses the same data
+ * through the official search API: new AI repositories, freshly pushed
+ * local-inference projects, and "good first issue" work.
+ */
+export async function fetchGithubDiscovery(ctx, now = Date.now()) {
+  const since = new Date(now - 14 * 86_400_000).toISOString().slice(0, 10);
+  const queries = [
+    {
+      label: "GitHub Explore",
+      q: `topic:llm created:>${since} stars:>20`,
+      sort: "stars",
+    },
+    {
+      label: "GitHub Topics",
+      q: `topic:local-llm pushed:>${since} stars:>30`,
+      sort: "updated",
+    },
+    {
+      label: "GitHub Topics",
+      q: `topic:quantization pushed:>${since} stars:>20`,
+      sort: "updated",
+    },
+  ];
+
+  const results = await Promise.all(
+    queries.map(async (entry) => {
+      const params = new URLSearchParams({
+        q: entry.q,
+        sort: entry.sort,
+        order: "desc",
+        per_page: "6",
+      });
+      const result = await timed(() =>
+        fetchJson(
+          `https://api.github.com/search/repositories?${params.toString()}`,
+          githubHeaders(),
+        ),
+      );
+      return { entry, result };
+    }),
+  );
+
+  const issues = await timed(() =>
+    fetchJson(
+      `https://api.github.com/search/issues?${new URLSearchParams({
+        q: `label:"good first issue" updated:>${since}`,
+        sort: "updated",
+        order: "desc",
+        per_page: "40",
+      }).toString()}`,
+      githubHeaders(),
+    ),
+  );
+
+  const successful = results.filter(({ result }) => result.ok);
+  const items = [
+    ...successful.flatMap(({ entry, result }) =>
+      normalizeDiscovery(result.value?.items, ctx, entry.label, now),
+    ),
+    ...(issues.ok ? normalizeGoodFirstIssues(issues.value?.items, ctx, now) : []),
+  ];
+  const ok = successful.length > 0 || issues.ok;
+  const deduped = [...new Map(items.map((item) => [item.id, item])).values()];
+  const anyOk = ok;
+
+  return {
+    items: deduped,
+    status: sourceStatus(
+      "github-discovery",
+      anyOk,
+      deduped.length,
+      Math.max(...results.map(({ result }) => result.durationMs), issues.durationMs),
+      anyOk ? undefined : errorMessage(results[0]?.result.error),
+    ),
+  };
+}
+
 export async function fetchSecurity(ctx) {
   const queries = await Promise.all([
     ...SECURITY_PACKAGES.map(async (entry) => {
@@ -174,9 +254,10 @@ export async function collectSources(now = new Date()) {
   const verifiedAt = fetchedAt;
   const ctx = { fetchedAt, verifiedAt };
 
-  const [models, stories, releases, security] = await Promise.all([
+  const [models, stories, discovery, releases, security] = await Promise.all([
     fetchHuggingFace(ctx),
     fetchHackerNews(ctx),
+    fetchGithubDiscovery(ctx, Date.parse(fetchedAt)),
     fetchReleases(ctx),
     fetchSecurity(ctx),
   ]);
@@ -185,9 +266,15 @@ export async function collectSources(now = new Date()) {
     fetchedAt,
     verifiedAt,
     models: models.items,
-    stories: stories.items,
+    stories: [...stories.items, ...discovery.items],
     releases: releases.items,
     security: security.items,
-    statuses: [models.status, stories.status, ...releases.statuses, security.status],
+    statuses: [
+      models.status,
+      stories.status,
+      discovery.status,
+      ...releases.statuses,
+      security.status,
+    ],
   };
 }

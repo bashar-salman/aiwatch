@@ -18,7 +18,7 @@ import { loadTs } from "../run-ts.mjs";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const OUT_DIR = join(ROOT, "data", "published");
-const SOURCE_ORDER = ["huggingface", "hacker-news", "github-advisories"];
+const SOURCE_ORDER = ["huggingface", "hacker-news", "github-discovery", "github-advisories"];
 
 async function readPrevious(name) {
   try {

@@ -92,6 +92,11 @@ export const SOURCE_META = {
     url: "https://github.com/advisories",
     confidence: "A",
   },
+  "github-discovery": {
+    name: "GitHub discovery",
+    url: "https://github.com/explore",
+    confidence: "B",
+  },
 };
 
 export const USER_AGENT = "AIWatch-Data/1.0 (+https://github.com/bashar-salman/aiwatch)";

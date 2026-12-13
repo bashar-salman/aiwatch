@@ -105,7 +105,8 @@ export interface ToolEntry {
   highlight?: boolean;
 }
 
-export type ProjectCategory = "agents" | "inference" | "rag" | "mcp" | "security" | "mlops";
+export type ProjectCategory =
+  "agents" | "inference" | "low-vram" | "rag" | "mcp" | "security" | "mlops";
 
 export interface ProjectEntry {
   id: string;

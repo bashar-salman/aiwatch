@@ -24,7 +24,7 @@ export function applyTheme(theme: Theme): void {
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useStoredState<Theme>("theme", "system");
+  const [theme, setTheme] = useStoredState<Theme>("theme", "dark");
 
   useEffect(() => {
     applyTheme(theme);

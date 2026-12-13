@@ -18,6 +18,39 @@ export const sources: Source[] = [
     },
   },
   {
+    id: "github_explore",
+    name: "GitHub Explore",
+    url: "https://github.com/explore",
+    category: "code",
+    builtin: true,
+    description: {
+      en: "GitHub's curated discovery feed: new and rising repositories across AI, tooling and systems.",
+      ar: "خلاصة الاكتشاف المنسّقة من GitHub: مستودعات جديدة وصاعدة في الذكاء الاصطناعي والأدوات والأنظمة.",
+    },
+  },
+  {
+    id: "github_topics",
+    name: "GitHub Topics",
+    url: "https://github.com/topics",
+    category: "code",
+    builtin: true,
+    description: {
+      en: "Topic hubs such as local-llm, quantization and ai-agents, used by the discovery feed.",
+      ar: "مراكز المواضيع مثل local-llm والتكميم والوكلاء، وهي مصدر خلاصة الاكتشاف.",
+    },
+  },
+  {
+    id: "goodfirstissue",
+    name: "Good First Issue",
+    url: "https://goodfirstissue.dev/",
+    category: "code",
+    builtin: true,
+    description: {
+      en: "Curated beginner-friendly issues; AIWatch mirrors the same signal through GitHub's good-first-issue label.",
+      ar: "قضايا مناسبة للمبتدئين؛ يعكس AIWatch الإشارة نفسها عبر وسم good first issue في GitHub.",
+    },
+  },
+  {
     id: "hf_papers",
     name: "Hugging Face Papers",
     url: "https://huggingface.co/papers",

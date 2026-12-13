@@ -125,6 +125,97 @@ export function normalizeStories(raw, ctx, now = Date.now()) {
   return sortByDateDesc(dedupeById(stories), "createdAt").slice(0, MAX_ITEMS.stories);
 }
 
+/*
+ * Discovery stories come from GitHub's search API: newly created AI projects,
+ * fresh repositories in local-inference topics, and "good first issue" work.
+ * They reuse the story shape so the Newsroom and alerts need no extra model.
+ */
+export function normalizeDiscovery(repos, ctx, label, now = Date.now()) {
+  const stories = [];
+  for (const repo of Array.isArray(repos) ? repos : []) {
+    const full = String(repo?.full_name ?? "").trim();
+    if (!full) continue;
+    const url = isHttpUrl(repo.html_url) ? repo.html_url : `https://github.com/${full}`;
+    const createdAt = toIso(repo.pushed_at ?? repo.updated_at ?? repo.created_at, ctx.fetchedAt);
+    if (!isRecent(createdAt, RETENTION_DAYS.stories, now)) continue;
+    const description = plainText(repo.description ?? "", 200);
+    stories.push({
+      id: `gh:${full}`,
+      title: plainText(description ? `${full} — ${description}` : full, 400),
+      url,
+      host: label,
+      points: Math.max(0, Number(repo.stargazers_count) || 0),
+      comments: 0,
+      author: clip(repo.owner?.login ?? "unknown", 80),
+      createdAt,
+      provenance: provenance({
+        sourceId: "github-discovery",
+        sourceName: label,
+        sourceUrl: url,
+        confidence: "B",
+        fetchedAt: ctx.fetchedAt,
+        verifiedAt: ctx.verifiedAt,
+      }),
+    });
+  }
+  return dedupeById(stories);
+}
+
+/*
+ * Good First Issue is an issue feed, not a repository feed: GitHub search does
+ * not accept topic qualifiers on issues, so the AI filter runs locally over
+ * the newest beginner-friendly issues.
+ */
+export function normalizeGoodFirstIssues(issues, ctx, now = Date.now()) {
+  const keywords = [
+    "ai",
+    "llm",
+    "ml",
+    "model",
+    "agent",
+    "neural",
+    "inference",
+    "pytorch",
+    "tensor",
+    "quant",
+    "embedding",
+    "rag",
+  ];
+  const items = [];
+  for (const issue of Array.isArray(issues) ? issues : []) {
+    const repo = String(issue?.repository_url ?? "")
+      .split("/")
+      .slice(-2)
+      .join("/");
+    const title = String(issue?.title ?? "").trim();
+    const url = isHttpUrl(issue?.html_url) ? issue.html_url : "";
+    if (!repo || !title || !url) continue;
+    const haystack = `${repo} ${title}`.toLowerCase();
+    if (!keywords.some((word) => haystack.includes(word))) continue;
+    const createdAt = toIso(issue.updated_at ?? issue.created_at, ctx.fetchedAt);
+    if (!isRecent(createdAt, RETENTION_DAYS.stories, now)) continue;
+    items.push({
+      id: `gh:${url}`,
+      title: plainText(`${repo}#${issue.number} — ${title}`, 400),
+      url,
+      host: "Good First Issue",
+      points: 0,
+      comments: Math.max(0, Number(issue.comments) || 0),
+      author: clip(issue.user?.login ?? "unknown", 80),
+      createdAt,
+      provenance: provenance({
+        sourceId: "github-discovery",
+        sourceName: "Good First Issue",
+        sourceUrl: url,
+        confidence: "B",
+        fetchedAt: ctx.fetchedAt,
+        verifiedAt: ctx.verifiedAt,
+      }),
+    });
+  }
+  return dedupeById(items).slice(0, 6);
+}
+
 export function normalizeReleases(raw, entry, ctx, now = Date.now()) {
   if (!Array.isArray(raw)) return [];
   const releases = [];
@@ -238,14 +329,17 @@ export function buildAlerts({ models, stories, releases, security }, now = Date.
   }
 
   for (const story of stories) {
+    const discovery = story.provenance?.sourceId === "github-discovery";
     alerts.push({
       id: `news:${story.id}`,
       kind: "news",
       title: story.title,
       url: story.url,
-      summary: `▲ ${story.points} · ${story.comments} comments · ${story.host}`,
-      sourceId: "hacker-news",
-      sourceName: "Hacker News",
+      summary: discovery
+        ? `${story.points > 0 ? `★ ${story.points} · ` : ""}${story.host}`
+        : `▲ ${story.points} · ${story.comments} comments · ${story.host}`,
+      sourceId: story.provenance?.sourceId ?? "hacker-news",
+      sourceName: story.provenance?.sourceName ?? "Hacker News",
       publishedAt: story.createdAt,
       tags: uniqueTags(["news", story.host], 12),
       provenance: story.provenance,

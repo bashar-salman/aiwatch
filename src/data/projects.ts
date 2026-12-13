@@ -7,6 +7,51 @@ import type { ProjectCategory, ProjectEntry } from "./types";
  */
 export const projects: ProjectEntry[] = [
   {
+    id: "proj-unsloth",
+    name: "Unsloth",
+    repo: "unslothai/unsloth",
+    vendor: "Unsloth",
+    category: "low-vram",
+    openSource: true,
+    license: "Apache-2.0",
+    url: "https://github.com/unslothai/unsloth",
+    description: {
+      en: "Fine-tuning and dynamic GGUF quantisation that cuts training memory and ships 4- to 8-bit files for cards as small as 8 GB.",
+      ar: "تكميم ديناميكي وتدريب موفّر للذاكرة، مع ملفات GGUF رباعية إلى ثمانية بت لبطاقات تبدأ من 8 غيغابايت.",
+    },
+    highlight: true,
+  },
+  {
+    id: "proj-polystrata",
+    name: "PolyStrata",
+    repo: "simplexai-labs/PolyStrata",
+    vendor: "PolyStrata",
+    category: "low-vram",
+    openSource: true,
+    license: "MIT",
+    url: "https://github.com/simplexai-labs/PolyStrata",
+    description: {
+      en: "Runs fourteen large models on a normal PC by keeping most weights in system RAM, with an OpenAI/Anthropic-compatible server on localhost.",
+      ar: "يشغّل أربعة عشر نموذجاً كبيراً على حاسوب عادي بإبقاء معظم الأوزان في ذاكرة النظام، مع خادم متوافق مع OpenAI وAnthropic على المنفذ المحلي.",
+    },
+    highlight: true,
+  },
+  {
+    id: "proj-strata",
+    name: "Strata",
+    repo: "Niko1221/Strata",
+    vendor: "Strata",
+    category: "low-vram",
+    openSource: true,
+    license: "MIT",
+    url: "https://github.com/Niko1221/Strata",
+    description: {
+      en: "The inference engine behind PolyStrata: large models on consumer NVIDIA and AMD cards across Windows, Linux and Mac.",
+      ar: "محرك الاستدلال الذي يقف خلف PolyStrata: نماذج كبيرة على بطاقات NVIDIA وAMD الاستهلاكية في ويندوز ولينكس وماك.",
+    },
+    highlight: true,
+  },
+  {
     id: "proj-llama-cpp",
     name: "llama.cpp",
     repo: "ggml-org/llama.cpp",
@@ -296,6 +341,7 @@ export const projects: ProjectEntry[] = [
 export const projectCategories: { id: ProjectCategory; label: { en: string; ar: string } }[] = [
   { id: "agents", label: { en: "Agents", ar: "وكلاء" } },
   { id: "inference", label: { en: "Inference", ar: "استدلال" } },
+  { id: "low-vram", label: { en: "Low-VRAM techniques", ar: "تقنيات الذاكرة المحدودة" } },
   { id: "rag", label: { en: "RAG", ar: "استرجاع" } },
   { id: "mcp", label: { en: "MCP", ar: "MCP" } },
   { id: "security", label: { en: "Security", ar: "أمن" } },

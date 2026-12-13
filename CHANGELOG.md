@@ -8,6 +8,25 @@ All notable changes to AIWatch are documented here. The format follows
 
 Nothing yet.
 
+## [2.2.0] - 2026-12-13
+
+### Added
+
+- Low-VRAM projects: Unsloth, PolyStrata and Strata, with a dedicated
+  "Low-VRAM techniques" category in the observatory.
+- GitHub discovery feed: newest AI repositories from Explore and Topics, plus
+  beginner-friendly issues from the good-first-issue label, merged into the
+  Newsroom and alerts as source `github-discovery`. GitHub offers no feed for
+  Explore or Topics, so this uses the official search API.
+- Curated source entries for GitHub Explore, GitHub Topics and
+  goodfirstissue.dev.
+
+### Changed
+
+- The dark green theme is now the default for new visitors; a saved theme
+  choice always wins.
+- Documentation explains the discovery source, its API and its limits.
+
 ## [2.1.3] - 2026-12-14
 
 ### Added
