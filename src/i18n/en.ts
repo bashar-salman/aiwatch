@@ -156,6 +156,8 @@ export const en = {
   "home.spotlightPlay": "Resume rotation",
   "home.spotlightCta": "Open this fit",
   "home.heroTitle": "Know what changed. Know what fits your machine.",
+  "home.heroSlogan":
+    "Knowledge is power, ignorance is weakness — and knowledge must be free for everyone.",
   "home.heroSubtitle":
     "AIWatch tracks AI models, prices and projects — and turns them into a defensible answer for your exact hardware, quantization and task.",
   "home.ctaFit": "Find what fits your PC",

@@ -10,7 +10,6 @@ import { useLiveNews } from "../lib/live";
 import { Icon, type IconName } from "../components/Icon";
 import { EventItem, ModelCard, SectionHeading } from "../components/ui";
 import { HeroSpotlight } from "../components/HeroSpotlight";
-import { NewsTicker } from "../components/NewsTicker";
 
 const quickActions: {
   to: string;
@@ -85,6 +84,7 @@ export function Home() {
               {t("common.sampleData")}
             </div>
             <h1>{t("home.heroTitle")}</h1>
+            <p className="hero-slogan">{t("home.heroSlogan")}</p>
             <p className="hero-sub">{t("home.heroSubtitle")}</p>
             <div className="hero-ctas">
               <Link to="/fit" className="btn btn-primary btn-lg">
@@ -119,8 +119,6 @@ export function Home() {
           <HeroSpotlight />
         </div>
       </section>
-
-      <NewsTicker />
 
       <section className="section">
         <SectionHeading eyebrow={t("common.launchpad")} title={t("home.quickTitle")} />

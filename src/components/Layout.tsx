@@ -7,6 +7,7 @@ import { useSync } from "../lib/sync";
 import { Icon, type IconName } from "./Icon";
 import { SearchModal } from "./SearchModal";
 import { ConnectionStatus } from "./ConnectionStatus";
+import { NewsTicker } from "./NewsTicker";
 
 interface NavItem {
   to: string;
@@ -471,6 +472,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="app-shell">
       <Header />
+      <NewsTicker />
       <div className="shell-body">
         <Sidebar />
         <main id="main" className="site-main">
