@@ -1,27 +1,27 @@
 version: 2
+
 updates:
-  - package-ecosystem: npm
-    directory: /
+  - package-ecosystem: "npm"
+    directory: "/"
     schedule:
-      interval: weekly
-      day: monday
+      interval: "weekly"
     open-pull-requests-limit: 5
+    labels: ["dependencies"]
     groups:
-      development-tooling:
-        dependency-type: development
-        patterns:
-          - "eslint*"
-          - "prettier"
-          - "typescript*"
-          - "vitest*"
-          - "@vitest/*"
-          - "@testing-library/*"
-          - "@playwright/*"
-          - "@axe-core/*"
-      runtime:
-        dependency-type: production
-  - package-ecosystem: github-actions
-    directory: /
+      dev-minor-patch:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
+      prod-patch:
+        dependency-type: "production"
+        update-types: ["patch"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
-      interval: monthly
-    open-pull-requests-limit: 5
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    labels: ["ci"]
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
