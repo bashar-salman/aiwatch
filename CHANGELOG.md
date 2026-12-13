@@ -8,6 +8,19 @@ All notable changes to AIWatch are documented here. The format follows
 
 Nothing yet.
 
+## [2.1.3] - 2026-12-14
+
+### Added
+
+- Hardware catalog grew from 44 to 58 devices: RTX 5060 Ti, 3080, 3070,
+  2080 Ti, L40S, RX 6800 XT, 6700 XT, 9070 XT, Arc A750, Arc B570, plus
+  Apple M1 Pro, M1 Max, M2 Ultra and M4 Pro.
+- The GPU picker separates discrete cards from unified memory, so Apple and
+  Jetson entries no longer look like discrete GPUs.
+- The CPU field now suggests common AMD, Intel, Apple and ARM models while
+  staying free text, with a note explaining that the fit engine uses RAM and
+  GPU bandwidth rather than the CPU name.
+
 ## [2.1.2] - 2026-12-13
 
 ### Added

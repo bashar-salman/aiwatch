@@ -1229,6 +1229,10 @@ kbd {
   color: #04120a;
 }
 
+:root[data-theme="light"] .models-tab.active .models-tab-count {
+  color: #ffffff;
+}
+
 .model-stat-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

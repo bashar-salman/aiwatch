@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { devices, deviceById, runtimes } from "../data/hardware";
+import { cpuSuggestions, devices, deviceById, runtimes } from "../data/hardware";
 import { modelBySlug } from "../data/models";
 import type { HardwareInput, FitPreferences, Task } from "../data/types";
 import { useI18n } from "../i18n";
@@ -204,12 +204,18 @@ export function Fit() {
   const deviceGroups = useMemo(() => {
     const groups = new Map<string, typeof devices>();
     for (const device of devices) {
+      if (device.kind !== "gpu" || device.vramGb <= 0) continue;
       const list = groups.get(device.vendor) ?? [];
       list.push(device);
       groups.set(device.vendor, list);
     }
     return Array.from(groups.entries());
   }, []);
+
+  const unifiedDevices = useMemo(
+    () => devices.filter((device) => device.kind === "unified" && device.vramGb > 0),
+    [],
+  );
 
   const qualityLabel =
     prefs.qualityVsSpeed < 0.35
@@ -468,15 +474,22 @@ export function Fit() {
                       <option value="none">{t("fit.gpuNone")}</option>
                       {deviceGroups.map(([vendor, list]) => (
                         <optgroup key={vendor} label={vendor}>
-                          {list
-                            .filter((d) => d.vramGb > 0)
-                            .map((d) => (
-                              <option key={d.id} value={d.id}>
-                                {d.name} · {d.vramGb} GB
-                              </option>
-                            ))}
+                          {list.map((d) => (
+                            <option key={d.id} value={d.id}>
+                              {d.name} · {d.vramGb} GB
+                            </option>
+                          ))}
                         </optgroup>
                       ))}
+                      {unifiedDevices.length > 0 && (
+                        <optgroup label={t("fit.groupUnified")}>
+                          {unifiedDevices.map((d) => (
+                            <option key={d.id} value={d.id}>
+                              {d.name}
+                            </option>
+                          ))}
+                        </optgroup>
+                      )}
                     </select>
                   </label>
                   <label className="field narrow">
@@ -540,9 +553,15 @@ export function Fit() {
               <label className="field">
                 <span>{t("fit.cpuModel")}</span>
                 <input
+                  list="aiwatch-cpu-models"
                   value={input.cpu}
                   onChange={(e) => setInput({ ...input, cpu: e.target.value })}
                 />
+                <datalist id="aiwatch-cpu-models">
+                  {cpuSuggestions.map((name) => (
+                    <option key={name} value={name} />
+                  ))}
+                </datalist>
               </label>
               <label className="field">
                 <span>{t("fit.cores")}</span>
@@ -565,6 +584,7 @@ export function Fit() {
                 />
               </label>
             </div>
+            <p className="field-help">{t("fit.cpuHelp")}</p>
           </section>
 
           {/* 2 · Workload */}

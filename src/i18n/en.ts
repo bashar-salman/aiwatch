@@ -731,6 +731,9 @@ export const en = {
     "Part of the model will run from system RAM. Expect a significant speed penalty.",
   "fit.originalNote":
     "An original-precision artifact fits, but a quantized build leaves more headroom.",
+  "fit.groupUnified": "Unified memory (Apple / Jetson)",
+  "fit.cpuHelp":
+    "Any CPU works: the fit engine uses system RAM and GPU bandwidth, so the CPU name is a label for your own reference.",
   "fit.cpuNote": "CPU-only inference is bandwidth-bound; small models and short context work best.",
   "fit.noGpuNote": "No GPU selected — using CPU-only mode.",
   "fit.excludedReasonMemory": "Needs about {need} GB; this machine provides about {have} GB.",

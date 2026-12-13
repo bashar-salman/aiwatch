@@ -76,7 +76,7 @@ Founded and led by **Bashar Salman** · [bashar.a.salman@outlook.com](mailto:bas
 - Ranked recommendations with a full memory breakdown (weights + KV cache + workspace + runtime overhead + fragmentation), usable-memory limits, tokens/sec range, TTFT, quality delta and confidence label.
 - Clear verdicts: **Comfortable**, **Tight**, **Offload**, **No fit** — with explicit reasons for every excluded model.
 - Save profiles locally, copy a share link, export JSON, or print the report.
-- Hardware catalog with 44 reference devices and ready-made presets.
+- Hardware catalog with 58 reference devices and ready-made presets, plus CPU suggestions and a GPU list split into discrete cards and unified memory.
 
 ### Bilingual and accessible
 - Complete English and Arabic dictionaries, switchable at runtime.
@@ -157,7 +157,7 @@ The application has eighteen routes:
 | [Architecture](docs/ARCHITECTURE.md) | Layers, data flow, state, security posture |
 | [Data layer](docs/DATA.md) | Sources, schemas, provenance, retention, failure policy |
 | [Methodology](docs/METHODOLOGY.md) | Memory, speed, ranking, confidence and risk rules |
-| [Release notes 2.1.2](docs/releases/2.1.2.md) | What shipped, downloads, requirements and verification |
+| [Release notes 2.1.3](docs/releases/2.1.3.md) | What shipped, downloads, requirements and verification |
 | [Releasing](docs/RELEASING.md) | Versioning, tag workflow, checksums and signing |
 | [Desktop](docs/DESKTOP.md) | Tauri shell, SmartScreen and Windows installers |
 | [GitHub setup](docs/GITHUB.md) | Topics, Pages, Discussions and social preview |
@@ -410,7 +410,7 @@ This repository ships **seed data** for models, devices and benchmark indices. I
 
 AIWatch has two data layers:
 
-1. **Curated registry** — 28 seed models (24 open-weight, 4 hosted), 44 hardware
+1. **Curated registry** — 28 seed models (24 open-weight, 4 hosted), 58 hardware
    devices, a 27-entry security directory and 37 curated sources. This ships
    with the app and describes the static taxonomy.
 2. **Published snapshot** — GitHub Actions fetches public APIs every six hours,
@@ -535,7 +535,7 @@ AIWatch تطبيق ثنائي اللغة (عربي/إنجليزي، بدعم ك�
 - توصيات مرتّبة مع تفصيل كامل للذاكرة (الأوزان + KV + مساحة العمل + هامش التشغيل + التجزئة)، وحدود الذاكرة القابلة للاستخدام، ونطاق الرموز/ثانية، وزمن أول رمز، وفارق الجودة، ومستوى الثقة.
 - أحكام واضحة: **مريح**، **ضيق**، **تفريغ**، **لا يتسع** — مع سبب صريح لكل نموذج مستبعد.
 - حفظ الملفات محلياً، ونسخ رابط مشاركة، وتصدير JSON، وطباعة التقرير.
-- كتالوج عتاد يضم 44 جهازاً مرجعياً و8 إعدادات جاهزة.
+- كتالوج عتاد يضم 58 جهازاً مرجعياً و8 إعدادات جاهزة، مع اقتراحات للمعالج وقائمة بطاقات تفصل المنفصلة عن الذاكرة الموحّدة.
 
 ### ثنائي اللغة
 - قواميس إنجليزية وعربية كاملة قابلة للتبديل أثناء التشغيل.
