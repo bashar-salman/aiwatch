@@ -6,7 +6,19 @@ All notable changes to AIWatch are documented here. The format follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- Toolchain majors: Vite 8 (+ `@vitejs/plugin-react` 6), Vitest 5
+  (+ `@vitest/coverage-v8` 5), jsdom 31. `esbuild` is now a direct devDependency
+  (`scripts/run-ts.mjs` used the copy Vite 8 no longer ships).
+- React 19 and React DOM 19 with matching type packages.
+- First-paint budget raised from 140 KB to 170 KB gzip: React 19's runtime floor
+  adds ~20 KB gzip on its own (measured 67.7 KB for a bare `createRoot` app).
+
+### Not upgraded
+
+- TypeScript 7: `typescript-eslint@8.76` declares peer `typescript <6.1.0`, so
+  the lint stack does not support it yet. Stays pinned at 5.9 until it does.
 
 ## [2.2.0] - 2026-12-13
 
