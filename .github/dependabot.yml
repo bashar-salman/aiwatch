@@ -8,22 +8,10 @@ updates:
     open-pull-requests-limit: 5
     labels: ["dependencies"]
     ignore:
-      # Deferred majors: each needs a planned migration, not a dependency bump.
-      - dependency-name: "react"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "react-dom"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "vitest"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@vitest/coverage-v8"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "jsdom"
-        update-types: ["version-update:semver-major"]
+      # Only TypeScript major is still deferred: typescript-eslint@8 peers on
+      # typescript <6.1.0, so the lint stack cannot run on TS 7 yet.
+      # Everything else (react, vite, vitest, jsdom, plugin-react) moved in #28.
       - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "vite"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@vitejs/plugin-react"
         update-types: ["version-update:semver-major"]
     groups:
       dev-minor-patch:
