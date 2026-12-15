@@ -7,7 +7,10 @@ import { resolve } from "node:path";
  * small; this check fails CI if a change ships too much JavaScript or CSS.
  */
 
-const MAX_TOTAL_KB = 140;
+// 140 KB was the React 18 budget. React 19 raises the runtime floor by ~20 KB
+// gzip (a bare createRoot app measures 67.7 KB vs ~48 KB on 18), so the budget
+// moved to 170 KB as part of that upgrade — not because the app grew.
+const MAX_TOTAL_KB = 170;
 const distDir = resolve("dist");
 const html = readFileSync(resolve(distDir, "index.html"), "utf8");
 const assetPaths = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map(
