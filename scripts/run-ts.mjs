@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /*
- * Run a TypeScript entry point with the esbuild that ships with Vite.
+ * Run a TypeScript entry point with esbuild (an explicit devDependency since
+ * Vite 8 no longer ships esbuild).
  * Used by the CLI and the MCP server so both reuse the real fit engine
  * instead of a copy. Bundling takes a few milliseconds and keeps Node from
  * needing a TypeScript loader at runtime.
