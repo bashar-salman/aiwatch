@@ -1,0 +1,33 @@
+node_modules/
+dist/
+build/
+/release/
+coverage/
+playwright-report/
+test-results/
+public/data/
+public/feeds/
+*.tsbuildinfo
+*.local
+.DS_Store
+
+# TypeScript should never emit next to sources; keep accidental output out.
+src/**/*.js
+src/**/*.jsx
+src/**/*.js.map
+android-sdk/
+android-build/
+packaging/android/.tooling/
+*.keystore
+*.jks
+!packaging/android/aiwatch-debug.keystore
+.idea/
+.vscode/
+*.log
+
+# Tauri build output
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Lighthouse CI reports
+.lighthouseci/

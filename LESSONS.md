@@ -1,0 +1,9 @@
+- Voice hotkey did nothing, script exited silently → leftover call to removed `type_text` under `set -e` → after renaming helpers, run the flow end-to-end, not just the happy test mode.
+- E2E failed after dependency upgrade → Playwright expected a newer browser build → run `npx playwright install chromium` after any `@playwright/test` bump.
+- Console key warning `nv_3080` duplicated → two catalog entries shared an id → keep ids unique when adding hardware entries.
+- Long Newsroom/Alerts lists looked unprofessional and scored ~75 perf → 20-item DOM with "Show more" → numbered pagination (x–y of n) is clearer for news, resets on filter, scrolls to top.
+- List pages scored 75–84 with LCP 0.7s and TBT 0ms → CLS ~1.0 from a centred spinner fallback and empty-state flashes → render a top-aligned skeleton matching the page and a list skeleton while data loads; CLS fell to 0.03–0.13 and perf to 95–100.
+- Update check found 9.9.9 but showed "Download installer" instead of reload → dev/127.0.0.1 counts as packaged → test the packaged branch on localhost and the web branch on the site.
+- Packaged update check showed error → VITE_REMOTE_DATA ends in /data/ so version.json resolved under /data/ (404) → strip the data segment and test the resolved URL path in E2E.
+- React "Cannot update X while rendering Y" when using useStoredState → writeJSON dispatched inside a state updater → resolve next state outside setState and keep a ref.
+- Sticky header/ticker let scrolling content show through → translucent color-mix + backdrop-filter → sticky bars over scrolling content must use solid theme backgrounds.

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="AIWatch — bilingual AI change intelligence and hardware fit">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b14"/>
+      <stop offset="1" stop-color="#0b1322"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.12" cy="0.18" r="0.55">
+      <stop offset="0" stop-color="#7d6cff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7d6cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.92" cy="0.85" r="0.55">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7d6cff"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#glowA)"/>
+  <rect width="1280" height="640" fill="url(#glowB)"/>
+  <rect x="24" y="24" width="1232" height="592" rx="28" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+
+  <!-- Logo mark -->
+  <g transform="translate(108 132)">
+    <circle r="42" fill="none" stroke="url(#ring)" stroke-width="5" opacity="0.45"/>
+    <circle r="30" fill="none" stroke="url(#ring)" stroke-width="9"/>
+    <path d="M0 -30 A30 30 0 0 1 26 -15" fill="none" stroke="#22d3ee" stroke-width="9" stroke-linecap="round"/>
+    <path d="M-6 0h12M0 -6v12" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+  </g>
+
+  <text x="176" y="128" fill="#e8eef9" font-family="Inter, DejaVu Sans, sans-serif" font-size="44" font-weight="800" letter-spacing="-1">AIWatch</text>
+  <text x="178" y="160" fill="#92a0b8" font-family="Inter, DejaVu Sans, sans-serif" font-size="19" font-weight="500">AI change intelligence · local hardware fit</text>
+
+  <rect x="80" y="212" width="1120" height="1" fill="#ffffff" fill-opacity="0.1"/>
+
+  <!-- English headline -->
+  <text x="80" y="306" fill="#e8eef9" font-family="Inter, DejaVu Sans, sans-serif" font-size="58" font-weight="800" letter-spacing="-1.5">Know what changed.</text>
+  <text x="80" y="374" fill="#22d3ee" font-family="Inter, DejaVu Sans, sans-serif" font-size="58" font-weight="800" letter-spacing="-1.5">Know what fits.</text>
+
+  <!-- Arabic headline -->
+  <g direction="rtl" text-anchor="start">
+    <text x="1200" y="306" fill="#e8eef9" font-family="Cairo, 'Noto Naskh Arabic', DejaVu Sans, sans-serif" font-size="44" font-weight="700">اعرف ما تغيّر.</text>
+    <text x="1200" y="372" fill="#22d3ee" font-family="Cairo, 'Noto Naskh Arabic', DejaVu Sans, sans-serif" font-size="44" font-weight="700">واعرف ما يناسب جهازك.</text>
+  </g>
+
+  <!-- Platform chips -->
+  <g font-family="Inter, DejaVu Sans, sans-serif" font-size="17" font-weight="600">
+    <rect x="80" y="430" width="92" height="38" rx="19" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="126" y="455" fill="#c2cde0" text-anchor="middle">Web</text>
+    <rect x="184" y="430" width="124" height="38" rx="19" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="246" y="455" fill="#c2cde0" text-anchor="middle">Windows</text>
+    <rect x="320" y="430" width="92" height="38" rx="19" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="366" y="455" fill="#c2cde0" text-anchor="middle">Linux</text>
+    <rect x="424" y="430" width="112" height="38" rx="19" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="480" y="455" fill="#c2cde0" text-anchor="middle">Android</text>
+    <rect x="548" y="430" width="104" height="38" rx="19" fill="url(#accent)" fill-opacity="0.18" stroke="#22d3ee" stroke-opacity="0.45"/>
+    <text x="600" y="455" fill="#7fe7f5" text-anchor="middle">EN · AR</text>
+  </g>
+
+  <!-- Footer -->
+  <rect x="80" y="500" width="1120" height="1" fill="#ffffff" fill-opacity="0.1"/>
+  <text x="80" y="556" fill="#92a0b8" font-family="Inter, DejaVu Sans, sans-serif" font-size="19">AIWatch</text>
+  <text x="1200" y="556" fill="#92a0b8" font-family="Inter, DejaVu Sans, sans-serif" font-size="19" text-anchor="end">MIT · Bashar Salman · bashar-salman.github.io/aiwatch</text>
+</svg>

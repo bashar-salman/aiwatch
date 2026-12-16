@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-16T02:31:55.755Z",
+  "items": [
+    {
+      "id": "50587783",
+      "title": "Show HN: Stop applying to jobs using AI-generated resume",
+      "url": "https://unmark.grandimam.com/",
+      "host": "unmark.grandimam.com",
+      "points": 5,
+      "comments": 4,
+      "author": "grandimam",
+      "createdAt": "2026-11-21T10:21:01.000Z",
+      "provenance": {
+        "sourceId": "hacker-news",
+        "sourceName": "Hacker News",
+        "sourceUrl": "https://news.ycombinator.com/item?id=50587783",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:HKUDS/Game-Anything",
+      "title": "HKUDS/Game-Anything — Game-Anything: Play Games. Learn Anything",
+      "url": "https://github.com/HKUDS/Game-Anything",
+      "host": "GitHub Explore",
+      "points": 7812,
+      "comments": 0,
+      "author": "HKUDS",
+      "createdAt": "2026-12-15T17:59:51.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Explore",
+        "sourceUrl": "https://github.com/HKUDS/Game-Anything",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:walidboulanouar/freefall",
+      "title": "walidboulanouar/freefall — The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "url": "https://github.com/walidboulanouar/freefall",
+      "host": "GitHub Explore",
+      "points": 7696,
+      "comments": 0,
+      "author": "walidboulanouar",
+      "createdAt": "2026-12-16T02:09:32.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Explore",
+        "sourceUrl": "https://github.com/walidboulanouar/freefall",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:51bodila/all-uncensored-ai",
+      "title": "51bodila/all-uncensored-ai — Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+      "url": "https://github.com/51bodila/all-uncensored-ai",
+      "host": "GitHub Explore",
+      "points": 7016,
+      "comments": 0,
+      "author": "51bodila",
+      "createdAt": "2026-12-14T08:12:37.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Explore",
+        "sourceUrl": "https://github.com/51bodila/all-uncensored-ai",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:erkamyaman/sleepytoken",
+      "title": "erkamyaman/sleepytoken — Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects.",
+      "url": "https://github.com/erkamyaman/sleepytoken",
+      "host": "GitHub Explore",
+      "points": 1849,
+      "comments": 0,
+      "author": "erkamyaman",
+      "createdAt": "2026-12-14T20:46:12.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Explore",
+        "sourceUrl": "https://github.com/erkamyaman/sleepytoken",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:EL4CTEO/rust-blender-mcp",
+      "title": "EL4CTEO/rust-blender-mcp — Blender MCP, in Rust. 20x faster tool calls.",
+      "url": "https://github.com/EL4CTEO/rust-blender-mcp",
+      "host": "GitHub Explore",
+      "points": 1520,
+      "comments": 0,
+      "author": "EL4CTEO",
+      "createdAt": "2026-12-14T14:24:39.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Explore",
+        "sourceUrl": "https://github.com/EL4CTEO/rust-blender-mcp",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:NVlabs/nanolize",
+      "title": "NVlabs/nanolize — Rewrite any repo into a nano one. https://discord.com/invite/dfVuTAB4GD",
+      "url": "https://github.com/NVlabs/nanolize",
+      "host": "GitHub Explore",
+      "points": 1353,
+      "comments": 0,
+      "author": "NVlabs",
+      "createdAt": "2026-12-14T16:38:58.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Explore",
+        "sourceUrl": "https://github.com/NVlabs/nanolize",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:suncityldp/zx-bench",
+      "title": "suncityldp/zx-bench — A reproducible local LLM benchmarking platform with versioned datasets, deterministic scoring, and auditable reports.",
+      "url": "https://github.com/suncityldp/zx-bench",
+      "host": "GitHub Topics",
+      "points": 197,
+      "comments": 0,
+      "author": "suncityldp",
+      "createdAt": "2026-12-16T02:30:58.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/suncityldp/zx-bench",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:HKUDS/nanobot",
+      "title": "HKUDS/nanobot — Your lightweight open-source personal agent.",
+      "url": "https://github.com/HKUDS/nanobot",
+      "host": "GitHub Topics",
+      "points": 50779,
+      "comments": 0,
+      "author": "HKUDS",
+      "createdAt": "2026-12-16T02:26:15.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/HKUDS/nanobot",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:alexsergivan/kwant",
+      "title": "alexsergivan/kwant — Your own team of AI bots in one self-hosted binary: spaces, every account you have, handoffs, approvals and routines. Open-source, self-hosted alternative to Grok Bot, Claude Duet and OpenAI dots. Ru…",
+      "url": "https://github.com/alexsergivan/kwant",
+      "host": "GitHub Topics",
+      "points": 717,
+      "comments": 0,
+      "author": "alexsergivan",
+      "createdAt": "2026-12-16T02:24:32.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/alexsergivan/kwant",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:openmake/openmake_llm",
+      "title": "openmake/openmakellm — Open-source, self-hosted AI workspace for local and open-weight LLMs with vLLM, LiteLLM, autonomous agents, MCP tools, deep research, artifacts, and BYOK.",
+      "url": "https://github.com/openmake/openmake_llm",
+      "host": "GitHub Topics",
+      "points": 47,
+      "comments": 0,
+      "author": "openmake",
+      "createdAt": "2026-12-16T02:27:39.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/openmake/openmake_llm",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:codewhale-hq/Codewhale",
+      "title": "codewhale-hq/Codewhale — Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.",
+      "url": "https://github.com/codewhale-hq/Codewhale",
+      "host": "GitHub Topics",
+      "points": 41265,
+      "comments": 0,
+      "author": "codewhale-hq",
+      "createdAt": "2026-12-16T02:26:29.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/codewhale-hq/Codewhale",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:tetherto/qvac",
+      "title": "tetherto/qvac — Open-source local AI SDK - run AI on-device with no cloud, no API keys. Supports GGUF, RAG, image, music, and video generation, speech-to-text, P2P inference, and more. Cross-platform: Linux, macOS, …",
+      "url": "https://github.com/tetherto/qvac",
+      "host": "GitHub Topics",
+      "points": 942,
+      "comments": 0,
+      "author": "tetherto",
+      "createdAt": "2026-12-16T02:06:32.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/tetherto/qvac",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:intel/auto-round",
+      "title": "intel/auto-round — PTQ-Level Efficiency, QAT-Level Accuracy | 训练后量化的效率，量化感知训练的精度",
+      "url": "https://github.com/intel/auto-round",
+      "host": "GitHub Topics",
+      "points": 1725,
+      "comments": 0,
+      "author": "intel",
+      "createdAt": "2026-12-16T02:03:06.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/intel/auto-round",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:amitshekhariitbhu/ai-engineering-interview-questions",
+      "title": "amitshekhariitbhu/ai-engineering-interview-questions — Your Cheat Sheet for AI Engineering Interview – Questions and Answers.",
+      "url": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions",
+      "host": "GitHub Topics",
+      "points": 3932,
+      "comments": 0,
+      "author": "amitshekhariitbhu",
+      "createdAt": "2026-12-16T02:01:51.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/amitshekhariitbhu/ai-engineering-interview-questions",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:ShinMegamiBoson/lookatmyquant",
+      "title": "ShinMegamiBoson/lookatmyquant — Quantization compiler and Apple Silicon (MLX/Swift) + NVIDIA CUDA runtimes for trellis-quantized LLMs, flash-split mobile models, Turbo4 speculative decoding, and local Sentinel monitors",
+      "url": "https://github.com/ShinMegamiBoson/lookatmyquant",
+      "host": "GitHub Topics",
+      "points": 1267,
+      "comments": 0,
+      "author": "ShinMegamiBoson",
+      "createdAt": "2026-12-16T01:40:15.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/ShinMegamiBoson/lookatmyquant",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:ohdearquant/lattice",
+      "title": "ohdearquant/lattice — Run local AI models anywhere",
+      "url": "https://github.com/ohdearquant/lattice",
+      "host": "GitHub Topics",
+      "points": 47,
+      "comments": 0,
+      "author": "ohdearquant",
+      "createdAt": "2026-12-16T01:38:46.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/ohdearquant/lattice",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:ModelCloud/GPTQModel",
+      "title": "ModelCloud/GPTQModel — LLM model quantization (compression) toolkit with HW acceleration support for Nvidia CUDA, AMD ROCm, Intel XPU, Tenstorrent, Huawei Ascent NPU, and Intel/AMD/Apple CPU via HF, vLLM, and SGLang.",
+      "url": "https://github.com/ModelCloud/GPTQModel",
+      "host": "GitHub Topics",
+      "points": 1313,
+      "comments": 0,
+      "author": "ModelCloud",
+      "createdAt": "2026-12-16T02:30:43.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/ModelCloud/GPTQModel",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:qualcomm/aimet",
+      "title": "qualcomm/aimet — AIMET is a library that provides advanced quantization and compression techniques for trained neural network models.",
+      "url": "https://github.com/qualcomm/aimet",
+      "host": "GitHub Topics",
+      "points": 2763,
+      "comments": 0,
+      "author": "qualcomm",
+      "createdAt": "2026-12-16T01:26:14.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/qualcomm/aimet",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:https://github.com/worklyn-ai/worklyn/issues/7",
+      "title": "worklyn-ai/worklyn#7 — Add more MCP connector presets",
+      "url": "https://github.com/worklyn-ai/worklyn/issues/7",
+      "host": "Good First Issue",
+      "points": 0,
+      "comments": 1,
+      "author": "Socheat-Hun",
+      "createdAt": "2026-12-16T02:28:23.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "Good First Issue",
+        "sourceUrl": "https://github.com/worklyn-ai/worklyn/issues/7",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:https://github.com/worklyn-ai/worklyn/issues/9",
+      "title": "worklyn-ai/worklyn#9 — Improve worklyn doctor output when Git is missing on Windows",
+      "url": "https://github.com/worklyn-ai/worklyn/issues/9",
+      "host": "Good First Issue",
+      "points": 0,
+      "comments": 0,
+      "author": "Socheat-Hun",
+      "createdAt": "2026-12-16T02:28:19.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "Good First Issue",
+        "sourceUrl": "https://github.com/worklyn-ai/worklyn/issues/9",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:https://github.com/worklyn-ai/worklyn/issues/5",
+      "title": "worklyn-ai/worklyn#5 — Add a keyboard shortcuts dialog (press ?)",
+      "url": "https://github.com/worklyn-ai/worklyn/issues/5",
+      "host": "Good First Issue",
+      "points": 0,
+      "comments": 0,
+      "author": "Socheat-Hun",
+      "createdAt": "2026-12-16T02:28:15.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "Good First Issue",
+        "sourceUrl": "https://github.com/worklyn-ai/worklyn/issues/5",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:https://github.com/worklyn-ai/worklyn/issues/6",
+      "title": "worklyn-ai/worklyn#6 — Add a docker-compose.yml example",
+      "url": "https://github.com/worklyn-ai/worklyn/issues/6",
+      "host": "Good First Issue",
+      "points": 0,
+      "comments": 0,
+      "author": "Socheat-Hun",
+      "createdAt": "2026-12-16T02:28:10.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "Good First Issue",
+        "sourceUrl": "https://github.com/worklyn-ai/worklyn/issues/6",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:https://github.com/worklyn-ai/worklyn/issues/8",
+      "title": "worklyn-ai/worklyn#8 — Show the exact date when hovering a task's \"5m ago\"",
+      "url": "https://github.com/worklyn-ai/worklyn/issues/8",
+      "host": "Good First Issue",
+      "points": 0,
+      "comments": 0,
+      "author": "Socheat-Hun",
+      "createdAt": "2026-12-16T02:28:05.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "Good First Issue",
+        "sourceUrl": "https://github.com/worklyn-ai/worklyn/issues/8",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:https://github.com/esploro-group/autoxgb/issues/15",
+      "title": "esploro-group/autoxgb#15 — Label walk-forward fold metrics as tuning scores (optimistic) in the model card, CLI and Studio",
+      "url": "https://github.com/esploro-group/autoxgb/issues/15",
+      "host": "Good First Issue",
+      "points": 0,
+      "comments": 5,
+      "author": "dipankar",
+      "createdAt": "2026-12-16T02:25:18.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "Good First Issue",
+        "sourceUrl": "https://github.com/esploro-group/autoxgb/issues/15",
+        "fetchedAt": "2026-12-16T02:31:53.877Z",
+        "verifiedAt": "2026-12-16T02:31:53.877Z",
+        "confidence": "B"
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+name: Data correction
+description: Correct a model, device, source, price or benchmark value.
+title: "[Data]: "
+labels: ["data", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Data corrections must link a primary source. Please do not paste
+        copyrighted tables in full; summarise the relevant value.
+  - type: input
+    id: entity
+    attributes:
+      label: Model, device or source
+      placeholder: "Qwen4-35B-A3B"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current value in AIWatch
+    validations:
+      required: true
+  - type: textarea
+    id: corrected
+    attributes:
+      label: Correct value
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source URL
+      description: Model card, vendor page, official benchmark or repository release.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date the value was verified
+      placeholder: "YYYY-MM-DD"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Units, assumptions, quantization or measurement conditions.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: The source is primary and publicly accessible.
+          required: true
+        - label: I have not invented or estimated a benchmark value.
+          required: true

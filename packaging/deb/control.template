@@ -1,0 +1,17 @@
+Package: aiwatch
+Version: __VERSION__
+Section: utils
+Priority: optional
+Architecture: __ARCH__
+Maintainer: Bashar Salman <bashar.a.salman@outlook.com>
+Installed-Size: __SIZE__
+Depends: python3 (>= 3.8), xdg-utils
+Recommends: fonts-noto-core
+Homepage: https://github.com/bashar-salman/aiwatch
+Description: AI change intelligence and local hardware fit
+ AIWatch tracks AI models, prices, benchmarks and projects, and estimates
+ which local models fit a manually entered machine: CPU, RAM, GPU or unified
+ memory, quantization and workload. It includes a bilingual English/Arabic
+ interface with full RTL support, a hardware catalog, comparisons, a
+ watchlist and curated sources. Estimates are ranges, not guarantees, and
+ the shipped registry is demonstration seed data.

@@ -1,0 +1,31 @@
+AIWatch
+Copyright © 2026 Bashar Salman
+
+This project is released under the MIT License. See LICENSE.
+
+Bundled assets
+--------------
+
+Fonts, licensed under the SIL Open Font License 1.1:
+
+- Inter — Copyright © The Inter Project Authors.
+- Cairo — Copyright © The Cairo Project Authors.
+- Noto Naskh Arabic — Copyright © The Noto Project Authors.
+
+Full license texts ship with the application in public/fonts/:
+  OFL-Inter.txt, OFL-Cairo.txt, OFL-NotoNaskhArabic.txt
+
+Application icons and the social preview are original AIWatch artwork and are
+covered by the project's MIT License.
+
+Third-party software
+--------------------
+
+The web bundle and the desktop packages include npm dependencies listed in
+package-lock.json. Every runtime dependency is permissively licensed; the
+release workflow enforces this. Each release also ships a CycloneDX SBOM
+(aiwatch-<version>.cdx.json) describing the exact dependency tree, and
+SHA256SUMS to verify the downloaded files.
+
+The Tauri shell is built from Rust crates pinned in src-tauri/Cargo.lock. Those
+crates are distributed under MIT or Apache-2.0 licenses by their authors.
