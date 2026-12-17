@@ -1,76 +1,76 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T02:31:55.755Z",
+  "generatedAt": "2026-12-17T00:08:06.179Z",
   "items": [
     {
-      "id": "ggml-org/llama.cpp:484023390",
+      "id": "ggml-org/llama.cpp:485630017",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13358",
-      "name": "b13358",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13358",
-      "publishedAt": "2026-12-15T23:19:42.000Z",
-      "summary": "mtmd : cast F32 K/V to F16 before attention permutation (#34737) mtmd : cast F32 K/V to F16 before attention permutation Assisted-by: Codex mtmd : always cast before permute and skip cast when already F16 Assisted-by: Codex Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64…",
+      "tag": "b13394",
+      "name": "b13394",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13394",
+      "publishedAt": "2026-12-17T00:02:02.000Z",
+      "summary": "tests: Make test-backend-tensor non-system-ggml-dependent (#32432) Because of ../ggml/src/ggml-backend-impl.h Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) - Ubuntu …",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13358",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13394",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:484005793",
+      "id": "ggml-org/llama.cpp:485614889",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13357",
-      "name": "b13357",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13357",
-      "publishedAt": "2026-12-15T23:00:21.000Z",
-      "summary": "cuda : keep MULMATID tiles contiguous per expert (#34805) Signed-off-by: ynankani Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) - Ubuntu x64 (OpenVINO) - Ubuntu x64 …",
+      "tag": "b13393",
+      "name": "b13393",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13393",
+      "publishedAt": "2026-12-16T23:43:57.000Z",
+      "summary": "vulkan: generated epilogue fusion (#33412) vulkan: generated epilogue fusion (codegen) Elementwise ops that follow a big op (the anchor) are fused into it as an epilogue compiled at runtime with the Vulkan backend's built-in Shaderc. GGMLVULKANCODEGEN enables it at build time (default ON), and GGMLVKDISABLECODEGEN disables it at runtime. Where an epilogue applies, it takes precedence over the hand-written fusions it overlaps with; the hand fusions stay in place otherwise. - Anchors: mat-vec (MULMAT, MULMATID), RMSNORM (and its partials variant), UNARY, ROPE, the binary ops and SSMCONV. Each a…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13357",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13393",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:483990479",
+      "id": "ggml-org/llama.cpp:485596579",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13356",
-      "name": "b13356",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13356",
-      "publishedAt": "2026-12-15T22:43:51.000Z",
-      "summary": "ci : split SpacemiT cross-build workflow and enable PR triggers (#34763) ci : split SpacemiT cross-build workflow and enable PR triggers Move the SpacemiT RISC-V cross-build job from build-cross.yml into a dedicated build-riscv-spacemit.yml workflow with push and pullrequest path triggers, and drop the SpacemiT path from build-riscv.yml since it does not enable GGMLCPURISCV64SPACEMIT. Assisted-by: Antigravity (Gemini) ci : drop weekly schedule and trigger SpacemiT CI on riscv arch paths Assisted-by: Antigravity (Gemini) ci, spacemit : enable LLAMAFATALWARNINGS and fix build warnings Enable -D…",
+      "tag": "b13392",
+      "name": "b13392",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13392",
+      "publishedAt": "2026-12-16T23:22:43.000Z",
+      "summary": "vulkan: use the Intel xefa prefill kernel for quantized K/V (#34246) vulkan: use the Intel xefa prefill kernel for dequantized K/V Quantized K/V prefill already dequantizes K/V into an f16 scratch when neq1 >= 64. Feed that scratch to the xefa prefill kernel instead of the generic flash attention path. Applies to every type with a dequanttranspose shader (q80, and q40 with #30738). tests: more quantized K/V flash attention decode cases gqa above 16 and 32, batch 8, unaligned kv tail, mixed K/V types and sinks for the Intel xefa quantized decode path. Website: - Attestations: - macOS/iOS: - ma…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13356",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13392",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:483972327",
+      "id": "ggml-org/llama.cpp:485580820",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13355",
-      "name": "b13355",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13355",
-      "publishedAt": "2026-12-15T22:25:14.000Z",
-      "summary": "ggml-cpu : support quantized and asymmetric KV in tiled flash attention (#33664) Assisted-by: Antigravity (Gemini) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) - Ub…",
+      "tag": "b13391",
+      "name": "b13391",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13391",
+      "publishedAt": "2026-12-16T23:05:14.000Z",
+      "summary": "vulkan: run IQ1/IQ2 quants through the integer-dot matmul (#34096) vulkan: run IQ1/IQ2 quants through the integer-dot matmul The Vulkan backend builds mulmmq only for the legacy and K quants plus iq3s, iq4nl and iq4xs, so the IQ1/IQ2 types fall back to the LUT decode with fp16 math and never reach the integer dot path. Add blockacache tilings and grid decodes for iq2s, iq2xs, iq2xxs, iq1s and iq1m: 32 values per tile, int8 values, with the block scale kept aside for the int32 accumulator. iq2s, iq2xs and iq1m carry two scales per tile, so their dot is the two-term form; iq2xxs and iq1s keep o…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13355",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13391",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -87,26 +87,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "vllm-project/vllm:447739190",
-      "repo": "vllm-project/vllm",
-      "label": "vLLM",
-      "tag": "v0.34.0",
-      "name": "v0.34.0",
-      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
-      "publishedAt": "2026-11-16T23:22:00.000Z",
-      "summary": "v0.34.0 1,061 commits from 412 contributors (120 new). Thank you! TL;DR - 10 new models (Mistral Large 4, MiniMax-M3.1-Flash, Nemotron-3.5-Transcribe, and more!) - Extensible KV cache is on by default: vLLM sizes the KV cache from memory actually free after warmup, so most models get a bigger cache and more throughput - in most cases you should now remove gpumemoryutilization from your configs. - Model Runner V1 is gone. Model Runner V2 is now the only GPU runner. - Big speedups on Blackwell and MI355X: up to 1.95× decode (Step5 on GB200), 1.6× throughput (GLM-5.3-Flash), 1.24–1.40× faster lo…",
-      "provenance": {
-        "sourceId": "github:vllm-project/vllm",
-        "sourceName": "GitHub · vLLM",
-        "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -123,8 +105,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -141,8 +123,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -159,8 +141,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -177,8 +159,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -195,8 +177,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -213,8 +195,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -231,8 +213,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -249,8 +231,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -267,8 +249,8 @@
         "sourceId": "github:NVIDIA/garak",
         "sourceName": "GitHub · Garak",
         "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -285,8 +267,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -303,8 +285,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -321,8 +303,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/code-scan-action-0.2.3",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -339,8 +321,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     }

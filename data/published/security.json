@@ -1,7 +1,45 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T02:31:55.755Z",
+  "generatedAt": "2026-12-17T00:08:06.179Z",
   "items": [
+    {
+      "id": "GHSA-v267-gpq6-pvhv",
+      "title": "vllm: Oversized images can exhaust server memory and disrupt service",
+      "url": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
+      "publishedAt": "2026-12-16T18:30:48.000Z",
+      "severity": "high",
+      "packages": [
+        "vllm"
+      ],
+      "summary": "Summary The vLLM multimodal image loader can exhaust server memory when it decodes an image with excessive dimensions. Deployments that accept user-supplied images are affected. Details The loader opened images with Pillow and proceeded to normalization and pixel decoding without enforcing a vLLM pixel limit. Decoding can allocate substantially more memory than the encoded file occupies. Impact Exhausting host memory can terminate the API worker and interrupt service for other requests. Affected versions This affects vllm versions < 0.25.0. The first fixed release is 0.25.0. Remediation The i…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-984c-w4rc-mv87",
+      "title": "vllm explicit truncation-side handling can cause excessive tokenizer resource consumption",
+      "url": "https://github.com/advisories/GHSA-984c-w4rc-mv87",
+      "publishedAt": "2026-12-16T18:29:17.000Z",
+      "severity": "medium",
+      "packages": [
+        "vllm"
+      ],
+      "summary": "Summary An explicit prompt truncation side can cause the vLLM frontend to tokenize more text than the configured context requires. Details The frontend performed truncation after tokenization when a request selected a truncation side explicitly. That path skipped an earlier text-length check, leaving the amount of tokenizer work dependent on the full prompt text. Impact Excessive tokenizer work can consume frontend CPU and memory and delay or interrupt other requests. Affected versions This affects vllm versions >= 0.22.0, < 0.25.0. The first fixed release is 0.25.0. Remediation Before tokeni…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-984c-w4rc-mv87",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
+        "confidence": "A"
+      }
+    },
     {
       "id": "GHSA-4pxc-9x5p-39fc",
       "title": "CircleCI MCP Server: Path Traversal / Arbitrary File Write",
@@ -16,8 +54,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-4pxc-9x5p-39fc",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -35,8 +73,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-6vhf-4wcm-2r83",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -54,8 +92,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-5j8x-q7q6-58j5",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -73,8 +111,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-xwg7-7579-vg67",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -92,8 +130,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-h8xp-g5cq-35xw",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -111,8 +149,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-vvpg-rrww-wpmh",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -130,8 +168,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-8397-8qf6-f2gm",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -149,46 +187,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-gq5q-89c7-vhvx",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "GHSA-h3rc-j82p-2c3h",
-      "title": "vLLM: Untrusted EPS inputs can trigger denial of service or Ghostscript RCE",
-      "url": "https://github.com/advisories/GHSA-h3rc-j82p-2c3h",
-      "publishedAt": "2026-10-28T21:15:29.000Z",
-      "severity": "high",
-      "packages": [
-        "vllm"
-      ],
-      "summary": "Summary In vLLM 0.30.0, ImageMediaIO passes attacker-controlled image bytes to Pillow's format autodetection without restricting the accepted formats; the request's MIME label does not constrain decoder selection. An EPS payload labeled image/png reached the host's Ghostscript executable. On a host with Ghostscript affected by CVE-2024-29510, this exposes the known Ghostscript sandbox escape through vLLM's image-loading path and can execute commands with the vLLM process's privileges. A bounded marker-command payload executed through the PyPI wheel's actual ImageMediaIO.loadbase64() implement…",
-      "provenance": {
-        "sourceId": "github-advisories",
-        "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-h3rc-j82p-2c3h",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "GHSA-6757-hggm-hp2w",
-      "title": "vLLM: Public multimodal SHM handle forgery reaches worker-side pickle.loads() with insecure serialization disabled",
-      "url": "https://github.com/advisories/GHSA-6757-hggm-hp2w",
-      "publishedAt": "2026-10-28T21:15:15.000Z",
-      "severity": "high",
-      "packages": [
-        "vllm"
-      ],
-      "summary": "Affected - Ecosystem / package: pip / vllm - Affected versions: vLLM < 0.32.0. Summary When --mm-processor-cache-type shm is enabled, vLLM's multimodal SHM cache represents a cached item with an address and monotonicid pair and treats that pair as authority to dereference shared memory in the worker. A public scale-out request can supply its own multimodal features.kwargsdata, so an authenticated caller can forge an inner SHM carrier that points at attacker-controlled bytes already staged in the ring buffer. The worker then reaches pickle.loads() while deserializing the forged object. This is…",
-      "provenance": {
-        "sourceId": "github-advisories",
-        "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-6757-hggm-hp2w",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -206,8 +206,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-m65p-9j7q-6w33",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -225,8 +225,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-j7qq-vr8c-xvw3",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -244,8 +244,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-26p8-2jq9-3vq9",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -263,8 +263,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-2wqp-q3c6-ccj5",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     },
@@ -282,8 +282,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-wqmh-qccw-pqwf",
-        "fetchedAt": "2026-12-16T02:22:25.874Z",
-        "verifiedAt": "2026-12-16T02:22:25.874Z",
+        "fetchedAt": "2026-12-17T00:08:03.906Z",
+        "verifiedAt": "2026-12-17T00:08:03.906Z",
         "confidence": "A"
       }
     }
