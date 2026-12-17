@@ -1,76 +1,76 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T13:10:31.362Z",
+  "generatedAt": "2026-12-17T22:08:35.374Z",
   "items": [
     {
-      "id": "ggml-org/llama.cpp:486366544",
+      "id": "ggml-org/llama.cpp:486880806",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13417",
-      "name": "b13417",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13417",
-      "publishedAt": "2026-12-17T12:52:12.000Z",
-      "summary": "cuda : support noncontiguous inputs for argmax and cross entropy loss (#34591) cuda : support noncontiguous inputs for argmax and cross entropy loss Assisted-by: Gemini 4 Hydrogen support non-contiguous inputs for CPU backend fix webgpu supportsop Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.…",
+      "tag": "b13435",
+      "name": "b13435",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
+      "publishedAt": "2026-12-17T19:03:14.000Z",
+      "summary": "common : add --moe-cache-fit to pick the MoE cache arguments (#34318) common : add --moe-cache-fit to pick the MoE cache arguments - commonmoecachefit sets the arguments that are not given, before the params become model and context params and before --fit: the experts kept in the CPU, --moe-cache-mib, --moe-cache-cpu-share, --load-mode, --threads, --threads-batch and --ubatch-size - it reads the memory use from the no-alloc load that --fit uses, the free device memory with the margin of --fit-target, the available RAM, the number of CPUs and the device type, and logs the choices in one block…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13417",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:486316167",
+      "id": "ggml-org/llama.cpp:486860922",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13415",
-      "name": "b13415",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13415",
-      "publishedAt": "2026-12-17T12:11:59.000Z",
-      "summary": "quantize : improve the automatic type allocation with degrade-one delta-KL (#33794) Automatically determine if bias error is significant Reduce compute time by parallelising tensor processing - courtesy of https://github.com/ddh0 Add quant types Add --keep-bpw-state option Refactor signal handlers Update quant types Minor refactoring Add tensor type and depth heuristics Add option to override bpw state file name Minor refactoring Finetune heuristics Update usage Fix lambda capture Fix lambda capture Update epsilon specifier Finetune heuristics Simplify tensor selection Minor refactoring Read …",
+      "tag": "b13433",
+      "name": "b13433",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13433",
+      "publishedAt": "2026-12-17T18:46:39.000Z",
+      "summary": "models: add Aion Instruct support (#34205) Aion Instruct model conversion. Assisted-by: MAI Code 2 Copilot-Session: 38acba01-b4c6-4bbd-94a5-b00e76ebd44f Aion Instruct model runtime. Assisted-by: MAI Code 2 Copilot-Session: 38acba01-b4c6-4bbd-94a5-b00e76ebd44f Aion Instruct architecture coverage tests. Assisted-by: MAI Code 2 Copilot-Session: 38acba01-b4c6-4bbd-94a5-b00e76ebd44f tests : add aion to the Metal fusion baseline --------- Co-authored-by: Pascal Copilot-Session: 38acba01-b4c6-4bbd-94a5-b00e76ebd44f Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Sil…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13415",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13433",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:486276480",
+      "id": "ggml-org/llama.cpp:486838283",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13414",
-      "name": "b13414",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13414",
-      "publishedAt": "2026-12-17T11:39:07.000Z",
-      "summary": "vulkan: compile shaderc with optimizations even in a debug build to avoid CI slowdown (#34988) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) - Ubuntu x64 (OpenVINO) …",
+      "tag": "b13432",
+      "name": "b13432",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13432",
+      "publishedAt": "2026-12-17T18:27:43.000Z",
+      "summary": "cuda, ggml : fix compiler warnings (#34896) cuda : fix unused variable warnings - fattn-mma-f16.cuh: KVindirection is only used by the multi-stage loading path, so declare it there instead of at function scope - mmvf.cu: mark the FP8 path tmpxgate as maybeunused, matching the BF16 path - norm.cu: mark mul4 as maybeunused, matching mulc/addc Assisted-by: dsh:llama.cpp/ggml-org/Qwen4-35B-A3B-GGUF (RTX 5090 32GB, DDR5 128GB) ggml : skip declspec API attributes in GPU device compilation passes In shared Windows builds GGMLAPI expands to declspec(dllimport). The HIP device compilation pass targets…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13414",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13432",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:486115185",
+      "id": "ggml-org/llama.cpp:486489467",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13413",
-      "name": "b13413",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13413",
-      "publishedAt": "2026-12-17T09:27:26.000Z",
-      "summary": "metal : touching memory ranges do not intersect (#34985) The concurrency check compares half-open p0, p1) ranges but used mr.p1 >= cmp.p0, so a range that ends exactly where another begins counted as overlapping and the node got a barrier it does not need. Assisted-by: Claude Opus 5.5 Website: - Attestations: - macOS/iOS: - [macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vu…",
+      "tag": "b13418",
+      "name": "b13418",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13418",
+      "publishedAt": "2026-12-17T14:19:32.000Z",
+      "summary": "CUDA: avoid J=32 MMQ register spills on RDNA3 (#31751) hip : avoid RDNA3 MMQ spills in the J=32 kernel hip : use a constexpr unroll count for the J=32 MMQ loop Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13413",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13418",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
@@ -87,8 +87,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
@@ -105,8 +105,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
@@ -123,8 +123,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
@@ -141,8 +141,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
@@ -159,8 +159,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
@@ -177,8 +177,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
@@ -195,8 +195,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
@@ -213,8 +213,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
@@ -231,8 +231,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
@@ -249,8 +249,8 @@
         "sourceId": "github:NVIDIA/garak",
         "sourceName": "GitHub · Garak",
         "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
@@ -267,8 +267,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
@@ -285,8 +285,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
@@ -303,8 +303,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/code-scan-action-0.2.3",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     },
@@ -321,8 +321,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
-        "fetchedAt": "2026-12-17T13:10:29.986Z",
-        "verifiedAt": "2026-12-17T13:10:29.986Z",
+        "fetchedAt": "2026-12-17T22:08:33.982Z",
+        "verifiedAt": "2026-12-17T22:08:33.982Z",
         "confidence": "A"
       }
     }
