@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T05:27:34.265Z",
+  "generatedAt": "2026-12-18T12:50:49.342Z",
   "items": [
     {
       "id": "ggml-org/llama.cpp:486880806",
@@ -15,8 +15,8 @@
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
         "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     },
@@ -33,8 +33,8 @@
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
         "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13433",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     },
@@ -51,8 +51,8 @@
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
         "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13432",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     },
@@ -69,8 +69,8 @@
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
         "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13418",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     },
@@ -87,8 +87,26 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "ollama/ollama:487072293",
+      "repo": "ollama/ollama",
+      "label": "Ollama",
+      "tag": "v0.40.24",
+      "name": "v0.40.24",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+      "publishedAt": "2026-12-17T22:05:01.000Z",
+      "summary": "MolmoWeb2 Ai2's molmoweb2 is now supported locally in Ollama. It is a family of open browser agents, in 2B, 4B, 9B and 27B sizes, that complete tasks on websites by reading screenshots. Note: MolmoWeb2 is a browser agent and runs through Ai2's Chrome extension. Setup steps are on the model page. What's Changed Clef 2 now runs on Windows and Linux by @dhiltgen in #20602 ollama launch pi now sets up Pi through the Ollama plugin by @hoyyeva in #19798 More reliable tool calling through the OpenAI-compatible API by @Sampsonyu in #20564 and @milennalim in #20587 Qwen models no longer return an erro…",
+      "provenance": {
+        "sourceId": "github:ollama/ollama",
+        "sourceName": "GitHub · Ollama",
+        "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     },
@@ -105,8 +123,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     },
@@ -123,8 +141,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     },
@@ -141,26 +159,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "ollama/ollama:461309308",
-      "repo": "ollama/ollama",
-      "label": "Ollama",
-      "tag": "v0.40.20",
-      "name": "v0.40.20",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
-      "publishedAt": "2026-11-28T23:06:39.000Z",
-      "summary": "Medgemma 2 Medgemma 2 is Google's most advanced open model for health AI, built for real-world clinical workflows. Molmo 3 Molmo 3 is Ai2's open vision-language model family, available in 4B and 8B sizes. It adds stronger multi-image, 3D and spatial understanding, with support for pointing and segmentation. By @pdevine in #20126 and #20131. Note: Molmo 3 is supported on Apple silicon in this release. Support for other platforms is coming. What's Changed - Chats on Apple silicon now retain restore points by @jmorganca in #20012 - Faster Inkling speculative decoding for batched requests on Appl…",
-      "provenance": {
-        "sourceId": "github:ollama/ollama",
-        "sourceName": "GitHub · Ollama",
-        "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.20",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     },
@@ -177,8 +177,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     },
@@ -195,8 +195,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     },
@@ -213,8 +213,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     },
@@ -231,8 +231,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     },
@@ -249,8 +249,8 @@
         "sourceId": "github:NVIDIA/garak",
         "sourceName": "GitHub · Garak",
         "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     },
@@ -267,8 +267,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     },
@@ -285,8 +285,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     },
@@ -303,8 +303,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/code-scan-action-0.2.3",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     },
@@ -321,8 +321,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
-        "fetchedAt": "2026-12-18T05:27:32.890Z",
-        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "fetchedAt": "2026-12-18T12:50:47.692Z",
+        "verifiedAt": "2026-12-18T12:50:47.692Z",
         "confidence": "A"
       }
     }
