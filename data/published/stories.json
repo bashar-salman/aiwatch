@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T22:08:35.374Z",
+  "generatedAt": "2026-12-18T05:27:34.265Z",
   "items": [
     {
       "id": "50587783",
@@ -15,8 +15,8 @@
         "sourceId": "hacker-news",
         "sourceName": "Hacker News",
         "sourceUrl": "https://news.ycombinator.com/item?id=50587783",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
         "confidence": "B"
       }
     },
@@ -25,16 +25,16 @@
       "title": "walidboulanouar/freefall — The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "url": "https://github.com/walidboulanouar/freefall",
       "host": "GitHub Explore",
-      "points": 25424,
+      "points": 26942,
       "comments": 0,
       "author": "walidboulanouar",
-      "createdAt": "2026-12-17T19:06:19.000Z",
+      "createdAt": "2026-12-18T03:17:15.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/walidboulanouar/freefall",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
         "confidence": "B"
       }
     },
@@ -43,7 +43,7 @@
       "title": "HKUDS/Game-Anything — Game-Anything: Play Games. Learn Anything",
       "url": "https://github.com/HKUDS/Game-Anything",
       "host": "GitHub Explore",
-      "points": 8214,
+      "points": 8254,
       "comments": 0,
       "author": "HKUDS",
       "createdAt": "2026-12-17T17:25:06.000Z",
@@ -51,8 +51,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/HKUDS/Game-Anything",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
         "confidence": "B"
       }
     },
@@ -61,7 +61,7 @@
       "title": "51bodila/all-uncensored-ai — Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
       "url": "https://github.com/51bodila/all-uncensored-ai",
       "host": "GitHub Explore",
-      "points": 7383,
+      "points": 7557,
       "comments": 0,
       "author": "51bodila",
       "createdAt": "2026-12-17T15:14:11.000Z",
@@ -69,8 +69,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/51bodila/all-uncensored-ai",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
         "confidence": "B"
       }
     },
@@ -79,7 +79,7 @@
       "title": "erkamyaman/sleepytoken — Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects.",
       "url": "https://github.com/erkamyaman/sleepytoken",
       "host": "GitHub Explore",
-      "points": 2133,
+      "points": 2159,
       "comments": 0,
       "author": "erkamyaman",
       "createdAt": "2026-12-17T17:23:12.000Z",
@@ -87,26 +87,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/erkamyaman/sleepytoken",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:NVlabs/nanolize",
-      "title": "NVlabs/nanolize — Rewrite any repo into a nano one. https://discord.com/invite/dfVuTAB4GD",
-      "url": "https://github.com/NVlabs/nanolize",
-      "host": "GitHub Explore",
-      "points": 1448,
-      "comments": 0,
-      "author": "NVlabs",
-      "createdAt": "2026-12-14T16:38:58.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Explore",
-        "sourceUrl": "https://github.com/NVlabs/nanolize",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
         "confidence": "B"
       }
     },
@@ -115,16 +97,160 @@
       "title": "gogoymh/ontology-anything — Turn any data (text, PDF, Office, HWP, images, audio, video) into a verified, schema-grounded ontology with provenance — stateless Rust CLI, HTTP & gRPC engine.",
       "url": "https://github.com/gogoymh/ontology-anything",
       "host": "GitHub Explore",
-      "points": 1173,
+      "points": 1194,
       "comments": 0,
       "author": "gogoymh",
-      "createdAt": "2026-12-17T21:45:28.000Z",
+      "createdAt": "2026-12-18T05:20:02.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/gogoymh/ontology-anything",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:51bodila/awesome-chatgpt-trading",
+      "title": "51bodila/awesome-chatgpt-trading — Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3 Astra as the brain. Backtests, a bull …",
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading",
+      "host": "GitHub Explore",
+      "points": 1167,
+      "comments": 0,
+      "author": "51bodila",
+      "createdAt": "2026-12-14T19:25:22.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Explore",
+        "sourceUrl": "https://github.com/51bodila/awesome-chatgpt-trading",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:henjicc/say-it",
+      "title": "henjicc/say-it — 开源免费 AI 语音工具：本地离线/在线听写润色、悬浮球、选区改写、看屏助手与字幕校对 | Free open-source AI voice tool for offline/cloud dictation, polishing, voice rewrite, screen assistant & subtitles",
+      "url": "https://github.com/henjicc/say-it",
+      "host": "GitHub Topics",
+      "points": 203,
+      "comments": 0,
+      "author": "henjicc",
+      "createdAt": "2026-12-18T05:25:01.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/henjicc/say-it",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:simplexai-labs/linger",
+      "title": "simplexai-labs/linger — Linger is An Open-Source Personal Agent That Runs Fully on Your PC. We aim to break Big Tech’s grip on AI by bringing powerful local AI to everyday computers through efficient model–harness co-design…",
+      "url": "https://github.com/simplexai-labs/linger",
+      "host": "GitHub Topics",
+      "points": 6966,
+      "comments": 0,
+      "author": "simplexai-labs",
+      "createdAt": "2026-12-18T05:27:28.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/simplexai-labs/linger",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:SeraphimSerapis/tool-eval-bench",
+      "title": "SeraphimSerapis/tool-eval-bench — Deterministic LLM serving & tool-calling benchmark: 109 scenarios, stack doctor, KV-cache & latency probes, quant KL drift, and A/B cards for vLLM, SGLang, llama.cpp, Gemini & Anthropic.",
+      "url": "https://github.com/SeraphimSerapis/tool-eval-bench",
+      "host": "GitHub Topics",
+      "points": 448,
+      "comments": 0,
+      "author": "SeraphimSerapis",
+      "createdAt": "2026-12-18T05:17:42.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/SeraphimSerapis/tool-eval-bench",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:ddalcu/mlx-serve",
+      "title": "ddalcu/mlx-serve — Native LLM inference server for Apple Silicon. OpenAI + Anthropic API compatible. No Python. Zig backend, Swift frontend macOS app with chat, music, voice, video generation.",
+      "url": "https://github.com/ddalcu/mlx-serve",
+      "host": "GitHub Topics",
+      "points": 2912,
+      "comments": 0,
+      "author": "ddalcu",
+      "createdAt": "2026-12-18T05:24:32.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/ddalcu/mlx-serve",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:HKUDS/nanobot",
+      "title": "HKUDS/nanobot — Your lightweight open-source personal agent.",
+      "url": "https://github.com/HKUDS/nanobot",
+      "host": "GitHub Topics",
+      "points": 50846,
+      "comments": 0,
+      "author": "HKUDS",
+      "createdAt": "2026-12-18T05:21:47.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/HKUDS/nanobot",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:mw00/project-maya",
+      "title": "mw00/project-maya — Run GLM-5.3 (744B), DeepSeek-V4.1-Flash-1214 (748B), Inkling 2 Small (594B), MiniMax-M3.1-Flash (428B), GLM-5.3-Flash (321B), Hy4-Flash (220B), Ling-3.2-air (128B), Qwen4-35B-A3B (35B) and Inkling 2 …",
+      "url": "https://github.com/mw00/project-maya",
+      "host": "GitHub Topics",
+      "points": 4182,
+      "comments": 0,
+      "author": "mw00",
+      "createdAt": "2026-12-18T05:11:46.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/mw00/project-maya",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:synchopate/llama-modchip",
+      "title": "synchopate/llama-modchip — Zero-GPU CPU inference for 26B-284B MoE models (Inkling-2-Mini Monza-RS v3, Qwen3.8 176.5B, DeepSeek-V4 284B, Nemotron-30B) + AVX-512 Fusion & RouteCrack 2.0.",
+      "url": "https://github.com/synchopate/llama-modchip",
+      "host": "GitHub Topics",
+      "points": 1493,
+      "comments": 0,
+      "author": "synchopate",
+      "createdAt": "2026-12-18T05:03:16.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/synchopate/llama-modchip",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
         "confidence": "B"
       }
     },
@@ -133,250 +259,52 @@
       "title": "jaedync/crucible-strix-halo — Native C++/HIP and Rust EXL3 inference engine for AMD Strix Halo (gfx1151). Serves Qwen4, Flash-Next, Inkling-2, GLM-5.3, and DeepSeek-V4.1 over OpenAI and Anthropic APIs with exact speculative decod…",
       "url": "https://github.com/jaedync/crucible-strix-halo",
       "host": "GitHub Topics",
-      "points": 90,
+      "points": 92,
       "comments": 0,
       "author": "jaedync",
-      "createdAt": "2026-12-17T21:57:58.000Z",
+      "createdAt": "2026-12-18T05:02:03.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
         "sourceUrl": "https://github.com/jaedync/crucible-strix-halo",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
         "confidence": "B"
       }
     },
     {
-      "id": "gh:EschatiaLabs/localdive",
-      "title": "EschatiaLabs/localdive — The fully local, free and open source alternative to OpenAI Skydive: audio computer use for Mac, Windows and Linux, all on your machine. Talk to your computer. A decision model picks each action,Deix…",
-      "url": "https://github.com/EschatiaLabs/localdive",
+      "id": "gh:intel/auto-round",
+      "title": "intel/auto-round — PTQ-Level Efficiency, QAT-Level Accuracy | 训练后量化的效率，量化感知训练的精度",
+      "url": "https://github.com/intel/auto-round",
       "host": "GitHub Topics",
-      "points": 390,
+      "points": 1726,
       "comments": 0,
-      "author": "EschatiaLabs",
-      "createdAt": "2026-12-17T22:04:30.000Z",
+      "author": "intel",
+      "createdAt": "2026-12-18T04:50:08.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/EschatiaLabs/localdive",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
+        "sourceUrl": "https://github.com/intel/auto-round",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
         "confidence": "B"
       }
     },
     {
-      "id": "gh:mindroom-ai/mindroom",
-      "title": "mindroom-ai/mindroom — AI agents that know you and your work, in a chat app anyone can use. Open source, any model, self-host or hosted.",
-      "url": "https://github.com/mindroom-ai/mindroom",
+      "id": "gh:ShinMegamiBoson/lookatmyquant",
+      "title": "ShinMegamiBoson/lookatmyquant — Quantization compiler and Apple Silicon (MLX/Swift) + NVIDIA CUDA runtimes for trellis-quantized LLMs, flash-split mobile models, Turbo4 speculative decoding, and local Sentinel monitors",
+      "url": "https://github.com/ShinMegamiBoson/lookatmyquant",
       "host": "GitHub Topics",
-      "points": 442,
+      "points": 1374,
       "comments": 0,
-      "author": "mindroom-ai",
-      "createdAt": "2026-12-17T22:02:51.000Z",
+      "author": "ShinMegamiBoson",
+      "createdAt": "2026-12-18T04:24:57.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/mindroom-ai/mindroom",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:different-ai/openwork",
-      "title": "different-ai/openwork — The open-source alternative to Claude Cowork (powered by opencode)",
-      "url": "https://github.com/different-ai/openwork",
-      "host": "GitHub Topics",
-      "points": 24811,
-      "comments": 0,
-      "author": "different-ai",
-      "createdAt": "2026-12-17T22:08:03.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/different-ai/openwork",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:Roy3838/Observer",
-      "title": "Roy3838/Observer — The micro-agent framework that monitors anything for you. Running on local models. Open Source.",
-      "url": "https://github.com/Roy3838/Observer",
-      "host": "GitHub Topics",
-      "points": 1828,
-      "comments": 0,
-      "author": "Roy3838",
-      "createdAt": "2026-12-17T21:36:48.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/Roy3838/Observer",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:Yunado/dsh-local-qol",
-      "title": "Yunado/dsh-local-qol — DeepSeek Harness QoL plugin for the local Qwen3.8 line (27B/Flash-Next): per-request thinking budgets, a compaction backend that stops burning the output cap on thinking, and a settings tab. 本地 Qwen3…",
-      "url": "https://github.com/Yunado/dsh-local-qol",
-      "host": "GitHub Topics",
-      "points": 31,
-      "comments": 0,
-      "author": "Yunado",
-      "createdAt": "2026-12-17T21:28:05.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/Yunado/dsh-local-qol",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:surya-koritala/Glyd",
-      "title": "surya-koritala/Glyd — Glyd is a fast inference engine for open LLMs with lossless GPU compression, from a laptop GPU to multi-GPU servers. One program, no Python.",
-      "url": "https://github.com/surya-koritala/Glyd",
-      "host": "GitHub Topics",
-      "points": 184,
-      "comments": 0,
-      "author": "surya-koritala",
-      "createdAt": "2026-12-17T21:52:05.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/surya-koritala/Glyd",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:john-rocky/hf-to-litertlm",
-      "title": "john-rocky/hf-to-litertlm — Custom converter: open-weight Hugging Face LLMs/VLMs -> on-device LiteRT-LM (.litertlm), with one-command reproduction",
-      "url": "https://github.com/john-rocky/hf-to-litertlm",
-      "host": "GitHub Topics",
-      "points": 32,
-      "comments": 0,
-      "author": "john-rocky",
-      "createdAt": "2026-12-17T21:20:56.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/john-rocky/hf-to-litertlm",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:magiccodingman/MagicQuant",
-      "title": "magiccodingman/MagicQuant — Evolution process to find the best quant tensor weights to build the most optimal GGUF options for an AI model.",
-      "url": "https://github.com/magiccodingman/MagicQuant",
-      "host": "GitHub Topics",
-      "points": 49,
-      "comments": 0,
-      "author": "magiccodingman",
-      "createdAt": "2026-12-17T21:12:22.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/magiccodingman/MagicQuant",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:OpenNMT/CTranslate2",
-      "title": "OpenNMT/CTranslate2 — Fast inference engine for Transformer models",
-      "url": "https://github.com/OpenNMT/CTranslate2",
-      "host": "GitHub Topics",
-      "points": 4795,
-      "comments": 0,
-      "author": "OpenNMT",
-      "createdAt": "2026-12-17T21:43:27.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/OpenNMT/CTranslate2",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:eullm/eullm",
-      "title": "eullm/eullm — Open-source platform for creating, distributing and running sovereign EU-compliant LLMs. Verticalize any model for your domain, language and brand. AI Act ready.",
-      "url": "https://github.com/eullm/eullm",
-      "host": "GitHub Topics",
-      "points": 64,
-      "comments": 0,
-      "author": "eullm",
-      "createdAt": "2026-12-17T19:21:37.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/eullm/eullm",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:https://github.com/OpenLedger-Foundation/Kora-Contract/issues/1340",
-      "title": "OpenLedger-Foundation/Kora-Contract#1340 — contracts/financingpool/verification/README.md describes invariants the model no longer checks",
-      "url": "https://github.com/OpenLedger-Foundation/Kora-Contract/issues/1340",
-      "host": "Good First Issue",
-      "points": 0,
-      "comments": 0,
-      "author": "levi0005",
-      "createdAt": "2026-12-17T22:07:29.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/OpenLedger-Foundation/Kora-Contract/issues/1340",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:https://github.com/OpenKnight-Foundation/KnightVerse/issues/1887",
-      "title": "OpenKnight-Foundation/KnightVerse#1887 — AI-74: Use One Error Message Format on the Agent WebSocket",
-      "url": "https://github.com/OpenKnight-Foundation/KnightVerse/issues/1887",
-      "host": "Good First Issue",
-      "points": 0,
-      "comments": 2,
-      "author": "chinweobtagaz",
-      "createdAt": "2026-12-17T22:06:36.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/OpenKnight-Foundation/KnightVerse/issues/1887",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:https://github.com/OpenKnight-Foundation/KnightVerse/issues/1890",
-      "title": "OpenKnight-Foundation/KnightVerse#1890 — AI-77: Add Health and Readiness Endpoints to the Agent Engines",
-      "url": "https://github.com/OpenKnight-Foundation/KnightVerse/issues/1890",
-      "host": "Good First Issue",
-      "points": 0,
-      "comments": 4,
-      "author": "chinweobtagaz",
-      "createdAt": "2026-12-17T22:06:15.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/OpenKnight-Foundation/KnightVerse/issues/1890",
-        "fetchedAt": "2026-12-17T22:08:33.982Z",
-        "verifiedAt": "2026-12-17T22:08:33.982Z",
+        "sourceUrl": "https://github.com/ShinMegamiBoson/lookatmyquant",
+        "fetchedAt": "2026-12-18T05:27:32.890Z",
+        "verifiedAt": "2026-12-18T05:27:32.890Z",
         "confidence": "B"
       }
     }
