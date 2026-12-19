@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T22:02:01.307Z",
+  "generatedAt": "2026-12-19T05:16:33.290Z",
   "generator": "aiwatch-data/1.0.0",
   "retentionDays": 30,
   "staleAfterHours": 24,
   "counts": {
-    "alerts": 114,
+    "alerts": 121,
     "models": 40,
-    "stories": 18,
+    "stories": 25,
     "releases": 16,
     "security": 15,
     "measurements": 25
@@ -23,13 +23,13 @@
       "id": "hacker-news",
       "name": "Hacker News",
       "ok": true,
-      "count": 18
+      "count": 25
     },
     {
       "id": "github-discovery",
       "name": "GitHub discovery",
       "ok": true,
-      "count": 17
+      "count": 24
     },
     {
       "id": "github-advisories",
