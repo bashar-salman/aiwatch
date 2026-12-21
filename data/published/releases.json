@@ -1,7 +1,43 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T21:39:04.545Z",
+  "generatedAt": "2026-12-21T05:44:51.121Z",
   "items": [
+    {
+      "id": "ggml-org/llama.cpp:490458402",
+      "repo": "ggml-org/llama.cpp",
+      "label": "llama.cpp",
+      "tag": "b13559",
+      "name": "b13559",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13559",
+      "publishedAt": "2026-12-20T22:18:50.000Z",
+      "summary": "model : add Quark (QuarkForCausalLM) (#34041) model : add Quark (QuarkForCausalLM) Quark is a 16-layer hybrid: 12 local layers that blend sliding-window attention (window 256, per-head sinks) with a gated short convolution, and 4 global GQA layers. Values of every layer get a gated residual from the values of layer 0. The global layers of the 1M-context checkpoints use YaRN, stored as ropefreqs by the converter. Uses the hybrid iSWA memory (SWA KV + conv state for the local layers, full KV for the global layers) and reuses the LFM2 short conv. model : quark : address review - check the key/va…",
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13559",
+        "fetchedAt": "2026-12-21T05:44:49.864Z",
+        "verifiedAt": "2026-12-21T05:44:49.864Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "ggml-org/llama.cpp:490436609",
+      "repo": "ggml-org/llama.cpp",
+      "label": "llama.cpp",
+      "tag": "b13558",
+      "name": "b13558",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13558",
+      "publishedAt": "2026-12-20T21:47:30.000Z",
+      "summary": "opencl: perf optimization, int8 attention scores for head 512, shared score work at head 256 on Adreno 850 (#35324) opencl: int8 attention scores for head 512 in the coopmat flash-attention prefill Head 512 with f16 K/V (the global layers of gemma-4 E4B) stayed on the generic flash-attention kernels on the Adreno 850, because the f16 coopmat build is slower there. Add an int8 score build for DK 512. The four waves of a work group take the same 64 query rows and 128 KV rows per step. Each wave scores 32 KV rows with one 64x32 int tile and computes its quarter of P V; the waves exchange row max…",
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13558",
+        "fetchedAt": "2026-12-21T05:44:49.864Z",
+        "verifiedAt": "2026-12-21T05:44:49.864Z",
+        "confidence": "A"
+      }
+    },
     {
       "id": "ggml-org/llama.cpp:490425575",
       "repo": "ggml-org/llama.cpp",
@@ -15,8 +51,8 @@
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
         "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13557",
-        "fetchedAt": "2026-12-20T21:39:03.121Z",
-        "verifiedAt": "2026-12-20T21:39:03.121Z",
+        "fetchedAt": "2026-12-21T05:44:49.864Z",
+        "verifiedAt": "2026-12-21T05:44:49.864Z",
         "confidence": "A"
       }
     },
@@ -33,44 +69,8 @@
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
         "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13556",
-        "fetchedAt": "2026-12-20T21:39:03.121Z",
-        "verifiedAt": "2026-12-20T21:39:03.121Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "ggml-org/llama.cpp:490396026",
-      "repo": "ggml-org/llama.cpp",
-      "label": "llama.cpp",
-      "tag": "b13555",
-      "name": "b13555",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13555",
-      "publishedAt": "2026-12-20T20:51:28.000Z",
-      "summary": "opencl: treat Adreno 850 with an unparsed compiler version as E17 (#30555) Newer Adreno 850 drivers report the compiler as a changelist (\"OpenCL 3.0 QUALCOMM build: 900.0 Compiler 7327125/3\") instead of \"E17.51.xx\". getadrenoclcompilerversion() cannot parse that, so the device falls back to E031 with an unknown version and every E17 code path is skipped. One consequence is that kernelmulmatq40f321d8xflat is never built but is still dispatched, aborting q40 MULMAT with n > 2 (clSetKernelArg error -48). It is the same compiler family, so treat an 850 whose version could not be parsed as E17. We…",
-      "provenance": {
-        "sourceId": "github:ggml-org/llama.cpp",
-        "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13555",
-        "fetchedAt": "2026-12-20T21:39:03.121Z",
-        "verifiedAt": "2026-12-20T21:39:03.121Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "ggml-org/llama.cpp:490382695",
-      "repo": "ggml-org/llama.cpp",
-      "label": "llama.cpp",
-      "tag": "b13554",
-      "name": "b13554",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13554",
-      "publishedAt": "2026-12-20T20:33:01.000Z",
-      "summary": "opencl: fuse the residual add into the following rmsnorm w (#30184) Every pre-norm in a transformer block is add(residual) -> rmsnorm -> mul(w), and the add ran as its own dispatch. Fold it into the norm: one kernel writes s = a + b (still the residual stream) and y = rmsnorm(s) w. The matcher requires the norm to feed only the mul and all operands contiguous f32 rows of one shape. GGMLOPENCLFUSEADDRMS=0 opts out; GGMLOPENCLFUSEDEBUG=1 logs it firing. Removes two dispatches per layer: Adreno 840 decode +10% on Qwen3-30B-A3B, +8% on Qwen3.5-0.8B. Website: - Attestations: - macOS/iOS: - macOS A…",
-      "provenance": {
-        "sourceId": "github:ggml-org/llama.cpp",
-        "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13554",
-        "fetchedAt": "2026-12-20T21:39:03.121Z",
-        "verifiedAt": "2026-12-20T21:39:03.121Z",
+        "fetchedAt": "2026-12-21T05:44:49.864Z",
+        "verifiedAt": "2026-12-21T05:44:49.864Z",
         "confidence": "A"
       }
     },
@@ -87,8 +87,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2026-12-20T21:39:03.121Z",
-        "verifiedAt": "2026-12-20T21:39:03.121Z",
+        "fetchedAt": "2026-12-21T05:44:49.864Z",
+        "verifiedAt": "2026-12-21T05:44:49.864Z",
         "confidence": "A"
       }
     },
@@ -105,8 +105,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
-        "fetchedAt": "2026-12-20T21:39:03.121Z",
-        "verifiedAt": "2026-12-20T21:39:03.121Z",
+        "fetchedAt": "2026-12-21T05:44:49.864Z",
+        "verifiedAt": "2026-12-21T05:44:49.864Z",
         "confidence": "A"
       }
     },
@@ -123,8 +123,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
-        "fetchedAt": "2026-12-20T21:39:03.121Z",
-        "verifiedAt": "2026-12-20T21:39:03.121Z",
+        "fetchedAt": "2026-12-21T05:44:49.864Z",
+        "verifiedAt": "2026-12-21T05:44:49.864Z",
         "confidence": "A"
       }
     },
@@ -141,8 +141,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
-        "fetchedAt": "2026-12-20T21:39:03.121Z",
-        "verifiedAt": "2026-12-20T21:39:03.121Z",
+        "fetchedAt": "2026-12-21T05:44:49.864Z",
+        "verifiedAt": "2026-12-21T05:44:49.864Z",
         "confidence": "A"
       }
     },
@@ -159,8 +159,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
-        "fetchedAt": "2026-12-20T21:39:03.121Z",
-        "verifiedAt": "2026-12-20T21:39:03.121Z",
+        "fetchedAt": "2026-12-21T05:44:49.864Z",
+        "verifiedAt": "2026-12-21T05:44:49.864Z",
         "confidence": "A"
       }
     },
@@ -177,8 +177,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
-        "fetchedAt": "2026-12-20T21:39:03.121Z",
-        "verifiedAt": "2026-12-20T21:39:03.121Z",
+        "fetchedAt": "2026-12-21T05:44:49.864Z",
+        "verifiedAt": "2026-12-21T05:44:49.864Z",
         "confidence": "A"
       }
     },
@@ -195,8 +195,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2026-12-20T21:39:03.121Z",
-        "verifiedAt": "2026-12-20T21:39:03.121Z",
+        "fetchedAt": "2026-12-21T05:44:49.864Z",
+        "verifiedAt": "2026-12-21T05:44:49.864Z",
         "confidence": "A"
       }
     },
@@ -213,8 +213,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2026-12-20T21:39:03.121Z",
-        "verifiedAt": "2026-12-20T21:39:03.121Z",
+        "fetchedAt": "2026-12-21T05:44:49.864Z",
+        "verifiedAt": "2026-12-21T05:44:49.864Z",
         "confidence": "A"
       }
     },
@@ -231,8 +231,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-        "fetchedAt": "2026-12-20T21:39:03.121Z",
-        "verifiedAt": "2026-12-20T21:39:03.121Z",
+        "fetchedAt": "2026-12-21T05:44:49.864Z",
+        "verifiedAt": "2026-12-21T05:44:49.864Z",
         "confidence": "A"
       }
     },
@@ -249,8 +249,8 @@
         "sourceId": "github:NVIDIA/garak",
         "sourceName": "GitHub · Garak",
         "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2026-12-20T21:39:03.121Z",
-        "verifiedAt": "2026-12-20T21:39:03.121Z",
+        "fetchedAt": "2026-12-21T05:44:49.864Z",
+        "verifiedAt": "2026-12-21T05:44:49.864Z",
         "confidence": "A"
       }
     },
@@ -267,8 +267,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
-        "fetchedAt": "2026-12-20T21:39:03.121Z",
-        "verifiedAt": "2026-12-20T21:39:03.121Z",
+        "fetchedAt": "2026-12-21T05:44:49.864Z",
+        "verifiedAt": "2026-12-21T05:44:49.864Z",
         "confidence": "A"
       }
     },
@@ -285,8 +285,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-        "fetchedAt": "2026-12-20T21:39:03.121Z",
-        "verifiedAt": "2026-12-20T21:39:03.121Z",
+        "fetchedAt": "2026-12-21T05:44:49.864Z",
+        "verifiedAt": "2026-12-21T05:44:49.864Z",
         "confidence": "A"
       }
     }
