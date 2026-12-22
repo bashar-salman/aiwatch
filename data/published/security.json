@@ -1,7 +1,26 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T14:06:57.066Z",
+  "generatedAt": "2026-12-22T23:10:45.691Z",
   "items": [
+    {
+      "id": "GHSA-5hgj-6j53-p729",
+      "title": "OpenAM: Groovy script sandbox escape leads to authenticated RCE",
+      "url": "https://github.com/advisories/GHSA-5hgj-6j53-p729",
+      "publishedAt": "2026-12-22T19:35:49.000Z",
+      "severity": "critical",
+      "packages": [
+        "org.openidentityplatform.openam:openam-scripting"
+      ],
+      "summary": "Summary OpenAM sandboxes Groovy scripts with org.kohsuke.groovy.sandbox, which only intercepts runtime calls. The Groovy compiler is configured with no AST-transform restriction, so compile-time annotations such as @groovy.transform.ASTTest and @Grab execute arbitrary code during compilation, before the runtime sandbox applies. Validating or creating a server-side script compiles it, so submitting a script is enough to run code. Impact Any authenticated user with script validate or create rights in any realm — including delegated realm administrators, not only the super-admin — can execute ar…",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-5hgj-6j53-p729",
+        "fetchedAt": "2026-12-22T23:10:44.216Z",
+        "verifiedAt": "2026-12-22T23:10:44.216Z",
+        "confidence": "A"
+      }
+    },
     {
       "id": "GHSA-v267-gpq6-pvhv",
       "title": "vllm: Oversized images can exhaust server memory and disrupt service",
@@ -16,8 +35,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
+        "fetchedAt": "2026-12-22T23:10:44.216Z",
+        "verifiedAt": "2026-12-22T23:10:44.216Z",
         "confidence": "A"
       }
     },
@@ -35,65 +54,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-984c-w4rc-mv87",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "GHSA-4pxc-9x5p-39fc",
-      "title": "CircleCI MCP Server: Path Traversal / Arbitrary File Write",
-      "url": "https://github.com/advisories/GHSA-4pxc-9x5p-39fc",
-      "publishedAt": "2026-12-11T22:23:03.000Z",
-      "severity": "high",
-      "packages": [
-        "@circleci/mcp-server-circleci"
-      ],
-      "summary": "Impact The getbuildfailurelogs and downloadusageapidata tools accept an outputDir parameter that is passed directly to fs.mkdirSync() and fs.writeFileSync() without path validation, allowing arbitrary directory creation and file writes anywhere the MCP server process has filesystem access. The findunderusedresourceclasses tool has the same gap on the read side via csvFilePath. Additionally, jobId, startDate, and endDate parameters are interpolated directly into output filenames without sanitization, allowing a caller to escape the output directory via filename components. Any user running mcp…",
-      "provenance": {
-        "sourceId": "github-advisories",
-        "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-4pxc-9x5p-39fc",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "GHSA-6vhf-4wcm-2r83",
-      "title": "Gortex: Symlink Following in Indexer File-Walk Allows Out-of-Repo Content Disclosure via searchtext",
-      "url": "https://github.com/advisories/GHSA-6vhf-4wcm-2r83",
-      "publishedAt": "2026-12-11T22:22:43.000Z",
-      "severity": "medium",
-      "packages": [
-        "github.com/zzet/gortex"
-      ],
-      "summary": "Summary An improper link resolution flaw in gortex's repository indexer allows a symlinked file entry pointing outside the indexed repository root to be silently walked, content-indexed, and later served verbatim — including to a fully out-of-root target — by the searchtext MCP tool's live re-read sink, which never applies the project's own guardSymlinkWithinRepo confinement check. Product zzet/gortex — https://github.com/zzet/gortex Tested Version Commit b5a63e25c0719c8ce935e59abf85618e2b4b1e64 (git describe: v0.62.0-35-gb5a63e25), the repository HEAD at audit time. Confirmed still present a…",
-      "provenance": {
-        "sourceId": "github-advisories",
-        "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-6vhf-4wcm-2r83",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "GHSA-5j8x-q7q6-58j5",
-      "title": "OpenLore: Path Traversal in OpenLore Spec-Generation Writer via Unsanitized LLM-Derived domain Field",
-      "url": "https://github.com/advisories/GHSA-5j8x-q7q6-58j5",
-      "publishedAt": "2026-12-11T22:19:34.000Z",
-      "severity": "medium",
-      "packages": [
-        "openlore"
-      ],
-      "summary": "Summary: An attacker who controls the content of a repository analyzed by openlore generate can cause the OpenSpec spec-generation pipeline to write attacker-influenced Markdown to an arbitrary filesystem path outside the target project, because the domain value returned by the Stage-3 LLM extraction call is used verbatim to build a spec's output path with no traversal sanitization and no confinement check before fs.writeFile. Product OpenLore (clay-good/OpenLore), npm package openlore, spec-generation pipeline (openlore generate / the OpenSpec-format generator + writer). Not the deterministi…",
-      "provenance": {
-        "sourceId": "github-advisories",
-        "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-5j8x-q7q6-58j5",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
+        "fetchedAt": "2026-12-22T23:10:44.216Z",
+        "verifiedAt": "2026-12-22T23:10:44.216Z",
         "confidence": "A"
       }
     },
@@ -112,46 +74,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-28fh-3wp4-rx6v",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "GHSA-xwg7-7579-vg67",
-      "title": "Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata",
-      "url": "https://github.com/advisories/GHSA-xwg7-7579-vg67",
-      "publishedAt": "2026-12-11T00:36:09.000Z",
-      "severity": "high",
-      "packages": [
-        "braintrust"
-      ],
-      "summary": "Impact An implementation bug in Braintrust-maintained LiteLLM instrumentation caused most keyword arguments passed directly to instrumented LiteLLM calls to be included in Braintrust span metadata. This could include provider credentials and cloud secrets such as: - apikey - authorization and API-key headers - Azure authentication tokens - AWS access keys, secret keys, and session tokens - Google Vertex AI credentials - other provider-specific credential arguments This was not the result of a supply chain attack or a compromise of the braintrust PyPI package, build, publishing process, LiteLL…",
-      "provenance": {
-        "sourceId": "github-advisories",
-        "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-xwg7-7579-vg67",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "GHSA-h8xp-g5cq-35xw",
-      "title": "Braintrust: Claude Agent SDK instrumentation may record API keys in Braintrust trace metadata",
-      "url": "https://github.com/advisories/GHSA-h8xp-g5cq-35xw",
-      "publishedAt": "2026-12-11T00:35:49.000Z",
-      "severity": "high",
-      "packages": [
-        "braintrust"
-      ],
-      "summary": "Impact An implementation bug in Braintrust-maintained Claude Agent SDK instrumentation caused API keys passed directly through query({ options: { apiKey } }) to be included in Braintrust span metadata. This was not the result of a supply chain attack or a compromise of the npm package, build, or publishing process. The affected API keys were transmitted to Braintrust and stored in customer traces, where users with access to the affected project may have been able to view them. The affected behavior was present when wrapClaudeAgentSDK() was first released in braintrust version 0.4.0 on October…",
-      "provenance": {
-        "sourceId": "github-advisories",
-        "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-h8xp-g5cq-35xw",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
+        "fetchedAt": "2026-12-22T23:10:44.216Z",
+        "verifiedAt": "2026-12-22T23:10:44.216Z",
         "confidence": "A"
       }
     },
@@ -169,8 +93,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-p9cj-vqc4-6qf6",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
+        "fetchedAt": "2026-12-22T23:10:44.216Z",
+        "verifiedAt": "2026-12-22T23:10:44.216Z",
         "confidence": "A"
       }
     },
@@ -188,8 +112,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-4cx6-qfwr-9vfq",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
+        "fetchedAt": "2026-12-22T23:10:44.216Z",
+        "verifiedAt": "2026-12-22T23:10:44.216Z",
         "confidence": "A"
       }
     },
@@ -207,8 +131,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-vvpg-rrww-wpmh",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
+        "fetchedAt": "2026-12-22T23:10:44.216Z",
+        "verifiedAt": "2026-12-22T23:10:44.216Z",
         "confidence": "A"
       }
     },
@@ -226,8 +150,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-8397-8qf6-f2gm",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
+        "fetchedAt": "2026-12-22T23:10:44.216Z",
+        "verifiedAt": "2026-12-22T23:10:44.216Z",
         "confidence": "A"
       }
     },
@@ -245,8 +169,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-gq5q-89c7-vhvx",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
+        "fetchedAt": "2026-12-22T23:10:44.216Z",
+        "verifiedAt": "2026-12-22T23:10:44.216Z",
         "confidence": "A"
       }
     },
@@ -264,8 +188,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-m65p-9j7q-6w33",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
+        "fetchedAt": "2026-12-22T23:10:44.216Z",
+        "verifiedAt": "2026-12-22T23:10:44.216Z",
         "confidence": "A"
       }
     },
@@ -283,8 +207,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-j7qq-vr8c-xvw3",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
+        "fetchedAt": "2026-12-22T23:10:44.216Z",
+        "verifiedAt": "2026-12-22T23:10:44.216Z",
         "confidence": "A"
       }
     },
@@ -302,8 +226,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-26p8-2jq9-3vq9",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
+        "fetchedAt": "2026-12-22T23:10:44.216Z",
+        "verifiedAt": "2026-12-22T23:10:44.216Z",
         "confidence": "A"
       }
     },
@@ -321,8 +245,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-2wqp-q3c6-ccj5",
-        "fetchedAt": "2026-12-22T14:06:53.830Z",
-        "verifiedAt": "2026-12-22T14:06:53.830Z",
+        "fetchedAt": "2026-12-22T23:10:44.216Z",
+        "verifiedAt": "2026-12-22T23:10:44.216Z",
         "confidence": "A"
       }
     }
