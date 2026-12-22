@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T15:28:53.853Z",
+  "generatedAt": "2026-12-22T00:39:47.961Z",
   "items": [
     {
       "id": "GHSA-v267-gpq6-pvhv",
@@ -16,8 +16,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -35,8 +35,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-984c-w4rc-mv87",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -54,8 +54,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-4pxc-9x5p-39fc",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -73,8 +73,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-6vhf-4wcm-2r83",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -92,8 +92,28 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-5j8x-q7q6-58j5",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-28fh-3wp4-rx6v",
+      "title": "MLflow has authorization bypass through writable mlflow.artifactLocation trace tag",
+      "url": "https://github.com/advisories/GHSA-28fh-3wp4-rx6v",
+      "publishedAt": "2026-12-11T21:32:53.000Z",
+      "severity": "high",
+      "packages": [
+        "mlflow-skinny",
+        "mlflow"
+      ],
+      "summary": "MLflow from 3.7.0 before 3.18.0 contains an authorization bypass vulnerability that allows authenticated users to read trace data from unauthorized experiments by overwriting the mlflow.artifactLocation trace tag. Attackers can use set-trace-tag endpoints to point their own trace's tag at another trace's artifact location, causing get-trace-artifact to return that trace's data and attachments.",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-28fh-3wp4-rx6v",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -111,8 +131,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-xwg7-7579-vg67",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -130,8 +150,46 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-h8xp-g5cq-35xw",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-p9cj-vqc4-6qf6",
+      "title": "Transformers: serve model-pin bypass allows arbitrary model loading and conditional code execution",
+      "url": "https://github.com/advisories/GHSA-p9cj-vqc4-6qf6",
+      "publishedAt": "2026-12-06T21:30:27.000Z",
+      "severity": "high",
+      "packages": [
+        "transformers"
+      ],
+      "summary": "Hugging Face Transformers before 5.25.0 fails to enforce the forcemodel pin in the serve command's /loadmodel and /v1/audio/transcriptions handlers, allowing unauthenticated clients to load arbitrary models. Attackers can load arbitrary local directories or Hub repositories that are never unloaded, exhausting host or GPU memory and, with trustremotecode enabled, executing chosen repository code.",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-p9cj-vqc4-6qf6",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-4cx6-qfwr-9vfq",
+      "title": "Gradio run-history endpoints can use the operator's Hugging Face token through a forged Host header",
+      "url": "https://github.com/advisories/GHSA-4cx6-qfwr-9vfq",
+      "publishedAt": "2026-11-23T00:30:27.000Z",
+      "severity": "high",
+      "packages": [
+        "gradio"
+      ],
+      "summary": "Gradio 6.27.0 before 6.32.0 contains an authentication bypass vulnerability in gradio/history.py that allows remote unauthenticated attackers to use the operator's locally saved Hugging Face token by sending a forged Host: localhost header. When ssrmode is enabled, requests proxied through the local Node SSR server pass the loopback check, letting attackers call run history endpoints to list buckets, read records and assets, and write buckets under the operator's account.",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-4cx6-qfwr-9vfq",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -149,8 +207,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-vvpg-rrww-wpmh",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -168,8 +226,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-8397-8qf6-f2gm",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -187,8 +245,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-gq5q-89c7-vhvx",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -206,8 +264,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-m65p-9j7q-6w33",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -225,8 +283,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-j7qq-vr8c-xvw3",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -244,8 +302,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-26p8-2jq9-3vq9",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -263,27 +321,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-2wqp-q3c6-ccj5",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "GHSA-wqmh-qccw-pqwf",
-      "title": "MLflow FileStore trace IDs allow path traversal and arbitrary file writes",
-      "url": "https://github.com/advisories/GHSA-wqmh-qccw-pqwf",
-      "publishedAt": "2026-10-20T00:31:59.000Z",
-      "severity": "high",
-      "packages": [
-        "mlflow"
-      ],
-      "summary": "MLflow 3.17.1 and earlier contains a path traversal vulnerability in the FileStore tracking backend that allows unauthenticated attackers to control filesystem paths by submitting a crafted trace ID containing traversal sequences to the POST /api/3.0/mlflow/traces endpoint. Attackers can exploit FileStore.starttrace() to write traceinfo.yaml, requestmetadata, and tag files with attacker-controlled metadata outside the intended experiment trace directory, subject to the server process's filesystem permissions. FileStore is the default tracking backend before MLflow 3.7.0 and opt-in thereafter …",
-      "provenance": {
-        "sourceId": "github-advisories",
-        "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-wqmh-qccw-pqwf",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     }

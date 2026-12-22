@@ -1,76 +1,76 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T15:28:53.853Z",
+  "generatedAt": "2026-12-22T00:39:47.961Z",
   "items": [
     {
-      "id": "ggml-org/llama.cpp:491419655",
+      "id": "ggml-org/llama.cpp:492038411",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13574",
-      "name": "b13574",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13574",
-      "publishedAt": "2026-12-21T15:24:57.000Z",
-      "summary": "vocab : split digits individually for DeepSeek LLM (#35304) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubuntu x64 (SYCL FP32) -…",
+      "tag": "b13586",
+      "name": "b13586",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13586",
+      "publishedAt": "2026-12-22T00:05:45.000Z",
+      "summary": "chat : refactor chat parsers into commonchatdialect with reasoning effort caps (#35332) chat : allow dialects to define supported reasoning effort levels chat : hoist static dialect structs and clean up caps ordering chat : convert commonchatdialect to OOP base class chat : set reasoning effort levels for gpt-oss, llm-jp-harmony, and olala chat : set reasoning effort levels unconditionally in dialect adjustcaps tests : cover muse-glimmer-1.5 and muse-spark reasoning effort caps chat : compute muse freeform reasoning flag in commonchatdialectmuse Website: - Attestations: - macOS/iOS: - macOS A…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13574",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13586",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:491321042",
+      "id": "ggml-org/llama.cpp:491879217",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13572",
-      "name": "b13572",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13572",
-      "publishedAt": "2026-12-21T14:14:47.000Z",
-      "summary": "vocab : fix AFMOE, SUPERBPE, TINYAYA and LAGUNA pre-tokenization (Laguna based on #30996 by @tkran2) (#35303) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED …",
+      "tag": "b13584",
+      "name": "b13584",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13584",
+      "publishedAt": "2026-12-21T21:23:16.000Z",
+      "summary": "ggml: name split host weight copies # #s (#34482) Since #33256 the per-split copies of host weights are named s # # . Eval callbacks that read the weight name between the first two '#' get the backend name instead: llama-imatrix with --cpu-moe collects every host expert weight under CUDA0 and stops on an inconsistent size. Move the split index to the suffix, so all the scheduler copies share the # # shape. test-backend-sched checks that each copy name starts with # #. Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED -…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13572",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13584",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:491302950",
+      "id": "ggml-org/llama.cpp:491831815",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13571",
-      "name": "b13571",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13571",
-      "publishedAt": "2026-12-21T14:01:37.000Z",
-      "summary": "server : guard router requests against eviction and separate child cleanup from model status (#35268) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu…",
+      "tag": "b13583",
+      "name": "b13583",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13583",
+      "publishedAt": "2026-12-21T20:42:59.000Z",
+      "summary": "moe-cache : avoid double-counting speculative pages on Apple (#34961) llama : avoid double-counting speculative pages in Apple MoE cache memory check On macOS and iOS, vmstatistics64.freecount already includes vmstatistics64.speculativecount (see ). Summing both overestimates available memory and delays the 1.2x direct I/O threshold. Assisted-by: Antigravity moe-cache : subtract speculativecount from freecount on Apple Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubunt…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13571",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13583",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:491232426",
+      "id": "ggml-org/llama.cpp:491622198",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13569",
-      "name": "b13569",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13569",
-      "publishedAt": "2026-12-21T13:10:16.000Z",
-      "summary": "cuda : fix nvcc build with GCC AMX intrinsics (#34991) Assisted-by: Codex Co-authored-by: Christoph Schmidt-Hieber Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISA…",
+      "tag": "b13581",
+      "name": "b13581",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13581",
+      "publishedAt": "2026-12-21T17:59:56.000Z",
+      "summary": "server : use the language of /v1/audio/transcriptions for Qwen3-ASR (#34309) server : use the language of /v1/audio/transcriptions for Qwen3-ASR Assisted-by: Claude server : always continue the Qwen3-ASR language prefix Assisted-by: Claude server : do not force the Qwen3-ASR language with --skip-chat-parsing Assisted-by: Claude Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDN…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13569",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13581",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -87,8 +87,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -105,8 +105,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -123,8 +123,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -141,8 +141,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -159,8 +159,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -177,8 +177,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -195,8 +195,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -213,8 +213,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -231,8 +231,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -249,8 +249,8 @@
         "sourceId": "github:NVIDIA/garak",
         "sourceName": "GitHub · Garak",
         "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -267,8 +267,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     },
@@ -285,8 +285,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "A"
       }
     }

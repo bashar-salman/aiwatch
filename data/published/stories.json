@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T15:28:53.853Z",
+  "generatedAt": "2026-12-22T00:39:47.961Z",
   "items": [
     {
       "id": "gh:walidboulanouar/freefall",
       "title": "walidboulanouar/freefall — The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "url": "https://github.com/walidboulanouar/freefall",
       "host": "GitHub Explore",
-      "points": 37920,
+      "points": 38528,
       "comments": 0,
       "author": "walidboulanouar",
       "createdAt": "2026-12-21T03:58:22.000Z",
@@ -15,8 +15,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/walidboulanouar/freefall",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "B"
       }
     },
@@ -25,7 +25,7 @@
       "title": "51bodila/all-uncensored-ai — Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
       "url": "https://github.com/51bodila/all-uncensored-ai",
       "host": "GitHub Explore",
-      "points": 8326,
+      "points": 8353,
       "comments": 0,
       "author": "51bodila",
       "createdAt": "2026-12-21T07:18:02.000Z",
@@ -33,26 +33,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/51bodila/all-uncensored-ai",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:erkamyaman/sleepytoken",
-      "title": "erkamyaman/sleepytoken — Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects.",
-      "url": "https://github.com/erkamyaman/sleepytoken",
-      "host": "GitHub Explore",
-      "points": 2423,
-      "comments": 0,
-      "author": "erkamyaman",
-      "createdAt": "2026-12-21T07:15:31.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Explore",
-        "sourceUrl": "https://github.com/erkamyaman/sleepytoken",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "B"
       }
     },
@@ -61,16 +43,16 @@
       "title": "Sudhendra/pretrain-index — Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
       "url": "https://github.com/Sudhendra/pretrain-index",
       "host": "GitHub Explore",
-      "points": 1548,
+      "points": 1639,
       "comments": 0,
       "author": "Sudhendra",
-      "createdAt": "2026-12-21T07:48:15.000Z",
+      "createdAt": "2026-12-21T18:32:01.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/Sudhendra/pretrain-index",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "B"
       }
     },
@@ -87,8 +69,26 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/51bodila/awesome-chatgpt-trading",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:getcheap-dev/get-cheap-claude",
+      "title": "getcheap-dev/get-cheap-claude — Claude API 中转测评｜AI中转站分组对比",
+      "url": "https://github.com/getcheap-dev/get-cheap-claude",
+      "host": "GitHub Explore",
+      "points": 777,
+      "comments": 0,
+      "author": "getcheap-dev",
+      "createdAt": "2026-12-21T21:44:45.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Explore",
+        "sourceUrl": "https://github.com/getcheap-dev/get-cheap-claude",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "B"
       }
     },
@@ -97,7 +97,7 @@
       "title": "hg552/magpie-armor — Armor: prompt-hardening, refusal retry and optional best-of-N provider plugin for magpie / OpenCode",
       "url": "https://github.com/hg552/magpie-armor",
       "host": "GitHub Explore",
-      "points": 756,
+      "points": 769,
       "comments": 0,
       "author": "hg552",
       "createdAt": "2026-12-21T12:50:34.000Z",
@@ -105,26 +105,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/hg552/magpie-armor",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:Mechres/ocak",
-      "title": "Mechres/ocak — LLM inference engine and OpenAI/Anthropic-compatible server written from scratch in Rust, with its own Vulkan compute kernels (optional HIP backend). Runs GGUF models - Inkling 2 Mini, Qwen3.5/3.8/4 …",
-      "url": "https://github.com/Mechres/ocak",
-      "host": "GitHub Topics",
-      "points": 116,
-      "comments": 0,
-      "author": "Mechres",
-      "createdAt": "2026-12-21T15:26:25.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/Mechres/ocak",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "B"
       }
     },
@@ -133,88 +115,142 @@
       "title": "turbo-tan/tqllm — Fast C++ LLM inference engine for NVIDIA (CUDA), Apple Silicon (Metal) and AMD (Vulkan): Qwen4, DeepSeek-V4.1-Flash, Qwen3.8, Gemma 4, Inkling-2, GLM and MiniMax on your own GPUs, with TurboQuant wei…",
       "url": "https://github.com/turbo-tan/tqllm",
       "host": "GitHub Topics",
-      "points": 222,
+      "points": 224,
       "comments": 0,
       "author": "turbo-tan",
-      "createdAt": "2026-12-21T15:19:02.000Z",
+      "createdAt": "2026-12-22T00:36:13.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
         "sourceUrl": "https://github.com/turbo-tan/tqllm",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "B"
       }
     },
     {
-      "id": "gh:halt95/merlin-engine",
-      "title": "halt95/merlin-engine — Serving engine for open models on NVIDIA Ampere and Ada GPUs, at native context windows with large KV pools. Qwen4-35B-A3B, Flash-Next, Qwen3.8-27B, Nemotron 3.5 Super VL, Ornith 1.5, Hy4 Flash and I…",
-      "url": "https://github.com/halt95/merlin-engine",
+      "id": "gh:fswolf/luna-local-agent",
+      "title": "fswolf/luna-local-agent — A fully local AI agent built from several models working as one: voice, vision, memory, approved tools, and a live view of her reasoning and token-by-token confidence. Runs on LM Studio or llama.cpp.…",
+      "url": "https://github.com/fswolf/luna-local-agent",
       "host": "GitHub Topics",
-      "points": 80,
+      "points": 31,
       "comments": 0,
-      "author": "halt95",
-      "createdAt": "2026-12-21T15:18:08.000Z",
+      "author": "fswolf",
+      "createdAt": "2026-12-22T00:28:54.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/halt95/merlin-engine",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "sourceUrl": "https://github.com/fswolf/luna-local-agent",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "B"
       }
     },
     {
-      "id": "gh:henjicc/say-it",
-      "title": "henjicc/say-it — 开源免费 AI 语音工具：本地离线/在线听写润色、悬浮球、选区改写、看屏助手与字幕校对 | Free open-source AI voice tool for offline/cloud dictation, polishing, voice rewrite, screen assistant & subtitles",
-      "url": "https://github.com/henjicc/say-it",
+      "id": "gh:enapt/SwarmLLM",
+      "title": "enapt/SwarmLLM — Free, open-source app that runs AI chat models on your own computer — and lets computers team up over the internet to run models too big for one machine. No account, no crypto. OpenAI- and Anthropic-…",
+      "url": "https://github.com/enapt/SwarmLLM",
       "host": "GitHub Topics",
-      "points": 540,
+      "points": 109,
       "comments": 0,
-      "author": "henjicc",
-      "createdAt": "2026-12-21T15:14:22.000Z",
+      "author": "enapt",
+      "createdAt": "2026-12-22T00:26:02.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/henjicc/say-it",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "sourceUrl": "https://github.com/enapt/SwarmLLM",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "B"
       }
     },
     {
-      "id": "gh:AtomicBot-ai/Atomic-Chat",
-      "title": "AtomicBot-ai/Atomic-Chat — Atomic is a Local AI app and inference engine for agents. Run open-weight LLMs locally — private, 100% offline on your computer.",
-      "url": "https://github.com/AtomicBot-ai/Atomic-Chat",
+      "id": "gh:kstevica/captain-claw",
+      "title": "kstevica/captain-claw — Command a fleet of AI agents, on every deck, every desk, every wrist. Self-hosted multi-agent platform with memory, a coding pipeline, Flows, a team kiosk and voice devices. Any LLM, or 100% local wi…",
+      "url": "https://github.com/kstevica/captain-claw",
       "host": "GitHub Topics",
-      "points": 4156,
+      "points": 209,
       "comments": 0,
-      "author": "AtomicBot-ai",
-      "createdAt": "2026-12-21T15:13:58.000Z",
+      "author": "kstevica",
+      "createdAt": "2026-12-22T00:17:47.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/AtomicBot-ai/Atomic-Chat",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "sourceUrl": "https://github.com/kstevica/captain-claw",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "B"
       }
     },
     {
-      "id": "gh:DA3M0/Cheetah",
-      "title": "DA3M0/Cheetah — An ultra-lean local LLM inference engine. Native Safetensors support, dual CPU/Vulkan backends, and a modular operator ecosystem with custom Shader extensions. Built for Agents and edge computing.",
-      "url": "https://github.com/DA3M0/Cheetah",
+      "id": "gh:jesdga95/basalt",
+      "title": "jesdga95/basalt — Local inference engine optimized for NVIDIA Blackwell",
+      "url": "https://github.com/jesdga95/basalt",
       "host": "GitHub Topics",
-      "points": 66,
+      "points": 9176,
       "comments": 0,
-      "author": "DA3M0",
-      "createdAt": "2026-12-21T15:26:42.000Z",
+      "author": "jesdga95",
+      "createdAt": "2026-12-22T00:17:47.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/DA3M0/Cheetah",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "sourceUrl": "https://github.com/jesdga95/basalt",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:lifeidle/qwen4-35b-a3b-benchmarks",
+      "title": "lifeidle/qwen4-35b-a3b-benchmarks — Qwen4-35B-A3B benchmarks: quant quality vs size, decode speed across GPUs and engines (llama.cpp / Strata / vLLM / SGLang). 106 first-hand runs, bilingual charts, online 4D selector: https://models.s…",
+      "url": "https://github.com/lifeidle/qwen4-35b-a3b-benchmarks",
+      "host": "GitHub Topics",
+      "points": 34,
+      "comments": 0,
+      "author": "lifeidle",
+      "createdAt": "2026-12-22T00:16:44.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/lifeidle/qwen4-35b-a3b-benchmarks",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:lifeidle/muse-glimmer-1.5-30b-benchmarks",
+      "title": "lifeidle/muse-glimmer-1.5-30b-benchmarks — Muse Glimmer 1.5 30B (Meta) local inference benchmarks: 65 first-hand runs across NVIDIA / Apple / AMD / Intel Arc / Ascend NPU / Google TPU. GGUF fidelity, DFlash-2, INT4 / NVFP4 QAT, llama.cpp / vL…",
+      "url": "https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks",
+      "host": "GitHub Topics",
+      "points": 36,
+      "comments": 0,
+      "author": "lifeidle",
+      "createdAt": "2026-12-22T00:12:45.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:lifeidle/qwen4-27b-flash-air-forecast",
+      "title": "lifeidle/qwen4-27b-flash-air-forecast — Qwen4-27B / Flash / Air forecast: release clues, expected specs and local deployment ledger for the unreleased tiers; evidence-graded first-hand sources, bilingual tracking. Site: https://lifeidle.gi…",
+      "url": "https://github.com/lifeidle/qwen4-27b-flash-air-forecast",
+      "host": "GitHub Topics",
+      "points": 47,
+      "comments": 0,
+      "author": "lifeidle",
+      "createdAt": "2026-12-22T00:06:16.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/lifeidle/qwen4-27b-flash-air-forecast",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "B"
       }
     },
@@ -226,139 +262,31 @@
       "points": 182,
       "comments": 0,
       "author": "surya-koritala",
-      "createdAt": "2026-12-21T15:27:35.000Z",
+      "createdAt": "2026-12-22T00:39:32.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
         "sourceUrl": "https://github.com/surya-koritala/Glyd",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "B"
       }
     },
     {
-      "id": "gh:Scorp1o117/plinth",
-      "title": "Scorp1o117/plinth — One-click local LLM inference for Windows: pick a Hugging Face model, Plinth picks the engine (llama.cpp, Strata, PolyStrata, Basalt) and serves an OpenAI-compatible API",
-      "url": "https://github.com/Scorp1o117/plinth",
+      "id": "gh:jaedync/crucible-strix-halo",
+      "title": "jaedync/crucible-strix-halo — Native C++/HIP and Rust inference engine for AMD Strix Halo (gfx1151). Serves Mistral 5 Nano (NemoChonk), Qwen4, Qwen3.8 Flash-Next, GLM-5.3, and DeepSeek-V4.1 over OpenAI and Anthropic APIs with exa…",
+      "url": "https://github.com/jaedync/crucible-strix-halo",
       "host": "GitHub Topics",
-      "points": 192,
+      "points": 165,
       "comments": 0,
-      "author": "Scorp1o117",
-      "createdAt": "2026-12-21T15:05:36.000Z",
+      "author": "jaedync",
+      "createdAt": "2026-12-21T23:58:19.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/Scorp1o117/plinth",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:rajveer43/VeloxQuant-MLX",
-      "title": "rajveer43/VeloxQuant-MLX — Fast KV-cache quantization for Apple Silicon (MLX) — 43 research-adapted compression methods with Metal kernels",
-      "url": "https://github.com/rajveer43/VeloxQuant-MLX",
-      "host": "GitHub Topics",
-      "points": 39,
-      "comments": 0,
-      "author": "rajveer43",
-      "createdAt": "2026-12-21T15:00:40.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/rajveer43/VeloxQuant-MLX",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:ModelCloud/GPTQModel",
-      "title": "ModelCloud/GPTQModel — LLM model quantization (compression) toolkit with HW acceleration support for Nvidia CUDA, AMD ROCm, Intel XPU, Tenstorrent, Huawei Ascent NPU, and Intel/AMD/Apple CPU via HF, vLLM, and SGLang.",
-      "url": "https://github.com/ModelCloud/GPTQModel",
-      "host": "GitHub Topics",
-      "points": 1319,
-      "comments": 0,
-      "author": "ModelCloud",
-      "createdAt": "2026-12-21T14:18:12.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/ModelCloud/GPTQModel",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:JakeATX/llamAmpere",
-      "title": "JakeATX/llamAmpere — llama.cpp fork for significantly improved performance on Ampere generation cards: 3090 example (temp=1): 370TPS (6.3K prefill) at 100k depth on qwen4 35a3b; 130+ tok/s at 100k depth for qwen 27b; Sup…",
-      "url": "https://github.com/JakeATX/llamAmpere",
-      "host": "GitHub Topics",
-      "points": 654,
-      "comments": 0,
-      "author": "JakeATX",
-      "createdAt": "2026-12-21T14:13:44.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/JakeATX/llamAmpere",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:https://github.com/esploro-group/closegate/issues/119",
-      "title": "esploro-group/closegate#119 — Example: gate an agent's event-contract orders with the tool-gate map (harness hook)",
-      "url": "https://github.com/esploro-group/closegate/issues/119",
-      "host": "Good First Issue",
-      "points": 0,
-      "comments": 0,
-      "author": "dipankar",
-      "createdAt": "2026-12-21T15:28:17.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/esploro-group/closegate/issues/119",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:https://github.com/esploro-group/autoxgb/issues/379",
-      "title": "esploro-group/autoxgb#379 — Add expected and maximum calibration error (ECE, MCE) to calibrationreport and the model card",
-      "url": "https://github.com/esploro-group/autoxgb/issues/379",
-      "host": "Good First Issue",
-      "points": 0,
-      "comments": 0,
-      "author": "dipankar",
-      "createdAt": "2026-12-21T15:28:14.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/esploro-group/autoxgb/issues/379",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:https://github.com/srpadmanabhuni/agentest/issues/1116",
-      "title": "srpadmanabhuni/agentest#1116 — Tests: add a pass/fail trace pair for NT-014 (opt-in agent relinquishes control after its autonomous time window)",
-      "url": "https://github.com/srpadmanabhuni/agentest/issues/1116",
-      "host": "Good First Issue",
-      "points": 0,
-      "comments": 1,
-      "author": "srpadmanabhuni",
-      "createdAt": "2026-12-21T15:27:18.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/srpadmanabhuni/agentest/issues/1116",
-        "fetchedAt": "2026-12-21T15:28:52.364Z",
-        "verifiedAt": "2026-12-21T15:28:52.364Z",
+        "sourceUrl": "https://github.com/jaedync/crucible-strix-halo",
+        "fetchedAt": "2026-12-22T00:39:46.545Z",
+        "verifiedAt": "2026-12-22T00:39:46.545Z",
         "confidence": "B"
       }
     }
