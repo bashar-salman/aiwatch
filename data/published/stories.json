@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T13:52:45.045Z",
+  "generatedAt": "2026-12-23T22:59:44.578Z",
   "items": [
     {
       "id": "gh:walidboulanouar/freefall",
       "title": "walidboulanouar/freefall — The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "url": "https://github.com/walidboulanouar/freefall",
       "host": "GitHub Explore",
-      "points": 41160,
+      "points": 41560,
       "comments": 0,
       "author": "walidboulanouar",
-      "createdAt": "2026-12-23T10:54:00.000Z",
+      "createdAt": "2026-12-23T22:29:55.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/walidboulanouar/freefall",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
         "confidence": "B"
       }
     },
@@ -25,7 +25,7 @@
       "title": "51bodila/all-uncensored-ai — Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
       "url": "https://github.com/51bodila/all-uncensored-ai",
       "host": "GitHub Explore",
-      "points": 8480,
+      "points": 8525,
       "comments": 0,
       "author": "51bodila",
       "createdAt": "2026-12-21T07:18:02.000Z",
@@ -33,8 +33,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/51bodila/all-uncensored-ai",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
         "confidence": "B"
       }
     },
@@ -43,16 +43,16 @@
       "title": "Sudhendra/pretrain-index — Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
       "url": "https://github.com/Sudhendra/pretrain-index",
       "host": "GitHub Explore",
-      "points": 1754,
+      "points": 1769,
       "comments": 0,
       "author": "Sudhendra",
-      "createdAt": "2026-12-23T10:28:31.000Z",
+      "createdAt": "2026-12-23T18:35:39.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/Sudhendra/pretrain-index",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
         "confidence": "B"
       }
     },
@@ -61,7 +61,7 @@
       "title": "yushu-ing/MacOverseas — 【Mac解锁助手 / MacOverseas】开源原生 macOS 跨区解锁与 Siri 大模型伴侣：免关 SIP 解锁 Siri 接 Claude·DeepSeek·GPT·Gemini / Apple News / 国际地图 / 私密代理，及国行 Apple 智能。Unlock Apple Intelligence, Siri LLM, Apple News, Global Apple Ma…",
       "url": "https://github.com/yushu-ing/MacOverseas",
       "host": "GitHub Explore",
-      "points": 1406,
+      "points": 1441,
       "comments": 0,
       "author": "yushu-ing",
       "createdAt": "2026-12-23T10:47:20.000Z",
@@ -69,8 +69,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/yushu-ing/MacOverseas",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
         "confidence": "B"
       }
     },
@@ -79,7 +79,7 @@
       "title": "51bodila/awesome-chatgpt-trading — Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3 Astra as the brain. Backtests, a bull …",
       "url": "https://github.com/51bodila/awesome-chatgpt-trading",
       "host": "GitHub Explore",
-      "points": 1225,
+      "points": 1226,
       "comments": 0,
       "author": "51bodila",
       "createdAt": "2026-12-14T19:25:22.000Z",
@@ -87,8 +87,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/51bodila/awesome-chatgpt-trading",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
         "confidence": "B"
       }
     },
@@ -97,7 +97,7 @@
       "title": "hg552/magpie-armor — Armor: prompt-hardening, refusal retry and optional best-of-N provider plugin for magpie / OpenCode",
       "url": "https://github.com/hg552/magpie-armor",
       "host": "GitHub Explore",
-      "points": 815,
+      "points": 819,
       "comments": 0,
       "author": "hg552",
       "createdAt": "2026-12-23T06:08:07.000Z",
@@ -105,8 +105,152 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/hg552/magpie-armor",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:shawnshekari/strixite",
+      "title": "shawnshekari/strixite — LLM inference engine written from scratch in HIP for AMD Strix Halo (gfx1151) and Qwen3.8-Flash-Next - 50 tokens/s out to 492k context",
+      "url": "https://github.com/shawnshekari/strixite",
+      "host": "GitHub Topics",
+      "points": 129,
+      "comments": 0,
+      "author": "shawnshekari",
+      "createdAt": "2026-12-23T22:59:22.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/shawnshekari/strixite",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:jesdga95/basalt",
+      "title": "jesdga95/basalt — Local inference engine optimized for NVIDIA Blackwell",
+      "url": "https://github.com/jesdga95/basalt",
+      "host": "GitHub Topics",
+      "points": 9613,
+      "comments": 0,
+      "author": "jesdga95",
+      "createdAt": "2026-12-23T22:55:53.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/jesdga95/basalt",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:wici-ai/inferssd",
+      "title": "wici-ai/inferssd — Run models larger than your RAM or VRAM by streaming MoE experts from SSD. Built on llama.cpp.",
+      "url": "https://github.com/wici-ai/inferssd",
+      "host": "GitHub Topics",
+      "points": 1119,
+      "comments": 0,
+      "author": "wici-ai",
+      "createdAt": "2026-12-23T22:59:32.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/wici-ai/inferssd",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:alexsergivan/kwant",
+      "title": "alexsergivan/kwant — Your own team of AI bots in one self-hosted binary: spaces, every account you have, handoffs, approvals and routines. Open-source, self-hosted alternative to Grok Bot, Claude Duet and OpenAI dots. Ru…",
+      "url": "https://github.com/alexsergivan/kwant",
+      "host": "GitHub Topics",
+      "points": 742,
+      "comments": 0,
+      "author": "alexsergivan",
+      "createdAt": "2026-12-23T22:57:30.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/alexsergivan/kwant",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:OnlyTerp/TerpPilot",
+      "title": "OnlyTerp/TerpPilot — Talk to your PC. It does the rest. Open source voice assistant that uses your Windows apps with you.",
+      "url": "https://github.com/OnlyTerp/TerpPilot",
+      "host": "GitHub Topics",
+      "points": 176,
+      "comments": 0,
+      "author": "OnlyTerp",
+      "createdAt": "2026-12-23T22:53:31.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/OnlyTerp/TerpPilot",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:takeshy/obsidian-llm-hub",
+      "title": "takeshy/obsidian-llm-hub — AI plugin for Obsidian. Chat with your notes, search your vault by meaning (RAG), and automate tasks with visual workflows. Supports Gemini, OpenAI, Claude, OpenRouter, and Grok, plus Ollama and CLI …",
+      "url": "https://github.com/takeshy/obsidian-llm-hub",
+      "host": "GitHub Topics",
+      "points": 48,
+      "comments": 0,
+      "author": "takeshy",
+      "createdAt": "2026-12-23T22:44:55.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/takeshy/obsidian-llm-hub",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:asher/gmlx",
+      "title": "asher/gmlx — Local inference platform for K/IQ-quant GGUF models on Apple Silicon",
+      "url": "https://github.com/asher/gmlx",
+      "host": "GitHub Topics",
+      "points": 58,
+      "comments": 0,
+      "author": "asher",
+      "createdAt": "2026-12-23T22:56:10.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/asher/gmlx",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:mw00/project-maya",
+      "title": "mw00/project-maya — Run GLM-5.3 (744B), DeepSeek-V4.1-Flash-1214 (748B), Inkling 2 Small (594B), MiniMax-M3.1-Flash (428B), GLM-5.3-Flash (321B), Hy4-Flash (220B), Ling-3.2-air (128B), Mistral 5 Nano (95B), Qwen4-35B-A3…",
+      "url": "https://github.com/mw00/project-maya",
+      "host": "GitHub Topics",
+      "points": 4442,
+      "comments": 0,
+      "author": "mw00",
+      "createdAt": "2026-12-23T22:25:38.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/mw00/project-maya",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
         "confidence": "B"
       }
     },
@@ -118,265 +262,157 @@
       "points": 47,
       "comments": 0,
       "author": "ohdearquant",
-      "createdAt": "2026-12-23T13:43:18.000Z",
+      "createdAt": "2026-12-23T22:55:43.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
         "sourceUrl": "https://github.com/ohdearquant/lattice",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
         "confidence": "B"
       }
     },
     {
-      "id": "gh:HKUDS/nanobot",
-      "title": "HKUDS/nanobot — Your lightweight open-source personal agent.",
-      "url": "https://github.com/HKUDS/nanobot",
+      "id": "gh:Vaskrokodile/Ult",
+      "title": "Vaskrokodile/Ult — Bare-metal CUDA megakernel & Pure Rust local LLM engine (710 tok/s LFM3, 90.5 tok/s Qwen4-35B @ 128K, 278.6 tok/s Nanbeige @ 128K on RTX 3060) + local dashboard, Auto-vLLM, /orchestrator & OpenAI /v1…",
+      "url": "https://github.com/Vaskrokodile/Ult",
       "host": "GitHub Topics",
-      "points": 50945,
+      "points": 21,
       "comments": 0,
-      "author": "HKUDS",
-      "createdAt": "2026-12-23T13:41:29.000Z",
+      "author": "Vaskrokodile",
+      "createdAt": "2026-12-23T22:22:33.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/HKUDS/nanobot",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
+        "sourceUrl": "https://github.com/Vaskrokodile/Ult",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
         "confidence": "B"
       }
     },
     {
-      "id": "gh:wici-ai/inferssd",
-      "title": "wici-ai/inferssd — Run models larger than your RAM or VRAM by streaming MoE experts from SSD. Built on llama.cpp.",
-      "url": "https://github.com/wici-ai/inferssd",
+      "id": "gh:ahb-sjsu/turboquant-pro",
+      "title": "ahb-sjsu/turboquant-pro — Consumer-aware compression for embedding indexes and LLM KV caches — compress by the metric the downstream consumer actually uses. PCA-Matryoshka + TurboQuant (27x @ 99.8% recall@10), asymmetric K/V,…",
+      "url": "https://github.com/ahb-sjsu/turboquant-pro",
       "host": "GitHub Topics",
-      "points": 1184,
+      "points": 28,
       "comments": 0,
-      "author": "wici-ai",
-      "createdAt": "2026-12-23T13:48:51.000Z",
+      "author": "ahb-sjsu",
+      "createdAt": "2026-12-23T22:07:56.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/wici-ai/inferssd",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
+        "sourceUrl": "https://github.com/ahb-sjsu/turboquant-pro",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
         "confidence": "B"
       }
     },
     {
-      "id": "gh:OnlyTerp/TerpPilot",
-      "title": "OnlyTerp/TerpPilot — Talk to your PC. It does the rest. Open source voice assistant that uses your Windows apps with you.",
-      "url": "https://github.com/OnlyTerp/TerpPilot",
+      "id": "gh:SergiioB/xe-serve",
+      "title": "SergiioB/xe-serve — Standalone C++20 / Intel Level-Zero LLM inference engine with native EXL3 & XeBit support for Intel Arc Battlemage Xe2 GPUs (B570/B580/Pro B50/B60/B65/B65 Super/B70).",
+      "url": "https://github.com/SergiioB/xe-serve",
       "host": "GitHub Topics",
-      "points": 135,
+      "points": 157,
       "comments": 0,
-      "author": "OnlyTerp",
-      "createdAt": "2026-12-23T13:34:48.000Z",
+      "author": "SergiioB",
+      "createdAt": "2026-12-23T21:58:23.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/OnlyTerp/TerpPilot",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
+        "sourceUrl": "https://github.com/SergiioB/xe-serve",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
         "confidence": "B"
       }
     },
     {
-      "id": "gh:siddsachar/row-bot",
-      "title": "siddsachar/row-bot — Row-Bot: a local-first AI assistant that gets real work done. It remembers what matters, works in your files, code, designs, browser and apps, runs workflows and agents, and tells you when something …",
-      "url": "https://github.com/siddsachar/row-bot",
-      "host": "GitHub Topics",
-      "points": 1700,
-      "comments": 0,
-      "author": "siddsachar",
-      "createdAt": "2026-12-23T13:49:36.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/siddsachar/row-bot",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:leehack/llamadart",
-      "title": "leehack/llamadart — Cross-platform on-device LLM inference for Dart & Flutter: GGUF via llama.cpp and LiteRT-LM on Android, iOS, macOS, Windows, Linux and web.",
-      "url": "https://github.com/leehack/llamadart",
-      "host": "GitHub Topics",
-      "points": 97,
-      "comments": 0,
-      "author": "leehack",
-      "createdAt": "2026-12-23T13:43:23.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/leehack/llamadart",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:kekzl/imp",
-      "title": "kekzl/imp — Run large AI chat models privately on your own NVIDIA RTX 50 or RTX PRO graphics card. On one RTX 5090, Qwen3.8-27B writes about 70 words per second, 1.4x faster than vLLM. Even a model almost four t…",
-      "url": "https://github.com/kekzl/imp",
-      "host": "GitHub Topics",
-      "points": 80,
-      "comments": 0,
-      "author": "kekzl",
-      "createdAt": "2026-12-23T13:48:09.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/kekzl/imp",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:surya-koritala/Glyd",
-      "title": "surya-koritala/Glyd — Glyd is a fast inference engine for open LLMs with lossless GPU compression, from a laptop GPU to multi-GPU servers. One program, no Python.",
-      "url": "https://github.com/surya-koritala/Glyd",
-      "host": "GitHub Topics",
-      "points": 182,
-      "comments": 0,
-      "author": "surya-koritala",
-      "createdAt": "2026-12-23T13:17:08.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/surya-koritala/Glyd",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:ModelCloud/GPTQModel",
-      "title": "ModelCloud/GPTQModel — LLM model quantization (compression) toolkit with HW acceleration support for Nvidia CUDA, AMD ROCm, Intel XPU, Tenstorrent, Huawei Ascent NPU, and Intel/AMD/Apple CPU via HF, vLLM, and SGLang.",
-      "url": "https://github.com/ModelCloud/GPTQModel",
-      "host": "GitHub Topics",
-      "points": 1322,
-      "comments": 0,
-      "author": "ModelCloud",
-      "createdAt": "2026-12-23T13:48:11.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/ModelCloud/GPTQModel",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:JakeATX/llamAmpere",
-      "title": "JakeATX/llamAmpere — llama.cpp fork for 2-3x improved performance on Ampere generation cards vs stock: 3090 example (temp=1): 120TPS on mistral 5 nano at 100k depth: 370TPS (6.3K prefill) on qwen4 35a3b; 130+ tok/s at 10…",
-      "url": "https://github.com/JakeATX/llamAmpere",
-      "host": "GitHub Topics",
-      "points": 674,
-      "comments": 0,
-      "author": "JakeATX",
-      "createdAt": "2026-12-23T13:45:56.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/JakeATX/llamAmpere",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:VectorDB-NTU/RaBitQ-Library",
-      "title": "VectorDB-NTU/RaBitQ-Library — Official library for RaBitQ vector quantization and approximate nearest-neighbor search, in C++ and Python.",
-      "url": "https://github.com/VectorDB-NTU/RaBitQ-Library",
-      "host": "GitHub Topics",
-      "points": 308,
-      "comments": 0,
-      "author": "VectorDB-NTU",
-      "createdAt": "2026-12-23T13:52:37.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/VectorDB-NTU/RaBitQ-Library",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:https://github.com/Ridhesh927/Ai_Mentor/issues/614",
-      "title": "Ridhesh927/AiMentor#614 — 14 pages have no page title: every tab shows only \"UptoSkills\" (WCAG 2.4.2 Page Titled)",
-      "url": "https://github.com/Ridhesh927/Ai_Mentor/issues/614",
+      "id": "gh:https://github.com/skelf-labs/opsgym/issues/28",
+      "title": "skelf-labs/opsgym#28 — CLI: opsgym families --json and opsgym generate --params for scripts and agents",
+      "url": "https://github.com/skelf-labs/opsgym/issues/28",
       "host": "Good First Issue",
       "points": 0,
-      "comments": 2,
-      "author": "soham-klk",
-      "createdAt": "2026-12-23T13:52:15.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/Ridhesh927/Ai_Mentor/issues/614",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:https://github.com/Ridhesh927/Ai_Mentor/issues/1062",
-      "title": "Ridhesh927/AiMentor#1062 — [AI Service] Enforce maximum length and count limits for AI-generated lesson summaries",
-      "url": "https://github.com/Ridhesh927/Ai_Mentor/issues/1062",
-      "host": "Good First Issue",
-      "points": 0,
-      "comments": 2,
-      "author": "akash-gupta343",
-      "createdAt": "2026-12-23T13:51:54.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/Ridhesh927/Ai_Mentor/issues/1062",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:https://github.com/Ridhesh927/Ai_Mentor/issues/921",
-      "title": "Ridhesh927/AiMentor#921 — Document shared FastAPI API error conventions",
-      "url": "https://github.com/Ridhesh927/Ai_Mentor/issues/921",
-      "host": "Good First Issue",
-      "points": 0,
-      "comments": 2,
-      "author": "akash-gupta343",
-      "createdAt": "2026-12-23T13:51:18.000Z",
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/Ridhesh927/Ai_Mentor/issues/921",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "gh:https://github.com/esploro-group/autoxgb/issues/69",
-      "title": "esploro-group/autoxgb#69 — Expose purged k-fold options in the sklearn estimators, MCP trainmodel and Studio",
-      "url": "https://github.com/esploro-group/autoxgb/issues/69",
-      "host": "Good First Issue",
-      "points": 0,
-      "comments": 3,
+      "comments": 0,
       "author": "dipankar",
-      "createdAt": "2026-12-23T13:50:47.000Z",
+      "createdAt": "2026-12-23T22:59:38.000Z",
       "provenance": {
         "sourceId": "github-discovery",
         "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/esploro-group/autoxgb/issues/69",
-        "fetchedAt": "2026-12-23T13:52:42.970Z",
-        "verifiedAt": "2026-12-23T13:52:42.970Z",
+        "sourceUrl": "https://github.com/skelf-labs/opsgym/issues/28",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:https://github.com/skelf-labs/opsgym/issues/27",
+      "title": "skelf-labs/opsgym#27 — AGENTS.md: instructions for coding agents working on opsgym",
+      "url": "https://github.com/skelf-labs/opsgym/issues/27",
+      "host": "Good First Issue",
+      "points": 0,
+      "comments": 0,
+      "author": "dipankar",
+      "createdAt": "2026-12-23T22:59:37.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "Good First Issue",
+        "sourceUrl": "https://github.com/skelf-labs/opsgym/issues/27",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:https://github.com/JabRef/jabref/pull/18151",
+      "title": "JabRef/jabref#18151 — Fix font color blending in group ai chats",
+      "url": "https://github.com/JabRef/jabref/pull/18151",
+      "host": "Good First Issue",
+      "points": 0,
+      "comments": 12,
+      "author": "Tawhidulh1",
+      "createdAt": "2026-12-23T22:59:29.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "Good First Issue",
+        "sourceUrl": "https://github.com/JabRef/jabref/pull/18151",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:https://github.com/skelf-labs/smid/issues/67",
+      "title": "skelf-labs/smid#67 — smid-runtime responses omit created, which the OpenAI schema requires on completions, chunks and models",
+      "url": "https://github.com/skelf-labs/smid/issues/67",
+      "host": "Good First Issue",
+      "points": 0,
+      "comments": 0,
+      "author": "dipankar",
+      "createdAt": "2026-12-23T22:58:39.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "Good First Issue",
+        "sourceUrl": "https://github.com/skelf-labs/smid/issues/67",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "gh:https://github.com/skelf-labs/obuka/issues/17",
+      "title": "skelf-labs/obuka#17 — Session turns agent error responses into default configs, and an error enables FP8",
+      "url": "https://github.com/skelf-labs/obuka/issues/17",
+      "host": "Good First Issue",
+      "points": 0,
+      "comments": 0,
+      "author": "dipankar",
+      "createdAt": "2026-12-23T22:58:13.000Z",
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "Good First Issue",
+        "sourceUrl": "https://github.com/skelf-labs/obuka/issues/17",
+        "fetchedAt": "2026-12-23T22:59:43.026Z",
+        "verifiedAt": "2026-12-23T22:59:43.026Z",
         "confidence": "B"
       }
     }
