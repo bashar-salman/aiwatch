@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T23:10:45.691Z",
+  "generatedAt": "2026-12-23T06:04:42.503Z",
   "items": [
     {
       "id": "GHSA-5hgj-6j53-p729",
@@ -16,8 +16,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-5hgj-6j53-p729",
-        "fetchedAt": "2026-12-22T23:10:44.216Z",
-        "verifiedAt": "2026-12-22T23:10:44.216Z",
+        "fetchedAt": "2026-12-23T06:04:40.051Z",
+        "verifiedAt": "2026-12-23T06:04:40.051Z",
         "confidence": "A"
       }
     },
@@ -35,8 +35,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
-        "fetchedAt": "2026-12-22T23:10:44.216Z",
-        "verifiedAt": "2026-12-22T23:10:44.216Z",
+        "fetchedAt": "2026-12-23T06:04:40.051Z",
+        "verifiedAt": "2026-12-23T06:04:40.051Z",
         "confidence": "A"
       }
     },
@@ -54,8 +54,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-984c-w4rc-mv87",
-        "fetchedAt": "2026-12-22T23:10:44.216Z",
-        "verifiedAt": "2026-12-22T23:10:44.216Z",
+        "fetchedAt": "2026-12-23T06:04:40.051Z",
+        "verifiedAt": "2026-12-23T06:04:40.051Z",
         "confidence": "A"
       }
     },
@@ -74,8 +74,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-28fh-3wp4-rx6v",
-        "fetchedAt": "2026-12-22T23:10:44.216Z",
-        "verifiedAt": "2026-12-22T23:10:44.216Z",
+        "fetchedAt": "2026-12-23T06:04:40.051Z",
+        "verifiedAt": "2026-12-23T06:04:40.051Z",
         "confidence": "A"
       }
     },
@@ -93,8 +93,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-p9cj-vqc4-6qf6",
-        "fetchedAt": "2026-12-22T23:10:44.216Z",
-        "verifiedAt": "2026-12-22T23:10:44.216Z",
+        "fetchedAt": "2026-12-23T06:04:40.051Z",
+        "verifiedAt": "2026-12-23T06:04:40.051Z",
         "confidence": "A"
       }
     },
@@ -112,8 +112,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-4cx6-qfwr-9vfq",
-        "fetchedAt": "2026-12-22T23:10:44.216Z",
-        "verifiedAt": "2026-12-22T23:10:44.216Z",
+        "fetchedAt": "2026-12-23T06:04:40.051Z",
+        "verifiedAt": "2026-12-23T06:04:40.051Z",
         "confidence": "A"
       }
     },
@@ -131,8 +131,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-vvpg-rrww-wpmh",
-        "fetchedAt": "2026-12-22T23:10:44.216Z",
-        "verifiedAt": "2026-12-22T23:10:44.216Z",
+        "fetchedAt": "2026-12-23T06:04:40.051Z",
+        "verifiedAt": "2026-12-23T06:04:40.051Z",
         "confidence": "A"
       }
     },
@@ -150,8 +150,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-8397-8qf6-f2gm",
-        "fetchedAt": "2026-12-22T23:10:44.216Z",
-        "verifiedAt": "2026-12-22T23:10:44.216Z",
+        "fetchedAt": "2026-12-23T06:04:40.051Z",
+        "verifiedAt": "2026-12-23T06:04:40.051Z",
         "confidence": "A"
       }
     },
@@ -169,8 +169,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-gq5q-89c7-vhvx",
-        "fetchedAt": "2026-12-22T23:10:44.216Z",
-        "verifiedAt": "2026-12-22T23:10:44.216Z",
+        "fetchedAt": "2026-12-23T06:04:40.051Z",
+        "verifiedAt": "2026-12-23T06:04:40.051Z",
         "confidence": "A"
       }
     },
@@ -188,8 +188,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-m65p-9j7q-6w33",
-        "fetchedAt": "2026-12-22T23:10:44.216Z",
-        "verifiedAt": "2026-12-22T23:10:44.216Z",
+        "fetchedAt": "2026-12-23T06:04:40.051Z",
+        "verifiedAt": "2026-12-23T06:04:40.051Z",
         "confidence": "A"
       }
     },
@@ -207,8 +207,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-j7qq-vr8c-xvw3",
-        "fetchedAt": "2026-12-22T23:10:44.216Z",
-        "verifiedAt": "2026-12-22T23:10:44.216Z",
+        "fetchedAt": "2026-12-23T06:04:40.051Z",
+        "verifiedAt": "2026-12-23T06:04:40.051Z",
         "confidence": "A"
       }
     },
@@ -226,8 +226,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-26p8-2jq9-3vq9",
-        "fetchedAt": "2026-12-22T23:10:44.216Z",
-        "verifiedAt": "2026-12-22T23:10:44.216Z",
+        "fetchedAt": "2026-12-23T06:04:40.051Z",
+        "verifiedAt": "2026-12-23T06:04:40.051Z",
         "confidence": "A"
       }
     },
@@ -245,8 +245,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-2wqp-q3c6-ccj5",
-        "fetchedAt": "2026-12-22T23:10:44.216Z",
-        "verifiedAt": "2026-12-22T23:10:44.216Z",
+        "fetchedAt": "2026-12-23T06:04:40.051Z",
+        "verifiedAt": "2026-12-23T06:04:40.051Z",
         "confidence": "A"
       }
     }
