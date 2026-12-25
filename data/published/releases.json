@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T06:05:28.841Z",
+  "generatedAt": "2026-12-25T13:52:01.150Z",
   "items": [
     {
       "id": "ggml-org/llama.cpp:496981626",
@@ -15,8 +15,8 @@
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
         "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13710",
-        "fetchedAt": "2026-12-25T06:05:27.115Z",
-        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
         "confidence": "A"
       }
     },
@@ -33,8 +33,8 @@
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
         "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13709",
-        "fetchedAt": "2026-12-25T06:05:27.115Z",
-        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
         "confidence": "A"
       }
     },
@@ -51,8 +51,8 @@
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
         "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13708",
-        "fetchedAt": "2026-12-25T06:05:27.115Z",
-        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
         "confidence": "A"
       }
     },
@@ -69,8 +69,26 @@
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
         "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13707",
-        "fetchedAt": "2026-12-25T06:05:27.115Z",
-        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "vllm-project/vllm:497182840",
+      "repo": "vllm-project/vllm",
+      "label": "vLLM",
+      "tag": "v0.36.0",
+      "name": "v0.36.0",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "publishedAt": "2026-12-25T10:21:27.000Z",
+      "summary": "v0.36.0 Highlights This release features 1,055 commits from 427 contributors (107 new)! New models & multimodal support: Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes (#71659, #71866, #60650, #74366); Amazon-FMR Ergo on NVIDIA and AMD MI350X/MI355X with Hopper Humming MXFP4xBlockFP8, fused QK-norm/RoPE/KV-insert, and specialized decode (#71117, #71232, #72370, #72928, #72980, #73069); Molmo3 multimodal (#73788); Cohere Transcribe 2.0 and Sirocco-ASR-v1 (#73094, #71707); SigLIP2 NaFlex embeddings (#72034, #74548); Alpamayo 2 Edge (#67585); OmniEVIE-4B…",
+      "provenance": {
+        "sourceId": "github:vllm-project/vllm",
+        "sourceName": "GitHub · vLLM",
+        "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
         "confidence": "A"
       }
     },
@@ -87,8 +105,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2026-12-25T06:05:27.115Z",
-        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
         "confidence": "A"
       }
     },
@@ -105,8 +123,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
-        "fetchedAt": "2026-12-25T06:05:27.115Z",
-        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
         "confidence": "A"
       }
     },
@@ -123,8 +141,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
-        "fetchedAt": "2026-12-25T06:05:27.115Z",
-        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
         "confidence": "A"
       }
     },
@@ -141,8 +159,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
-        "fetchedAt": "2026-12-25T06:05:27.115Z",
-        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
         "confidence": "A"
       }
     },
@@ -159,8 +177,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
-        "fetchedAt": "2026-12-25T06:05:27.115Z",
-        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
         "confidence": "A"
       }
     },
@@ -177,8 +195,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
-        "fetchedAt": "2026-12-25T06:05:27.115Z",
-        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
         "confidence": "A"
       }
     },
@@ -195,8 +213,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2026-12-25T06:05:27.115Z",
-        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
         "confidence": "A"
       }
     },
@@ -213,8 +231,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2026-12-25T06:05:27.115Z",
-        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
         "confidence": "A"
       }
     },
@@ -231,8 +249,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-        "fetchedAt": "2026-12-25T06:05:27.115Z",
-        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
         "confidence": "A"
       }
     },
@@ -249,8 +267,8 @@
         "sourceId": "github:NVIDIA/garak",
         "sourceName": "GitHub · Garak",
         "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2026-12-25T06:05:27.115Z",
-        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
         "confidence": "A"
       }
     },
@@ -267,8 +285,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
-        "fetchedAt": "2026-12-25T06:05:27.115Z",
-        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
         "confidence": "A"
       }
     },
@@ -285,8 +303,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-        "fetchedAt": "2026-12-25T06:05:27.115Z",
-        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "fetchedAt": "2026-12-25T13:51:59.885Z",
+        "verifiedAt": "2026-12-25T13:51:59.885Z",
         "confidence": "A"
       }
     }
