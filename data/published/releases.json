@@ -1,76 +1,76 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T22:58:27.163Z",
+  "generatedAt": "2026-12-25T06:05:28.841Z",
   "items": [
     {
-      "id": "ggml-org/llama.cpp:496677832",
+      "id": "ggml-org/llama.cpp:496981626",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13706",
-      "name": "b13706",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13706",
-      "publishedAt": "2026-12-24T22:34:34.000Z",
-      "summary": "opencl: support q80 get rows (#32204) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubuntu x64 (SYCL FP32) - Ubuntu x64 (SYCL FP16…",
+      "tag": "b13710",
+      "name": "b13710",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13710",
+      "publishedAt": "2026-12-25T05:44:15.000Z",
+      "summary": "opencl : add CONV3D GMEM bin kernel (#32269) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubuntu x64 (SYCL FP32) - Ubuntu x64 (SY…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13706",
-        "fetchedAt": "2026-12-24T22:58:25.721Z",
-        "verifiedAt": "2026-12-24T22:58:25.721Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13710",
+        "fetchedAt": "2026-12-25T06:05:27.115Z",
+        "verifiedAt": "2026-12-25T06:05:27.115Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:496604736",
+      "id": "ggml-org/llama.cpp:496923039",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13705",
-      "name": "b13705",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13705",
-      "publishedAt": "2026-12-24T21:00:40.000Z",
-      "summary": "opencl : add F32 POOL2D support (#35763) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubuntu x64 (SYCL FP32) - Ubuntu x64 (SYCL F…",
+      "tag": "b13709",
+      "name": "b13709",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13709",
+      "publishedAt": "2026-12-25T04:19:06.000Z",
+      "summary": "sycl: fix local memory size in SOFTMAX (#35708) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubuntu x64 (SYCL FP32) - Ubuntu x64 …",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13705",
-        "fetchedAt": "2026-12-24T22:58:25.721Z",
-        "verifiedAt": "2026-12-24T22:58:25.721Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13709",
+        "fetchedAt": "2026-12-25T06:05:27.115Z",
+        "verifiedAt": "2026-12-25T06:05:27.115Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:496578763",
+      "id": "ggml-org/llama.cpp:496771796",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13704",
-      "name": "b13704",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13704",
-      "publishedAt": "2026-12-24T20:27:38.000Z",
-      "summary": "ggml-cpu : use fused multiply-add in q4Kq8K NEON i8mm path to match SVE (#33543) The NEON nrc == 2 path used vmlsqf32/vmlaqf32. GCC keeps them as separate fmul + fadd/fsub, Clang fuses them, so NEON results depended on the compiler and did not match the fused SVE path. Use explicit vfmaqf32/vfmsqf32 in the same order as the SVE path (isum scale first, then bias dmin). NEON now gives the same q4K result as SVE VL128 and VL256 with both GCC and Clang, and the fused form is more accurate vs fp64 (mean 8.7 vs 10.8 ulp with GCC). NEON builds, --no-repack, pp new/master: Graviton3E 3B Q4KM: GCC 1.0…",
+      "tag": "b13708",
+      "name": "b13708",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13708",
+      "publishedAt": "2026-12-25T00:45:32.000Z",
+      "summary": "sycl: F16-KV and re-tiled Q80 decode arms for fattn-dpas on Xe2 (#32486) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubuntu x64 …",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13704",
-        "fetchedAt": "2026-12-24T22:58:25.721Z",
-        "verifiedAt": "2026-12-24T22:58:25.721Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13708",
+        "fetchedAt": "2026-12-25T06:05:27.115Z",
+        "verifiedAt": "2026-12-25T06:05:27.115Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:496565126",
+      "id": "ggml-org/llama.cpp:496711128",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13703",
-      "name": "b13703",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13703",
-      "publishedAt": "2026-12-24T20:10:47.000Z",
-      "summary": "ggml-cpu(riscv): use explicit RMM rounding in quantizerowq80 and quantizerowq81 (#35399) Switch riscvvfncvtxfwi16m4 to riscvvfncvtxfwi16m4rm(..., RISCVFRMRMM, vl) so both kernels match the scalar roundf reference regardless of the caller's frm CSR. Assisted-by: Antigravity Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubunt…",
+      "tag": "b13707",
+      "name": "b13707",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13707",
+      "publishedAt": "2026-12-24T23:19:03.000Z",
+      "summary": "server : read videos with vllm-d3 in /v1/systemone (#35240) server : read videos with vllm-d3 in /v1/systemone Assisted-by: Claude Opus 5.5 mtmd : hard-code the vllm-d3 video limits, no new gguf metadata --------- Co-authored-by: Xuan Son Nguyen Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 …",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13703",
-        "fetchedAt": "2026-12-24T22:58:25.721Z",
-        "verifiedAt": "2026-12-24T22:58:25.721Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13707",
+        "fetchedAt": "2026-12-25T06:05:27.115Z",
+        "verifiedAt": "2026-12-25T06:05:27.115Z",
         "confidence": "A"
       }
     },
@@ -87,8 +87,26 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2026-12-24T22:58:25.721Z",
-        "verifiedAt": "2026-12-24T22:58:25.721Z",
+        "fetchedAt": "2026-12-25T06:05:27.115Z",
+        "verifiedAt": "2026-12-25T06:05:27.115Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "ollama/ollama:495605965",
+      "repo": "ollama/ollama",
+      "label": "Ollama",
+      "tag": "v0.40.26",
+      "name": "v0.40.26",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+      "publishedAt": "2026-12-24T04:43:37.000Z",
+      "summary": "What's Changed More reliable tool calling with Muse Glimmer 1.0 and 1.5 (#20728, #20855) Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a reply before sending it back (#20855) Faster streaming of long responses through the OpenAI-compatible Responses API (#20733) /v1/chat/completions no longer returns an error when an earlier tool call has empty arguments (#20595) Fixed the macOS install script failing to launch Ollama on some systems (#16640) Clearer docs on cloud model authentication (#20763) New Contributors @BeauDevCode made their first…",
+      "provenance": {
+        "sourceId": "github:ollama/ollama",
+        "sourceName": "GitHub · Ollama",
+        "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+        "fetchedAt": "2026-12-25T06:05:27.115Z",
+        "verifiedAt": "2026-12-25T06:05:27.115Z",
         "confidence": "A"
       }
     },
@@ -105,8 +123,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
-        "fetchedAt": "2026-12-24T22:58:25.721Z",
-        "verifiedAt": "2026-12-24T22:58:25.721Z",
+        "fetchedAt": "2026-12-25T06:05:27.115Z",
+        "verifiedAt": "2026-12-25T06:05:27.115Z",
         "confidence": "A"
       }
     },
@@ -123,8 +141,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
-        "fetchedAt": "2026-12-24T22:58:25.721Z",
-        "verifiedAt": "2026-12-24T22:58:25.721Z",
+        "fetchedAt": "2026-12-25T06:05:27.115Z",
+        "verifiedAt": "2026-12-25T06:05:27.115Z",
         "confidence": "A"
       }
     },
@@ -141,26 +159,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
-        "fetchedAt": "2026-12-24T22:58:25.721Z",
-        "verifiedAt": "2026-12-24T22:58:25.721Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "ollama/ollama:469980850",
-      "repo": "ollama/ollama",
-      "label": "Ollama",
-      "tag": "v0.40.22",
-      "name": "v0.40.22",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
-      "publishedAt": "2026-12-05T16:41:42.000Z",
-      "summary": "Conversation paging Ollama's MLX runtime now pages inactive conversations to disk and restores them when you come back. Returning to a long chat after the model was unloaded, another model was used, or Ollama restarted, picks up from the last saved checkpoint instead of reprocessing the prompt. Paging is automatic and bounded: unused conversations expire after 24 hours and can use up to 10% of the filesystem, while Ollama keeps at least 5% of the disk free. To change the size, expiration, or location, or to turn paging off, see the FAQ. DeepSeek V4.1 Flash DeepSeek's deepseek-v4.1-flash is no…",
-      "provenance": {
-        "sourceId": "github:ollama/ollama",
-        "sourceName": "GitHub · Ollama",
-        "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
-        "fetchedAt": "2026-12-24T22:58:25.721Z",
-        "verifiedAt": "2026-12-24T22:58:25.721Z",
+        "fetchedAt": "2026-12-25T06:05:27.115Z",
+        "verifiedAt": "2026-12-25T06:05:27.115Z",
         "confidence": "A"
       }
     },
@@ -177,8 +177,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
-        "fetchedAt": "2026-12-24T22:58:25.721Z",
-        "verifiedAt": "2026-12-24T22:58:25.721Z",
+        "fetchedAt": "2026-12-25T06:05:27.115Z",
+        "verifiedAt": "2026-12-25T06:05:27.115Z",
         "confidence": "A"
       }
     },
@@ -195,8 +195,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2026-12-24T22:58:25.721Z",
-        "verifiedAt": "2026-12-24T22:58:25.721Z",
+        "fetchedAt": "2026-12-25T06:05:27.115Z",
+        "verifiedAt": "2026-12-25T06:05:27.115Z",
         "confidence": "A"
       }
     },
@@ -213,8 +213,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2026-12-24T22:58:25.721Z",
-        "verifiedAt": "2026-12-24T22:58:25.721Z",
+        "fetchedAt": "2026-12-25T06:05:27.115Z",
+        "verifiedAt": "2026-12-25T06:05:27.115Z",
         "confidence": "A"
       }
     },
@@ -231,8 +231,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-        "fetchedAt": "2026-12-24T22:58:25.721Z",
-        "verifiedAt": "2026-12-24T22:58:25.721Z",
+        "fetchedAt": "2026-12-25T06:05:27.115Z",
+        "verifiedAt": "2026-12-25T06:05:27.115Z",
         "confidence": "A"
       }
     },
@@ -249,8 +249,8 @@
         "sourceId": "github:NVIDIA/garak",
         "sourceName": "GitHub · Garak",
         "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2026-12-24T22:58:25.721Z",
-        "verifiedAt": "2026-12-24T22:58:25.721Z",
+        "fetchedAt": "2026-12-25T06:05:27.115Z",
+        "verifiedAt": "2026-12-25T06:05:27.115Z",
         "confidence": "A"
       }
     },
@@ -267,8 +267,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
-        "fetchedAt": "2026-12-24T22:58:25.721Z",
-        "verifiedAt": "2026-12-24T22:58:25.721Z",
+        "fetchedAt": "2026-12-25T06:05:27.115Z",
+        "verifiedAt": "2026-12-25T06:05:27.115Z",
         "confidence": "A"
       }
     },
@@ -285,8 +285,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-        "fetchedAt": "2026-12-24T22:58:25.721Z",
-        "verifiedAt": "2026-12-24T22:58:25.721Z",
+        "fetchedAt": "2026-12-25T06:05:27.115Z",
+        "verifiedAt": "2026-12-25T06:05:27.115Z",
         "confidence": "A"
       }
     }
