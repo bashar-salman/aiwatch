@@ -1,76 +1,76 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T13:10:16.362Z",
+  "generatedAt": "2026-12-27T05:49:59.652Z",
   "items": [
     {
-      "id": "ggml-org/llama.cpp:498267520",
+      "id": "ggml-org/llama.cpp:499163922",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13721",
-      "name": "b13721",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13721",
-      "publishedAt": "2026-12-26T09:58:49.000Z",
-      "summary": "sycl: enable XMX ESIMD kernels on Panther Lake and Wildcat Lake (#35073) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubuntu x64 …",
+      "tag": "b13728",
+      "name": "b13728",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13728",
+      "publishedAt": "2026-12-27T04:13:34.000Z",
+      "summary": "SYCL: copy same-device tensors with a plain memcpy (#35865) Co-authored-by: cwriter Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - …",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13721",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13728",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:497936214",
+      "id": "ggml-org/llama.cpp:499138786",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13718",
-      "name": "b13718",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13718",
-      "publishedAt": "2026-12-26T01:58:01.000Z",
-      "summary": "sycl: Add kvrows support for GGMLOPFLASHATTNEXT on SYCL (#33487) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubuntu x64 (SYCL FP…",
+      "tag": "b13727",
+      "name": "b13727",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13727",
+      "publishedAt": "2026-12-27T03:34:04.000Z",
+      "summary": "sycl: decode IQ4NL/IQ4XS codes with bit logic instead of a table (#35201) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubuntu x64…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13718",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13727",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:497920306",
+      "id": "ggml-org/llama.cpp:499057952",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13717",
-      "name": "b13717",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13717",
-      "publishedAt": "2026-12-26T01:35:25.000Z",
-      "summary": "sycl: XMX enablement 4/4 - Dense enablement for on-line dequant (#32750) Co-authored-by: cwriter Co-authored-by: Titaniumtown Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm…",
+      "tag": "b13726",
+      "name": "b13726",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13726",
+      "publishedAt": "2026-12-27T01:32:09.000Z",
+      "summary": "opencl : avoid direct clCreateBufferWithProperties call in Conv3DGMEM (#35899) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubunt…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13717",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13726",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:497867914",
+      "id": "ggml-org/llama.cpp:498993992",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13716",
-      "name": "b13716",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13716",
-      "publishedAt": "2026-12-26T00:26:01.000Z",
-      "summary": "sycl: pack short rows into one work-group for contiguous CONCAT along dimension 0 (#35253) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenV…",
+      "tag": "b13725",
+      "name": "b13725",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13725",
+      "publishedAt": "2026-12-27T00:00:06.000Z",
+      "summary": "common : fix --moe-cache-fit giving up early (#35961) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubuntu x64 (SYCL FP32) - Ubunt…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13716",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13725",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     },
@@ -87,8 +87,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     },
@@ -105,8 +105,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     },
@@ -123,8 +123,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     },
@@ -141,8 +141,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     },
@@ -159,8 +159,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     },
@@ -177,8 +177,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     },
@@ -195,8 +195,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     },
@@ -213,8 +213,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     },
@@ -231,8 +231,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     },
@@ -249,8 +249,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     },
@@ -267,8 +267,8 @@
         "sourceId": "github:NVIDIA/garak",
         "sourceName": "GitHub · Garak",
         "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     },
@@ -285,8 +285,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     },
@@ -303,8 +303,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-        "fetchedAt": "2026-12-26T13:10:14.977Z",
-        "verifiedAt": "2026-12-26T13:10:14.977Z",
+        "fetchedAt": "2026-12-27T05:49:58.459Z",
+        "verifiedAt": "2026-12-27T05:49:58.459Z",
         "confidence": "A"
       }
     }
