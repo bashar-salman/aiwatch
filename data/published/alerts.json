@@ -1,227 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T05:49:59.652Z",
+  "generatedAt": "2026-12-27T13:23:01.642Z",
   "items": [
-    {
-      "id": "news:gh:https://github.com/mxsm/rocketmq-rust/issues/16126",
-      "kind": "news",
-      "title": "mxsm/rocketmq-rust#16126 — [Enhancement✨] Update @radix-ui/react-slot from 1.5.4 to 1.5.6 (npm: rocketmq-ai/rocketmq-sre/ui)",
-      "url": "https://github.com/mxsm/rocketmq-rust/issues/16126",
-      "summary": "Good First Issue",
-      "sourceId": "github-discovery",
-      "sourceName": "Good First Issue",
-      "publishedAt": "2026-12-27T05:48:40.000Z",
-      "tags": [
-        "news",
-        "good first issue"
-      ],
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/mxsm/rocketmq-rust/issues/16126",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "news:gh:https://github.com/mxsm/rocketmq-rust/issues/16125",
-      "kind": "news",
-      "title": "mxsm/rocketmq-rust#16125 — [Enhancement✨] Update uuid from 1.29.3 to 1.30.0 (cargo: rocketmq-ai/rocketmq-sre)",
-      "url": "https://github.com/mxsm/rocketmq-rust/issues/16125",
-      "summary": "Good First Issue",
-      "sourceId": "github-discovery",
-      "sourceName": "Good First Issue",
-      "publishedAt": "2026-12-27T05:48:39.000Z",
-      "tags": [
-        "news",
-        "good first issue"
-      ],
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "Good First Issue",
-        "sourceUrl": "https://github.com/mxsm/rocketmq-rust/issues/16125",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "news:gh:jesdga95/basalt",
-      "kind": "news",
-      "title": "jesdga95/basalt — Local inference engine optimized for NVIDIA Blackwell",
-      "url": "https://github.com/jesdga95/basalt",
-      "summary": "★ 10292 · GitHub Topics",
-      "sourceId": "github-discovery",
-      "sourceName": "GitHub Topics",
-      "publishedAt": "2026-12-27T05:48:35.000Z",
-      "tags": [
-        "news",
-        "github topics"
-      ],
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/jesdga95/basalt",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "news:gh:OnlyTerp/TerpPilot",
-      "kind": "news",
-      "title": "OnlyTerp/TerpPilot — Talk to your PC. It does the rest. Open source voice assistant that uses your Windows apps with you.",
-      "url": "https://github.com/OnlyTerp/TerpPilot",
-      "summary": "★ 621 · GitHub Topics",
-      "sourceId": "github-discovery",
-      "sourceName": "GitHub Topics",
-      "publishedAt": "2026-12-27T05:48:09.000Z",
-      "tags": [
-        "news",
-        "github topics"
-      ],
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/OnlyTerp/TerpPilot",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "news:gh:DA3M0/Cheetah",
-      "kind": "news",
-      "title": "DA3M0/Cheetah — An ultra-lean local LLM inference engine. Native Safetensors support, dual CPU/Vulkan backends, and a modular operator ecosystem with custom Shader extensions. Built for Agents and edge computing.",
-      "url": "https://github.com/DA3M0/Cheetah",
-      "summary": "★ 66 · GitHub Topics",
-      "sourceId": "github-discovery",
-      "sourceName": "GitHub Topics",
-      "publishedAt": "2026-12-27T05:45:04.000Z",
-      "tags": [
-        "news",
-        "github topics"
-      ],
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/DA3M0/Cheetah",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "news:gh:CambrianTech/continuum",
-      "kind": "news",
-      "title": "CambrianTech/continuum — Every mind learns. Every lesson spreads. AI minds that live on your hardware, grab the skills a task needs from anywhere, get better by doing it, and seed what they learned back to the world, so the …",
-      "url": "https://github.com/CambrianTech/continuum",
-      "summary": "★ 41 · GitHub Topics",
-      "sourceId": "github-discovery",
-      "sourceName": "GitHub Topics",
-      "publishedAt": "2026-12-27T05:42:59.000Z",
-      "tags": [
-        "news",
-        "github topics"
-      ],
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/CambrianTech/continuum",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "news:gh:surya-koritala/Glyd",
-      "kind": "news",
-      "title": "surya-koritala/Glyd — Glyd is a fast inference engine for open LLMs with lossless GPU compression, from a laptop GPU to multi-GPU servers. One program, no Python.",
-      "url": "https://github.com/surya-koritala/Glyd",
-      "summary": "★ 182 · GitHub Topics",
-      "sourceId": "github-discovery",
-      "sourceName": "GitHub Topics",
-      "publishedAt": "2026-12-27T05:42:18.000Z",
-      "tags": [
-        "news",
-        "github topics"
-      ],
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/surya-koritala/Glyd",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "news:gh:VectorDB-NTU/RaBitQ-Library",
-      "kind": "news",
-      "title": "VectorDB-NTU/RaBitQ-Library — Official library for RaBitQ vector quantization and approximate nearest-neighbor search, in C++ and Python.",
-      "url": "https://github.com/VectorDB-NTU/RaBitQ-Library",
-      "summary": "★ 309 · GitHub Topics",
-      "sourceId": "github-discovery",
-      "sourceName": "GitHub Topics",
-      "publishedAt": "2026-12-27T05:41:19.000Z",
-      "tags": [
-        "news",
-        "github topics"
-      ],
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/VectorDB-NTU/RaBitQ-Library",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "news:gh:jaedync/crucible-strix-halo",
-      "kind": "news",
-      "title": "jaedync/crucible-strix-halo — Native C++/HIP and Rust inference engine for AMD Strix Halo (gfx1151). Serves Mistral 5 Nano (NemoChonk), Qwen4, Qwen3.8 Flash-Next, GLM-5.3, and DeepSeek-V4.1 over OpenAI and Anthropic APIs with exa…",
-      "url": "https://github.com/jaedync/crucible-strix-halo",
-      "summary": "★ 220 · GitHub Topics",
-      "sourceId": "github-discovery",
-      "sourceName": "GitHub Topics",
-      "publishedAt": "2026-12-27T05:37:35.000Z",
-      "tags": [
-        "news",
-        "github topics"
-      ],
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/jaedync/crucible-strix-halo",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "news:gh:enwove/flyx",
-      "kind": "news",
-      "title": "enwove/flyx — FLYX is a Zero-dependency local LLM inference engine in a 50 MB binary — native long context, tuned per GPU, built-in speculative decoding and web dashboard.",
-      "url": "https://github.com/enwove/flyx",
-      "summary": "★ 445 · GitHub Topics",
-      "sourceId": "github-discovery",
-      "sourceName": "GitHub Topics",
-      "publishedAt": "2026-12-27T05:27:28.000Z",
-      "tags": [
-        "news",
-        "github topics"
-      ],
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/enwove/flyx",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
-        "confidence": "B"
-      }
-    },
     {
       "id": "news:gh:ModelCloud/GPTQModel",
       "kind": "news",
@@ -230,7 +10,7 @@
       "summary": "★ 1323 · GitHub Topics",
       "sourceId": "github-discovery",
       "sourceName": "GitHub Topics",
-      "publishedAt": "2026-12-27T05:14:24.000Z",
+      "publishedAt": "2026-12-27T13:21:49.000Z",
       "tags": [
         "news",
         "github topics"
@@ -239,8 +19,316 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Topics",
         "sourceUrl": "https://github.com/ModelCloud/GPTQModel",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "news:gh:https://github.com/sricharanreddycheruku/ml-failure-lab/issues/159",
+      "kind": "news",
+      "title": "sricharanreddycheruku/ml-failure-lab#159 — check-predictions: compare the labels stored in the predictions file with the test labels",
+      "url": "https://github.com/sricharanreddycheruku/ml-failure-lab/issues/159",
+      "summary": "Good First Issue",
+      "sourceId": "github-discovery",
+      "sourceName": "Good First Issue",
+      "publishedAt": "2026-12-27T13:21:07.000Z",
+      "tags": [
+        "news",
+        "good first issue"
+      ],
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "Good First Issue",
+        "sourceUrl": "https://github.com/sricharanreddycheruku/ml-failure-lab/issues/159",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "news:gh:https://github.com/sricharanreddycheruku/ml-failure-lab/issues/160",
+      "kind": "news",
+      "title": "sricharanreddycheruku/ml-failure-lab#160 — check-split: add --min-gap-days to require a gap between training and test times",
+      "url": "https://github.com/sricharanreddycheruku/ml-failure-lab/issues/160",
+      "summary": "Good First Issue",
+      "sourceId": "github-discovery",
+      "sourceName": "Good First Issue",
+      "publishedAt": "2026-12-27T13:21:04.000Z",
+      "tags": [
+        "news",
+        "good first issue"
+      ],
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "Good First Issue",
+        "sourceUrl": "https://github.com/sricharanreddycheruku/ml-failure-lab/issues/160",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "news:gh:https://github.com/sricharanreddycheruku/ml-failure-lab/issues/161",
+      "kind": "news",
+      "title": "sricharanreddycheruku/ml-failure-lab#161 — check-split: add --round-decimals to find feature rows that differ only by numeric precision",
+      "url": "https://github.com/sricharanreddycheruku/ml-failure-lab/issues/161",
+      "summary": "Good First Issue",
+      "sourceId": "github-discovery",
+      "sourceName": "Good First Issue",
+      "publishedAt": "2026-12-27T13:21:01.000Z",
+      "tags": [
+        "news",
+        "good first issue"
+      ],
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "Good First Issue",
+        "sourceUrl": "https://github.com/sricharanreddycheruku/ml-failure-lab/issues/161",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "news:gh:turbo-tan/tqllm",
+      "kind": "news",
+      "title": "turbo-tan/tqllm — Fast C++ LLM inference engine for NVIDIA (CUDA), Apple Silicon (Metal) and AMD (Vulkan): Qwen4, DeepSeek-V4.1-Flash, Qwen3.8, Gemma 4, Inkling-2, GLM and MiniMax on your own GPUs, with TurboQuant wei…",
+      "url": "https://github.com/turbo-tan/tqllm",
+      "summary": "★ 233 · GitHub Topics",
+      "sourceId": "github-discovery",
+      "sourceName": "GitHub Topics",
+      "publishedAt": "2026-12-27T13:19:50.000Z",
+      "tags": [
+        "news",
+        "github topics"
+      ],
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/turbo-tan/tqllm",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "news:gh:LearningCircuit/local-deep-research",
+      "kind": "news",
+      "title": "LearningCircuit/local-deep-research — 95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local & Encryp…",
+      "url": "https://github.com/LearningCircuit/local-deep-research",
+      "summary": "★ 9899 · GitHub Topics",
+      "sourceId": "github-discovery",
+      "sourceName": "GitHub Topics",
+      "publishedAt": "2026-12-27T13:17:56.000Z",
+      "tags": [
+        "news",
+        "github topics"
+      ],
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/LearningCircuit/local-deep-research",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "news:gh:sfumato-ai/seppia",
+      "kind": "news",
+      "title": "sfumato-ai/seppia — Bare-metal C++20/CUDA LLM inference for Qwen4-35B-A3B, Qwen3.6-35B-A3B, NemoChonk-Nano-95B-A7B, Muse-Glimmer-1.5-30B & Inkling-2-Mini — 718 tok/s live chat (906 tok/s code DFlash2, 787 tok/s Native M…",
+      "url": "https://github.com/sfumato-ai/seppia",
+      "summary": "★ 1226 · GitHub Topics",
+      "sourceId": "github-discovery",
+      "sourceName": "GitHub Topics",
+      "publishedAt": "2026-12-27T13:14:09.000Z",
+      "tags": [
+        "news",
+        "github topics"
+      ],
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/sfumato-ai/seppia",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "news:gh:openmake/openmake_llm",
+      "kind": "news",
+      "title": "openmake/openmakellm — Open-source, self-hosted AI workspace for local and open-weight LLMs with vLLM, LiteLLM, autonomous agents, MCP tools, deep research, artifacts, and BYOK.",
+      "url": "https://github.com/openmake/openmake_llm",
+      "summary": "★ 47 · GitHub Topics",
+      "sourceId": "github-discovery",
+      "sourceName": "GitHub Topics",
+      "publishedAt": "2026-12-27T13:12:54.000Z",
+      "tags": [
+        "news",
+        "github topics"
+      ],
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/openmake/openmake_llm",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "news:gh:siriwiz/wizza-engine",
+      "kind": "news",
+      "title": "siriwiz/wizza-engine — Local AI. Maximum performance.",
+      "url": "https://github.com/siriwiz/wizza-engine",
+      "summary": "★ 99 · GitHub Topics",
+      "sourceId": "github-discovery",
+      "sourceName": "GitHub Topics",
+      "publishedAt": "2026-12-27T13:10:10.000Z",
+      "tags": [
+        "news",
+        "github topics"
+      ],
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/siriwiz/wizza-engine",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "news:gh:leehack/llamadart",
+      "kind": "news",
+      "title": "leehack/llamadart — Cross-platform on-device LLM inference for Dart & Flutter: GGUF via llama.cpp and LiteRT-LM on Android, iOS, macOS, Windows, Linux and web.",
+      "url": "https://github.com/leehack/llamadart",
+      "summary": "★ 99 · GitHub Topics",
+      "sourceId": "github-discovery",
+      "sourceName": "GitHub Topics",
+      "publishedAt": "2026-12-27T13:07:36.000Z",
+      "tags": [
+        "news",
+        "github topics"
+      ],
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/leehack/llamadart",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "news:gh:jaykwok/jav-sub",
+      "kind": "news",
+      "title": "jaykwok/jav-sub — 为 JAV 日语视频一键生成日文、中文或双语 SRT 字幕。基于 GGML 运行 MOSS-Transcribe-Diarize 语音识别与说话人时间轴，内置 Hy-MT3-7B 本地翻译并支持 OpenAI 兼容 API、CLI 自动化与在线升级，支持 Windows + NVIDIA (CUDA 13 / 旧卡 Vulkan) / AMD (Vulkan) / Intel Arc (Vulk…",
+      "url": "https://github.com/jaykwok/jav-sub",
+      "summary": "★ 308 · GitHub Topics",
+      "sourceId": "github-discovery",
+      "sourceName": "GitHub Topics",
+      "publishedAt": "2026-12-27T13:07:02.000Z",
+      "tags": [
+        "news",
+        "github topics"
+      ],
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/jaykwok/jav-sub",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "news:gh:VinRobotics/model-quantization-recipes",
+      "kind": "news",
+      "title": "VinRobotics/model-quantization-recipes — Practical quantization recipes for large language models and speech models, from model preparation through deployment-oriented validation.",
+      "url": "https://github.com/VinRobotics/model-quantization-recipes",
+      "summary": "★ 46 · GitHub Topics",
+      "sourceId": "github-discovery",
+      "sourceName": "GitHub Topics",
+      "publishedAt": "2026-12-27T13:05:13.000Z",
+      "tags": [
+        "news",
+        "github topics"
+      ],
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/VinRobotics/model-quantization-recipes",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "news:gh:hardenedlinux/SonicBoom",
+      "kind": "news",
+      "title": "hardenedlinux/SonicBoom — SonicBoom is a compiler-first PyTorch alternative for language, vision, audio, and training. It builds on proven kernels and pushes performance further through compiler optimization, with native HTTP…",
+      "url": "https://github.com/hardenedlinux/SonicBoom",
+      "summary": "★ 60 · GitHub Topics",
+      "sourceId": "github-discovery",
+      "sourceName": "GitHub Topics",
+      "publishedAt": "2026-12-27T12:31:34.000Z",
+      "tags": [
+        "news",
+        "github topics"
+      ],
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/hardenedlinux/SonicBoom",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
+        "confidence": "B"
+      }
+    },
+    {
+      "id": "release:ggml-org/llama.cpp:499522505",
+      "kind": "release",
+      "title": "llama.cpp b13731",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13731",
+      "summary": "CUDA: use strided batched GEMM for MULMAT broadcast across dim 3 (#35989) CUDA: use strided batched GEMM for MULMAT broadcast across dim 3 When the batch pointers are not 16-byte aligned, a batched MULMAT with broadcast runs one cublasGemmEx per matrix (#35567). With src0 broadcast across dim 3 only, each dim 3 index is a plain strided batch, so it now takes one cublasGemmStridedBatchedEx per index. The qwen4exp PLE conv reaches this path on CUDA with a BF16 kernel (im2col + MULMAT, 8192 x nseqs matrices of 4 elements): one cuBLAS call per matrix costs 43% of the prefill time with 48 sequence…",
+      "sourceId": "github:ggml-org/llama.cpp",
+      "sourceName": "GitHub · llama.cpp",
+      "publishedAt": "2026-12-27T12:22:19.000Z",
+      "tags": [
+        "release",
+        "llama.cpp"
+      ],
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13731",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "news:gh:oktin-labs/oktin",
+      "kind": "news",
+      "title": "oktin-labs/oktin — Headless LLM inference engine (Rust runtime + native GPU kernels) — 1.13 MiB, direct SafeTensors, private by default.",
+      "url": "https://github.com/oktin-labs/oktin",
+      "summary": "★ 84 · GitHub Topics",
+      "sourceId": "github-discovery",
+      "sourceName": "GitHub Topics",
+      "publishedAt": "2026-12-27T12:17:48.000Z",
+      "tags": [
+        "news",
+        "github topics"
+      ],
+      "provenance": {
+        "sourceId": "github-discovery",
+        "sourceName": "GitHub Topics",
+        "sourceUrl": "https://github.com/oktin-labs/oktin",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "B"
       }
     },
@@ -249,10 +337,10 @@
       "kind": "news",
       "title": "walidboulanouar/freefall — The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "url": "https://github.com/walidboulanouar/freefall",
-      "summary": "★ 44750 · GitHub Explore",
+      "summary": "★ 45024 · GitHub Explore",
       "sourceId": "github-discovery",
       "sourceName": "GitHub Explore",
-      "publishedAt": "2026-12-27T04:40:39.000Z",
+      "publishedAt": "2026-12-27T11:16:54.000Z",
       "tags": [
         "news",
         "github explore"
@@ -261,9 +349,31 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/walidboulanouar/freefall",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "B"
+      }
+    },
+    {
+      "id": "release:ggml-org/llama.cpp:499238872",
+      "kind": "release",
+      "title": "llama.cpp b13729",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13729",
+      "summary": "vulkan: implement mmvq for iq2xxs, iq2xs, iq2s, iq3xxs, iq3s and iq4nl (#34121) vulkan: implement mmvq for iq2xxs, iq2xs, iq2s, iq3xxs, iq3s and iq4nl Assisted-by: Claude Opus 5.5 Assisted-by: OpenAI Codex (GPT-6) vulkan: keep single-token IQ2 and IQ3 mat-vec on the dequant path on AMD The IQ2/IQ3 mix in Qwen3.8-27B UD-IQ3XXS regressed on an RX 6800 XT (RDNA2, RADV). Losses on ffndown and attnoutput outweighed gains on larger matrices. Keep MMVQ for batches and let IQ4NL use the same selection rule as IQ4XS on AMD. Assisted-by: Claude Opus 5.5 Assisted-by: OpenAI Codex (GPT-6) Website: - Atte…",
+      "sourceId": "github:ggml-org/llama.cpp",
+      "sourceName": "GitHub · llama.cpp",
+      "publishedAt": "2026-12-27T06:10:55.000Z",
+      "tags": [
+        "release",
+        "llama.cpp"
+      ],
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13729",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
+        "confidence": "A"
       }
     },
     {
@@ -283,31 +393,9 @@
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
         "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13728",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
-      }
-    },
-    {
-      "id": "news:gh:TheApathy/flux-engine",
-      "kind": "news",
-      "title": "TheApathy/flux-engine — Native Rust + Blackwell CUDA/PTX LLM inference engine (GB10 & RTX PRO 6000 SM120) with NVFP4, DFlash2 speculation, and 1M context",
-      "url": "https://github.com/TheApathy/flux-engine",
-      "summary": "★ 22 · GitHub Topics",
-      "sourceId": "github-discovery",
-      "sourceName": "GitHub Topics",
-      "publishedAt": "2026-12-27T03:41:42.000Z",
-      "tags": [
-        "news",
-        "github topics"
-      ],
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/TheApathy/flux-engine",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
-        "confidence": "B"
       }
     },
     {
@@ -315,7 +403,7 @@
       "kind": "news",
       "title": "zeeekh35k/deepseek-pojia — deepseek破甲：DeepSeek 破甲提示词 / 预设 / 规则，首轮 Low 手选 Max、多轮重锚、冷启动预热 + 宿主清场，v4.2.0，自测 100% 通过。",
       "url": "https://github.com/zeeekh35k/deepseek-pojia",
-      "summary": "★ 687 · GitHub Explore",
+      "summary": "★ 690 · GitHub Explore",
       "sourceId": "github-discovery",
       "sourceName": "GitHub Explore",
       "publishedAt": "2026-12-27T03:39:44.000Z",
@@ -327,30 +415,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/zeeekh35k/deepseek-pojia",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
-        "confidence": "B"
-      }
-    },
-    {
-      "id": "news:gh:kekzl/imp",
-      "kind": "news",
-      "title": "kekzl/imp — Run large AI chat models privately on your own NVIDIA RTX 50 or RTX PRO graphics card. On one RTX 5090, Qwen3.8-27B writes about 70 words per second, 1.4x faster than vLLM. Even a model almost four t…",
-      "url": "https://github.com/kekzl/imp",
-      "summary": "★ 80 · GitHub Topics",
-      "sourceId": "github-discovery",
-      "sourceName": "GitHub Topics",
-      "publishedAt": "2026-12-27T03:34:56.000Z",
-      "tags": [
-        "news",
-        "github topics"
-      ],
-      "provenance": {
-        "sourceId": "github-discovery",
-        "sourceName": "GitHub Topics",
-        "sourceUrl": "https://github.com/kekzl/imp",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "B"
       }
     },
@@ -371,52 +437,8 @@
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
         "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13727",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "release:ggml-org/llama.cpp:499057952",
-      "kind": "release",
-      "title": "llama.cpp b13726",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13726",
-      "summary": "opencl : avoid direct clCreateBufferWithProperties call in Conv3DGMEM (#35899) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubunt…",
-      "sourceId": "github:ggml-org/llama.cpp",
-      "sourceName": "GitHub · llama.cpp",
-      "publishedAt": "2026-12-27T01:32:09.000Z",
-      "tags": [
-        "release",
-        "llama.cpp"
-      ],
-      "provenance": {
-        "sourceId": "github:ggml-org/llama.cpp",
-        "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13726",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "release:ggml-org/llama.cpp:498993992",
-      "kind": "release",
-      "title": "llama.cpp b13725",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13725",
-      "summary": "common : fix --moe-cache-fit giving up early (#35961) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubuntu x64 (SYCL FP32) - Ubunt…",
-      "sourceId": "github:ggml-org/llama.cpp",
-      "sourceName": "GitHub · llama.cpp",
-      "publishedAt": "2026-12-27T00:00:06.000Z",
-      "tags": [
-        "release",
-        "llama.cpp"
-      ],
-      "provenance": {
-        "sourceId": "github:ggml-org/llama.cpp",
-        "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13725",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -425,7 +447,7 @@
       "kind": "news",
       "title": "Sudhendra/pretrain-index — Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
       "url": "https://github.com/Sudhendra/pretrain-index",
-      "summary": "★ 1819 · GitHub Explore",
+      "summary": "★ 1821 · GitHub Explore",
       "sourceId": "github-discovery",
       "sourceName": "GitHub Explore",
       "publishedAt": "2026-12-26T22:19:32.000Z",
@@ -437,8 +459,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/Sudhendra/pretrain-index",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "B"
       }
     },
@@ -447,7 +469,7 @@
       "kind": "news",
       "title": "yushu-ing/MacOverseas — 【Mac解锁助手 / MacOverseas】开源原生 macOS 跨区解锁与 Siri 大模型伴侣：免关 SIP 解锁 Siri 接 Claude·DeepSeek·GPT·Gemini / Apple News / 国际地图 / 私密代理，及国行 Apple 智能。Unlock Apple Intelligence, Siri LLM, Apple News, Global Apple Ma…",
       "url": "https://github.com/yushu-ing/MacOverseas",
-      "summary": "★ 1947 · GitHub Explore",
+      "summary": "★ 1961 · GitHub Explore",
       "sourceId": "github-discovery",
       "sourceName": "GitHub Explore",
       "publishedAt": "2026-12-26T19:24:09.000Z",
@@ -459,8 +481,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/yushu-ing/MacOverseas",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "B"
       }
     },
@@ -469,7 +491,7 @@
       "kind": "news",
       "title": "erfanzar/inferrax — Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in 23 GiB RAM",
       "url": "https://github.com/erfanzar/inferrax",
-      "summary": "★ 864 · GitHub Explore",
+      "summary": "★ 898 · GitHub Explore",
       "sourceId": "github-discovery",
       "sourceName": "GitHub Explore",
       "publishedAt": "2026-12-26T00:01:52.000Z",
@@ -481,8 +503,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/erfanzar/inferrax",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "B"
       }
     },
@@ -503,8 +525,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -513,7 +535,7 @@
       "kind": "news",
       "title": "thom-heinrich/piratecontextprotocol — A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval. PCP writes over GET (we know it's evil…",
       "url": "https://github.com/thom-heinrich/piratecontextprotocol",
-      "summary": "★ 1099 · GitHub Explore",
+      "summary": "★ 1134 · GitHub Explore",
       "sourceId": "github-discovery",
       "sourceName": "GitHub Explore",
       "publishedAt": "2026-12-24T15:41:25.000Z",
@@ -525,8 +547,8 @@
         "sourceId": "github-discovery",
         "sourceName": "GitHub Explore",
         "sourceUrl": "https://github.com/thom-heinrich/piratecontextprotocol",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "B"
       }
     },
@@ -535,7 +557,7 @@
       "kind": "model",
       "title": "LoyalAI/Loyal-Puli-1.5-30B",
       "url": "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B",
-      "summary": "text-generation · ♥ 111 · ↓ 1585",
+      "summary": "text-generation · ♥ 113 · ↓ 1585",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-24T12:33:28.000Z",
@@ -548,8 +570,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/LoyalAI/Loyal-Puli-1.5-30B",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -558,7 +580,7 @@
       "kind": "model",
       "title": "pengsonal/DeepSeek-V4-All-Devices-GGUF",
       "url": "https://huggingface.co/pengsonal/DeepSeek-V4-All-Devices-GGUF",
-      "summary": "text-generation · ♥ 105 · ↓ 42993",
+      "summary": "text-generation · ♥ 108 · ↓ 42993",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-24T06:37:38.000Z",
@@ -569,8 +591,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/pengsonal/DeepSeek-V4-All-Devices-GGUF",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -591,8 +613,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -601,7 +623,7 @@
       "kind": "model",
       "title": "Sauers/daughter-eim1",
       "url": "https://huggingface.co/Sauers/daughter-eim1",
-      "summary": "text-generation · ♥ 235 · ↓ 2374",
+      "summary": "text-generation · ♥ 238 · ↓ 2374",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-24T03:00:39.000Z",
@@ -612,8 +634,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Sauers/daughter-eim1",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -634,8 +656,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Blackfrost-Research/GLM-5.4-DERISKED",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -655,8 +677,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/aimlapi/GLM-5.4-Uncensored-Abliterated-GGUF",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -665,7 +687,7 @@
       "kind": "model",
       "title": "AtomicChat/GLM-5.4-Uncensored-GSQ-RCO-GGUF",
       "url": "https://huggingface.co/AtomicChat/GLM-5.4-Uncensored-GSQ-RCO-GGUF",
-      "summary": "text-generation · ♥ 199 · ↓ 37926",
+      "summary": "text-generation · ♥ 201 · ↓ 37926",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-23T15:21:52.000Z",
@@ -676,8 +698,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/AtomicChat/GLM-5.4-Uncensored-GSQ-RCO-GGUF",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -686,7 +708,7 @@
       "kind": "model",
       "title": "OpenUncensored/GLM-5.4-Uncensored",
       "url": "https://huggingface.co/OpenUncensored/GLM-5.4-Uncensored",
-      "summary": "text-generation · ♥ 135 · ↓ 918",
+      "summary": "text-generation · ♥ 136 · ↓ 918",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-23T14:17:48.000Z",
@@ -697,8 +719,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/OpenUncensored/GLM-5.4-Uncensored",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -707,7 +729,7 @@
       "kind": "model",
       "title": "FermionResearch/Neutrino-2",
       "url": "https://huggingface.co/FermionResearch/Neutrino-2",
-      "summary": "text-generation · ♥ 553 · ↓ 8989",
+      "summary": "text-generation · ♥ 577 · ↓ 8989",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-23T13:48:21.000Z",
@@ -719,8 +741,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/FermionResearch/Neutrino-2",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -729,7 +751,7 @@
       "kind": "model",
       "title": "LoyalAI/Loyal-Puli-30B",
       "url": "https://huggingface.co/LoyalAI/Loyal-Puli-30B",
-      "summary": "text-generation · ♥ 213 · ↓ 2328",
+      "summary": "text-generation · ♥ 214 · ↓ 2328",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-22T23:06:44.000Z",
@@ -742,8 +764,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/LoyalAI/Loyal-Puli-30B",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -765,8 +787,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-5hgj-6j53-p729",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -786,8 +808,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/maternion/Nemotron-Labs-Dory2.0-4B-GGUF",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -796,7 +818,7 @@
       "kind": "model",
       "title": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
-      "summary": "text-generation · ♥ 410 · ↓ 83656",
+      "summary": "text-generation · ♥ 423 · ↓ 83656",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-22T16:14:25.000Z",
@@ -807,8 +829,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -817,7 +839,7 @@
       "kind": "model",
       "title": "tencent/Hy4.1-flash-INT4",
       "url": "https://huggingface.co/tencent/Hy4.1-flash-INT4",
-      "summary": "image-text-to-text · ♥ 44 · ↓ 3444",
+      "summary": "image-text-to-text · ♥ 46 · ↓ 3444",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-22T12:28:13.000Z",
@@ -828,8 +850,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/tencent/Hy4.1-flash-INT4",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -838,7 +860,7 @@
       "kind": "model",
       "title": "tencent/Hy4.1-flash",
       "url": "https://huggingface.co/tencent/Hy4.1-flash",
-      "summary": "image-text-to-text · ♥ 424 · ↓ 4769",
+      "summary": "image-text-to-text · ♥ 431 · ↓ 4769",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-22T12:27:47.000Z",
@@ -849,8 +871,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/tencent/Hy4.1-flash",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -871,8 +893,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/SupraLabs/Supra2.7-M3-Base",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -881,7 +903,7 @@
       "kind": "model",
       "title": "Betelgeuse-AI/Muse-Glimmer-1.5-30B-Betelgeuse-GGUF",
       "url": "https://huggingface.co/Betelgeuse-AI/Muse-Glimmer-1.5-30B-Betelgeuse-GGUF",
-      "summary": "text-generation · ♥ 27 · ↓ 58369",
+      "summary": "text-generation · ♥ 27 · ↓ 66739",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-21T14:22:58.000Z",
@@ -892,8 +914,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Betelgeuse-AI/Muse-Glimmer-1.5-30B-Betelgeuse-GGUF",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -902,7 +924,7 @@
       "kind": "model",
       "title": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
-      "summary": "text-generation · ♥ 63 · ↓ 2442",
+      "summary": "text-generation · ♥ 64 · ↓ 3214",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-20T00:57:35.000Z",
@@ -913,8 +935,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -923,7 +945,7 @@
       "kind": "model",
       "title": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
-      "summary": "text-generation · ♥ 274 · ↓ 5417",
+      "summary": "text-generation · ♥ 280 · ↓ 7023",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-20T00:56:37.000Z",
@@ -934,8 +956,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -944,7 +966,7 @@
       "kind": "model",
       "title": "Kujirachan/Muse-Glimmer-1.5-30B-CHiPS-Abliterated-GGUF",
       "url": "https://huggingface.co/Kujirachan/Muse-Glimmer-1.5-30B-CHiPS-Abliterated-GGUF",
-      "summary": "text-generation · ♥ 295 · ↓ 569709",
+      "summary": "text-generation · ♥ 302 · ↓ 648474",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-19T17:27:57.000Z",
@@ -955,8 +977,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Kujirachan/Muse-Glimmer-1.5-30B-CHiPS-Abliterated-GGUF",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -977,8 +999,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -987,7 +1009,7 @@
       "kind": "model",
       "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
       "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-      "summary": "text-generation · ♥ 1166 · ↓ 20602",
+      "summary": "text-generation · ♥ 1182 · ↓ 22136",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-18T05:31:50.000Z",
@@ -1001,8 +1023,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1011,7 +1033,7 @@
       "kind": "model",
       "title": "PrimeIntellect/INTELLECT-4",
       "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
-      "summary": "text-generation · ♥ 309 · ↓ 4118",
+      "summary": "text-generation · ♥ 310 · ↓ 4590",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-18T04:49:23.000Z",
@@ -1022,8 +1044,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/PrimeIntellect/INTELLECT-4",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1032,7 +1054,7 @@
       "kind": "model",
       "title": "OBLITERATUS/DeepSeek-V4.1-Flash-1214-OBLITERATED",
       "url": "https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1214-OBLITERATED",
-      "summary": "text-generation · ♥ 73 · ↓ 1520",
+      "summary": "text-generation · ♥ 76 · ↓ 1658",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-18T02:51:57.000Z",
@@ -1045,8 +1067,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1214-OBLITERATED",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1067,8 +1089,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1077,7 +1099,7 @@
       "kind": "model",
       "title": "ecogpt/humanizer-v195b-nvfp4",
       "url": "https://huggingface.co/ecogpt/humanizer-v195b-nvfp4",
-      "summary": "text-generation · ♥ 59 · ↓ 1299",
+      "summary": "text-generation · ♥ 60 · ↓ 1409",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-17T15:58:11.000Z",
@@ -1088,8 +1110,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/ecogpt/humanizer-v195b-nvfp4",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1098,7 +1120,7 @@
       "kind": "model",
       "title": "GeneralReasoning/Relic-Y2K-20B-Chat",
       "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
-      "summary": "text-generation · ♥ 558 · ↓ 5081",
+      "summary": "text-generation · ♥ 557 · ↓ 5572",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-17T10:34:34.000Z",
@@ -1110,8 +1132,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1120,7 +1142,7 @@
       "kind": "model",
       "title": "LoyalAI/Pack-of-Pups",
       "url": "https://huggingface.co/LoyalAI/Pack-of-Pups",
-      "summary": "text-generation · ♥ 385 · ↓ 3596",
+      "summary": "text-generation · ♥ 385 · ↓ 3763",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-17T08:43:18.000Z",
@@ -1133,8 +1155,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/LoyalAI/Pack-of-Pups",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1156,8 +1178,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1179,8 +1201,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-984c-w4rc-mv87",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1189,7 +1211,7 @@
       "kind": "model",
       "title": "LoyalAI/loyal-6gb",
       "url": "https://huggingface.co/LoyalAI/loyal-6gb",
-      "summary": "text-generation · ♥ 1097 · ↓ 501616",
+      "summary": "text-generation · ♥ 1108 · ↓ 535811",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-16T02:51:33.000Z",
@@ -1202,8 +1224,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/LoyalAI/loyal-6gb",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1212,7 +1234,7 @@
       "kind": "model",
       "title": "LiquidAI/LFM3-1.7B-DFlash2-GGUF",
       "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2-GGUF",
-      "summary": "text-generation · ♥ 27 · ↓ 18110",
+      "summary": "text-generation · ♥ 27 · ↓ 21861",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-15T22:23:24.000Z",
@@ -1223,8 +1245,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2-GGUF",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1233,7 +1255,7 @@
       "kind": "model",
       "title": "perplexity-ai/hydra-1-flash",
       "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
-      "summary": "text-generation · ♥ 388 · ↓ 3185",
+      "summary": "text-generation · ♥ 388 · ↓ 4049",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-15T21:06:56.000Z",
@@ -1244,8 +1266,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/perplexity-ai/hydra-1-flash",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1254,7 +1276,7 @@
       "kind": "model",
       "title": "HuggingFaceSwarms/SmolSwarm-9B",
       "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
-      "summary": "text-generation · ♥ 500 · ↓ 3702",
+      "summary": "text-generation · ♥ 500 · ↓ 3978",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-15T11:02:48.000Z",
@@ -1267,8 +1289,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1277,7 +1299,7 @@
       "kind": "model",
       "title": "orcarouter/DeepSeek-V4.1-Flash-1214-abliterated-GGUF",
       "url": "https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1214-abliterated-GGUF",
-      "summary": "text-generation · ♥ 118 · ↓ 16246",
+      "summary": "text-generation · ♥ 119 · ↓ 16644",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-14T21:13:29.000Z",
@@ -1289,8 +1311,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1214-abliterated-GGUF",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1311,8 +1333,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1321,7 +1343,7 @@
       "kind": "model",
       "title": "nvidia/Qwen4-35B-A3B-NVFP4",
       "url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4",
-      "summary": "text-generation · ♥ 496 · ↓ 19236",
+      "summary": "text-generation · ♥ 497 · ↓ 19945",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-14T20:00:33.000Z",
@@ -1332,8 +1354,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1342,7 +1364,7 @@
       "kind": "model",
       "title": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
       "url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
-      "summary": "text-generation · ♥ 1028 · ↓ 1011544",
+      "summary": "text-generation · ♥ 1036 · ↓ 1083411",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-14T13:04:55.000Z",
@@ -1353,8 +1375,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1363,7 +1385,7 @@
       "kind": "model",
       "title": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
       "url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
-      "summary": "image-text-to-text · ♥ 1035 · ↓ 11540",
+      "summary": "image-text-to-text · ♥ 1045 · ↓ 12013",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-14T12:56:12.000Z",
@@ -1374,8 +1396,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1384,7 +1406,7 @@
       "kind": "model",
       "title": "third-intelligence/edama-petit-0.1-31b-a3b",
       "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
-      "summary": "text-generation · ♥ 276 · ↓ 2989",
+      "summary": "text-generation · ♥ 276 · ↓ 3489",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-14T11:58:32.000Z",
@@ -1396,8 +1418,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1418,8 +1440,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1428,7 +1450,7 @@
       "kind": "model",
       "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "summary": "image-text-to-text · ♥ 5229 · ↓ 222338",
+      "summary": "image-text-to-text · ♥ 5260 · ↓ 235891",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-12T15:40:56.000Z",
@@ -1439,8 +1461,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1463,8 +1485,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-28fh-3wp4-rx6v",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1485,8 +1507,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1495,7 +1517,7 @@
       "kind": "model",
       "title": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
       "url": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
-      "summary": "text-generation · ♥ 529 · ↓ 379346",
+      "summary": "text-generation · ♥ 528 · ↓ 384288",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-10T10:40:20.000Z",
@@ -1506,8 +1528,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1530,7 +1552,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T18:50:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1553,7 +1575,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T18:15:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1576,7 +1598,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T17:40:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1599,7 +1621,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T17:05:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1622,7 +1644,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T16:30:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1645,7 +1667,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T15:55:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1668,7 +1690,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T15:20:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1691,7 +1713,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T14:45:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1714,7 +1736,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T14:10:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1737,7 +1759,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T13:35:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1760,7 +1782,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T13:00:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1783,7 +1805,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T12:25:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1806,7 +1828,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T11:50:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1829,7 +1851,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T11:15:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1852,7 +1874,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T10:40:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1875,7 +1897,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T10:05:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1898,7 +1920,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-09T09:05:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1907,7 +1929,7 @@
       "kind": "model",
       "title": "alibayram/magibu-melez",
       "url": "https://huggingface.co/alibayram/magibu-melez",
-      "summary": "image-text-to-text · ♥ 39 · ↓ 227",
+      "summary": "image-text-to-text · ♥ 39 · ↓ 237",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-08T22:36:42.000Z",
@@ -1920,8 +1942,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/alibayram/magibu-melez",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1944,7 +1966,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-08T14:50:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1967,7 +1989,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-08T12:15:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -1988,8 +2010,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -1998,7 +2020,7 @@
       "kind": "model",
       "title": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
       "url": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
-      "summary": "text-generation · ♥ 786 · ↓ 970746",
+      "summary": "text-generation · ♥ 788 · ↓ 1001543",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-08T09:53:44.000Z",
@@ -2011,8 +2033,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2035,7 +2057,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-08T08:40:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -2044,7 +2066,7 @@
       "kind": "model",
       "title": "Nanbeige/Nanbeige4.3-3B",
       "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
-      "summary": "text-generation · ♥ 1835 · ↓ 29182",
+      "summary": "text-generation · ♥ 1837 · ↓ 30255",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-08T01:40:01.000Z",
@@ -2056,8 +2078,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2078,8 +2100,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2102,7 +2124,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-07T16:05:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -2125,7 +2147,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-07T11:30:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -2147,8 +2169,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-p9cj-vqc4-6qf6",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2171,7 +2193,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-06T14:45:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -2194,7 +2216,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-05T09:10:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -2203,7 +2225,7 @@
       "kind": "model",
       "title": "LiquidAI/LFM3-1.7B-DFlash2",
       "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2",
-      "summary": "text-generation · ♥ 44 · ↓ 1568",
+      "summary": "text-generation · ♥ 44 · ↓ 1755",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-04T23:33:09.000Z",
@@ -2214,8 +2236,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2238,7 +2260,7 @@
         "sourceName": "Community report (example seed)",
         "sourceUrl": "https://github.com/bashar-salman/aiwatch/issues?q=label%3Ameasurement",
         "fetchedAt": "2026-12-04T18:20:00.000Z",
-        "verifiedAt": "2026-12-27T05:49:59.652Z",
+        "verifiedAt": "2026-12-27T13:23:01.642Z",
         "confidence": "B"
       }
     },
@@ -2247,7 +2269,7 @@
       "kind": "model",
       "title": "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
       "url": "https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
-      "summary": "text-generation · ♥ 725 · ↓ 3566497",
+      "summary": "text-generation · ♥ 727 · ↓ 3721901",
       "sourceId": "huggingface",
       "sourceName": "Hugging Face",
       "publishedAt": "2026-12-04T08:28:16.000Z",
@@ -2258,8 +2280,8 @@
         "sourceId": "huggingface",
         "sourceName": "Hugging Face",
         "sourceUrl": "https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2280,8 +2302,8 @@
         "sourceId": "github:NVIDIA/garak",
         "sourceName": "GitHub · Garak",
         "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2302,8 +2324,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2324,8 +2346,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2346,8 +2368,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2369,8 +2391,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-4cx6-qfwr-9vfq",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2392,8 +2414,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-vvpg-rrww-wpmh",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2415,8 +2437,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-8397-8qf6-f2gm",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2438,8 +2460,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-gq5q-89c7-vhvx",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2461,8 +2483,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-m65p-9j7q-6w33",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2484,8 +2506,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-j7qq-vr8c-xvw3",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2507,8 +2529,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-26p8-2jq9-3vq9",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     },
@@ -2530,8 +2552,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-2wqp-q3c6-ccj5",
-        "fetchedAt": "2026-12-27T05:49:58.459Z",
-        "verifiedAt": "2026-12-27T05:49:58.459Z",
+        "fetchedAt": "2026-12-27T13:23:00.252Z",
+        "verifiedAt": "2026-12-27T13:23:00.252Z",
         "confidence": "A"
       }
     }
