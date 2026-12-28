@@ -1,76 +1,76 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T06:42:08.252Z",
+  "generatedAt": "2026-12-28T22:30:53.867Z",
   "items": [
     {
-      "id": "ggml-org/llama.cpp:500448879",
+      "id": "ggml-org/llama.cpp:501519396",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13743",
-      "name": "b13743",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13743",
-      "publishedAt": "2026-12-28T06:31:57.000Z",
-      "summary": "CUDA: BF16 for the Inkling 2 SiTU and depth mix fusions (#35361) CUDA: BF16 for the Inkling 2 SiTU and depth mix fusions model : BF16 activations for Inkling 2 Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA…",
+      "tag": "b13762",
+      "name": "b13762",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13762",
+      "publishedAt": "2026-12-28T21:49:10.000Z",
+      "summary": "model: Support MiniCPM-o 5.5 (text and vision) (#35686) gguf-py : add MiniCPM-o 5.5 tensor names and projector type Signed-off-by: geo-ghost conversion : add MiniCPM-o 5.5 text and vision converters Signed-off-by: geo-ghost mtmd : add MiniCPM-o 5.5 vision support Signed-off-by: geo-ghost docs : add MiniCPM-o 5.5 multimodal guide Signed-off-by: geo-ghost conversion : register MiniCPM-o 5.5 as MiniCPMO and fix HF repo name Signed-off-by: geo-ghost conversion : load MiniCPM-o 5.5 tokenizer without remote code Signed-off-by: geo-ghost conversion : fix MiniCPM-o 5.5 tokenizer log message Signed-of…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13743",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13762",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:500398583",
+      "id": "ggml-org/llama.cpp:501452097",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13742",
-      "name": "b13742",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13742",
-      "publishedAt": "2026-12-28T05:31:18.000Z",
-      "summary": "sycl: fix TIMESTEPEMBEDDING padding for an odd dim (#35998) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubuntu x64 (SYCL FP32) -…",
+      "tag": "b13760",
+      "name": "b13760",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13760",
+      "publishedAt": "2026-12-28T20:46:08.000Z",
+      "summary": "CUDA: pipeline quantized MoE MMQ (#34310) CUDA: pipeline quantized MoE MMQ Signed-off-by: ynankani Address review comments Signed-off-by: ynankani Move the tile layout to a separate PR Signed-off-by: ynankani Address review comments Signed-off-by: ynankani rebase Signed-off-by: ynankani --------- Signed-off-by: ynankani Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubu…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13742",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13760",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:500298795",
+      "id": "ggml-org/llama.cpp:501117680",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13741",
-      "name": "b13741",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13741",
-      "publishedAt": "2026-12-28T03:20:47.000Z",
-      "summary": "opencl : fix build with GGMLOPENCLUSEADRENOKERNELS=OFF (#36000) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubuntu x64 (SYCL FP3…",
+      "tag": "b13759",
+      "name": "b13759",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13759",
+      "publishedAt": "2026-12-28T16:03:08.000Z",
+      "summary": "app: run llama serve without a model as the service (#35585) app: run llama serve without a model as the service llama serve without a model, with --models-preset or with -hf naming a preset repo ran a separate foreground router, which llama service and llama serve -hf could not see and which kept the port from them. It now runs the service in the foreground, like llama service run, so llama serve -hf from another terminal loads its model into it. tests: keep only the service check for llama serve without a model app: pass the client's HF cache to models spawned by llama serve Llama.app sets …",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13741",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13759",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:500287306",
+      "id": "ggml-org/llama.cpp:501039713",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13740",
-      "name": "b13740",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13740",
-      "publishedAt": "2026-12-28T03:06:04.000Z",
-      "summary": "sycl: add GGMLSYCLDNNDETERMINISTIC to request oneDNN deterministic matmul (#35259) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - U…",
+      "tag": "b13758",
+      "name": "b13758",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13758",
+      "publishedAt": "2026-12-28T15:04:56.000Z",
+      "summary": "llamamoecache: add disk-backed host cache (#33248) llama: add llamafile::readat llama: add infrastructure for file-backed moe cache llama: add disk-backed host cache for moe llama: add moe-cache-host-mib parameter and docs llama: preserve expert placement with disk-backed moe cache llama: abort on moe host cache read failure llama: fill moe host cache through direct io llama: optimize moe host cache fills llama: fix moe cache edge cases llama: fill the moe host cache from the mmap'd experts Keep the routed experts mmap'd as on master instead of loading them lazily from the model files: drop t…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13740",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13758",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     },
@@ -87,8 +87,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     },
@@ -105,8 +105,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     },
@@ -123,8 +123,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     },
@@ -141,8 +141,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     },
@@ -159,8 +159,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     },
@@ -177,8 +177,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     },
@@ -195,8 +195,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     },
@@ -213,8 +213,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     },
@@ -231,8 +231,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     },
@@ -249,8 +249,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     },
@@ -267,8 +267,8 @@
         "sourceId": "github:NVIDIA/garak",
         "sourceName": "GitHub · Garak",
         "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     },
@@ -285,8 +285,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     },
@@ -303,8 +303,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-        "fetchedAt": "2026-12-28T06:42:06.732Z",
-        "verifiedAt": "2026-12-28T06:42:06.732Z",
+        "fetchedAt": "2026-12-28T22:30:52.639Z",
+        "verifiedAt": "2026-12-28T22:30:52.639Z",
         "confidence": "A"
       }
     }
