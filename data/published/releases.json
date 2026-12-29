@@ -1,76 +1,76 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T22:30:53.867Z",
+  "generatedAt": "2026-12-29T07:12:34.295Z",
   "items": [
     {
-      "id": "ggml-org/llama.cpp:501519396",
+      "id": "ggml-org/llama.cpp:501646544",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13762",
-      "name": "b13762",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13762",
-      "publishedAt": "2026-12-28T21:49:10.000Z",
-      "summary": "model: Support MiniCPM-o 5.5 (text and vision) (#35686) gguf-py : add MiniCPM-o 5.5 tensor names and projector type Signed-off-by: geo-ghost conversion : add MiniCPM-o 5.5 text and vision converters Signed-off-by: geo-ghost mtmd : add MiniCPM-o 5.5 vision support Signed-off-by: geo-ghost docs : add MiniCPM-o 5.5 multimodal guide Signed-off-by: geo-ghost conversion : register MiniCPM-o 5.5 as MiniCPMO and fix HF repo name Signed-off-by: geo-ghost conversion : load MiniCPM-o 5.5 tokenizer without remote code Signed-off-by: geo-ghost conversion : fix MiniCPM-o 5.5 tokenizer log message Signed-of…",
+      "tag": "b13792",
+      "name": "b13792",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13792",
+      "publishedAt": "2026-12-29T00:07:23.000Z",
+      "summary": "opencl : fix flash attention on Intel GPUs with a context of 2048 or more (#36129) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - U…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13762",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13792",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:501452097",
+      "id": "ggml-org/llama.cpp:501633374",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13760",
-      "name": "b13760",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13760",
-      "publishedAt": "2026-12-28T20:46:08.000Z",
-      "summary": "CUDA: pipeline quantized MoE MMQ (#34310) CUDA: pipeline quantized MoE MMQ Signed-off-by: ynankani Address review comments Signed-off-by: ynankani Move the tile layout to a separate PR Signed-off-by: ynankani Address review comments Signed-off-by: ynankani rebase Signed-off-by: ynankani --------- Signed-off-by: ynankani Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubu…",
+      "tag": "b13791",
+      "name": "b13791",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13791",
+      "publishedAt": "2026-12-28T23:52:06.000Z",
+      "summary": "kv-cache : keep all SWA cells with --swa-full for slot save/restore (#34469) With --swa-full the SWA cache is full-size, but findslot still recycles cells outside the window and statewrite skips them, so a restored slot that diverges deeper than the window is fully re-processed. Add swakeepall, set by llamakvcacheiswa when swafull is on, and check it in both recycling paths of findslot and in statewrite. The attention mask is unchanged. Add a server test: with --swa-full and a 64-token window, a restored slot reuses a prefix that ends outside the window. Assisted-by: Claude Code Website: - At…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13760",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13791",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:501117680",
+      "id": "ggml-org/llama.cpp:501615989",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13759",
-      "name": "b13759",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13759",
-      "publishedAt": "2026-12-28T16:03:08.000Z",
-      "summary": "app: run llama serve without a model as the service (#35585) app: run llama serve without a model as the service llama serve without a model, with --models-preset or with -hf naming a preset repo ran a separate foreground router, which llama service and llama serve -hf could not see and which kept the port from them. It now runs the service in the foreground, like llama service run, so llama serve -hf from another terminal loads its model into it. tests: keep only the service check for llama serve without a model app: pass the client's HF cache to models spawned by llama serve Llama.app sets …",
+      "tag": "b13789",
+      "name": "b13789",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13789",
+      "publishedAt": "2026-12-28T23:31:17.000Z",
+      "summary": "llama : do not re-apply the RoPE magnitude factor on K-shift (#36012) The cached K already carries attnfactor (and the YaRN mscale) from its first RoPE. buildropeshift passed the same attnfactor/extfactor again, so every shift scaled the kept keys once more (mscale^(N+1) after N shifts). Pass a factor that makes the shift a pure rotation instead. The --kv-shift test now also runs with YaRN and sets rope.scaling.attnfactor, which fails 242/246 cases without the fix. Fixes #35930 Assisted-by: Claude Opus 5.5 Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silic…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13759",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13789",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:501039713",
+      "id": "ggml-org/llama.cpp:501587555",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13758",
-      "name": "b13758",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13758",
-      "publishedAt": "2026-12-28T15:04:56.000Z",
-      "summary": "llamamoecache: add disk-backed host cache (#33248) llama: add llamafile::readat llama: add infrastructure for file-backed moe cache llama: add disk-backed host cache for moe llama: add moe-cache-host-mib parameter and docs llama: preserve expert placement with disk-backed moe cache llama: abort on moe host cache read failure llama: fill moe host cache through direct io llama: optimize moe host cache fills llama: fix moe cache edge cases llama: fill the moe host cache from the mmap'd experts Keep the routed experts mmap'd as on master instead of loading them lazily from the model files: drop t…",
+      "tag": "b13774",
+      "name": "b13774",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13774",
+      "publishedAt": "2026-12-28T22:59:15.000Z",
+      "summary": "hexagon: support permuted src0/dst in binary ops (#35758) hexagon: support permuted src0/dst in binary ops opencl : use the general kernel for a non-contiguous src0 in mul/sub/div tests : derive the in-place op in testbinperm0 and add more permuted cases hex-kparams: fix dim2 contiguity check in binary op solver hex-fusion: reject permuted and mismatched-layout tensors in op fusion --------- Co-authored-by: Todor Boinovski Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - U…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13758",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13774",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     },
@@ -87,8 +87,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     },
@@ -105,8 +105,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     },
@@ -123,8 +123,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     },
@@ -141,8 +141,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     },
@@ -159,8 +159,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     },
@@ -177,8 +177,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     },
@@ -195,8 +195,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     },
@@ -213,8 +213,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     },
@@ -231,8 +231,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     },
@@ -249,8 +249,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.25.1",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     },
@@ -267,8 +267,8 @@
         "sourceId": "github:NVIDIA/garak",
         "sourceName": "GitHub · Garak",
         "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     },
@@ -285,8 +285,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     },
@@ -303,8 +303,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-        "fetchedAt": "2026-12-28T22:30:52.639Z",
-        "verifiedAt": "2026-12-28T22:30:52.639Z",
+        "fetchedAt": "2026-12-29T07:12:32.965Z",
+        "verifiedAt": "2026-12-29T07:12:32.965Z",
         "confidence": "A"
       }
     }
