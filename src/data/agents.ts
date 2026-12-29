@@ -130,6 +130,22 @@ export const agents: AgentEntry[] = [
     },
   },
   {
+    id: "agent-opencode",
+    name: "OpenCode",
+    vendor: "Anomaly",
+    category: "coding",
+    deployment: "local",
+    openSource: true,
+    license: "MIT",
+    url: "https://github.com/anomalyco/opencode",
+    capabilities: ["planning", "tools", "multi-agent"],
+    description: {
+      en: "Open-source, provider-agnostic coding agent for the terminal with a TUI, subagents and client/server architecture.",
+      ar: "وكيل برمجي مفتوح المصدر يعمل في الطرفية ولا يرتبط بمزوّد واحد، بواجهة نصية ووكلاء فرعيين ومعمارية عميل/خادم.",
+    },
+    highlight: true,
+  },
+  {
     id: "agent-langgraph",
     name: "LangGraph",
     vendor: "LangChain",
