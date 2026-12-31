@@ -1,61 +1,80 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T19:59:50.825Z",
+  "generatedAt": "2026-12-31T06:26:54.712Z",
   "items": [
     {
-      "id": "GHSA-q5xr-2c22-5qfr",
-      "title": "Forge: Certificates can be changed without invalidating their signature through a misplaced \"=\" in base64 data",
-      "url": "https://github.com/advisories/GHSA-q5xr-2c22-5qfr",
-      "publishedAt": "2026-12-28T21:29:37.000Z",
-      "severity": "high",
+      "id": "GHSA-cpqq-22v3-2wfm",
+      "title": "SGLang: Unauthenticated model weight exfiltration and tampering through distributed weight-transfer endpoints (CVE-2026-15978)",
+      "url": "https://github.com/advisories/GHSA-cpqq-22v3-2wfm",
+      "publishedAt": "2026-12-30T21:44:40.000Z",
+      "severity": "critical",
       "packages": [
-        "node-forge"
+        "sglang"
       ],
-      "summary": "Summary util.decode64() decoded a misplaced \"=\" to a character that is not a byte. By changing the PEM data of a certificate, without any key, an attacker could change what node-forge reads while the signature still verified. Fixed in node-forge 1.4.6. Details util.decode64(), which is also used for PEM, didn't check for a \"=\" at the start of a group of four characters. It returned a character from 0x100 to 0x103 instead of a byte from 0x00 to 0x03. The SHA-1 and SHA-2 functions drop the high bits of such a character at some positions, so the hash was that of the original data. The parsers us…",
+      "summary": "Summary SGLang's weight-transfer endpoints let an HTTP caller do two things: - enroll an address it controls as a member of the distributed process group, and then have the server broadcast every model weight to it; - push weights into the served model. Before 1.0.0 these endpoints needed no credential on servers started without API keys (the default), so anyone who could reach the HTTP port could use them. CVE-2026-15978 covers weight disclosure through the two broadcast endpoints. This advisory also covers related access to read and replace weights through three other endpoints fixed in the…",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-q5xr-2c22-5qfr",
-        "fetchedAt": "2026-12-29T19:59:49.129Z",
-        "verifiedAt": "2026-12-29T19:59:49.129Z",
+        "sourceUrl": "https://github.com/advisories/GHSA-cpqq-22v3-2wfm",
+        "fetchedAt": "2026-12-31T06:26:53.226Z",
+        "verifiedAt": "2026-12-31T06:26:53.226Z",
         "confidence": "A"
       }
     },
     {
-      "id": "GHSA-v27q-xm59-5w47",
-      "title": "Forge: Certificates can be issued for a different name if a name has characters above 0xFF",
-      "url": "https://github.com/advisories/GHSA-v27q-xm59-5w47",
-      "publishedAt": "2026-12-28T20:08:10.000Z",
+      "id": "GHSA-2c5r-wgj8-9fr5",
+      "title": "Forge: pem.decode() reads a different PEM message than other parsers",
+      "url": "https://github.com/advisories/GHSA-2c5r-wgj8-9fr5",
+      "publishedAt": "2026-12-30T00:50:51.000Z",
+      "severity": "low",
+      "packages": [
+        "node-forge"
+      ],
+      "summary": "Summary For some PEM strings with more than one message or body, pem.decode() skipped the first message and returned a later one with the same label, while OpenSSL and Node.js read the first one. An application that checks a certificate or CSR with node-forge and then passes the same PEM string to another parser can use one that was not checked. Fixed in node-forge 1.5.0. Details There were three cases: - The optional headers of a message could extend past its END line. With a complete first message, then a blank line, another body and an END line, the whole first message was read as headers …",
+      "provenance": {
+        "sourceId": "github-advisories",
+        "sourceName": "GitHub Advisories",
+        "sourceUrl": "https://github.com/advisories/GHSA-2c5r-wgj8-9fr5",
+        "fetchedAt": "2026-12-31T06:26:53.226Z",
+        "verifiedAt": "2026-12-31T06:26:53.226Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "GHSA-gf9w-p28v-g2cc",
+      "title": "Forge: PKCS#12 and X.509 authentication bypass via ASN.1 BMPString values accepted as OCTET STRINGs",
+      "url": "https://github.com/advisories/GHSA-gf9w-p28v-g2cc",
+      "publishedAt": "2026-12-30T00:48:15.000Z",
       "severity": "medium",
       "packages": [
         "node-forge"
       ],
-      "summary": "Summary If a subject, issuer or alternative name had a character above 0xFF, node-forge wrote only the low byte of that character to a certificate. For example, a certificate for \"adm\\u0169n\" was issued for \"admin\". Fixed in node-forge 1.4.6. Details cert.setSubject() and cert.setIssuer() write a value without a valueTagClass as a PrintableString, with one byte per character. The value was not checked, so the high bits of a character above 0xFF were lost. The same applied to DNS names, e-mail addresses and URIs in the subjectAltName, issuerAltName and cRLDistributionPoints extensions. Dependi…",
+      "summary": "Summary node-forge accepted an ASN.1 BMPString in three places that require an OCTET STRING: chunked PKCS#7 data in a PKCS#12 file, the value of an X.509 certificate or CSR extension, and the certificate in a PKCS#12 certificate bag. A MAC or signature could then match although the parsed data differs from what was authenticated. Fixed in node-forge 1.4.6. Details asn1.fromDer() returns a BMPString as a string of 16-bit characters. The places above used the value as a binary string, with one byte per character, without checking its type. The hash functions read each character as one byte: dep…",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-v27q-xm59-5w47",
-        "fetchedAt": "2026-12-29T19:59:49.129Z",
-        "verifiedAt": "2026-12-29T19:59:49.129Z",
+        "sourceUrl": "https://github.com/advisories/GHSA-gf9w-p28v-g2cc",
+        "fetchedAt": "2026-12-31T06:26:53.226Z",
+        "verifiedAt": "2026-12-31T06:26:53.226Z",
         "confidence": "A"
       }
     },
     {
-      "id": "GHSA-5hgj-6j53-p729",
-      "title": "OpenAM: Groovy script sandbox escape leads to authenticated RCE",
-      "url": "https://github.com/advisories/GHSA-5hgj-6j53-p729",
-      "publishedAt": "2026-12-22T19:35:49.000Z",
-      "severity": "critical",
+      "id": "GHSA-7v6x-962f-pq9p",
+      "title": "Forge: TLS certificate verification bypass when replies are processed synchronously",
+      "url": "https://github.com/advisories/GHSA-7v6x-962f-pq9p",
+      "publishedAt": "2026-12-30T00:45:55.000Z",
+      "severity": "high",
       "packages": [
-        "org.openidentityplatform.openam:openam-scripting"
+        "node-forge"
       ],
-      "summary": "Summary OpenAM sandboxes Groovy scripts with org.kohsuke.groovy.sandbox, which only intercepts runtime calls. The Groovy compiler is configured with no AST-transform restriction, so compile-time annotations such as @groovy.transform.ASTTest and @Grab execute arbitrary code during compilation, before the runtime sandbox applies. Validating or creating a server-side script compiles it, so submitting a script is enough to run code. Impact Any authenticated user with script validate or create rights in any realm — including delegated realm administrators, not only the super-admin — can execute ar…",
+      "summary": "Summary When a forge.tls connection refused the certificate of its peer, it sent the fatal alert before it was marked as failed. If the application passes the peer's reply to process() before its tlsDataReady handler returns, a server with an untrusted certificate can ignore the alert, complete the handshake, and exchange application data. Fixed in node-forge 1.4.6. Details On a fatal error, the connection called the tlsDataReady handler with the alert, and only then set its fail flag, called the error handler and closed. If the tlsDataReady handler called process() with more data from the pe…",
       "provenance": {
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
-        "sourceUrl": "https://github.com/advisories/GHSA-5hgj-6j53-p729",
-        "fetchedAt": "2026-12-29T19:59:49.129Z",
-        "verifiedAt": "2026-12-29T19:59:49.129Z",
+        "sourceUrl": "https://github.com/advisories/GHSA-7v6x-962f-pq9p",
+        "fetchedAt": "2026-12-31T06:26:53.226Z",
+        "verifiedAt": "2026-12-31T06:26:53.226Z",
         "confidence": "A"
       }
     },
@@ -73,8 +92,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
-        "fetchedAt": "2026-12-29T19:59:49.129Z",
-        "verifiedAt": "2026-12-29T19:59:49.129Z",
+        "fetchedAt": "2026-12-31T06:26:53.226Z",
+        "verifiedAt": "2026-12-31T06:26:53.226Z",
         "confidence": "A"
       }
     },
@@ -92,8 +111,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-984c-w4rc-mv87",
-        "fetchedAt": "2026-12-29T19:59:49.129Z",
-        "verifiedAt": "2026-12-29T19:59:49.129Z",
+        "fetchedAt": "2026-12-31T06:26:53.226Z",
+        "verifiedAt": "2026-12-31T06:26:53.226Z",
         "confidence": "A"
       }
     },
@@ -112,8 +131,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-28fh-3wp4-rx6v",
-        "fetchedAt": "2026-12-29T19:59:49.129Z",
-        "verifiedAt": "2026-12-29T19:59:49.129Z",
+        "fetchedAt": "2026-12-31T06:26:53.226Z",
+        "verifiedAt": "2026-12-31T06:26:53.226Z",
         "confidence": "A"
       }
     },
@@ -131,8 +150,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-p9cj-vqc4-6qf6",
-        "fetchedAt": "2026-12-29T19:59:49.129Z",
-        "verifiedAt": "2026-12-29T19:59:49.129Z",
+        "fetchedAt": "2026-12-31T06:26:53.226Z",
+        "verifiedAt": "2026-12-31T06:26:53.226Z",
         "confidence": "A"
       }
     },
@@ -150,8 +169,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-4cx6-qfwr-9vfq",
-        "fetchedAt": "2026-12-29T19:59:49.129Z",
-        "verifiedAt": "2026-12-29T19:59:49.129Z",
+        "fetchedAt": "2026-12-31T06:26:53.226Z",
+        "verifiedAt": "2026-12-31T06:26:53.226Z",
         "confidence": "A"
       }
     },
@@ -169,8 +188,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-vvpg-rrww-wpmh",
-        "fetchedAt": "2026-12-29T19:59:49.129Z",
-        "verifiedAt": "2026-12-29T19:59:49.129Z",
+        "fetchedAt": "2026-12-31T06:26:53.226Z",
+        "verifiedAt": "2026-12-31T06:26:53.226Z",
         "confidence": "A"
       }
     },
@@ -188,8 +207,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-8397-8qf6-f2gm",
-        "fetchedAt": "2026-12-29T19:59:49.129Z",
-        "verifiedAt": "2026-12-29T19:59:49.129Z",
+        "fetchedAt": "2026-12-31T06:26:53.226Z",
+        "verifiedAt": "2026-12-31T06:26:53.226Z",
         "confidence": "A"
       }
     },
@@ -207,8 +226,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-gq5q-89c7-vhvx",
-        "fetchedAt": "2026-12-29T19:59:49.129Z",
-        "verifiedAt": "2026-12-29T19:59:49.129Z",
+        "fetchedAt": "2026-12-31T06:26:53.226Z",
+        "verifiedAt": "2026-12-31T06:26:53.226Z",
         "confidence": "A"
       }
     },
@@ -226,8 +245,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-m65p-9j7q-6w33",
-        "fetchedAt": "2026-12-29T19:59:49.129Z",
-        "verifiedAt": "2026-12-29T19:59:49.129Z",
+        "fetchedAt": "2026-12-31T06:26:53.226Z",
+        "verifiedAt": "2026-12-31T06:26:53.226Z",
         "confidence": "A"
       }
     },
@@ -245,8 +264,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-j7qq-vr8c-xvw3",
-        "fetchedAt": "2026-12-29T19:59:49.129Z",
-        "verifiedAt": "2026-12-29T19:59:49.129Z",
+        "fetchedAt": "2026-12-31T06:26:53.226Z",
+        "verifiedAt": "2026-12-31T06:26:53.226Z",
         "confidence": "A"
       }
     },
@@ -264,8 +283,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-26p8-2jq9-3vq9",
-        "fetchedAt": "2026-12-29T19:59:49.129Z",
-        "verifiedAt": "2026-12-29T19:59:49.129Z",
+        "fetchedAt": "2026-12-31T06:26:53.226Z",
+        "verifiedAt": "2026-12-31T06:26:53.226Z",
         "confidence": "A"
       }
     },
@@ -283,8 +302,8 @@
         "sourceId": "github-advisories",
         "sourceName": "GitHub Advisories",
         "sourceUrl": "https://github.com/advisories/GHSA-2wqp-q3c6-ccj5",
-        "fetchedAt": "2026-12-29T19:59:49.129Z",
-        "verifiedAt": "2026-12-29T19:59:49.129Z",
+        "fetchedAt": "2026-12-31T06:26:53.226Z",
+        "verifiedAt": "2026-12-31T06:26:53.226Z",
         "confidence": "A"
       }
     }
