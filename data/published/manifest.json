@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T06:58:43.496Z",
+  "generatedAt": "2027-01-01T19:54:39.913Z",
   "generator": "aiwatch-data/1.0.0",
   "retentionDays": 30,
   "staleAfterHours": 24,
   "counts": {
     "alerts": 120,
     "models": 40,
-    "stories": 22,
-    "releases": 17,
+    "stories": 23,
+    "releases": 16,
     "security": 16,
     "measurements": 25
   },
@@ -23,13 +23,13 @@
       "id": "hacker-news",
       "name": "Hacker News",
       "ok": true,
-      "count": 22
+      "count": 23
     },
     {
       "id": "github-discovery",
       "name": "GitHub discovery",
       "ok": true,
-      "count": 21
+      "count": 22
     },
     {
       "id": "github-advisories",
@@ -53,7 +53,7 @@
       "id": "github:huggingface/transformers",
       "name": "GitHub · Transformers",
       "ok": true,
-      "count": 4
+      "count": 3
     },
     {
       "id": "github:NVIDIA/garak",
