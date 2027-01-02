@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T06:24:54.107Z",
+  "generatedAt": "2027-01-02T18:27:09.632Z",
   "sources": [
     {
       "id": "huggingface",
@@ -8,8 +8,8 @@
       "url": "https://huggingface.co/models",
       "ok": true,
       "count": 40,
-      "fetchedAt": "2027-01-02T06:24:53.240Z",
-      "durationMs": 199,
+      "fetchedAt": "2027-01-02T18:27:08.617Z",
+      "durationMs": 180,
       "confidence": "A"
     },
     {
@@ -17,9 +17,9 @@
       "name": "Hacker News",
       "url": "https://news.ycombinator.com/",
       "ok": true,
-      "count": 18,
-      "fetchedAt": "2027-01-02T06:24:53.604Z",
-      "durationMs": 541,
+      "count": 22,
+      "fetchedAt": "2027-01-02T18:27:08.945Z",
+      "durationMs": 486,
       "confidence": "B"
     },
     {
@@ -27,9 +27,9 @@
       "name": "GitHub discovery",
       "url": "https://github.com/explore",
       "ok": true,
-      "count": 17,
-      "fetchedAt": "2027-01-02T06:24:54.107Z",
-      "durationMs": 625,
+      "count": 21,
+      "fetchedAt": "2027-01-02T18:27:09.632Z",
+      "durationMs": 710,
       "confidence": "B"
     },
     {
@@ -38,8 +38,8 @@
       "url": "https://github.com/advisories",
       "ok": true,
       "count": 16,
-      "fetchedAt": "2027-01-02T06:24:53.871Z",
-      "durationMs": 784,
+      "fetchedAt": "2027-01-02T18:27:09.297Z",
+      "durationMs": 813,
       "confidence": "A"
     },
     {
@@ -48,7 +48,7 @@
       "url": "https://github.com/bashar-salman/aiwatch/issues/new",
       "ok": true,
       "count": 25,
-      "fetchedAt": "2027-01-02T06:24:54.107Z",
+      "fetchedAt": "2027-01-02T18:27:09.632Z",
       "durationMs": 0,
       "confidence": "B"
     },
@@ -58,8 +58,8 @@
       "url": "https://github.com/ggml-org/llama.cpp/releases",
       "ok": true,
       "count": 4,
-      "fetchedAt": "2027-01-02T06:24:53.464Z",
-      "durationMs": 396,
+      "fetchedAt": "2027-01-02T18:27:09.009Z",
+      "durationMs": 546,
       "confidence": "A"
     },
     {
@@ -68,8 +68,8 @@
       "url": "https://github.com/huggingface/transformers/releases",
       "ok": true,
       "count": 3,
-      "fetchedAt": "2027-01-02T06:24:53.387Z",
-      "durationMs": 317,
+      "fetchedAt": "2027-01-02T18:27:08.860Z",
+      "durationMs": 394,
       "confidence": "A"
     },
     {
@@ -78,8 +78,8 @@
       "url": "https://github.com/NVIDIA/garak/releases",
       "ok": true,
       "count": 1,
-      "fetchedAt": "2027-01-02T06:24:53.406Z",
-      "durationMs": 334,
+      "fetchedAt": "2027-01-02T18:27:08.853Z",
+      "durationMs": 386,
       "confidence": "A"
     },
     {
@@ -88,8 +88,8 @@
       "url": "https://github.com/ollama/ollama/releases",
       "ok": true,
       "count": 4,
-      "fetchedAt": "2027-01-02T06:24:53.418Z",
-      "durationMs": 349,
+      "fetchedAt": "2027-01-02T18:27:08.918Z",
+      "durationMs": 453,
       "confidence": "A"
     },
     {
@@ -98,8 +98,8 @@
       "url": "https://github.com/promptfoo/promptfoo/releases",
       "ok": true,
       "count": 1,
-      "fetchedAt": "2027-01-02T06:24:53.413Z",
-      "durationMs": 340,
+      "fetchedAt": "2027-01-02T18:27:08.855Z",
+      "durationMs": 386,
       "confidence": "A"
     },
     {
@@ -108,13 +108,13 @@
       "url": "https://github.com/vllm-project/vllm/releases",
       "ok": true,
       "count": 2,
-      "fetchedAt": "2027-01-02T06:24:53.460Z",
-      "durationMs": 390,
+      "fetchedAt": "2027-01-02T18:27:08.951Z",
+      "durationMs": 485,
       "confidence": "A"
     }
   ],
   "freshness": {
-    "newestItemAt": "2027-01-02T06:24:48.000Z",
+    "newestItemAt": "2027-01-02T18:25:03.000Z",
     "oldestItemAt": "2026-10-23T22:07:26.000Z",
     "stale": false
   }

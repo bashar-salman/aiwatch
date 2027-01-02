@@ -1,76 +1,76 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T06:24:54.107Z",
+  "generatedAt": "2027-01-02T18:27:09.632Z",
   "items": [
     {
-      "id": "ggml-org/llama.cpp:506941184",
+      "id": "ggml-org/llama.cpp:507924244",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13895",
-      "name": "b13895",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13895",
-      "publishedAt": "2027-01-01T21:49:14.000Z",
-      "summary": "chat : pass addgenerationprompt to Jinja when false (#36520) chat : pass addgenerationprompt to Jinja when false Assisted-by: OpenAI Codex tests : remove --------- Co-authored-by: Alde Rojas Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries …",
+      "tag": "b13920",
+      "name": "b13920",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13920",
+      "publishedAt": "2027-01-02T18:17:01.000Z",
+      "summary": "llama : batch decode across gaps in separate KV streams (#36542) Use Flash Attention row lists for ordered one-token decode batches with non-adjacent F16 KV streams. Keep the mask local to each stream and restore each write head by physical stream ID. Assisted-by: Codex Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13895",
-        "fetchedAt": "2027-01-02T06:24:53.038Z",
-        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13920",
+        "fetchedAt": "2027-01-02T18:27:08.434Z",
+        "verifiedAt": "2027-01-02T18:27:08.434Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:506920974",
+      "id": "ggml-org/llama.cpp:507843481",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13894",
-      "name": "b13894",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13894",
-      "publishedAt": "2027-01-01T21:24:26.000Z",
-      "summary": "CUDA: use aligned 32-bit loads for MXFP4 in MMVQ and MMQ (#36172) CUDA: use aligned 32-bit loads for MXFP4 in MMVQ and MMQ Assisted-by: Gemini 4 Neon cuda : keep AMD MXFP4 MMVQ configs at vdr=2 Per review: - restore AMD/HIP MMVQ configs for MXFP4 back to vdr=2 - add in-bounds comment in ggmlcudaloadmxfp4block - use ldg for the five aligned 32-bit weight loads Assisted-by: Gemini 4 Neon cuda : restore master MXFP4 MMQ tile loader on HIP The aligned 32-bit MXFP4 tile loader is meant for CUDA only. Restore the previous loader body for HIP in both MXFP4 MMQ tile loaders to avoid the HIP occupancy…",
+      "tag": "b13918",
+      "name": "b13918",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13918",
+      "publishedAt": "2027-01-02T16:52:32.000Z",
+      "summary": "server : skip chat parsing for plain text completions (#36601) server : skip chat parsing for streamed text completions Assisted-by: Codex server : skip chat parsing for final text completions Assisted-by: Codex Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) -…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13894",
-        "fetchedAt": "2027-01-02T06:24:53.038Z",
-        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13918",
+        "fetchedAt": "2027-01-02T18:27:08.434Z",
+        "verifiedAt": "2027-01-02T18:27:08.434Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:506795003",
+      "id": "ggml-org/llama.cpp:507756337",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13893",
-      "name": "b13893",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13893",
-      "publishedAt": "2027-01-01T18:57:03.000Z",
-      "summary": "jinja : unify string default filter with defaultvalue (#36493) Replace the duplicate string default handler with defaultvalue so keyword arguments and undefined fallbacks work on strings too, and validate kwargs. Assisted-by: Gemini Hydrogen Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libr…",
+      "tag": "b13917",
+      "name": "b13917",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13917",
+      "publishedAt": "2027-01-02T15:23:24.000Z",
+      "summary": "dflash : pick DFlash2 candidates on the CPU when the lmhead is split (#36372) With -sm tensor the lmhead is split by vocab, so the logits are split along axis 0 and the in-graph TOPK of the selector aborts in the meta backend. Run TOPK and the GETROWS of the candidate logits on the CPU in this case. The rest of the selector stays on the devices. Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubunt…",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13893",
-        "fetchedAt": "2027-01-02T06:24:53.038Z",
-        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13917",
+        "fetchedAt": "2027-01-02T18:27:08.434Z",
+        "verifiedAt": "2027-01-02T18:27:08.434Z",
         "confidence": "A"
       }
     },
     {
-      "id": "ggml-org/llama.cpp:506779200",
+      "id": "ggml-org/llama.cpp:507739436",
       "repo": "ggml-org/llama.cpp",
       "label": "llama.cpp",
-      "tag": "b13888",
-      "name": "b13888",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13888",
-      "publishedAt": "2027-01-01T18:38:31.000Z",
-      "summary": "jinja : count characters instead of bytes in string length, index, slice and loops (#36396) jinja : count characters instead of bytes in string length, index, slice and loops Assisted-by: Claude Opus 5.6 jinja : simplify UTF-8 character helpers Assisted-by: Claude Opus 5.6 jinja : move the comment on UTF-8 characters to the functions it describes Assisted-by: Claude Opus 5.6 Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ub…",
+      "tag": "b13916",
+      "name": "b13916",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13916",
+      "publishedAt": "2027-01-02T15:06:16.000Z",
+      "summary": "deepseek41 : rebuild the small-batch mask when the window mask changes (#34914) deepseek41 : rebuild the small-batch mask when the window mask changes Assisted-by: Claude Opus 5.5 Assisted-by: Claude Opus 5.6 tests : update the MTL fusion baseline The DeepSeek V4.1 dummy model now has a seventh layer to cover top-k reuse after the last KV source, so its fusion counts grow by one layer's worth of matches: MUL+ADD 12->14, RMSNORM+MUL 31->35 and the indexer pattern 6->7. The numerical checks accept the new counts. Assisted-by: dsh:llama.cpp/ggml-org/DeepSeek-V4.1-Flash-1214-GGUF (Mac Studio, M5 …",
       "provenance": {
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13888",
-        "fetchedAt": "2027-01-02T06:24:53.038Z",
-        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13916",
+        "fetchedAt": "2027-01-02T18:27:08.434Z",
+        "verifiedAt": "2027-01-02T18:27:08.434Z",
         "confidence": "A"
       }
     },
@@ -87,8 +87,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
-        "fetchedAt": "2027-01-02T06:24:53.038Z",
-        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "fetchedAt": "2027-01-02T18:27:08.434Z",
+        "verifiedAt": "2027-01-02T18:27:08.434Z",
         "confidence": "A"
       }
     },
@@ -105,8 +105,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2027-01-02T06:24:53.038Z",
-        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "fetchedAt": "2027-01-02T18:27:08.434Z",
+        "verifiedAt": "2027-01-02T18:27:08.434Z",
         "confidence": "A"
       }
     },
@@ -123,8 +123,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
-        "fetchedAt": "2027-01-02T06:24:53.038Z",
-        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "fetchedAt": "2027-01-02T18:27:08.434Z",
+        "verifiedAt": "2027-01-02T18:27:08.434Z",
         "confidence": "A"
       }
     },
@@ -141,8 +141,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
-        "fetchedAt": "2027-01-02T06:24:53.038Z",
-        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "fetchedAt": "2027-01-02T18:27:08.434Z",
+        "verifiedAt": "2027-01-02T18:27:08.434Z",
         "confidence": "A"
       }
     },
@@ -159,8 +159,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
-        "fetchedAt": "2027-01-02T06:24:53.038Z",
-        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "fetchedAt": "2027-01-02T18:27:08.434Z",
+        "verifiedAt": "2027-01-02T18:27:08.434Z",
         "confidence": "A"
       }
     },
@@ -177,8 +177,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
-        "fetchedAt": "2027-01-02T06:24:53.038Z",
-        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "fetchedAt": "2027-01-02T18:27:08.434Z",
+        "verifiedAt": "2027-01-02T18:27:08.434Z",
         "confidence": "A"
       }
     },
@@ -195,8 +195,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
-        "fetchedAt": "2027-01-02T06:24:53.038Z",
-        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "fetchedAt": "2027-01-02T18:27:08.434Z",
+        "verifiedAt": "2027-01-02T18:27:08.434Z",
         "confidence": "A"
       }
     },
@@ -213,8 +213,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2027-01-02T06:24:53.038Z",
-        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "fetchedAt": "2027-01-02T18:27:08.434Z",
+        "verifiedAt": "2027-01-02T18:27:08.434Z",
         "confidence": "A"
       }
     },
@@ -231,8 +231,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2027-01-02T06:24:53.038Z",
-        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "fetchedAt": "2027-01-02T18:27:08.434Z",
+        "verifiedAt": "2027-01-02T18:27:08.434Z",
         "confidence": "A"
       }
     },
@@ -249,8 +249,8 @@
         "sourceId": "github:NVIDIA/garak",
         "sourceName": "GitHub · Garak",
         "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2027-01-02T06:24:53.038Z",
-        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "fetchedAt": "2027-01-02T18:27:08.434Z",
+        "verifiedAt": "2027-01-02T18:27:08.434Z",
         "confidence": "A"
       }
     },
@@ -267,8 +267,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
-        "fetchedAt": "2027-01-02T06:24:53.038Z",
-        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "fetchedAt": "2027-01-02T18:27:08.434Z",
+        "verifiedAt": "2027-01-02T18:27:08.434Z",
         "confidence": "A"
       }
     }
