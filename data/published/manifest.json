@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T19:54:39.913Z",
+  "generatedAt": "2027-01-02T06:24:54.107Z",
   "generator": "aiwatch-data/1.0.0",
   "retentionDays": 30,
   "staleAfterHours": 24,
   "counts": {
-    "alerts": 120,
+    "alerts": 114,
     "models": 40,
-    "stories": 23,
-    "releases": 16,
+    "stories": 18,
+    "releases": 15,
     "security": 16,
     "measurements": 25
   },
@@ -23,13 +23,13 @@
       "id": "hacker-news",
       "name": "Hacker News",
       "ok": true,
-      "count": 23
+      "count": 18
     },
     {
       "id": "github-discovery",
       "name": "GitHub discovery",
       "ok": true,
-      "count": 22
+      "count": 17
     },
     {
       "id": "github-advisories",
@@ -71,7 +71,7 @@
       "id": "github:promptfoo/promptfoo",
       "name": "GitHub · promptfoo",
       "ok": true,
-      "count": 2
+      "count": 1
     },
     {
       "id": "github:vllm-project/vllm",

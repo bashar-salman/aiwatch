@@ -1,7 +1,43 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T19:54:39.913Z",
+  "generatedAt": "2027-01-02T06:24:54.107Z",
   "items": [
+    {
+      "id": "ggml-org/llama.cpp:506941184",
+      "repo": "ggml-org/llama.cpp",
+      "label": "llama.cpp",
+      "tag": "b13895",
+      "name": "b13895",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13895",
+      "publishedAt": "2027-01-01T21:49:14.000Z",
+      "summary": "chat : pass addgenerationprompt to Jinja when false (#36520) chat : pass addgenerationprompt to Jinja when false Assisted-by: OpenAI Codex tests : remove --------- Co-authored-by: Alde Rojas Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries …",
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13895",
+        "fetchedAt": "2027-01-02T06:24:53.038Z",
+        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "confidence": "A"
+      }
+    },
+    {
+      "id": "ggml-org/llama.cpp:506920974",
+      "repo": "ggml-org/llama.cpp",
+      "label": "llama.cpp",
+      "tag": "b13894",
+      "name": "b13894",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13894",
+      "publishedAt": "2027-01-01T21:24:26.000Z",
+      "summary": "CUDA: use aligned 32-bit loads for MXFP4 in MMVQ and MMQ (#36172) CUDA: use aligned 32-bit loads for MXFP4 in MMVQ and MMQ Assisted-by: Gemini 4 Neon cuda : keep AMD MXFP4 MMVQ configs at vdr=2 Per review: - restore AMD/HIP MMVQ configs for MXFP4 back to vdr=2 - add in-bounds comment in ggmlcudaloadmxfp4block - use ldg for the five aligned 32-bit weight loads Assisted-by: Gemini 4 Neon cuda : restore master MXFP4 MMQ tile loader on HIP The aligned 32-bit MXFP4 tile loader is meant for CUDA only. Restore the previous loader body for HIP in both MXFP4 MMQ tile loaders to avoid the HIP occupancy…",
+      "provenance": {
+        "sourceId": "github:ggml-org/llama.cpp",
+        "sourceName": "GitHub · llama.cpp",
+        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13894",
+        "fetchedAt": "2027-01-02T06:24:53.038Z",
+        "verifiedAt": "2027-01-02T06:24:53.038Z",
+        "confidence": "A"
+      }
+    },
     {
       "id": "ggml-org/llama.cpp:506795003",
       "repo": "ggml-org/llama.cpp",
@@ -15,8 +51,8 @@
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
         "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13893",
-        "fetchedAt": "2027-01-01T19:54:38.415Z",
-        "verifiedAt": "2027-01-01T19:54:38.415Z",
+        "fetchedAt": "2027-01-02T06:24:53.038Z",
+        "verifiedAt": "2027-01-02T06:24:53.038Z",
         "confidence": "A"
       }
     },
@@ -33,44 +69,8 @@
         "sourceId": "github:ggml-org/llama.cpp",
         "sourceName": "GitHub · llama.cpp",
         "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13888",
-        "fetchedAt": "2027-01-01T19:54:38.415Z",
-        "verifiedAt": "2027-01-01T19:54:38.415Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "ggml-org/llama.cpp:506745740",
-      "repo": "ggml-org/llama.cpp",
-      "label": "llama.cpp",
-      "tag": "b13887",
-      "name": "b13887",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13887",
-      "publishedAt": "2027-01-01T18:00:36.000Z",
-      "summary": "HIP/CUDA: getrows with one thread per value for rows of up to 32 values (#36253) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubu…",
-      "provenance": {
-        "sourceId": "github:ggml-org/llama.cpp",
-        "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13887",
-        "fetchedAt": "2027-01-01T19:54:38.415Z",
-        "verifiedAt": "2027-01-01T19:54:38.415Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "ggml-org/llama.cpp:506728346",
-      "repo": "ggml-org/llama.cpp",
-      "label": "llama.cpp",
-      "tag": "b13886",
-      "name": "b13886",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13886",
-      "publishedAt": "2027-01-01T17:40:41.000Z",
-      "summary": "CUDA: add an MMQ kernel for Q4K and Q5K MoE experts (#36297) Website: - Attestations: - macOS/iOS: - macOS Apple Silicon (arm64) - macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED - iOS XCFramework Linux: - Ubuntu x64 (CPU) - Ubuntu arm64 (CPU) - Ubuntu 24.04 s390x (CPU) - Ubuntu 26.04 s390x (CPU) - Ubuntu 26.04 s390x (zDNN) - Ubuntu x64 (Vulkan) - Ubuntu arm64 (Vulkan) - Ubuntu x64 (CUDA 12) - CUDA 12.8 libraries - Ubuntu x64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu arm64 (CUDA 13) - CUDA 13.5 libraries - Ubuntu x64 (ROCm 10.0) DISABLED - Ubuntu x64 (OpenVINO) - Ubuntu x64 (SYCL) - Lin…",
-      "provenance": {
-        "sourceId": "github:ggml-org/llama.cpp",
-        "sourceName": "GitHub · llama.cpp",
-        "sourceUrl": "https://github.com/ggml-org/llama.cpp/releases/tag/b13886",
-        "fetchedAt": "2027-01-01T19:54:38.415Z",
-        "verifiedAt": "2027-01-01T19:54:38.415Z",
+        "fetchedAt": "2027-01-02T06:24:53.038Z",
+        "verifiedAt": "2027-01-02T06:24:53.038Z",
         "confidence": "A"
       }
     },
@@ -87,8 +87,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
-        "fetchedAt": "2027-01-01T19:54:38.415Z",
-        "verifiedAt": "2027-01-01T19:54:38.415Z",
+        "fetchedAt": "2027-01-02T06:24:53.038Z",
+        "verifiedAt": "2027-01-02T06:24:53.038Z",
         "confidence": "A"
       }
     },
@@ -105,8 +105,8 @@
         "sourceId": "github:vllm-project/vllm",
         "sourceName": "GitHub · vLLM",
         "sourceUrl": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-        "fetchedAt": "2027-01-01T19:54:38.415Z",
-        "verifiedAt": "2027-01-01T19:54:38.415Z",
+        "fetchedAt": "2027-01-02T06:24:53.038Z",
+        "verifiedAt": "2027-01-02T06:24:53.038Z",
         "confidence": "A"
       }
     },
@@ -123,8 +123,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
-        "fetchedAt": "2027-01-01T19:54:38.415Z",
-        "verifiedAt": "2027-01-01T19:54:38.415Z",
+        "fetchedAt": "2027-01-02T06:24:53.038Z",
+        "verifiedAt": "2027-01-02T06:24:53.038Z",
         "confidence": "A"
       }
     },
@@ -141,8 +141,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
-        "fetchedAt": "2027-01-01T19:54:38.415Z",
-        "verifiedAt": "2027-01-01T19:54:38.415Z",
+        "fetchedAt": "2027-01-02T06:24:53.038Z",
+        "verifiedAt": "2027-01-02T06:24:53.038Z",
         "confidence": "A"
       }
     },
@@ -159,8 +159,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
-        "fetchedAt": "2027-01-01T19:54:38.415Z",
-        "verifiedAt": "2027-01-01T19:54:38.415Z",
+        "fetchedAt": "2027-01-02T06:24:53.038Z",
+        "verifiedAt": "2027-01-02T06:24:53.038Z",
         "confidence": "A"
       }
     },
@@ -177,8 +177,8 @@
         "sourceId": "github:ollama/ollama",
         "sourceName": "GitHub · Ollama",
         "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
-        "fetchedAt": "2027-01-01T19:54:38.415Z",
-        "verifiedAt": "2027-01-01T19:54:38.415Z",
+        "fetchedAt": "2027-01-02T06:24:53.038Z",
+        "verifiedAt": "2027-01-02T06:24:53.038Z",
         "confidence": "A"
       }
     },
@@ -195,8 +195,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
-        "fetchedAt": "2027-01-01T19:54:38.415Z",
-        "verifiedAt": "2027-01-01T19:54:38.415Z",
+        "fetchedAt": "2027-01-02T06:24:53.038Z",
+        "verifiedAt": "2027-01-02T06:24:53.038Z",
         "confidence": "A"
       }
     },
@@ -213,8 +213,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
-        "fetchedAt": "2027-01-01T19:54:38.415Z",
-        "verifiedAt": "2027-01-01T19:54:38.415Z",
+        "fetchedAt": "2027-01-02T06:24:53.038Z",
+        "verifiedAt": "2027-01-02T06:24:53.038Z",
         "confidence": "A"
       }
     },
@@ -231,8 +231,8 @@
         "sourceId": "github:huggingface/transformers",
         "sourceName": "GitHub · Transformers",
         "sourceUrl": "https://github.com/huggingface/transformers/releases/tag/v5.26.0",
-        "fetchedAt": "2027-01-01T19:54:38.415Z",
-        "verifiedAt": "2027-01-01T19:54:38.415Z",
+        "fetchedAt": "2027-01-02T06:24:53.038Z",
+        "verifiedAt": "2027-01-02T06:24:53.038Z",
         "confidence": "A"
       }
     },
@@ -249,8 +249,8 @@
         "sourceId": "github:NVIDIA/garak",
         "sourceName": "GitHub · Garak",
         "sourceUrl": "https://github.com/NVIDIA/garak/releases/tag/v0.18.0",
-        "fetchedAt": "2027-01-01T19:54:38.415Z",
-        "verifiedAt": "2027-01-01T19:54:38.415Z",
+        "fetchedAt": "2027-01-02T06:24:53.038Z",
+        "verifiedAt": "2027-01-02T06:24:53.038Z",
         "confidence": "A"
       }
     },
@@ -267,26 +267,8 @@
         "sourceId": "github:promptfoo/promptfoo",
         "sourceName": "GitHub · promptfoo",
         "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
-        "fetchedAt": "2027-01-01T19:54:38.415Z",
-        "verifiedAt": "2027-01-01T19:54:38.415Z",
-        "confidence": "A"
-      }
-    },
-    {
-      "id": "promptfoo/promptfoo:466995823",
-      "repo": "promptfoo/promptfoo",
-      "label": "promptfoo",
-      "tag": "0.127.0",
-      "name": "0.127.0",
-      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-      "publishedAt": "2026-12-02T22:46:07.000Z",
-      "summary": "0.127.0 (2026-12-02) ⚠ BREAKING CHANGES deps: update proxy-agent and reject FTP-hosted PAC (#12614) deps: Promptfoo requires Node.js ^22.22.2, ^24.15.0 or >=26. Features providers: add portable Bedrock Converse schemas (#11825) (a931683) providers: add portable Gemini config schemas (#11824) (07a2023) providers: expose LiteLLM config schemas (#12613) (018fc35) providers: expose Vertex Responses config schemas (#12643) (44770eb) providers: support config.model for Vertex Responses (#12785) (1b84a3b) providers: support OpenAI on Google Cloud (#11905) (a6c2dff) redteam: add AIUC-1 framework pres…",
-      "provenance": {
-        "sourceId": "github:promptfoo/promptfoo",
-        "sourceName": "GitHub · promptfoo",
-        "sourceUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
-        "fetchedAt": "2027-01-01T19:54:38.415Z",
-        "verifiedAt": "2027-01-01T19:54:38.415Z",
+        "fetchedAt": "2027-01-02T06:24:53.038Z",
+        "verifiedAt": "2027-01-02T06:24:53.038Z",
         "confidence": "A"
       }
     }
